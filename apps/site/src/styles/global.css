@@ -172,7 +172,11 @@ a.dot:hover, a.dot:focus-visible { outline: 3px solid var(--accent); outline-off
 /* Study cards */
 .dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 16px; font-size: 16px; }
 .dl dt { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-.dl dd { margin: 0; }
+.dl dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .dl { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .dl dd { margin-bottom: 10px; }
+}
 .qbands { display: inline-grid; grid-template-columns: repeat(4, 22px); gap: 3px; }
 .qbands span { height: 10px; background: var(--rule); }
 .qbands span.on { background: var(--ink); }

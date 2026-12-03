@@ -13,10 +13,12 @@
     "preview": "npm run preview --workspace=@sniff/site",
     "check": "tsx scripts/check.ts",
     "verify": "tsx scripts/verify.ts",
-    "test": "tsx --test packages/data/test/grade.test.ts packages/data/test/data.test.ts"
+    "test": "tsx --test packages/data/test/grade.test.ts packages/data/test/data.test.ts",
+    "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
-    "tsx": "4.23.15"
+    "tsx": "4.23.15",
+    "wrangler": "4.165.0"
   },
   "engines": {
     "node": ">=22.12.0"

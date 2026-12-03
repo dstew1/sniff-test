@@ -1,0 +1,11 @@
+// Cloudflare Workers static assets: serves the built site in apps/site/dist. No server code.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sniff-test",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./apps/site/dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
