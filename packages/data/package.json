@@ -1,0 +1,14 @@
+{
+  "name": "@sniff/data",
+  "private": true,
+  "type": "module",
+  "description": "Sniff Test evidence data (YAML), schemas, grading rules and dose maths.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./dose": "./src/dose.ts"
+  },
+  "dependencies": {
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}

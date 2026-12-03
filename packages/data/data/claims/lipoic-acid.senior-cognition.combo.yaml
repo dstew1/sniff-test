@@ -1,0 +1,20 @@
+id: lipoic-acid.senior-cognition.combo
+page: lipoic-acid
+also_on: [alcar]
+outcome: senior-cognition
+context: combo
+title: Lipoic acid + acetyl-L-carnitine
+context_label: Together
+summary: Helped in 2 of 3 lab trials when the two were given together.
+dose_parts:
+  - label: lipoic acid
+    ingredients: [lipoic-acid]
+  - label: ALCAR
+    ingredients: [alcar]
+dose_note: Lipoic acid is toxic to cats.
+evidence:
+  - { study: milgram-2007, arm: la-alcar, counts: true }
+  - { study: snigdha-2016, arm: la-alcar, counts: true }
+  - { study: christie-2009, arm: la-alcar, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

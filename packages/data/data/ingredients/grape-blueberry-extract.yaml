@@ -1,0 +1,15 @@
+id: grape-blueberry-extract
+name: Grape and blueberry extract
+kind: single
+page: true
+aliases:
+  - grape extract
+  - blueberry extract
+  - grape and blueberry polyphenols
+why: >-
+  Polyphenols are plant antioxidants. The hope is that they limit the oxidative
+  damage that builds up in ageing brains.
+safety:
+  - Grapes and raisins can cause kidney failure in dogs. We haven't yet researched whether grape extracts carry the same risk.
+ca_list_c:
+  status: not-checked

@@ -1,0 +1,18 @@
+id: same.senior-cognition.alone
+page: same
+outcome: senior-cognition
+context: alone
+title: SAMe
+context_label: On its own
+summary: >-
+  Pet dogs over 8 showed more activity and awareness in a 2-month trial. Lab dogs
+  improved on problem-solving only.
+dose_parts:
+  - label: ""
+    ingredients: [same]
+dose_note: "Label warning: not for dogs with diabetes, liver or kidney disease without a vet."
+evidence:
+  - { study: reme-2008, arm: same, counts: true }
+  - { study: araujo-2012-same, arm: same, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

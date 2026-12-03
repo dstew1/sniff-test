@@ -1,0 +1,25 @@
+id: same
+name: SAMe
+kind: single
+page: true
+aliases:
+  - S-adenosylmethionine
+  - S-adenosyl-L-methionine
+  - SAMe tosylate
+why: >-
+  SAMe is the body's main methyl donor and a building block for glutathione, an
+  antioxidant inside brain cells. Both help keep cell membranes working as they age.
+people_vs_dogs: >-
+  Sold to people for mood and joints. The dog trials used 18 to 20 mg per kg of
+  body weight a day, as tablets.
+safety:
+  - Not for dogs with diabetes, liver or kidney disease unless a vet says so.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses not for food]
+  routes: [oral]
+  label_statements:
+    - Do not use in animals with diabetes, liver or kidney disease, unless directed by a veterinarian
+    - Do not use in pregnant or lactating animals
+  effective: "2017-11-13"
+  checked_on: "2026-12-03"

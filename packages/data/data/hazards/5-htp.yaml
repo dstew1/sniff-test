@@ -1,0 +1,20 @@
+id: 5-htp
+name: 5-HTP
+aliases: [5-hydroxytryptophan, Griffonia simplicifolia, griffonia seed extract]
+what_happens: >-
+  A serotonin-syndrome-like poisoning: seizures, tremors, overheating, vomiting,
+  and in some dogs temporary blindness. Signs start between 10 minutes and 4 hours
+  after eating it and can last up to 36 hours.
+found_in:
+  - Human mood and sleep supplements
+  - Fast-dissolve tablets, some of which also contain xylitol
+thresholds:
+  - { label: Lowest dose that caused poisoning, mg_per_kg: 23.6, source: Gwaltney-Brant et al. 2000 }
+  - { label: Lowest dose that killed a dog, mg_per_kg: 128, source: Gwaltney-Brant et al. 2000 }
+facts:
+  - { text: 19 of 21 dogs that ate 5-HTP got sick and 3 died., source: Gwaltney-Brant et al. 2000 }
+  - { text: One human 5-HTP fast-dissolve tablet product poisoned a dog with 5-HTP and xylitol at the same time., source: Ortolani et al. 2019 }
+sources:
+  - { pmid: "10863592", first_author: Gwaltney-Brant, year: 2000, journal: J Am Vet Med Assoc, title: "5-Hydroxytryptophan toxicosis in dogs: 21 cases (1989-1999)" }
+  - { pmid: "30655997", first_author: Ortolani, year: 2019, journal: Clin Case Rep, title: Xylitol toxicosis and serotonin-like syndrome occurring simultaneously in a dog secondary to ingestion of Natrol 5-HTP Fast Dissolve Tablets }
+ca_list_c_note: On Health Canada's List C, 5-HTP and Griffonia are approved for horses only.

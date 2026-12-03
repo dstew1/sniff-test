@@ -1,0 +1,24 @@
+id: mct-oil
+name: MCT oil
+kind: single
+page: true
+aliases:
+  - medium-chain triglycerides
+  - MCT
+  - caprylic/capric triglyceride
+  - C8 MCT
+why: >-
+  Older brains get worse at using glucose for energy. The body turns MCTs into
+  ketones, a backup fuel the brain can still burn. In the 2010 study, dogs on MCT
+  had more ketones in their blood.
+people_vs_dogs: >-
+  MCT oil is a staple of keto coffee and brain fuel products for people. The dog
+  studies are different: MCT went into the food, at about 1 g per kg of body weight
+  a day. Nobody has tested oil poured over a meal.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses not for food]
+  routes: [oral, topical]
+  label_statements: []
+  effective: "2023-07-31"
+  checked_on: "2026-12-03"

@@ -1,0 +1,12 @@
+id: enrichment
+name: Enrichment and training
+kind: behaviour
+page: true
+why: >-
+  New experiences, company and learning keep the brain working. In lab beagles,
+  which otherwise live in kennels, a two-year enrichment programme slowed decline.
+people_vs_dogs: >-
+  Pet dogs already live richer lives than lab beagles, which may be why the effect
+  didn't show up in pet dogs.
+ca_list_c:
+  status: not-applicable

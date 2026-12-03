@@ -1,0 +1,31 @@
+id: omega-3
+name: Omega-3 (DHA and EPA)
+kind: single
+page: true
+aliases:
+  - fish oil
+  - DHA
+  - EPA
+  - docosahexaenoic acid
+  - eicosapentaenoic acid
+  - krill oil
+  - algal oil
+  - salmon oil
+why: >-
+  DHA is one of the main fats in the brain. It keeps cell membranes flexible and
+  has anti-inflammatory and antioxidant effects. Because it oxidizes easily, most
+  products pair it with antioxidants.
+people_vs_dogs: >-
+  Fish oil is one of the most common supplements for people and dogs. In a 2023
+  survey of owners of dogs with cognitive decline, it was the supplement they used most.
+safety:
+  - Not for dogs with bleeding disorders unless a vet says so.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses, dairy cattle, beef cattle, swine]
+  routes: [oral]
+  label_statements:
+    - Do not use in animals with bleeding disorders, unless directed by a veterinarian
+  effective: "2025-08-29"
+  note: DHA, EPA, fish oil, krill oil and algal oil each have their own List C entry. Shown here is the DHA entry.
+  checked_on: "2026-12-03"

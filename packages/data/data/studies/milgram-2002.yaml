@@ -1,0 +1,34 @@
+id: milgram-2002
+species: dog
+citation:
+  short: Milgram et al. 2002
+  first_author: Milgram
+  year: 2002
+  title: Dietary enrichment counteracts age-associated cognitive dysfunction in canines
+  journal: Neurobiol Aging
+  pmid: "12392778"
+  doi: "10.1016/S0197-4580(02)00020-9"
+research_group: cancog-toronto
+population: { type: lab, n: 23, ages: 8.5 to 12.5, condition: Healthy aged beagles }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 275, measures: tasks }
+quality: { score: 17, scored_by: Blanchard et al. 2025 }
+funding: { flag: unknown }
+arms:
+  - id: fortified-diet
+    label: Antioxidant and cofactor diet
+    ingredients: [vitamin-e, vitamin-c, l-carnitine, lipoic-acid, fruit-veg]
+    context: diet
+    design: controlled
+    result: positive
+    domains: { executive: positive }
+    doses:
+      - { ingredient: vitamin-e, lo: 19, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: vitamin-c, lo: 1.4, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: l-carnitine, lo: 4.7, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: lipoic-acid, lo: 2.3, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: Old beagles on the fortified food did better on an attention task.
+provenance:
+  read: [via-review]
+  from_review: [population, design, quality, doses, domains]
+status: draft
+verified: null

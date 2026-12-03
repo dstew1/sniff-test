@@ -1,0 +1,42 @@
+id: milgram-2005
+species: dog
+citation:
+  short: Milgram et al. 2005
+  first_author: Milgram
+  year: 2005
+  title: "Learning ability in aged beagle dogs is preserved by behavioral enrichment and dietary fortification: a two-year longitudinal study"
+  journal: Neurobiol Aging
+  pmid: "15585348"
+  doi: "10.1016/j.neurobiolaging.2004.02.014"
+research_group: cancog-toronto
+population: { type: lab, n: 24, ages: 8.1 to 12.0, condition: Healthy aged beagles }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 730, measures: tasks }
+quality: { score: 16, scored_by: Blanchard et al. 2025 }
+funding: { flag: mixed, who: NIH grants; a Hill's scientist co-authored }
+arms:
+  - id: fortified-diet
+    label: Antioxidant and cofactor diet
+    ingredients: [vitamin-e, vitamin-c, l-carnitine, lipoic-acid, fruit-veg]
+    context: diet
+    design: controlled
+    result: positive
+    domains: { learning: positive }
+    doses:
+      - { ingredient: vitamin-e, lo: 19, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: vitamin-c, lo: 1.4, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: l-carnitine, lo: 4.7, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: lipoic-acid, lo: 2.3, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: Reversal learning improved with the fortified food.
+  - id: enrichment
+    label: Behavioural enrichment
+    ingredients: [enrichment]
+    context: behaviour
+    design: controlled
+    result: positive
+    domains: { learning: positive }
+    summary: Discrimination and reversal learning improved with enrichment. Diet and enrichment together worked best.
+provenance:
+  read: [abstract, via-review]
+  from_review: [population.n, population.ages, quality, doses]
+status: draft
+verified: null

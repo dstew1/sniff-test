@@ -1,0 +1,82 @@
+---
+// Evidence strip: every study on the quality axis. Large on ingredient pages (sized by dogs, linked), small in lists.
+import type { EvidenceRow } from '@sniff/data';
+import { pct, placeDots, stripSummary } from '../lib/strip';
+
+interface Props {
+  rows: EvidenceRow[];
+  size?: 'lg' | 'sm';
+}
+const { rows, size = 'sm' } = Astro.props;
+const lg = size === 'lg';
+const { dots, height } = placeDots(rows, { sizeByN: lg, base: lg ? 8 : 6 });
+const summary = stripSummary(rows);
+const bands = [
+  { from: 6, to: 14, label: 'Low' },
+  { from: 14, to: 16, label: 'Med.' },
+  { from: 16, to: 18, label: 'Good' },
+  { from: 18, to: 26, label: 'Very high' },
+];
+const ticks = [10, 14, 16, 18, 22, 26];
+---
+{
+  lg ? (
+    <figure style="margin: 0" class="stack">
+      <div class="table-scroll card" style="padding: 0">
+        <div style="min-width: 520px; padding: 20px 28px 12px">
+          <div class="strip-track" style={`height: ${height + 24}px`}>
+            {bands.map((b) => (
+              <div
+                style={`position: absolute; top: 0; bottom: 0; left: ${pct(b.from)}%; width: ${pct(b.to) - pct(b.from)}%; border-right: 1px dashed var(--rule); ${b.from === 18 ? 'background: var(--paper); border-right: 0;' : ''}`}
+              >
+                <span class="label" style="position: absolute; top: 4px; left: 6px; font-size: 11px">
+                  {b.label}
+                </span>
+              </div>
+            ))}
+            {dots.map((d) => (
+              <a
+                class={d.classes}
+                href={d.href}
+                aria-label={d.label}
+                title={d.label}
+                style={`left: ${d.left}; bottom: ${d.bottom}px; width: ${d.size}px; height: ${d.size}px`}
+              />
+            ))}
+          </div>
+          <div style="position: relative; height: 26px" aria-hidden="true">
+            {ticks.map((t) => (
+              <span
+                class="num muted"
+                style={`position: absolute; top: 6px; font-size: 12px; left: ${pct(t)}%; transform: translateX(${t === 26 ? '-100%' : '-50%'})`}
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+          <p class="label" style="text-align: center">Quality score</p>
+        </div>
+      </div>
+      <figcaption class="stack" style="--gap: 10px">
+        <p class="muted">{summary}. Further right means a better-run study. Tap a mark to jump to the study.</p>
+        <ul class="legend">
+          <li><span class="dot dot--square" aria-hidden="true" />Square: lab dogs</li>
+          <li><span class="dot dot--circle" aria-hidden="true" />Circle: pet dogs</li>
+          <li><span class="dot dot--circle dot--hollow" aria-hidden="true" />Hollow: no effect</li>
+          <li><span class="dot dot--circle dot--red" aria-hidden="true" />Red: made things worse</li>
+          <li><span class="dot dot--circle dot--faded" aria-hidden="true" />Faded: no control group</li>
+          <li><span class="dot dot--circle dot--dashed" aria-hidden="true" />Dashed: observational</li>
+          <li><span class="dot dot--circle dot--striped" aria-hidden="true" />Striped: mixed with other nutrients, not counted</li>
+          <li>Bigger mark: more dogs</li>
+        </ul>
+      </figcaption>
+    </figure>
+  ) : (
+    <div class="strip-track" role="img" aria-label={summary} style={`height: ${Math.max(height, 48)}px`}>
+      <div class="strip-band" />
+      {dots.map((d) => (
+        <span class={d.classes} style={`left: ${d.left}; bottom: ${d.bottom}px; width: ${d.size}px; height: ${d.size}px`} />
+      ))}
+    </div>
+  )
+}

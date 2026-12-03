@@ -1,0 +1,19 @@
+id: grape-blueberry-extract.senior-cognition.alone
+page: grape-blueberry-extract
+outcome: senior-cognition
+context: alone
+title: Grape and blueberry extract
+context_label: On its own
+summary: >-
+  A well-run lab trial found no memory benefit. Plant extracts also failed inside
+  two pet-dog blends.
+dose_parts:
+  - label: ""
+    ingredients: [grape-blueberry-extract]
+dose_note: Total polyphenols.
+evidence:
+  - { study: fragua-2017, arm: grape-blueberry, counts: true }
+  - { study: chapagain-2020, arm: enriched-diet, counts: false, why_not: Green tea extract inside a blend with DHA and other nutrients. }
+  - { study: chapagain-2018, arm: enriched-diet, counts: false, why_not: Plant extracts inside a blend with DHA and other nutrients. }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

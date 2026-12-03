@@ -1,0 +1,15 @@
+id: omega-3.senior-cognition.alone
+page: omega-3
+outcome: senior-cognition
+context: alone
+title: Omega-3 (DHA)
+context_label: On its own
+summary: One lab trial found that DHA from algae helped old beagles learn, but not remember.
+dose_parts:
+  - label: DHA
+    ingredients: [dha]
+dose_note: From algae oil.
+evidence:
+  - { study: hadley-2017, arm: algal-dha, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

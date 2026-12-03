@@ -1,0 +1,31 @@
+id: fragua-2017
+species: dog
+citation:
+  short: Fragua et al. 2017
+  first_author: Fragua
+  year: 2017
+  title: Effects of dietary supplementation with a mixed blueberry and grape extract on working memory in aged beagle dogs
+  journal: J Nutr Sci
+  pmid: "29152239"
+  doi: "10.1017/jns.2017.33"
+research_group: cancog-toronto
+population: { type: lab, n: 35, ages: 8 to 14.5, condition: "Aged lab beagles, a control group and two dose groups" }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 75, measures: tasks }
+quality: { score: 18, scored_by: Blanchard et al. 2025 }
+funding: { flag: unknown }
+arms:
+  - id: grape-blueberry
+    label: Grape and blueberry extract (two doses)
+    ingredients: [grape-blueberry-extract]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { memory: no-effect }
+    doses:
+      - { ingredient: grape-blueberry-extract, lo: 38.4, hi: 50.4, unit: mg, basis: per-kg-bw-day, as_given: total polyphenols, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: No effect on working memory after 75 days.
+provenance:
+  read: [via-review]
+  from_review: [population, design, quality, doses, domains]
+status: draft
+verified: null

@@ -1,0 +1,20 @@
+id: antioxidant-cofactor-diet.senior-cognition.diet
+page: antioxidant-cofactor-diet
+outcome: senior-cognition
+context: diet
+title: Antioxidant + cofactor diet
+context_label: Whole diet
+summary: >-
+  Vitamins E and C, L-carnitine, lipoic acid, fruit and veg. Helped old lab beagles
+  over up to two years, and pet dogs in a 125-dog trial. One smaller lab trial found nothing.
+dose_parts:
+  - label: vitamin E
+    ingredients: [vitamin-e]
+dose_note: Plus vitamin C, carnitine, lipoic acid, fruit and veg.
+evidence:
+  - { study: milgram-2002, arm: fortified-diet, counts: true }
+  - { study: milgram-2005, arm: fortified-diet, counts: true }
+  - { study: dodd-2003, arm: fortified-food, counts: true }
+  - { study: snigdha-2016, arm: antioxidants-cofactors, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

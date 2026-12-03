@@ -1,0 +1,16 @@
+id: tryptophan.senior-cognition.alone
+page: tryptophan
+outcome: senior-cognition
+context: alone
+title: Tryptophan
+context_label: On its own
+summary: Never tested on its own. Both pet-dog blends that included it found no effect.
+dose_parts:
+  - label: ""
+    ingredients: [tryptophan]
+dose_note: Only ever tested inside blends.
+evidence:
+  - { study: chapagain-2020, arm: enriched-diet, counts: false, why_not: Inside a blend with DHA and antioxidants. }
+  - { study: chapagain-2018, arm: enriched-diet, counts: false, why_not: Inside a blend with DHA and antioxidants. }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

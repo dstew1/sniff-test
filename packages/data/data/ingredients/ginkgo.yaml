@@ -1,0 +1,19 @@
+id: ginkgo
+name: Ginkgo leaf extract
+kind: single
+page: true
+aliases:
+  - Ginkgo biloba
+  - ginkgo
+  - maidenhair tree
+safety:
+  - Not for dogs with bleeding disorders unless a vet says so.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses not for food]
+  routes: [oral]
+  label_statements:
+    - Do not use in animals with bleeding disorders, unless directed by a veterinarian
+    - Do not use in pregnant or lactating animals
+  effective: "2017-11-13"
+  checked_on: "2026-12-03"

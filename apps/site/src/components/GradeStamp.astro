@@ -1,0 +1,14 @@
+---
+import { GRADE_WORDS, type GradeT } from '@sniff/data';
+
+interface Props {
+  grade: GradeT;
+  size?: 'lg' | 'sm';
+}
+const { grade, size = 'lg' } = Astro.props;
+const letter = grade === 'not-graded' ? '?' : grade;
+const aria = grade === 'not-graded' ? 'Not graded' : `Grade ${grade}: ${GRADE_WORDS[grade]}`;
+---
+<div class={`stamp stamp--${size} stamp--${grade}`} role="img" aria-label={aria}>
+  <span aria-hidden="true">{letter}</span>
+</div>

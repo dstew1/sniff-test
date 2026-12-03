@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import GradeStamp from '../components/GradeStamp.astro';
+import { GRADE_WORDS, RULES, RULES_VERSION } from '@sniff/data';
+---
+<Base title="How we grade: Sniff Test" description="The rules behind every Sniff Test grade." current="how-we-grade" showWeight={false}>
+  <section class="stack" style="--gap: 16px">
+    <p class="label">Method</p>
+    <h1 class="display">How we grade</h1>
+    <p class="lede">Rules suggest a grade. A person makes the final call, and any time they overrule the rules, the page says why.</p>
+  </section>
+
+  <section aria-labelledby="rules-h" class="section">
+    <div class="section-head">
+      <h2 id="rules-h">The rules ({RULES_VERSION})</h2>
+      <p class="muted">First match wins, top to bottom.</p>
+    </div>
+    <div class="table-scroll card" style="padding: 0">
+      <table class="rules">
+        <thead><tr><th scope="col">Grade</th><th scope="col">When</th></tr></thead>
+        <tbody>
+          {
+            RULES.map((r) => (
+              <tr>
+                <td>
+                  <div class="row" style="--gap: 12px; flex-wrap: nowrap">
+                    <GradeStamp grade={r.grade} size="sm" />
+                    <span style="font-weight: 700">{GRADE_WORDS[r.grade]}</span>
+                  </div>
+                </td>
+                <td>{r.text}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Grades apply to an ingredient for one goal and one way of taking it. MCT oil on its own and MCT oil inside a blend get separate grades.</p>
+  </section>
+
+  <section aria-labelledby="strength-h" class="section">
+    <h2 id="strength-h">How we weigh a study</h2>
+    <div class="grid-auto" style="--min: 260px">
+      <div class="card stack"><h3 style="font-size: 20px">Strong</h3><p>Compared with a control group, and a quality score of 16 or more.</p></div>
+      <div class="card stack"><h3 style="font-size: 20px">Fair</h3><p>Compared with a control group, quality score 14 to 15.</p></div>
+      <div class="card stack"><h3 style="font-size: 20px">Weak</h3><p>No control group, or a quality score under 14.</p></div>
+      <div class="card stack"><h3 style="font-size: 20px">Observational</h3><p>Looks for patterns without changing anything. Can't show cause.</p></div>
+    </div>
+    <p style="max-width: 70ch">
+      Quality scores come from a published 19-item checklist (a modified CAMARADES list) used by Blanchard et al. 2025 to score every dog cognition
+      trial: study design, randomization, blinding, sample size, diet control, conflict-of-interest statements and more. 18 or more is very high,
+      16 to 17 good, 14 to 15 medium, under 14 low.
+    </p>
+    <p style="max-width: 70ch">
+      We also track which dogs a study used. Lab beagles live in kennels; pet dogs live with families, eat different food and get more stimulation.
+      The two can give different answers, so an A needs pet-dog trials from different research groups, at least one paid for independently.
+    </p>
+  </section>
+
+  <section id="drafts" aria-labelledby="drafts-h" class="section">
+    <h2 id="drafts-h">What "draft" means</h2>
+    <p style="max-width: 70ch">
+      A draft grade is the rules' suggestion before a person has checked the studies behind it. Drafts are labelled on every page. When a person
+      signs a grade off, it gets a dated entry in the changelog, and if they disagree with the rules they have to write down why.
+    </p>
+  </section>
+
+  <section aria-labelledby="ai-h" class="section">
+    <h2 id="ai-h">How we use AI, and how we keep it honest</h2>
+    <ul style="margin: 0; padding-left: 20px; max-width: 70ch" class="stack">
+      <li>AI drafts the research: it searches PubMed, reads abstracts and reviews, and writes the first version of each study record.</li>
+      <li>Every citation is re-checked against PubMed or Crossref on each build. If a title, year or first author doesn't match exactly, the site doesn't build.</li>
+      <li>Studies with no PubMed ID or DOI are flagged for a person to check against the paper.</li>
+      <li>Every study says what we actually read: the abstract, the full paper, or a review's tables.</li>
+      <li>A person checks every number a page shows before its grade is signed off.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="coi-h" class="section">
+    <h2 id="coi-h">Money and conflicts</h2>
+    <p style="max-width: 70ch">
+      Sniff Test is free and sells nothing today. Most dog supplement trials are paid for by the companies that sell the products, so every study
+      shows who paid. If we ever sell a product, it will only use ingredients graded before the product was planned, every page about its
+      ingredients will say so, and every grade change will stay in the public changelog.
+    </p>
+  </section>
+</Base>

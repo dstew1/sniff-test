@@ -1,0 +1,17 @@
+id: alcar
+name: Acetyl-L-carnitine
+kind: single
+page: true
+aliases:
+  - ALCAR
+  - acetylcarnitine
+  - acetyl-L-carnitine HCl
+why: >-
+  Supplies the building blocks for acetylcholine, a messenger the brain uses for
+  memory, and helps cells burn fat for energy. It gets into the brain more easily
+  than plain L-carnitine.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses]
+  routes: [oral]
+  checked_on: "2026-12-03"

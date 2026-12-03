@@ -1,0 +1,32 @@
+id: milgram-2007
+species: dog
+citation:
+  short: Milgram et al. 2007
+  first_author: Milgram
+  year: 2007
+  title: Acetyl-L-carnitine and alpha-lipoic acid supplementation of aged beagle dogs improves learning in two landmark discrimination tests
+  journal: FASEB J
+  pmid: "17622567"
+  doi: "10.1096/fj.07-8531com"
+research_group: cancog-toronto
+population: { type: lab, n: 12, ages: 7.6 to 8.8, condition: "Aged lab beagles, two groups of 6" }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 76, measures: tasks }
+quality: { score: 14, scored_by: Blanchard et al. 2025 }
+funding: { flag: unknown }
+arms:
+  - id: la-alcar
+    label: Lipoic acid + acetyl-L-carnitine
+    ingredients: [lipoic-acid, alcar]
+    context: combo
+    design: controlled
+    result: positive
+    domains: { learning: positive, visuospatial: positive }
+    doses:
+      - { ingredient: lipoic-acid, lo: 11, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: alcar, lo: 27.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: Better on two spatial learning tests.
+provenance:
+  read: [via-review]
+  from_review: [population, design, quality, doses, domains]
+status: draft
+verified: null

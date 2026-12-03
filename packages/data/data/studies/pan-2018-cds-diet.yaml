@@ -1,0 +1,46 @@
+id: pan-2018-cds-diet
+species: dog
+citation:
+  short: Pan et al. 2018 (pet dogs)
+  first_author: Pan
+  year: 2018
+  title: "Efficacy of a Therapeutic Diet on Dogs With Signs of Cognitive Dysfunction Syndrome (CDS): A Prospective Double Blinded Placebo Controlled Clinical Study"
+  journal: Front Nutr
+  pmid: "30619873"
+  doi: "10.3389/fnut.2018.00127"
+research_group: purina
+population: { type: pet, n: 87, ages: 9 to 16, condition: "Pet dogs with signs of cognitive dysfunction, three groups of 29" }
+design: { type: parallel, randomized: yes, blinding: double, duration_days: 90, measures: questionnaire }
+quality: { score: 23, scored_by: Blanchard et al. 2025 }
+funding: { flag: industry, who: Nestlé Purina (author affiliation) }
+arms:
+  - id: mct-6-5
+    label: 6.5% MCT diet with Brain Protection Blend
+    ingredients: [mct-oil, dha, epa, arginine, b-vitamins, vitamin-e, vitamin-c]
+    context: blend
+    design: controlled
+    result: positive
+    doses:
+      - { ingredient: mct-oil, lo: 1.1, unit: g, basis: per-kg-bw-day, as_given: 6.5% of the diet, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: dha, lo: 40, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: epa, lo: 53, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: vitamin-e, lo: 6.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: vitamin-c, lo: 2.7, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: arginine, lo: 315, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+    summary: All six symptom areas improved. The control group also improved in four of six.
+  - id: mct-9
+    label: 9% MCT diet with Brain Protection Blend
+    ingredients: [mct-oil, dha, epa, arginine, b-vitamins, vitamin-e, vitamin-c]
+    context: blend
+    design: controlled
+    result: mixed
+    doses:
+      - { ingredient: mct-oil, lo: 1.5, unit: g, basis: per-kg-bw-day, as_given: 9% of the diet, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: dha, lo: 37, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: epa, lo: 49, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+    summary: Improved only in the dogs that would eat the food.
+provenance:
+  read: [abstract, via-review]
+  from_review: [population.ages, quality, doses]
+status: draft
+verified: null

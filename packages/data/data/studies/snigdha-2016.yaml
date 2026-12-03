@@ -1,0 +1,64 @@
+id: snigdha-2016
+species: dog
+citation:
+  short: Snigdha et al. 2016
+  first_author: Snigdha
+  year: 2016
+  title: Effect of mitochondrial cofactors and antioxidants supplementation on cognition in the aged canine
+  journal: Neurobiol Aging
+  pmid: "26481404"
+  doi: "10.1016/j.neurobiolaging.2015.09.015"
+research_group: cancog-toronto
+population: { type: lab, n: 37, ages: 6.8 to 8, condition: "Aged beagles, the same 9 control dogs compared with four treated groups" }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 1095, measures: tasks }
+quality: { score: 15, scored_by: Blanchard et al. 2025 }
+funding: { flag: unknown }
+arms:
+  - id: la-alcar
+    label: Lipoic acid + acetyl-L-carnitine
+    ingredients: [lipoic-acid, alcar]
+    context: combo
+    design: controlled
+    result: positive
+    domains: { learning: no-effect, memory: positive, executive: no-effect, visuospatial: no-effect }
+    doses:
+      - { ingredient: lipoic-acid, lo: 2.7, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: alcar, lo: 5.4, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: Better memory. No change in learning or other tasks.
+  - id: antioxidants
+    label: Antioxidant vitamins with fruit and vegetables
+    ingredients: [vitamin-e, vitamin-c, fruit-veg]
+    context: diet
+    design: controlled
+    result: no-effect
+    doses:
+      - { ingredient: vitamin-e, lo: 18, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: vitamin-c, lo: 1.4, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: No effect on any task.
+  - id: antioxidants-cofactors
+    label: Antioxidants, fruit and vegetables, lipoic acid and acetyl-L-carnitine
+    ingredients: [vitamin-e, vitamin-c, fruit-veg, lipoic-acid, alcar]
+    context: diet
+    design: controlled
+    result: no-effect
+    doses:
+      - { ingredient: vitamin-e, lo: 18, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: vitamin-c, lo: 1.4, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: lipoic-acid, lo: 2.7, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: alcar, lo: 5.4, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: No effect on any task.
+  - id: la-alone
+    label: Lipoic acid on its own
+    ingredients: [lipoic-acid]
+    context: alone
+    design: controlled
+    result: negative
+    domains: { learning: negative }
+    doses:
+      - { ingredient: lipoic-acid, lo: 2.7, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: Learning got worse after 3 years.
+provenance:
+  read: [via-review]
+  from_review: [population, design, quality, doses, domains, result]
+status: draft
+verified: null

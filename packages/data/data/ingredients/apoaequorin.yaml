@@ -1,0 +1,10 @@
+id: apoaequorin
+name: Apoaequorin
+kind: single
+page: true
+why: >-
+  A calcium-binding protein first found in jellyfish. The idea is that it buffers
+  calcium inside nerve cells, which goes out of balance in ageing brains.
+ca_list_c:
+  status: not-listed
+  checked_on: "2026-12-03"

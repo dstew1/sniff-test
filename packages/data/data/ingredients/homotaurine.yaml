@@ -1,0 +1,12 @@
+id: homotaurine
+name: Homotaurine
+kind: single
+page: true
+aliases:
+  - tramiprosate
+why: >-
+  Acts on GABA receptors, which calm nerve signalling, and can bind amyloid, the
+  protein that builds up in ageing brains.
+ca_list_c:
+  status: not-listed
+  checked_on: "2026-12-03"

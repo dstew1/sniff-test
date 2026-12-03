@@ -1,0 +1,17 @@
+id: phosphatidylserine.senior-cognition.blend
+page: phosphatidylserine
+also_on: [ginkgo]
+outcome: senior-cognition
+context: blend
+title: Phosphatidylserine blend
+context_label: With ginkgo, vitamin E, B6
+summary: Nine lab beagles had better short-term memory. A pet-dog study had no comparison group.
+dose_parts:
+  - label: phosphatidylserine
+    ingredients: [phosphatidylserine]
+dose_note: With ginkgo, vitamin E and B6.
+evidence:
+  - { study: araujo-2008-senilife, arm: senilife, counts: true }
+  - { study: osella-2007, arm: senilife, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

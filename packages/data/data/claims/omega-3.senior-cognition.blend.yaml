@@ -1,0 +1,22 @@
+id: omega-3.senior-cognition.blend
+page: omega-3
+outcome: senior-cognition
+context: blend
+title: Omega-3 (DHA + EPA)
+context_label: In blends
+summary: >-
+  Four trials found a benefit. The two biggest pet-dog trials found none, including
+  the best-run trial in the field.
+dose_parts:
+  - label: EPA + DHA
+    ingredients: [epa, dha]
+dose_note: Doses from the trials that found a benefit.
+evidence:
+  - { study: pan-2018-bjn, arm: nutrient-blend, counts: true }
+  - { study: araujo-2022, arm: sphingolipids-dha, counts: true }
+  - { study: dodd-2003, arm: fortified-food, counts: true }
+  - { study: pan-2018-cds-diet, arm: mct-6-5, counts: true }
+  - { study: chapagain-2020, arm: enriched-diet, counts: true }
+  - { study: chapagain-2018, arm: enriched-diet, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

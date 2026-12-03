@@ -1,0 +1,29 @@
+id: reme-2008
+species: dog
+citation:
+  short: Rème et al. 2008
+  first_author: Rème
+  year: 2008
+  title: "Effect of S-adenosylmethionine tablets on the reduction of age-related mental decline in dogs: a double-blinded, placebo-controlled trial"
+  journal: Vet Ther
+  pmid: "18597245"
+research_group: virbac
+population: { type: pet, n: 36, ages: 8 to 17, condition: Pet dogs over 8 with signs of cognitive dysfunction for at least a month }
+design: { type: parallel, randomized: unknown, blinding: double, duration_days: 60, measures: questionnaire }
+quality: { score: 15, scored_by: Blanchard et al. 2025 }
+funding: { flag: industry, who: Virbac (author affiliation) }
+arms:
+  - id: same
+    label: SAMe tosylate tablets
+    ingredients: [same]
+    context: alone
+    design: controlled
+    result: positive
+    doses:
+      - { ingredient: same, lo: 18, unit: mg, basis: per-kg-bw-day, as_given: 18 mg/kg SAMe tosylate, source: Rème et al. 2008 abstract }
+    summary: More activity and awareness than placebo. The mental impairment score fell by more than half in 41% of treated dogs vs 16% on placebo.
+provenance:
+  read: [abstract, via-review]
+  from_review: [population.ages, quality]
+status: draft
+verified: null

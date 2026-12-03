@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import GradeStamp from '../components/GradeStamp.astro';
+import Strip from '../components/Strip.astro';
+import DoseLine from '../components/DoseLine.astro';
+import { fmtPerKg, unitLabel } from '@sniff/data';
+import { claimsForOutcome, DEFAULT_KG, ds } from '../lib/data';
+
+const goal = ds.goals.find((g) => g.id === 'senior-brain')!;
+const all = claimsForOutcome(goal.outcome);
+const free = all.find((v) => v.claim.id === goal.free_option);
+const list = all.filter((v) => v.claim.id !== goal.free_option);
+const petCount = list.filter((v) => v.petEvidence).length;
+const canadaCount = list.filter((v) => v.canada.listed).length;
+const perKg = (r: (typeof list)[number]['ranges'][number]) =>
+  `${r.label ? `${r.label} ` : ''}${r.lo === r.hi ? fmtPerKg(r.lo) : `${fmtPerKg(r.lo)} to ${fmtPerKg(r.hi)}`} ${unitLabel(r.unit)}/kg`;
+---
+<Base title="Senior brain: Sniff Test" description={goal.intro} current="senior-brain">
+  <section aria-labelledby="goal-name" class="stack" style="--gap: 16px">
+    <p class="label">Goal</p>
+    <h1 id="goal-name" class="display">{goal.name}</h1>
+    <p class="lede">{goal.intro}</p>
+    <p class="num muted" style="font-size: 14px">{list.length} claims graded · {goal.based_on}</p>
+  </section>
+
+  <section aria-labelledby="findings-h" class="section">
+    <h2 id="findings-h">Four things to know first</h2>
+    <div class="grid-auto" style="--min: 250px">
+      {
+        goal.findings.map((f) => (
+          <div class="card stack" style="--gap: 10px">
+            <h3 style="font-size: 22px">{f.title}</h3>
+            <p>{f.text}</p>
+            <p class="num muted" style="font-size: 13px; margin-top: auto">{f.source}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    free && (
+      <section aria-labelledby="free-h" class="card card--strong row" style="--gap: 24px 40px; padding: 28px">
+        <div class="stack" style="flex: 999 1 460px; --gap: 10px">
+          <p class="label">Before you buy anything · Free</p>
+          <h2 id="free-h" style="font-size: 30px">
+            <a href={free.href} class="claim-name">{free.claim.title}</a>
+          </h2>
+          <p style="max-width: 64ch">{free.claim.summary}</p>
+        </div>
+        <div class="stack" style="flex: 1 1 260px; --gap: 8px">
+          <Strip rows={free.rows} />
+          <p class="num muted" style="font-size: 13px">Lab beagles: helped. Pet dogs: no difference.</p>
+        </div>
+      </section>
+    )
+  }
+
+  <aside aria-label="Warning about human supplements" class="callout-danger">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3l9.5 17h-19z"></path><path d="M12 10v4"></path><path d="M12 17.5v.5"></path>
+    </svg>
+    <div class="stack" style="flex: 1 1 320px; --gap: 6px">
+      <h2 style="font-size: 22px">Never give your dog human mood or sleep supplements</h2>
+      <p style="max-width: 70ch">
+        5-HTP made 19 of 21 dogs sick in one poison-centre review, and 3 died. Xylitol, a sweetener in gummies and fast-dissolve tablets, can crash a
+        dog's blood sugar and damage the liver.
+      </p>
+      <a href="/danger-list/" style="font-weight: 700; padding-block: 6px">See the danger list</a>
+    </div>
+  </aside>
+
+  <section id="claims" aria-labelledby="list-h" class="section" style="gap: 18px">
+    <div class="section-head">
+      <h2 id="list-h">Every claim, ranked by grade</h2>
+      <p class="num muted" style="font-size: 14px">Showing <span data-shown-count>{list.length}</span> of {list.length}</p>
+    </div>
+    <div role="group" aria-label="Filter claims" class="row" style="--gap: 8px">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter" data-filter="pet" aria-pressed="false">Tested in pet dogs ({petCount})</button>
+      <button type="button" class="filter" data-filter="canada" aria-pressed="false">Allowed in Canada ({canadaCount})</button>
+    </div>
+    <ul class="legend card" style="padding: 12px 16px" aria-label="How to read the study strips">
+      <li>Each mark is a study. Further right means better run; shaded is very high quality.</li>
+      <li><span class="dot dot--square" aria-hidden="true"></span>Lab dogs</li>
+      <li><span class="dot dot--circle" aria-hidden="true"></span>Pet dogs</li>
+      <li><span class="dot dot--circle dot--hollow" aria-hidden="true"></span>No effect</li>
+      <li><span class="dot dot--circle dot--red" aria-hidden="true"></span>Made things worse</li>
+      <li><span class="dot dot--circle dot--faded" aria-hidden="true"></span>No control group</li>
+      <li><span class="dot dot--circle dot--striped" aria-hidden="true"></span>Mixed with other nutrients, not counted</li>
+    </ul>
+
+    <ul class="claim-list">
+      {
+        list.map((v) => {
+          const g = v.grade.grade;
+          const graded = g !== 'F' && g !== 'not-graded';
+          return (
+            <li class="claim-row" data-claim-row data-pet={String(v.petEvidence)} data-canada={String(v.canada.listed)}>
+              <GradeStamp grade={g} size="sm" />
+              <div class="claim-main">
+                <div class="row" style="--gap: 6px 12px; align-items: baseline">
+                  <h3>
+                    <a class="claim-name" href={v.href}>{v.claim.title}</a>
+                  </h3>
+                  <span class="chip">{v.claim.context_label}</span>
+                </div>
+                <p class="muted" style="max-width: 62ch">{v.claim.summary}</p>
+              </div>
+              <div class="claim-strip">
+                <Strip rows={v.rows} />
+              </div>
+              <div class="claim-dose">
+                {graded && v.ranges.length ? (
+                  <>
+                    <p class="label">
+                      For a <span data-dog-label>{DEFAULT_KG} kg</span> dog, per day
+                    </p>
+                    <p class="num" style="font-size: 17px; font-weight: 600; line-height: 1.35">
+                      {v.ranges.map((r, i) => (
+                        <span style="display: block">
+                          {r.label ? `${r.label} ` : ''}
+                          <DoseLine lo={r.lo} hi={r.hi} unit={r.unit} />
+                        </span>
+                      ))}
+                    </p>
+                    <p class="muted" style="font-size: 14px">Tested at {v.ranges.map(perKg).join(', ')}.</p>
+                  </>
+                ) : v.ranges.length ? (
+                  <>
+                    <p class="label">{g === 'F' ? "Didn't help at" : 'Tested at'}</p>
+                    <p class="num" style="font-size: 17px; font-weight: 600">{v.ranges.map(perKg).join(', ')}</p>
+                    {v.claim.dose_note && <p class="muted" style="font-size: 14px">{v.claim.dose_note}</p>}
+                  </>
+                ) : (
+                  <>
+                    <p class="label">Dose</p>
+                    <p class="num" style="font-size: 17px; font-weight: 600">{v.rows.length ? 'Not reported' : 'No dog studies'}</p>
+                  </>
+                )}
+                <div class="row" style="--gap: 6px; margin-top: 6px">
+                  <span class="chip">{v.funding}</span>
+                  <span class={`chip ${v.canada.tone === 'neg' ? 'chip--neg' : ''}`}>{v.canada.text}</span>
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+</Base>

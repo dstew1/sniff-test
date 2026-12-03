@@ -1,0 +1,35 @@
+id: pan-2018-bjn
+species: dog
+citation:
+  short: Pan et al. 2018 (lab dogs)
+  first_author: Pan
+  year: 2018
+  title: Cognitive enhancement in old dogs from dietary supplementation with a nutrient blend containing arginine, antioxidants, B vitamins and fish oil
+  journal: Br J Nutr
+  pmid: "29316985"
+  doi: "10.1017/S0007114517003464"
+research_group: purina
+population: { type: lab, n: 24, ages: 9.1 to 11.5, condition: "Old lab beagles, two groups of 12" }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 191, measures: tasks }
+quality: { score: 18, scored_by: Blanchard et al. 2025 }
+funding: { flag: industry, who: Nestlé Purina (author affiliation) }
+arms:
+  - id: nutrient-blend
+    label: Fish oil, antioxidants, B vitamins and arginine
+    ingredients: [dha, epa, vitamin-e, vitamin-c, b-vitamins, arginine]
+    context: blend
+    design: controlled
+    result: positive
+    domains: { learning: no-effect, executive: positive, visuospatial: positive }
+    doses:
+      - { ingredient: dha, lo: 33, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: epa, lo: 37, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: vitamin-e, lo: 8.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: vitamin-c, lo: 1.3, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: arginine, lo: 390, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: Better on problem-solving and spatial tasks. No change in learning.
+provenance:
+  read: [via-review]
+  from_review: [population, design, quality, doses, domains]
+status: draft
+verified: null

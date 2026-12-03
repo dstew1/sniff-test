@@ -1,0 +1,299 @@
+---
+import Base from '../../layouts/Base.astro';
+import GradeStamp from '../../components/GradeStamp.astro';
+import Indicator from '../../components/Indicator.astro';
+import Receipt from '../../components/Receipt.astro';
+import Strip from '../../components/Strip.astro';
+import StudyCard from '../../components/StudyCard.astro';
+import DoseLine from '../../components/DoseLine.astro';
+import {
+  claimsForPage,
+  dogsSummary,
+  fmtPerKg,
+  fundersSummary,
+  GRADE_WORDS,
+  RULES_VERSION,
+  studiesForClaims,
+  unitLabel,
+  type ClaimT,
+  type EvidenceRow,
+} from '@sniff/data';
+import { canadaStatus, claimView, DEFAULT_KG, ds, ingredientsById } from '../../lib/data';
+
+export function getStaticPaths() {
+  return ds.ingredients
+    .filter((i) => i.page && claimsForPage(i.id, ds).length > 0)
+    .map((i) => ({ params: { id: i.id } }));
+}
+
+const { id } = Astro.params as { id: string };
+const ing = ingredientsById.get(id)!;
+const views = claimsForPage(id, ds)
+  .map(claimView)
+  .sort((a, b) => Number(b.claim.page === id) - Number(a.claim.page === id));
+const primary = views[0];
+const studies = studiesForClaims(views.map((v) => v.claim), ds);
+const canada = canadaStatus(ing);
+const outcome = ds.outcomes.find((o) => o.id === primary.claim.outcome);
+const goal = ds.goals.find((g) => g.outcome === primary.claim.outcome);
+
+// One row per study arm on this page. An arm counts if it counts for any claim here.
+const pageRows: EvidenceRow[] = [];
+for (const v of views)
+  for (const r of v.rows) {
+    const i = pageRows.findIndex((x) => x.study.id === r.study.id && x.armId === r.armId);
+    if (i === -1) pageRows.push(r);
+    else if (r.counts && !pageRows[i].counts) pageRows[i] = r;
+  }
+const rowsByStudy = (studyId: string) =>
+  views.flatMap((v) => v.rows.filter((r) => r.study.id === studyId).map((r) => ({ ...r, claim: v.claim as ClaimT })));
+
+const perKg = (lo: number, hi: number, unit: Parameters<typeof unitLabel>[0]) =>
+  `${lo === hi ? fmtPerKg(lo) : `${fmtPerKg(lo)} to ${fmtPerKg(hi)}`} ${unitLabel(unit)} per kg of body weight per day`;
+const doseSources = (v: (typeof views)[number]) => {
+  const used = v.rows.filter((r) =>
+    v.ranges[0]?.basis === 'positive-counted' ? r.counts && r.result === 'positive' : v.ranges[0]?.basis === 'counted' ? r.counts : true,
+  );
+  const shorts = [...new Set(used.map((r) => r.study.citation.short))];
+  const assumed = used.some((r) => r.study.arms.find((a) => a.id === r.armId)?.doses.some((d) => d.assumed_bw_kg));
+  return { shorts, assumed };
+};
+const description = `${ing.name} for dogs: ${primary.claim.summary}`.slice(0, 300);
+---
+<Base title={`${ing.name}: Sniff Test`} description={description}>
+  <section aria-labelledby="ingredient-name" class="row" style="--gap: 32px 48px; align-items: flex-start">
+    <div class="stack" style="flex: 999 1 520px; --gap: 18px">
+      <nav aria-label="Breadcrumb" class="label">
+        {goal ? <a href="/senior-brain/" style="color: var(--muted)">{goal.name}</a> : outcome?.name} / Ingredient
+      </nav>
+      <h1 id="ingredient-name" class="display">{ing.name}</h1>
+      {
+        ing.aliases.length > 0 && (
+          <p class="muted" style="font-size: 16px">
+            On labels as <span class="num" style="font-size: 14px; color: var(--ink)">{ing.aliases.join(' · ')}</span>
+          </p>
+        )
+      }
+      <p class="lede">{primary.claim.summary}</p>
+      <dl class="grid-auto" style="--min: 160px; margin: 6px 0 0; gap: 16px 24px; border-top: 1px solid var(--rule); padding-top: 18px">
+        <div><dt class="label">Studies</dt><dd style="margin: 4px 0 0; font-size: 18px; font-weight: 700">{studies.length || 'None found'}</dd></div>
+        <div><dt class="label">Dogs</dt><dd style="margin: 4px 0 0; font-size: 18px; font-weight: 700">{dogsSummary(studies)}</dd></div>
+        <div><dt class="label">Paid for by</dt><dd style="margin: 4px 0 0; font-size: 18px; font-weight: 700">{fundersSummary(studies)}</dd></div>
+        <div><dt class="label">In Canada</dt><dd style="margin: 4px 0 0; font-size: 18px; font-weight: 700">{canada.text}</dd></div>
+      </dl>
+    </div>
+
+    <aside aria-label="Grades" class="card card--strong stack" style="flex: 1 1 300px; --gap: 22px">
+      {
+        views.map((v, i) => (
+          <div class="stack" style="--gap: 14px">
+            <div class="row" style="--gap: 18px; flex-wrap: nowrap">
+              <GradeStamp grade={v.grade.grade} size={i === 0 ? 'lg' : 'sm'} />
+              <div class="stack" style="--gap: 4px">
+                <p class="label">{outcome?.name}, {v.claim.context_label.toLowerCase()}</p>
+                {i > 0 && <p style="font-weight: 700">{v.claim.title}</p>}
+                <p style={`font-family: var(--f-display); font-weight: 700; font-size: ${i === 0 ? 28 : 20}px; line-height: 1.1`}>{GRADE_WORDS[v.grade.grade]}</p>
+              </div>
+            </div>
+            {i === 0 && <Indicator grade={v.grade.grade} />}
+            <p class="muted" style="font-size: 15px">
+              {v.grade.isDraft
+                ? `Draft, suggested by our grading rules (${RULES_VERSION}): ${v.grade.suggestion.reason}`
+                : v.claim.grade.override_reason
+                  ? `Set by a person. The rules suggested ${v.grade.suggestion.grade}: ${v.claim.grade.override_reason}`
+                  : `Checked by a person, matching our rules: ${v.grade.suggestion.reason}`}
+            </p>
+            <div class="row" style="--gap: 8px">
+              <span class="chip chip--ink">{v.funding}</span>
+              {v.labOnly && <span class="chip chip--ink">Lab dogs only</span>}
+            </div>
+          </div>
+        ))
+      }
+      <a href="/how-we-grade/" style="font-weight: 700">How grades work</a>
+    </aside>
+  </section>
+
+  {
+    views.some((v) => v.ranges.length > 0) && (
+      <section aria-labelledby="dose-h" class="section">
+        <div class="section-head">
+          <h2 id="dose-h">How much the studies used</h2>
+          <p class="muted" style="max-width: 46ch">Worked out for your dog's weight. This is what was tested, not a recommendation.</p>
+        </div>
+        <div class="grid-auto" style="--min: 340px">
+          {views
+            .filter((v) => v.ranges.length > 0)
+            .map((v) => {
+              const failed = v.grade.grade === 'F';
+              const notGraded = v.grade.grade === 'not-graded';
+              const src = doseSources(v);
+              return (
+                <div class="card stack" style="--gap: 10px">
+                  <p class="label">{views.length > 1 ? `${v.claim.title}, ${v.claim.context_label.toLowerCase()}` : v.claim.context_label}</p>
+                  {failed || notGraded ? (
+                    <>
+                      <p style="font-weight: 700">{failed ? "Didn't help at this dose" : 'Only ever tested inside blends'}</p>
+                      {v.ranges.map((r) => (
+                        <p class="num" style="font-size: 20px; font-weight: 600">
+                          {r.label ? `${r.label}: ` : ''}
+                          {perKg(r.lo, r.hi, r.unit)}
+                        </p>
+                      ))}
+                    </>
+                  ) : (
+                    <>
+                      <p class="label">
+                        For a <span data-dog-label>{DEFAULT_KG} kg</span> dog, per day
+                      </p>
+                      <div class="row" style="--gap: 8px 12px">
+                        <span class="stack" style="--gap: 2px">
+                          {v.ranges.map((r) => (
+                            <span class="num highlight" style="font-size: clamp(30px, 4.5vw, 48px); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em">
+                              {r.label ? <span style="font-size: 0.5em">{r.label} </span> : null}
+                              <DoseLine lo={r.lo} hi={r.hi} unit={r.unit} />
+                            </span>
+                          ))}
+                        </span>
+                        <Receipt label="Show where this dose comes from">
+                          <span>From: {src.shorts.join('; ')}.</span>
+                          <span>
+                            {v.ranges.map((r) => `${r.label ? `${r.label} ` : ''}${perKg(r.lo, r.hi, r.unit)}`).join('; ')}, times your dog's weight.
+                          </span>
+                          {src.assumed && (
+                            <span>
+                              Food-based doses were converted to per-kg amounts by Blanchard et al. 2025 assuming a 10 kg dog. Bigger dogs eat less per kg, so
+                              treat this as approximate.
+                            </span>
+                          )}
+                        </Receipt>
+                      </div>
+                      <p class="num muted" style="font-size: 14px">
+                        Studied: {v.ranges.map((r) => `${r.label ? `${r.label} ` : ''}${perKg(r.lo, r.hi, r.unit)}`).join('; ')}
+                      </p>
+                    </>
+                  )}
+                  {v.claim.dose_note && <p>{v.claim.dose_note}</p>}
+                </div>
+              );
+            })}
+        </div>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="evidence-h" class="section">
+    <div class="section-head">
+      <h2 id="evidence-h">Every study, at a glance</h2>
+      <p class="muted" style="max-width: 52ch">Placed by quality score from the 2025 systematic review (Blanchard et al.).</p>
+    </div>
+    {pageRows.length ? <Strip rows={pageRows} size="lg" /> : <p class="card">We found no dog studies on this yet.</p>}
+  </section>
+
+  {
+    studies.length > 0 && (
+      <section aria-labelledby="studies-h" class="section">
+        <h2 id="studies-h">The studies</h2>
+        <div class="grid-auto" style="--min: 360px">
+          {studies.map((s) => (
+            <StudyCard study={s} rows={rowsByStudy(s.id)} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section aria-label="Background" class="section">
+    <div class="grid-auto" style="--min: 280px; gap: 32px">
+      {
+        ing.why && (
+          <div class="stack" style="--gap: 10px">
+            <h2 style="font-size: 24px">Why it might work</h2>
+            <p>{ing.why}</p>
+          </div>
+        )
+      }
+      {
+        ing.people_vs_dogs && (
+          <div class="stack" style="--gap: 10px">
+            <h2 style="font-size: 24px">In people vs in dogs</h2>
+            <p>{ing.people_vs_dogs}</p>
+          </div>
+        )
+      }
+      <div class="stack" style="--gap: 10px">
+        <h2 style="font-size: 24px">Rules in Canada</h2>
+        <p>
+          {
+            ing.ca_list_c?.status === 'listed'
+              ? `On Health Canada's List C of ingredients allowed in pet health products, for ${ing.ca_list_c.species.join(', ')}, given ${ing.ca_list_c.routes.join(' or ')}.`
+              : ing.ca_list_c?.status === 'not-listed'
+                ? "Not on Health Canada's List C, so it can't be sold in Canada as a pet health product."
+                : ing.ca_list_c?.status === 'not-applicable'
+                  ? 'Not sold as a pet health product, so List C doesn\'t apply.'
+                  : "We haven't checked Health Canada's List C for this yet."
+          }
+        </p>
+        {
+          ing.ca_list_c?.label_statements &&
+            (ing.ca_list_c.label_statements.length ? (
+              <p>Required label warnings: {ing.ca_list_c.label_statements.map((s) => `"${s}"`).join('; ')}.</p>
+            ) : (
+              ing.ca_list_c.status === 'listed' && <p>No label warnings required.</p>
+            ))
+        }
+        {ing.ca_list_c?.note && <p>{ing.ca_list_c.note}</p>}
+        {
+          ing.ca_list_c?.checked_on && (
+            <p class="num muted" style="font-size: 13px">
+              {ing.ca_list_c.effective ? `Entry effective ${ing.ca_list_c.effective}. ` : ''}Checked {ing.ca_list_c.checked_on}.
+            </p>
+          )
+        }
+      </div>
+      {
+        ing.safety.length > 0 && (
+          <div class="stack" style="--gap: 10px">
+            <h2 style="font-size: 24px">Safety</h2>
+            <ul style="margin: 0; padding-left: 20px" class="stack">
+              {ing.safety.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section aria-label="Grade changes" class="grid-auto" style="--min: 340px">
+    {
+      views.map((v) => (
+        <div class="card stack" style="--gap: 12px">
+          <h2 style="font-size: 24px">What would change {views.length > 1 ? `the ${v.claim.context_label.toLowerCase()} grade` : 'this grade'}</h2>
+          <p>
+            <strong>Up:</strong> {v.claim.would_change?.up ?? 'An independent, well-run trial in pet dogs that tests it on its own and finds a benefit.'}
+          </p>
+          <p>
+            <strong>Down:</strong> {v.claim.would_change?.down ?? 'A well-run trial that finds no effect, or signs of harm.'}
+          </p>
+          <h3 style="font-size: 18px; margin-top: 8px">Grade history</h3>
+          {v.claim.grade.history.length ? (
+            <ol style="list-style: none; margin: 0; padding: 0" class="stack">
+              {v.claim.grade.history.map((h) => (
+                <li class="row" style="--gap: 4px 16px">
+                  <span class="num muted" style="font-size: 14px">{h.date}</span>
+                  <span style="flex: 1 1 220px">
+                    {h.from ? `${h.from} to ${h.to}` : `First grade: ${h.to}`}. {h.reason} ({h.by})
+                  </span>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p class="muted">No final grade yet. Our rules ({RULES_VERSION}) suggest {v.grade.suggestion.grade === 'not-graded' ? 'not grading it' : v.grade.suggestion.grade}.</p>
+          )}
+        </div>
+      ))
+    }
+  </section>
+</Base>

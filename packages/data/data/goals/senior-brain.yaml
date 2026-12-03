@@ -1,0 +1,29 @@
+id: senior-brain
+name: Senior brain
+outcome: senior-cognition
+intro: Supplements sold for older dogs' thinking and memory, graded on dog studies only.
+based_on: Based on the 27 dog trials in a 2025 systematic review (Blanchard et al.), plus the papers themselves where we could read them.
+free_option: enrichment.senior-cognition.behaviour
+findings:
+  - title: The best-run pet-dog trial found nothing
+    text: >-
+      94 pet dogs ate a diet with DHA, antioxidants and phosphatidylserine for a full
+      year. No change on any thinking test.
+    source: Chapagain et al. 2020. Quality score 24, the highest in the review.
+    studies: [chapagain-2020]
+  - title: Most studies used lab beagles
+    text: >-
+      15 of the 19 trials with objective tests were on lab beagles. Only 3 were on pet
+      dogs, and pet dogs can give different answers.
+    source: Blanchard et al. 2025, Table 4.
+  - title: More isn't better
+    text: >-
+      Lipoic acid on its own made learning worse over 3 years. Paired with
+      acetyl-L-carnitine at lower doses, it helped.
+    source: Snigdha et al. 2016. Christie et al. 2009.
+    studies: [snigdha-2016, christie-2009]
+  - title: Gains fade when you stop
+    text: >-
+      The only trial that checked found the improvements gone within 10 days of
+      stopping the supplement.
+    source: Heath et al. 2007, as reported in Blanchard et al. 2025.

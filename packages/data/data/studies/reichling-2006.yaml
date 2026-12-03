@@ -1,0 +1,30 @@
+id: reichling-2006
+species: dog
+citation:
+  short: Reichling et al. 2006
+  first_author: Reichling
+  year: 2006
+  title: Reduction of behavioural disturbances in elderly dogs supplemented with a standardised Ginkgo leaf extract
+  journal: Schweiz Arch Tierheilkd
+  pmid: "16739899"
+  doi: "10.1024/0036-7281.148.5.257"
+research_group: heidelberg
+population: { type: pet, n: 37, n_enrolled: 42, ages: mean 11.4, condition: Elderly pet dogs with age-related behaviour problems }
+design: { type: open-label, randomized: no, blinding: none, duration_days: 56, measures: questionnaire }
+quality: { score: 10, scored_by: Blanchard et al. 2025 }
+funding: { flag: unknown }
+arms:
+  - id: ginkgo
+    label: Standardised ginkgo leaf extract
+    ingredients: [ginkgo]
+    context: alone
+    design: uncontrolled
+    result: positive
+    doses:
+      - { ingredient: ginkgo, lo: 4, unit: mg, basis: per-kg-bw-day, as_given: 40 mg per 10 kg of body weight, source: Reichling et al. 2006 abstract }
+    summary: Vets rated signs of ageing as less severe after 8 weeks. There was no placebo group.
+provenance:
+  read: [abstract, via-review]
+  from_review: [population.n, quality]
+status: draft
+verified: null

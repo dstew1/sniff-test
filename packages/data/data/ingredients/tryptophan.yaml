@@ -1,0 +1,18 @@
+id: tryptophan
+name: Tryptophan
+kind: single
+page: true
+aliases:
+  - L-tryptophan
+why: >-
+  An amino acid the body uses to make serotonin. Normal diets usually supply
+  enough of it.
+safety:
+  - Not the same as 5-HTP, which is dangerous for dogs. See the danger list.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses, dairy cattle, beef cattle, camelids, swine, sheep, goats, chickens, turkeys, honey bees]
+  routes: [oral]
+  label_statements: []
+  effective: "2024-02-21"
+  checked_on: "2026-12-03"

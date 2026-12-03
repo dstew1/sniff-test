@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import DoseLine from '../components/DoseLine.astro';
+import { fmtPerKg } from '@sniff/data';
+import { DEFAULT_KG, ds } from '../lib/data';
+---
+<Base title="Danger list: Sniff Test" description="Human supplements that can poison dogs, with the doses that caused harm." current="danger-list">
+  <section class="stack" style="--gap: 16px">
+    <p class="label" style="color: var(--neg)">Safety</p>
+    <h1 class="display">Danger list</h1>
+    <p class="lede">Things in human supplements that can poison dogs. Short for now: we only list what we've read the research on.</p>
+    <p class="callout-danger" style="font-weight: 700">
+      If your dog ate something on this list, call your vet or an animal poison control line now. Don't wait for signs.
+    </p>
+  </section>
+
+  {
+    ds.hazards.map((h) => (
+      <section id={h.id} aria-labelledby={`${h.id}-h`} class="section">
+        <div class="section-head">
+          <h2 id={`${h.id}-h`}>{h.name}</h2>
+          {h.aliases.length > 0 && <p class="num muted" style="font-size: 14px">Also listed as {h.aliases.join(' · ')}</p>}
+        </div>
+        <div class="grid-auto" style="--min: 320px">
+          <div class="stack" style="--gap: 12px">
+            <h3 style="font-size: 20px">What happens</h3>
+            <p>{h.what_happens}</p>
+            <h3 style="font-size: 20px">Where it turns up</h3>
+            <ul style="margin: 0; padding-left: 20px">
+              {h.found_in.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+            {h.ca_list_c_note && <p class="muted">{h.ca_list_c_note}</p>}
+          </div>
+          <div class="stack" style="--gap: 12px">
+            {h.thresholds.length > 0 ? (
+              <div class="card stack" style="--gap: 10px; border: 2px solid var(--neg)">
+                <p class="label">
+                  For a <span data-dog-label>{DEFAULT_KG} kg</span> dog
+                </p>
+                {h.thresholds.map((t) => (
+                  <div class="stack" style="--gap: 2px">
+                    <p class="num" style="font-size: 28px; font-weight: 600">
+                      <DoseLine lo={t.mg_per_kg} hi={t.mg_per_kg} unit="mg" />
+                    </p>
+                    <p class="muted" style="font-size: 15px">
+                      {t.label} ({fmtPerKg(t.mg_per_kg)} mg/kg, {t.source})
+                    </p>
+                  </div>
+                ))}
+                <p style="font-size: 15px">These are the lowest doses reported in one case series. Smaller amounts are not proven safe.</p>
+              </div>
+            ) : (
+              <p class="card">We haven't added dose thresholds for {h.name} yet. Treat any amount as an emergency.</p>
+            )}
+            {h.facts.map((f) => (
+              <p>
+                {f.text} <span class="num muted" style="font-size: 13px">({f.source})</span>
+              </p>
+            ))}
+          </div>
+        </div>
+        <p class="muted" style="font-size: 14px">
+          Sources:{' '}
+          {h.sources.map((s, i) => (
+            <>
+              {i > 0 && '; '}
+              <a href={`https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`} rel="noopener">
+                {s.first_author} {s.year}, {s.journal}
+              </a>
+            </>
+          ))}
+        </p>
+      </section>
+    ))
+  }
+</Base>

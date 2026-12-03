@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { ds } from '../lib/data';
+
+const claimCount = ds.claims.length;
+const studyCount = ds.studies.length;
+---
+<Base title="Sniff Test: what the dog studies actually say" description="Dog supplements, graded on dog studies only. Every number links to its source." showWeight={false}>
+  <section class="stack" style="--gap: 20px; padding-top: 12px">
+    <h1 class="display" style="max-width: 14ch">What the dog studies actually say.</h1>
+    <p class="lede">
+      Dog supplements, graded on dog studies only. Human research doesn't count here, every number links to its source, and we say who paid for
+      each study.
+    </p>
+  </section>
+
+  <section class="grid-auto" style="--min: 280px">
+    <a href="/senior-brain/" class="card card--strong stack" style="--gap: 10px; text-decoration: none; color: var(--ink)">
+      <p class="label">Goal</p>
+      <h2>Senior brain</h2>
+      <p>Supplements sold for older dogs' thinking and memory. {claimCount} claims from {studyCount} studies, ranked by grade.</p>
+      <span style="color: var(--accent); font-weight: 700">See the grades</span>
+    </a>
+    <a href="/danger-list/" class="card stack" style="--gap: 10px; text-decoration: none; color: var(--ink); border: 2px solid var(--neg)">
+      <p class="label" style="color: var(--neg)">Safety</p>
+      <h2>Danger list</h2>
+      <p>Human supplements that can poison dogs, with the doses that caused harm.</p>
+      <span style="color: var(--accent); font-weight: 700">Check the list</span>
+    </a>
+    <a href="/how-we-grade/" class="card stack" style="--gap: 10px; text-decoration: none; color: var(--ink)">
+      <p class="label">Method</p>
+      <h2>How we grade</h2>
+      <p>The rules behind every grade, how we score study quality, and how we keep AI honest.</p>
+      <span style="color: var(--accent); font-weight: 700">Read the rules</span>
+    </a>
+  </section>
+</Base>

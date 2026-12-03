@@ -1,0 +1,15 @@
+id: antioxidant-cofactor-diet
+name: Antioxidant + cofactor diet
+kind: diet
+page: true
+why: >-
+  Ageing brains build up oxidative damage. These diets pair antioxidants (vitamins E
+  and C, fruit and vegetables) with cofactors that help cells make energy
+  (L-carnitine, lipoic acid).
+people_vs_dogs: >-
+  Sold as prescription brain-ageing dog foods. The trials tested whole diets, so no
+  single ingredient gets the credit.
+ca_list_c:
+  status: not-applicable
+  note: This is a food, not a supplement. Vitamin E, L-carnitine and lipoic acid each have their own List C entry.
+  checked_on: "2026-12-03"

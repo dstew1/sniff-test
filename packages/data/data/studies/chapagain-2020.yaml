@@ -1,0 +1,43 @@
+id: chapagain-2020
+species: dog
+citation:
+  short: Chapagain et al. 2020
+  first_author: Chapagain
+  year: 2020
+  title: "Behavioural and cognitive changes in aged pet dogs: No effects of an enriched diet and lifelong training"
+  journal: PLoS One
+  pmid: "32936808"
+  doi: "10.1371/journal.pone.0238517"
+research_group: vienna
+population: { type: pet, n: 94, n_enrolled: 119, ages: 6.1 to 14, condition: Pet dogs over 6 years old }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 365, measures: tasks }
+quality: { score: 24, scored_by: Blanchard et al. 2025 }
+funding: { flag: industry, who: Royal Canin (fully funded the study) }
+arms:
+  - id: enriched-diet
+    label: Enriched diet
+    ingredients: [green-tea-extract, vitamin-e, vitamin-c, dha, phosphatidylserine, tryptophan]
+    context: blend
+    design: controlled
+    result: no-effect
+    domains: { learning: no-effect, memory: no-effect, executive: no-effect, visuospatial: no-effect }
+    doses:
+      - { ingredient: green-tea-extract, lo: 8, unit: mg, basis: per-kg-bw-day, as_given: green tea polyphenols, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: vitamin-e, lo: 16, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: vitamin-c, lo: 11, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: dha, lo: 32, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: phosphatidylserine, lo: 6.3, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: tryptophan, lo: 86, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: No effect on any of the thinking or behaviour measures after a full year.
+  - id: lifelong-training
+    label: Lifelong training (owner questionnaire)
+    ingredients: [enrichment]
+    context: behaviour
+    design: observational
+    result: no-effect
+    summary: How much training a dog had over its life, from an owner questionnaire, made no difference.
+provenance:
+  read: [abstract, via-review]
+  from_review: [population.n, population.ages, quality, doses]
+status: draft
+verified: null

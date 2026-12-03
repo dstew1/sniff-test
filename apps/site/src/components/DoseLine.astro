@@ -1,0 +1,14 @@
+---
+// A dose worked out for the reader's dog. Rendered for the default weight; the weight script rewrites it in the browser.
+import { forDog, type Unit } from '@sniff/data';
+import { DEFAULT_KG } from '../lib/data';
+
+interface Props {
+  lo: number;
+  hi: number;
+  unit: Unit;
+  class?: string;
+}
+const { lo, hi, unit, class: cls = '' } = Astro.props;
+---
+<span class={cls} data-dose data-lo={lo} data-hi={hi} data-unit={unit}>{forDog(lo, hi, unit, DEFAULT_KG)}</span>

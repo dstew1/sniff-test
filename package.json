@@ -1,0 +1,24 @@
+{
+  "name": "sniff-test",
+  "private": true,
+  "type": "module",
+  "description": "Sniff Test: what the dog studies actually say about dog supplements.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@sniff/site",
+    "build": "npm run check && npm run build --workspace=@sniff/site",
+    "preview": "npm run preview --workspace=@sniff/site",
+    "check": "tsx scripts/check.ts",
+    "verify": "tsx scripts/verify.ts",
+    "test": "tsx --test packages/data/test/grade.test.ts packages/data/test/data.test.ts"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

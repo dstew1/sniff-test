@@ -1,0 +1,47 @@
+# Ingredients that only appear inside blends and diets. No pages of their own (yet).
+- id: dha
+  name: DHA (docosahexaenoic acid)
+  kind: component
+  aliases: [docosahexaenoic acid, DHA]
+- id: epa
+  name: EPA (eicosapentaenoic acid)
+  kind: component
+  aliases: [eicosapentaenoic acid, EPA]
+- id: vitamin-e
+  name: Vitamin E
+  kind: component
+  aliases: [tocopherol, alpha-tocopherol, vitamin E acetate]
+- id: vitamin-c
+  name: Vitamin C
+  kind: component
+  aliases: [ascorbic acid, ascorbate]
+- id: l-carnitine
+  name: L-carnitine
+  kind: component
+  aliases: [levocarnitine, carnitine]
+- id: fruit-veg
+  name: Fruit and vegetables
+  kind: component
+  aliases: [spinach flakes, tomato pomace, grape pomace, carrot granules, citrus pulp]
+- id: vitamin-b6
+  name: Vitamin B6
+  kind: component
+  aliases: [pyridoxine, pyridoxine hydrochloride]
+- id: b-vitamins
+  name: B vitamins
+  kind: component
+- id: arginine
+  name: Arginine
+  kind: component
+  aliases: [L-arginine]
+- id: sphingolipids
+  name: Sphingolipids
+  kind: component
+  aliases: [gangliosides, sphingomyelin]
+- id: green-tea-extract
+  name: Green tea extract
+  kind: component
+  aliases: [green tea polyphenols]
+- id: polyphenol-extract
+  name: Plant polyphenol extract
+  kind: component

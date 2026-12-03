@@ -1,0 +1,21 @@
+id: mct-oil.senior-cognition.alone
+page: mct-oil
+outcome: senior-cognition
+context: alone
+title: MCT oil
+context_label: On its own
+summary: >-
+  Old lab beagles fed MCT in their food did better on attention and spatial tests.
+  The pet-dog trial mixed MCT with other nutrients, so it can't show what MCT did on its own.
+dose_parts:
+  - label: ""
+    ingredients: [mct-oil]
+dose_note: Mixed into food. Nobody has tested oil poured over a meal.
+evidence:
+  - { study: pan-2010-mct, arm: mct, counts: true }
+  - { study: pan-2018-cds-diet, arm: mct-6-5, counts: false, why_not: "MCT was mixed with omega-3, antioxidants, arginine and B vitamins." }
+would_change:
+  up: An independent trial in pet dogs that tests MCT on its own.
+  down: A well-run trial that finds no effect.
+grade: { final: null, override_reason: null, history: [] }
+status: draft

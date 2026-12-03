@@ -1,0 +1,21 @@
+id: phosphatidylserine
+name: Phosphatidylserine
+kind: single
+page: true
+aliases:
+  - PS
+why: >-
+  A fat that makes up part of brain cell membranes. It's thought to help protect
+  some nerve cells from dying.
+people_vs_dogs: >-
+  Sold to people for memory. In dogs it has only been tested inside blends, never
+  on its own.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements:
+    - Do not use in pregnant or lactating animals
+  effective: "2017-11-13"
+  note: Must not contain specified risk materials (a rule about animal-derived sources).
+  checked_on: "2026-12-03"

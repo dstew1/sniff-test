@@ -1,0 +1,14 @@
+id: alcar.senior-cognition.alone
+page: alcar
+outcome: senior-cognition
+context: alone
+title: Acetyl-L-carnitine
+context_label: On its own
+summary: In the one trial that tested it alone, learning tended to get worse, though not significantly.
+dose_parts:
+  - label: ""
+    ingredients: [alcar]
+evidence:
+  - { study: christie-2009, arm: alcar, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

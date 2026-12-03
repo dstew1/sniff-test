@@ -1,0 +1,12 @@
+id: melatonin.senior-cognition.alone
+page: melatonin
+outcome: senior-cognition
+context: alone
+title: Melatonin
+context_label: On its own
+summary: >-
+  No dog studies on thinking or memory. Often sold to people as gummies, which can
+  contain xylitol.
+evidence: []
+grade: { final: null, override_reason: null, history: [] }
+status: draft

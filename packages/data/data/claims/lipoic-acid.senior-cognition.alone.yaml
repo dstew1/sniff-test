@@ -1,0 +1,16 @@
+id: lipoic-acid.senior-cognition.alone
+page: lipoic-acid
+outcome: senior-cognition
+context: alone
+title: Lipoic acid
+context_label: On its own
+summary: No benefit in two lab trials, and three years at a low dose made learning worse.
+dose_parts:
+  - label: ""
+    ingredients: [lipoic-acid]
+dose_note: Also toxic to cats.
+evidence:
+  - { study: christie-2009, arm: la, counts: true }
+  - { study: snigdha-2016, arm: la-alone, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

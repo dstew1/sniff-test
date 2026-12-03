@@ -1,0 +1,31 @@
+id: hadley-2017
+species: dog
+citation:
+  short: Hadley et al. 2017
+  first_author: Hadley
+  year: 2017
+  title: The oil-rich alga Schizochytrium sp. as a dietary source of docosahexaenoic acid improves shape discrimination learning associated with visual processing in a canine model of senescence
+  journal: Prostaglandins Leukot Essent Fatty Acids
+  pmid: "28288702"
+  doi: "10.1016/j.plefa.2017.01.011"
+research_group: cancog-toronto
+population: { type: lab, n: 24, ages: 8.6 to 11.1, condition: "Aged lab beagles, two groups of 12" }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 175, measures: tasks }
+quality: { score: 19, scored_by: Blanchard et al. 2025 }
+funding: { flag: unknown }
+arms:
+  - id: algal-dha
+    label: DHA from algae
+    ingredients: [dha]
+    context: alone
+    design: controlled
+    result: positive
+    domains: { learning: positive, memory: no-effect }
+    doses:
+      - { ingredient: dha, lo: 26, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: Learned a shape task faster. No change in memory.
+provenance:
+  read: [via-review]
+  from_review: [population, design, quality, doses, domains]
+status: draft
+verified: null

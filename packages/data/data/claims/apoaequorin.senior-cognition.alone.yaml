@@ -1,0 +1,16 @@
+id: apoaequorin.senior-cognition.alone
+page: apoaequorin
+outcome: senior-cognition
+context: alone
+title: Apoaequorin
+context_label: On its own
+summary: Two short lab trials from one research group.
+dose_parts:
+  - label: ""
+    ingredients: [apoaequorin]
+dose_note: 32 days in each trial.
+evidence:
+  - { study: milgram-2015-exp1, arm: apoaequorin, counts: true }
+  - { study: milgram-2015-exp2, arm: apoaequorin, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

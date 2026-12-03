@@ -1,0 +1,11 @@
+id: melatonin
+name: Melatonin
+kind: single
+page: true
+people_vs_dogs: >-
+  Sold to people for sleep. We found no dog studies on thinking or memory.
+safety:
+  - Human melatonin products can be sweetened with xylitol, which is toxic to dogs. Check the label.
+ca_list_c:
+  status: not-listed
+  checked_on: "2026-12-03"

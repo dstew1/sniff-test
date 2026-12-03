@@ -1,0 +1,20 @@
+id: lipoic-acid
+name: Lipoic acid
+kind: single
+page: true
+aliases:
+  - alpha-lipoic acid
+  - thioctic acid
+why: >-
+  A cofactor that helps cells make energy, and an antioxidant. At high doses
+  antioxidants can act as pro-oxidants instead, which may be why it failed on its own.
+safety:
+  - Toxic to cats. Keep dog products that contain it away from cats.
+ca_list_c:
+  status: listed
+  species: [dogs, horses, dairy cattle, beef cattle, swine, sheep, goats, chickens, turkeys]
+  routes: [oral]
+  label_statements: []
+  effective: "2017-11-13"
+  note: Listed for dogs but not for cats.
+  checked_on: "2026-12-03"

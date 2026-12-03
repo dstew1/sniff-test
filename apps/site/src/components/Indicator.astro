@@ -1,0 +1,22 @@
+---
+// The F-to-A indicator strip, with a marker over the current grade.
+import type { GradeT } from '@sniff/data';
+
+interface Props {
+  grade: GradeT;
+}
+const { grade } = Astro.props;
+const pos: Record<string, string> = { F: '10%', D: '30%', C: '50%', B: '70%', A: '90%' };
+const at = pos[grade];
+---
+<div aria-hidden="true">
+  <div class="indicator-marker">{at && <span style={`left: ${at}`}></span>}</div>
+  <div class="indicator">
+    <div style="background: var(--g-f)"></div>
+    <div style="background: var(--g-d)"></div>
+    <div style="background: var(--g-c)"></div>
+    <div style="background: var(--g-b)"></div>
+    <div style="background: var(--g-a)"></div>
+  </div>
+  <div class="indicator-labels"><span>F</span><span>D</span><span>C</span><span>B</span><span>A</span></div>
+</div>

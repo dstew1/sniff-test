@@ -1,0 +1,30 @@
+id: benedetti-2019
+species: dog
+citation:
+  short: Benedetti et al. 2019
+  first_author: Benedetti
+  year: 2019
+  title: "Effects of chronic supplementation of homotaurine on cognitive processes and spatial cognition in aged dogs: preliminary results"
+  journal: J Vet Behav
+research_group: camerino
+population: { type: kennel, n: 23, ages: 10 to 16, condition: Aged kennel dogs }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 731, measures: tasks }
+quality: { score: 14, scored_by: Blanchard et al. 2025 }
+funding: { flag: unknown }
+arms:
+  - id: homotaurine
+    label: Homotaurine
+    ingredients: [homotaurine]
+    context: alone
+    design: controlled
+    result: positive
+    domains: { learning: positive, memory: no-effect, executive: positive }
+    doses:
+      - { ingredient: homotaurine, lo: 50, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: Better learning and problem-solving over two years. Memory held steady.
+provenance:
+  read: [via-review]
+  from_review: [population, design, quality, doses, domains]
+  note: The DOI was cut off in the review's reference list. Look it up before marking verified.
+status: draft
+verified: null

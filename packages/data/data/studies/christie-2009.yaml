@@ -1,0 +1,50 @@
+id: christie-2009
+species: dog
+citation:
+  short: Christie et al. 2009
+  first_author: Christie
+  year: 2009
+  title: Short-term supplementation with acetyl-L-carnitine and lipoic acid alters plasma protein carbonyl levels but does not improve cognition in aged beagles
+  journal: Exp Gerontol
+  pmid: "19735717"
+  doi: "10.1016/j.exger.2009.08.012"
+research_group: cancog-toronto
+population: { type: lab, n: 30, ages: 7.8 to 11.2, condition: "Aged lab beagles, three groups of 10, later two groups" }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 208, measures: tasks }
+quality: { score: 16, scored_by: Blanchard et al. 2025 }
+funding: { flag: unknown }
+arms:
+  - id: la
+    label: Lipoic acid on its own
+    ingredients: [lipoic-acid]
+    context: alone
+    design: controlled
+    result: no-effect
+    doses:
+      - { ingredient: lipoic-acid, lo: 11, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: No effect on learning or other tasks over 129 days.
+  - id: alcar
+    label: Acetyl-L-carnitine on its own
+    ingredients: [alcar]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { learning: no-effect }
+    doses:
+      - { ingredient: alcar, lo: 27.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: Learning tended to get worse, though not significantly.
+  - id: la-alcar
+    label: Lipoic acid + acetyl-L-carnitine
+    ingredients: [lipoic-acid, alcar]
+    context: combo
+    design: controlled
+    result: no-effect
+    doses:
+      - { ingredient: lipoic-acid, lo: 11, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: alcar, lo: 27.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: No effect over a further 79 days.
+provenance:
+  read: [via-review]
+  from_review: [population, design, quality, doses, result]
+status: draft
+verified: null

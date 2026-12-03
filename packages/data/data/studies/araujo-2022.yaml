@@ -1,0 +1,33 @@
+id: araujo-2022
+species: dog
+citation:
+  short: Araujo et al. 2022
+  first_author: Araujo
+  year: 2022
+  title: Sphingolipids and DHA improve cognitive deficits in aged beagle dogs
+  journal: Front Vet Sci
+  pmid: "35909696"
+  doi: "10.3389/fvets.2022.646451"
+research_group: cancog-toronto
+population: { type: lab, n: 24, ages: 6.5 to 13.9, condition: "Aged lab beagles, two groups of 12" }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 168, measures: tasks }
+quality: { score: 20, scored_by: Blanchard et al. 2025 }
+funding: { flag: unknown }
+arms:
+  - id: sphingolipids-dha
+    label: Pork brain sphingolipids with DHA and EPA
+    ingredients: [sphingolipids, dha, epa]
+    context: blend
+    design: controlled
+    result: positive
+    domains: { learning: positive, memory: no-effect, executive: positive }
+    doses:
+      - { ingredient: dha, lo: 67.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: epa, lo: 27, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: sphingolipids, lo: 75, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    summary: Better learning and problem-solving. Memory held steady instead of declining.
+provenance:
+  read: [via-review]
+  from_review: [population, design, quality, doses, domains]
+status: draft
+verified: null

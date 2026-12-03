@@ -1,0 +1,32 @@
+id: osella-2007
+species: dog
+citation:
+  short: Osella et al. 2007
+  first_author: Osella
+  year: 2007
+  title: "Canine cognitive dysfunction syndrome: prevalence, clinical signs and treatment with a neuroprotective nutraceutical"
+  journal: Appl Anim Behav Sci
+research_group: turin
+population: { type: pet, n: 8, ages: over 7, condition: Pet dogs with signs of cognitive dysfunction }
+design: { type: open-label, randomized: no, blinding: none, duration_days: 90, measures: questionnaire }
+quality: { score: 7, scored_by: Blanchard et al. 2025 }
+funding: { flag: unknown }
+arms:
+  - id: senilife
+    label: Phosphatidylserine, ginkgo, vitamin E and B6 (Senilife)
+    ingredients: [phosphatidylserine, ginkgo, vitamin-e, vitamin-b6]
+    context: blend
+    design: uncontrolled
+    result: positive
+    doses:
+      - { ingredient: phosphatidylserine, lo: 5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: ginkgo, lo: 10, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: vitamin-e, lo: 6.7, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: vitamin-b6, lo: 4.1, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+    summary: Owners reported improvement in social behaviour, disorientation, sleep, house soiling and activity. There was no comparison group.
+provenance:
+  read: [via-review]
+  from_review: [population, design, quality, doses, result]
+  note: Not in PubMed and no DOI in the review. Check against the paper itself before marking verified.
+status: draft
+verified: null

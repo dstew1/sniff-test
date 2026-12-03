@@ -1,0 +1,31 @@
+id: dodd-2003
+species: dog
+citation:
+  short: Dodd et al. 2003
+  first_author: Dodd
+  year: 2003
+  title: Can a fortified food affect the behavioral manifestations of age-related cognitive decline in dogs?
+  journal: Vet Med
+research_group: hills
+population: { type: pet, n: 125, ages: 7 to 20, condition: Older pet dogs with age-related behaviour changes }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 60, measures: questionnaire }
+quality: { score: 18, scored_by: Blanchard et al. 2025 }
+funding: { flag: industry, who: "Hill's (tested its own b/d food)" }
+arms:
+  - id: fortified-food
+    label: Fortified food (Hill's b/d)
+    ingredients: [vitamin-e, vitamin-c, omega-3, l-carnitine, lipoic-acid, fruit-veg]
+    context: diet
+    design: controlled
+    result: positive
+    doses:
+      - { ingredient: vitamin-e, lo: 13, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: vitamin-c, lo: 2.8, unit: mg, basis: per-kg-bw-day, as_given: from the food's published composition, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+      - { ingredient: omega-3, lo: 170, unit: mg, basis: per-kg-bw-day, as_given: total omega-3 from the food's published composition, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
+    summary: Owners saw better interaction and activity and fewer compulsive behaviours. No change in disorientation, sleep or house training.
+provenance:
+  read: [via-review]
+  from_review: [population, design, quality, doses, result]
+  note: Not in PubMed and no DOI. Check against the paper itself before marking verified.
+status: draft
+verified: null

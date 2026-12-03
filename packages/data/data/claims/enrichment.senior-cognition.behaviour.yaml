@@ -1,0 +1,16 @@
+id: enrichment.senior-cognition.behaviour
+page: enrichment
+outcome: senior-cognition
+context: behaviour
+title: Enrichment and training
+context_label: Free
+summary: >-
+  In a two-year lab study, training and new experiences helped old beagles learn as
+  much as a fortified diet, and both together worked best. In pet dogs, two year-long
+  studies found that a dog's training history made no difference.
+evidence:
+  - { study: milgram-2005, arm: enrichment, counts: true }
+  - { study: chapagain-2020, arm: lifelong-training, counts: true }
+  - { study: chapagain-2018, arm: lifelong-training, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft
