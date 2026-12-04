@@ -36,23 +36,8 @@ export function canadaStatus(ing: IngredientT | undefined): { text: string; list
   return { text: 'Canada: not checked yet', listed: false, tone: 'muted' };
 }
 
-type FundingFlag = StudyT['funding']['flag'];
-
-/** Who paid for one study, as a sentence. The names are on the study's own card. */
-export const FUNDING_WORDS: Record<FundingFlag, string> = {
-  industry: 'Paid for by a company that sells it',
-  mixed: 'Partly paid for by a company that sells it',
-  independent: 'Paid for independently',
-  unknown: "Doesn't say who paid",
-};
-
-/** The label that goes in front of the funder's name on a study card. */
-export const FUNDER_KIND: Record<FundingFlag, string> = {
-  industry: 'A company that sells it',
-  mixed: 'Independent money and a company that sells it',
-  independent: 'Independent',
-  unknown: 'Not reported',
-};
+export * from './study-words';
+import { FUNDING_WORDS, type FundingFlag } from './study-words';
 
 /**
  * Who paid, for the studies a grade rests on (or every study, if none count). One tag beside the grade.
@@ -84,7 +69,7 @@ export function fundingTally(studies: Pick<StudyT, 'funding'>[]): string {
 
 /**
  * The one status every grade carries, in words. "Checked by a person" means a person has set the
- * grade AND checked every study it rests on against the paper. integrity.ts refuses a verified claim
+ * grade AND checked every study shown for it, counted or not. integrity.ts refuses a verified claim
  * that is missing either, so `status: verified` is the whole test. Everything else is "not yet".
  */
 export const STATUS_WORDS = { checked: 'Checked by a person', unchecked: 'Not yet checked by a person' } as const;
@@ -95,7 +80,7 @@ export const checkedCount = ds.claims.filter(isChecked).length;
 /** Why a grade still says "not yet checked", in one sentence, for the grade history. */
 export function whyUnchecked(v: Pick<ClaimView, 'claim' | 'uncheckedStudies'>): string {
   const n = v.uncheckedStudies;
-  const studies = n === 1 ? "the study behind it hasn't been checked against the paper" : `${n} of the studies behind it haven't been checked against the papers`;
+  const studies = n === 1 ? "the study behind it hasn't been checked" : `${n} of the studies behind it haven't been checked`;
   if (v.claim.grade.final === null) return n > 0 ? `Nobody has set this grade yet, and ${studies}.` : 'Nobody has set this grade yet.';
   return n > 0 ? `A person set this grade, but ${studies} yet.` : "A person set this grade, but the last check of its numbers hasn't been done yet.";
 }
@@ -138,7 +123,7 @@ export interface ClaimView {
   /** Checked by a person, or not yet. The only status a grade shows. */
   checked: boolean;
   status: string;
-  /** Counted studies a person hasn't checked against the paper yet. */
+  /** Studies shown for this claim, counted or not, that a person hasn't checked yet. */
   uncheckedStudies: number;
   /** Who set the final grade and when, if anyone has. */
   setBy: { by: string; date: string } | null;
@@ -161,7 +146,7 @@ export function claimView(claim: ClaimT): ClaimView {
     href: `/ingredients/${claim.page}/`,
     checked: isChecked(claim),
     status: statusWords(claim),
-    uncheckedStudies: new Set(counted.filter((r) => r.study.status !== 'verified').map((r) => r.study.id)).size,
+    uncheckedStudies: new Set(rows.filter((r) => r.study.status !== 'verified').map((r) => r.study.id)).size,
     setBy: claim.grade.final !== null && claim.grade.history.length ? { by: claim.grade.history.at(-1)!.by, date: claim.grade.history.at(-1)!.date } : null,
   };
 }
@@ -236,22 +221,3 @@ export const worseCount = (rows: EvidenceRow[]) => new Set(rows.filter((r) => r.
 
 /** A grade as words go in a sentence: "C", or "not graded". */
 export const gradeLabel = (g: string) => (g === 'not-graded' ? 'not graded' : g);
-
-export const POP_WORD: Record<StudyT['population']['type'], string> = { lab: 'lab', pet: 'pet', kennel: 'kennel' };
-
-export function qualityBand(score: number | null | undefined): { word: string; index: number } {
-  if (score === null || score === undefined) return { word: 'Not scored', index: -1 };
-  if (score >= 18) return { word: 'Very high', index: 3 };
-  if (score >= 16) return { word: 'Good', index: 2 };
-  if (score >= 14) return { word: 'Medium', index: 1 };
-  return { word: 'Low', index: 0 };
-}
-
-export function durationText(days: number): string {
-  if (days >= 330) {
-    const y = Math.round((days / 365) * 2) / 2;
-    return `${y} ${y === 1 ? 'year' : 'years'}`;
-  }
-  if (days >= 56) return `${Math.round(days / 30.4)} months`;
-  return `${days} days`;
-}

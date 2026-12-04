@@ -13,7 +13,9 @@
     "preview": "npm run preview --workspace=@sniff/site",
     "check": "tsx scripts/check.ts",
     "verify": "tsx scripts/verify.ts",
-    "test": "tsx --test packages/data/test/grade.test.ts packages/data/test/data.test.ts apps/site/test/site.test.ts",
+    "test": "tsx --test packages/data/test/grade.test.ts packages/data/test/data.test.ts apps/site/test/site.test.ts scripts/test/checking.test.ts",
+    "checklist": "tsx scripts/checklist.ts",
+    "mark-checked": "tsx scripts/mark-checked.ts",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {

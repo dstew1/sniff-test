@@ -55,7 +55,8 @@ const total = ds.claims.length;
     <h2 id="who-h">Who's behind this</h2>
     <p style="max-width: 70ch">
       Sniff Test is a free hobby site run by one person, {RUN_BY}. He isn't a vet. AI helps find and draft the research. {RUN_BY} sets every final
-      grade, and a grade only says "{STATUS_WORDS.checked}" after its numbers have been checked against the papers.
+      grade, and a grade only says "{STATUS_WORDS.checked}" after he has checked its numbers against the papers, or against the published review they
+      came from.
     </p>
     <p style="max-width: 70ch">Nobody pays for a grade. The site sells nothing and has no ads or affiliate links.</p>
     {
@@ -113,11 +114,12 @@ const total = ds.claims.length;
     <p style="max-width: 70ch">Every grade says one of two things.</p>
     <ul style="margin: 0; padding-left: 20px; max-width: 70ch" class="stack">
       <li>
-        <strong>{STATUS_WORDS.checked}.</strong> A person has set the grade and checked every study it rests on against the paper itself.
+        <strong>{STATUS_WORDS.checked}.</strong> A person has set the grade and checked every study shown for it, counted or not: against the paper, or
+        against the published review the numbers came from where the paper couldn't be read. Each study says what was read.
       </li>
       <li>
         <strong>{STATUS_WORDS.unchecked}.</strong> The grade and its numbers come from research drafted with AI, and may still change. A person may
-        already have set the grade, but the studies behind it haven't all been checked against the papers.
+        already have set the grade, but the studies behind it haven't all been checked.
       </li>
     </ul>
     <p style="max-width: 70ch">

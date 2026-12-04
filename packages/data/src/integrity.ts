@@ -64,9 +64,11 @@ export function checkIntegrity(ds: Dataset): string[] {
       problems.push(`claim ${c.id}: final grade ${c.grade.final} has no matching history entry`);
     if (c.status === 'verified') {
       if (c.grade.final === null) problems.push(`claim ${c.id}: verified claims need a final grade`);
+      // Every study shown for the claim, counted or not. A study that doesn't count still puts numbers on the
+      // page, and "not tested alone" rests entirely on studies that don't count.
       for (const e of c.evidence) {
         const s = studies.get(e.study);
-        if (s && e.counts && s.status !== 'verified') problems.push(`claim ${c.id}: verified, but counted study ${s.id} is still a draft`);
+        if (s && s.status !== 'verified') problems.push(`claim ${c.id}: verified, but study ${s.id} is still a draft`);
       }
     }
   }

@@ -28,7 +28,8 @@ Simplicity is gold. Before adding anything to a page, look for something to cut.
   that way.
 - **A person checks numbers, not an AI.** Only Daniel (or a named human reviewer) sets
   `status: verified` and `verified: { by, on }`. A blind AI read is a filter for where to look. It
-  is not verification.
+  is not verification. `npm run mark-checked` is the command a person runs to do this. Never run
+  it, and never write `status: verified` by any other route.
 - **Phone numbers and dose thresholds on the danger list** go in only after they are read on the
   service's or paper's own page that day. Record the date checked.
 - **Don't commit, push or deploy unless Daniel asks.** `npm run deploy` publishes the live site.

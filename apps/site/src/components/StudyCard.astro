@@ -3,6 +3,7 @@
 // Works without JavaScript (it is a <details>). The strip's marks open the card they point at.
 import { fmtPerKg, unitLabel, type ClaimT, type EvidenceRow, type StudyT } from '@sniff/data';
 import { contextPhrase, durationText, FUNDER_KIND, FUNDING_WORDS, ingredientsById, POP_WORD, qualityBand } from '../lib/data';
+import { BLINDING_WORDS, DESIGN_WORDS, MEASURE_WORDS, READ_WORDS, RESULT_WORDS } from '../lib/study-words';
 
 interface Props {
   study: StudyT;
@@ -12,26 +13,11 @@ const { study, rows } = Astro.props;
 const armIds = [...new Set(rows.map((r) => r.armId))];
 const arms = armIds.map((id) => study.arms.find((a) => a.id === id)!);
 const q = qualityBand(study.quality?.score);
-const RESULT = { positive: 'Found a benefit', 'no-effect': 'No effect', negative: 'Made things worse', mixed: 'Mixed results' } as const;
 const results = [...new Set(arms.map((a) => a.result))];
 // A study can find a benefit and still not count: it gave the thing in a mix. Say so on the closed card,
 // so nobody reads "found a benefit" as proof for a grade it wasn't used for.
 const unused = rows.length > 0 && rows.every((r) => !r.counts);
-const DESIGN = {
-  parallel: "Compared with dogs that didn't get it",
-  crossover: 'Each dog took a turn with it and a turn without it',
-  'open-label': 'No comparison group',
-  observational: "Only watched, didn't test",
-} as const;
-const BLINDING = {
-  double: ' Neither the people caring for the dogs nor the people testing them knew which dogs got it.',
-  single: " Some of the people involved didn't know which dogs got it.",
-  none: '',
-  unknown: '',
-} as const;
-const MEASURES = { tasks: 'thinking tasks', questionnaire: 'owner or vet questionnaires', both: 'thinking tasks and questionnaires' } as const;
-const READ = { abstract: 'the abstract', 'full-text': 'the full paper', 'via-review': "the 2025 review's tables" } as const;
-const readText = study.provenance.read.map((r) => READ[r]).join(', ');
+const readText = study.provenance.read.map((r) => READ_WORDS[r]).join(', ');
 const funder = study.funding.flag === 'unknown' ? FUNDER_KIND.unknown : `${FUNDER_KIND[study.funding.flag]}${study.funding.who ? `: ${study.funding.who}` : ''}`;
 const doseText = (d: StudyT['arms'][number]['doses'][number]) => {
   const name = ingredientsById.get(d.ingredient)?.name ?? d.ingredient;
@@ -51,7 +37,7 @@ const link = study.citation.pmid
     <span class="num muted" style="font-size: 13px">{study.citation.short}</span>
     <h3>{study.population.n} {POP_WORD[study.population.type]} dogs, {durationText(study.design.duration_days)}</h3>
     <span class="row" style="--gap: 6px 8px">
-      {results.map((r) => <span class={`arm-result ${r === 'negative' ? 'arm-result--negative' : ''}`}>{RESULT[r]}</span>)}
+      {results.map((r) => <span class={`arm-result ${r === 'negative' ? 'arm-result--negative' : ''}`}>{RESULT_WORDS[r]}</span>)}
       {unused && <span class="arm-result arm-result--quiet">Not used for the grade</span>}
     </span>
     <span class="muted" style="font-size: 15px">{FUNDING_WORDS[study.funding.flag]}</span>
@@ -67,7 +53,7 @@ const link = study.citation.pmid
         <div class="note stack" style="--gap: 6px">
           <div class="row" style="--gap: 8px">
             <strong>{arm.label}</strong>
-            <span class={`arm-result ${arm.result === 'negative' ? 'arm-result--negative' : ''}`}>{RESULT[arm.result]}</span>
+            <span class={`arm-result ${arm.result === 'negative' ? 'arm-result--negative' : ''}`}>{RESULT_WORDS[arm.result]}</span>
           </div>
           <p>{arm.summary}</p>
           {rows
@@ -90,7 +76,7 @@ const link = study.citation.pmid
     }
     <dl class="dl">
       <dt>How it was done</dt>
-      <dd>{DESIGN[study.design.type]}.{BLINDING[study.design.blinding]} Measured with {MEASURES[study.design.measures]}.</dd>
+      <dd>{DESIGN_WORDS[study.design.type]}. {BLINDING_WORDS[study.design.blinding]} Measured with {MEASURE_WORDS[study.design.measures]}.</dd>
       <dt>Amount given</dt>
       <dd class="num" style="font-size: 14px">{doses.length ? doses.map((d) => <span style="display: block">{doseText(d)}</span>) : 'Not reported'}</dd>
       <dt>How well it was run</dt>

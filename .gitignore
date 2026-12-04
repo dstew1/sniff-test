@@ -6,3 +6,5 @@ dist/
 Thumbs.db
 .env
 .env.*
+# The local checklist page (npm run checklist). A working tool, never deployed.
+/checklist/
