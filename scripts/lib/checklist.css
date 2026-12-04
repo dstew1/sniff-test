@@ -23,6 +23,10 @@ button { font: inherit; cursor: pointer; }
 .bar { display: flex; flex-wrap: wrap; gap: 8px; }
 .bar button, .cmd button { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--card); color: var(--ink); }
 
+.group > h3 { font-size: 20px; line-height: 1.25; margin: 22px 0 4px; }
+.group:first-child > h3 { margin-top: 0; }
+.group > .muted { margin-bottom: 10px; }
+
 .study { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
 .study + .study { margin-top: 10px; }
 .study > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; border-radius: 12px; }
@@ -60,3 +64,16 @@ textarea { width: 100%; font: inherit; padding: 8px; border: 1.5px solid var(--i
 .cmd { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border: 1.5px dashed var(--ink); border-radius: 8px; background: var(--card); }
 .cmd code { flex: 1 1 260px; overflow-wrap: anywhere; }
 .grade { padding: 12px 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
+
+/* The AI pre-check: a pointer to where to look, set apart from the line itself. Flags are said in words; the border only repeats them. */
+.pre-card { border: 2px dashed var(--ink); }
+.pre-study { padding: 10px 12px; border: 1.5px dashed var(--muted); border-radius: 8px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.pre { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--muted); border-radius: 8px; background: var(--card); display: flex; flex-direction: column; gap: 6px; font-size: 15px; overflow-wrap: anywhere; }
+.pre--flag { border: 2px solid var(--neg); }
+.pre--none { color: var(--muted); font-size: 14px; }
+.pre-who { color: var(--muted); font-size: 14px; }
+.pre-quote { margin: 0; padding: 2px 0 2px 12px; border-left: 4px solid var(--accent); font-family: Georgia, 'Times New Roman', serif; font-size: 16px; }
+.pre-changed { padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--hi); }
+.pre-src, .pre-note { color: var(--muted); }
+.pre-note strong { color: var(--ink); }
+.pre-open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; font-weight: 700; }

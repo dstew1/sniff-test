@@ -71,6 +71,63 @@
     return `<span class="badge">${t.ok} of ${t.total} ticked</span>`;
   }
 
+  // ---- The AI pre-check (only there when the build found its folder) ----
+  const PRE = DATA.precheck || null;
+  const preWho = () => `An AI reader's pointer${PRE && PRE.date ? ` from ${esc(PRE.date)}` : ''}, not a check.`;
+  const openLink = (href, text) => ` <a class="pre-open" href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
+
+  function preSourceHtml(p) {
+    const s = p.source;
+    const where = p.where ? `: ${esc(p.where)}` : '';
+    if (s.kind === 'file') {
+      const found =
+        s.found === true ? ' A script found these exact words in the file.' : s.found === false ? ' <strong>A script could not find these words in the file.</strong>' : '';
+      const open = s.href ? openLink(s.href, 'Open the file') : " The file isn't in the pre-check folder.";
+      return `<p class="pre-src">From ${esc(s.name)}${where}.${found}${open}</p>`;
+    }
+    if (s.kind === 'web') return `<p class="pre-src">From a web page, not checked by the script${where}.${s.href ? openLink(s.href, 'Open the page') : ''}</p>`;
+    return where ? `<p class="pre-src">Where the reader looked${where}.</p>` : '';
+  }
+
+  /** What the pre-check found for one line: verdict in words, the copied words, where from, and the reader's note. */
+  function preHtml(study, item) {
+    if (!PRE || item.pre === undefined || study.checked) return '';
+    const p = item.pre;
+    if (!p) return `<p class="pre pre--none">The AI pre-check has nothing for this line.</p>`;
+    const changed = p.changed
+      ? `<p class="pre-changed"><strong>This line has changed since the pre-check.</strong> Then it said: "${esc(p.then)}". The quote may not fit what it says now.</p>`
+      : '';
+    const quote = p.quote ? `<blockquote class="pre-quote">${esc(p.quote)}</blockquote>` : `<p class="pre-src">The reader copied no words for this line.</p>`;
+    return `<div class="pre${p.flagged ? ' pre--flag' : ''}">
+      <p class="pre-head"><strong>${esc(p.words)}.</strong> <span class="pre-who">${preWho()}</span></p>
+      ${changed}
+      ${quote}
+      ${preSourceHtml(p)}
+      ${p.note ? `<p class="pre-note"><strong>Reader's note:</strong> ${esc(p.note)}</p>` : ''}
+    </div>`;
+  }
+
+  /** The pre-check's word on the whole study, above its lines. */
+  function preStudyHtml(study) {
+    if (!PRE || study.pre === undefined || study.checked) return '';
+    if (!study.pre) return `<p class="muted">The AI pre-check did not cover this study.</p>`;
+    const p = study.pre;
+    const withPre = study.items.filter((i) => i.pre);
+    const flagged = withPre.filter((i) => i.pre.flagged).length;
+    const changed = withPre.filter((i) => i.pre.changed).length;
+    const changes = !p.thenKnown
+      ? " Couldn't tell which lines changed since then."
+      : changed
+        ? ` ${plural(changed, 'line has', 'lines have')} changed since then.`
+        : ' No line has changed since then.';
+    return `<div class="pre-study">
+      <p><strong>AI pre-check:</strong> ${flagged ? `${plural(flagged, 'line', 'lines')} flagged` : 'no line flagged'}, out of ${withPre.length}.${changes} ${preWho()}</p>
+      ${p.unavailable ? `<p class="muted">What the reader couldn't get: ${esc(p.unavailable)}</p>` : ''}
+      ${p.notes ? `<p class="muted">The reader's notes on this study: ${esc(p.notes)}</p>` : ''}
+      ${p.lost.length ? `<p class="muted">Pre-check lines with no line here now: ${p.lost.map((l) => `${esc(l.key)} (${esc(l.words)})`).join('; ')}.</p>` : ''}
+    </div>`;
+  }
+
   function itemHtml(study, item) {
     const t = tickOf(study, item);
     const s = t ? t.s : '';
@@ -91,6 +148,7 @@
         <p class="item-label">${esc(item.label)}${item.grade ? ' <span class="chip">Can change a grade</span>' : ''}</p>
         <p class="item-value">${esc(item.value)}</p>
         <p class="item-where">${esc(whereText(study, item.where))}${item.hint ? ` ${esc(item.hint)}` : ''}</p>
+        ${preHtml(study, item)}
       </div>
       ${buttons}
       ${note}
@@ -131,6 +189,7 @@
       <p class="muted">Our record was first drawn from: ${esc(study.readWords)}.</p>
       ${study.note ? `<p class="muted">Note on this record: ${esc(study.note)}</p>` : ''}
       <p class="muted">Used on:</p><ul class="used">${used}</ul>
+      ${preStudyHtml(study)}
       ${rows}
       ${finishHtml(study)}`;
   }
@@ -213,10 +272,19 @@
   const progressEl = document.getElementById('progress');
   const byId = new Map(DATA.studies.map((s) => [s.id, s]));
 
+  /** One group of studies: the ones that finish a grade, listed together. */
+  function groupHtml(g) {
+    return `<section class="group">
+      <h3>${esc(g.title)}</h3>
+      ${g.note ? `<p class="muted">${esc(g.note)}</p>` : ''}
+      ${g.ids.map((id) => studyHtml(byId.get(id), false)).join('')}
+    </section>`;
+  }
+
   function renderAll() {
     progressEl.innerHTML = progressHtml();
     const firstOpen = DATA.studies.find((s) => !s.checked);
-    studiesEl.innerHTML = DATA.studies.map((s) => studyHtml(s, false)).join('');
+    studiesEl.innerHTML = DATA.groups.map(groupHtml).join('');
     gradesEl.innerHTML = DATA.grades.map(gradeHtml).join('');
     if (location.hash) {
       const el = document.getElementById(location.hash.slice(1));
