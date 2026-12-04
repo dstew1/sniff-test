@@ -20,7 +20,8 @@ const EXPECTED: Record<string, string> = {
   'enrichment.senior-cognition.behaviour': 'C',
   'lipoic-acid.senior-cognition.alone': 'F',
   'alcar.senior-cognition.alone': 'F',
-  'grape-blueberry-extract.senior-cognition.alone': 'F',
+  // Was F. The blind read (2026-12-03) found Fragua 2017's result is mixed, not a clean null.
+  'grape-blueberry-extract.senior-cognition.alone': 'C',
   'tryptophan.senior-cognition.alone': 'not-graded',
   'melatonin.senior-cognition.alone': 'not-graded',
 };
@@ -79,6 +80,11 @@ test('two strong lab trials from different groups make B', () => {
 
 test('harm without a strong benefit is F', () => {
   assert.equal(suggestGrade([row({ population: 'lab', result: 'negative', qs: 15, strength: 'fair' })]).grade, 'F');
+});
+
+test('a single controlled study with mixed results is C, not F, and mixed never makes B', () => {
+  assert.equal(suggestGrade([row({ population: 'lab', result: 'mixed' })]).grade, 'C');
+  assert.equal(suggestGrade([row({ result: 'mixed', group: 'g1' }), row({ result: 'mixed', group: 'g2', funding: 'independent' })]).grade, 'C');
 });
 
 test('only observational evidence is D', () => {

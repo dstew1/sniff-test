@@ -12,7 +12,7 @@ research_group: cancog-toronto
 population: { type: lab, n: 30, ages: 7.8 to 11.2, condition: "Aged lab beagles, three groups of 10, later two groups" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 208, measures: tasks }
 quality: { score: 16, scored_by: Blanchard et al. 2025 }
-funding: { flag: unknown }
+funding: { flag: independent, who: "NIH grants (NIA)" }
 arms:
   - id: la
     label: Lipoic acid on its own
@@ -46,5 +46,6 @@ arms:
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, result]
+  note: Ran in two phases, 129 days and then 79 days with the lipoic acid and ALCAR groups combined. Duration here is the total.
 status: draft
 verified: null

@@ -12,20 +12,25 @@ research_group: cancog-toronto
 population: { type: lab, n: 35, ages: 8 to 14.5, condition: "Aged lab beagles, a control group and two dose groups" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 75, measures: tasks }
 quality: { score: 18, scored_by: Blanchard et al. 2025 }
-funding: { flag: unknown }
+funding: { flag: industry, who: "Diana Pet Food (first author's employer)" }
 arms:
   - id: grape-blueberry
     label: Grape and blueberry extract (two doses)
     ingredients: [grape-blueberry-extract]
     context: alone
     design: controlled
-    result: no-effect
-    domains: { memory: no-effect }
+    result: mixed
     doses:
       - { ingredient: grape-blueberry-extract, lo: 38.4, hi: 50.4, unit: mg, basis: per-kg-bw-day, as_given: total polyphenols, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
-    summary: No effect on working memory after 75 days.
+    summary: >-
+      Average memory scores didn't improve (P > 0.1). In a second analysis, more treated
+      dogs beat their own baseline than control dogs: 16 of 24 vs 3 of 11 (P = 0.03).
 provenance:
-  read: [via-review]
-  from_review: [population, design, quality, doses, domains]
+  read: [full-text, via-review]
+  from_review: [quality, doses]
+  note: >-
+    The review codes this trial as no effect. The paper's main analysis agrees, but a
+    second analysis of how many dogs improved was positive, so we record it as mixed.
+    Found by the blind read, 2026-12-03.
 status: draft
 verified: null

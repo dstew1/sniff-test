@@ -12,7 +12,7 @@ research_group: cancog-toronto
 population: { type: lab, n: 37, ages: 6.8 to 8, condition: "Aged beagles, the same 9 control dogs compared with four treated groups" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 1095, measures: tasks }
 quality: { score: 15, scored_by: Blanchard et al. 2025 }
-funding: { flag: unknown }
+funding: { flag: independent, who: "NIH grant (NIA)" }
 arms:
   - id: la-alcar
     label: Lipoic acid + acetyl-L-carnitine
@@ -60,5 +60,6 @@ arms:
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, domains, result]
+  note: The review gives 37 dogs, but its own footnote implies 46 (9 controls and groups of 9, 9, 9 and 10). We use 37 until the paper is checked.
 status: draft
 verified: null

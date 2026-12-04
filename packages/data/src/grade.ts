@@ -63,6 +63,8 @@ export function evidenceRows(claim: ClaimT, ds: Pick<Dataset, 'studies'>): Evide
 }
 
 const isPositive = (r: EvidenceRow) => r.result === 'positive';
+/** Mixed results (helped on some measures or some dogs) count as some benefit: enough to rule out F, never enough for A or B. */
+const hasBenefit = (r: EvidenceRow) => r.result === 'positive' || r.result === 'mixed';
 const isNullOrWorse = (r: EvidenceRow) => r.result === 'no-effect' || r.result === 'negative';
 const groups = (rows: EvidenceRow[]) => new Set(rows.map((r) => r.group)).size;
 
@@ -70,7 +72,7 @@ export const RULES: { grade: GradeT; text: string }[] = [
   { grade: 'not-graded', text: 'No dog studies found, or the ingredient was never tested on its own.' },
   {
     grade: 'F',
-    text: 'Two or more controlled studies and none found a benefit; or one controlled study, no benefit, and nothing positive anywhere; or a strong or fair study showing harm with no strong study showing a benefit.',
+    text: 'Two or more controlled studies and none found any benefit; or one controlled study, no benefit, and nothing positive anywhere; or a strong or fair study showing harm with no strong study showing a benefit. Mixed results count as some benefit.',
   },
   {
     grade: 'A',
@@ -80,7 +82,7 @@ export const RULES: { grade: GradeT; text: string }[] = [
     grade: 'B',
     text: 'At least one strong pet-dog study found a benefit, or two strong lab studies from different groups did; and no strong pet-dog study found nothing or harm.',
   },
-  { grade: 'C', text: 'Some controlled study found a benefit but the evidence falls short of B, results conflict, or only uncontrolled studies found a benefit.' },
+  { grade: 'C', text: 'Some controlled study found a benefit but the evidence falls short of B, results conflict or are mixed, or only uncontrolled studies found a benefit.' },
   { grade: 'D', text: 'Only observational or mechanism evidence in dogs.' },
 ];
 
@@ -91,11 +93,11 @@ export function suggestGrade(rows: EvidenceRow[]): Suggestion {
 
   const controlled = counted.filter((r) => r.strength === 'strong' || r.strength === 'fair');
   const strong = counted.filter((r) => r.strength === 'strong');
-  const anyPositive = counted.some(isPositive);
+  const anyBenefit = counted.some(hasBenefit);
 
-  if (controlled.length >= 2 && !controlled.some(isPositive))
+  if (controlled.length >= 2 && !controlled.some(hasBenefit))
     return { grade: 'F', rule: 'F-two-null', reason: `${controlled.length} controlled studies, none found a benefit.` };
-  if (controlled.length === 1 && !anyPositive)
+  if (controlled.length === 1 && !anyBenefit)
     return { grade: 'F', rule: 'F-single-null', reason: 'The one controlled study found no benefit (single trial).' };
   if (controlled.some((r) => r.result === 'negative') && !strong.some(isPositive))
     return { grade: 'F', rule: 'F-harm', reason: 'A controlled study found harm and no strong study found a benefit.' };
@@ -114,12 +116,14 @@ export function suggestGrade(rows: EvidenceRow[]): Suggestion {
       reason: strongPetPos.length >= 1 ? 'A strong pet-dog trial found a benefit, and none found nothing.' : 'Strong lab trials from two groups found a benefit.',
     };
 
-  if (anyPositive) {
+  if (anyBenefit) {
     const why = strongPetNull.length
       ? 'Positive trials exist, but a strong pet-dog trial found nothing.'
       : controlled.some(isPositive)
         ? 'A controlled study found a benefit, but not enough strong or independent trials for B.'
-        : 'Only studies without a control group found a benefit.';
+        : controlled.some(hasBenefit)
+          ? 'The best evidence is one controlled study with mixed results.'
+          : 'Only studies without a control group found a benefit.';
     return { grade: 'C', rule: 'C', reason: why };
   }
 

@@ -6,6 +6,7 @@ citation:
   year: 2019
   title: "Effects of chronic supplementation of homotaurine on cognitive processes and spatial cognition in aged dogs: preliminary results"
   journal: J Vet Behav
+  doi: "10.1016/j.jveb.2019.07.003"
 research_group: camerino
 population: { type: kennel, n: 23, ages: 10 to 16, condition: Aged kennel dogs }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 731, measures: tasks }
@@ -25,6 +26,6 @@ arms:
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, domains]
-  note: The DOI was cut off in the review's reference list. Look it up before marking verified.
+  note: Not in PubMed. The DOI was found by the blind read and checked against Crossref. Details still come from the review's tables, so check against the paper before marking verified.
 status: draft
 verified: null

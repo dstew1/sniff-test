@@ -11,7 +11,7 @@ research_group: cancog-toronto
 population: { type: lab, n: 24, ages: 9.5 to 17.3, condition: "Aged lab beagles, three groups of 8" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 32, measures: tasks }
 quality: { score: 17, scored_by: Blanchard et al. 2025 }
-funding: { flag: unknown }
+funding: { flag: industry, who: "Quincy Animal Health (listed funder; sells Neutricks, an apoaequorin supplement)" }
 arms:
   - id: apoaequorin
     label: Apoaequorin (two doses)
@@ -26,5 +26,6 @@ arms:
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, domains]
+  note: Funder from the publisher's record on Crossref. The two experiments are matched to the review's two rows by table order.
 status: draft
 verified: null

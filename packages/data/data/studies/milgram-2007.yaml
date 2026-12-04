@@ -20,7 +20,7 @@ arms:
     context: combo
     design: controlled
     result: positive
-    domains: { learning: positive, visuospatial: positive }
+    domains: { learning: positive, memory: no-effect, visuospatial: positive }
     doses:
       - { ingredient: lipoic-acid, lo: 11, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
       - { ingredient: alcar, lo: 27.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
@@ -28,5 +28,6 @@ arms:
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, domains]
+  note: The review marks memory as not tested, but the abstract reports a memory task with no significant change.
 status: draft
 verified: null

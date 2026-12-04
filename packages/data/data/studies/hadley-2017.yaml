@@ -12,7 +12,7 @@ research_group: cancog-toronto
 population: { type: lab, n: 24, ages: 8.6 to 11.1, condition: "Aged lab beagles, two groups of 12" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 175, measures: tasks }
 quality: { score: 19, scored_by: Blanchard et al. 2025 }
-funding: { flag: unknown }
+funding: { flag: industry, who: "DSM Nutritional Products (first author's employer; supplies algal DHA)" }
 arms:
   - id: algal-dha
     label: DHA from algae

@@ -9,7 +9,7 @@ citation:
   pmid: "18597245"
 research_group: virbac
 population: { type: pet, n: 36, ages: 8 to 17, condition: Pet dogs over 8 with signs of cognitive dysfunction for at least a month }
-design: { type: parallel, randomized: unknown, blinding: double, duration_days: 60, measures: questionnaire }
+design: { type: parallel, randomized: yes, blinding: double, duration_days: 60, measures: questionnaire }
 quality: { score: 15, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: Virbac (author affiliation) }
 arms:
@@ -25,5 +25,6 @@ arms:
 provenance:
   read: [abstract, via-review]
   from_review: [population.ages, quality]
+  note: Randomized per PubMed's publication type (Randomized Controlled Trial); the abstract doesn't say.
 status: draft
 verified: null

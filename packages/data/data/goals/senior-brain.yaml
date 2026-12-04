@@ -22,8 +22,10 @@ findings:
       acetyl-L-carnitine at lower doses, it helped.
     source: Snigdha et al. 2016. Christie et al. 2009.
     studies: [snigdha-2016, christie-2009]
-  - title: Gains fade when you stop
+  - title: Most of the money comes from industry
     text: >-
-      The only trial that checked found the improvements gone within 10 days of
-      stopping the supplement.
-    source: Heath et al. 2007, as reported in Blanchard et al. 2025.
+      11 of the 21 papers here were paid for by, or written with, a company that sells a
+      related product. Only 2 were clearly independent, and 6 don't say. Even the best-run
+      trial, the one that found nothing, was funded by Royal Canin.
+    source: Funding statements and author affiliations on PubMed and Crossref, checked 2026-12-03.
+    studies: [chapagain-2020]

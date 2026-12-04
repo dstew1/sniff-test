@@ -6,6 +6,7 @@ citation:
   year: 2007
   title: "Canine cognitive dysfunction syndrome: prevalence, clinical signs and treatment with a neuroprotective nutraceutical"
   journal: Appl Anim Behav Sci
+  doi: "10.1016/j.applanim.2006.11.007"
 research_group: turin
 population: { type: pet, n: 8, ages: over 7, condition: Pet dogs with signs of cognitive dysfunction }
 design: { type: open-label, randomized: no, blinding: none, duration_days: 90, measures: questionnaire }
@@ -27,6 +28,6 @@ arms:
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, result]
-  note: Not in PubMed and no DOI in the review. Check against the paper itself before marking verified.
+  note: Not in PubMed. The DOI was found by the blind read and checked against Crossref. Details still come from the review's tables, so check against the paper before marking verified.
 status: draft
 verified: null

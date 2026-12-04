@@ -61,7 +61,7 @@ export function placeDots(rows: EvidenceRow[], opts: { sizeByN: boolean; base?: 
     const shape = r.population === 'pet' ? 'dot--circle' : 'dot--square';
     const faded = r.counts && r.design === 'uncontrolled' ? 'dot--faded' : '';
     const pop = r.population === 'pet' ? 'pet dogs' : r.population === 'kennel' ? 'kennel dogs' : 'lab dogs';
-    const extra = !r.counts ? ', not counted for this grade' : r.design === 'uncontrolled' ? ', no control group' : r.design === 'observational' ? ', observational' : '';
+    const extra = !r.counts ? ', inside a blend, not counted for this grade' : r.design === 'uncontrolled' ? ', no control group' : r.design === 'observational' ? ', observational' : '';
     dots.push({
       key,
       left: `${pct(r.qs).toFixed(2)}%`,
@@ -84,10 +84,12 @@ export function stripSummary(rows: EvidenceRow[]): string {
   const pos = n((r) => r.result === 'positive');
   const none = n((r) => r.result === 'no-effect');
   const worse = n((r) => r.result === 'negative');
+  const mixed = n((r) => r.result === 'mixed');
   if (pos) bits.push(`${pos} found a benefit`);
+  if (mixed) bits.push(`${mixed} had mixed results`);
   if (none) bits.push(`${none} found no effect`);
   if (worse) bits.push(`${worse} made things worse`);
   const notCounted = rows.length - counted.length;
-  if (notCounted) bits.push(`${notCounted} mixed with other nutrients, not counted`);
+  if (notCounted) bits.push(`${notCounted} inside blends, not counted`);
   return `${rows.length} ${rows.length === 1 ? 'study' : 'studies'}: ${bits.join(', ')}`;
 }
