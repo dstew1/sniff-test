@@ -34,3 +34,34 @@ export function unitLabel(unit: Unit): string {
 export function toKg(value: number, unit: 'kg' | 'lb'): number {
   return unit === 'kg' ? value : value / LB_PER_KG;
 }
+
+/** "1 g per kg", "70 to 94.5 mg per kg". What the study dogs got, before any dog's weight comes into it. */
+export function perKgText(loPerKg: number, hiPerKg: number, unit: Unit): string {
+  return `${rangeText(loPerKg, hiPerKg, unitLabel(unit), fmtPerKg)} per kg`;
+}
+
+/** Weights the site will work with. Outside this range the input is almost certainly a typo. */
+export const WEIGHT_LIMITS = { kg: { min: 1, max: 120 }, lb: { min: 2, max: 265 } } as const;
+
+export type WeightResult = { ok: true; kg: number } | { ok: false; reason: 'empty' | 'not-a-number' | 'too-low' | 'too-high'; message: string };
+
+/**
+ * Reads what someone typed into the weight box. Never guesses: anything it can't use comes back
+ * with a message to show, so the page can say so instead of quietly keeping the old weight.
+ */
+export function parseWeight(raw: string, unit: 'kg' | 'lb'): WeightResult {
+  const text = raw.trim().replace(',', '.');
+  const { min, max } = WEIGHT_LIMITS[unit];
+  const range = `Enter a weight from ${min} to ${max} ${unit}.`;
+  if (text === '') return { ok: false, reason: 'empty', message: range };
+  if (!/^\d+(\.\d+)?$/.test(text)) return { ok: false, reason: 'not-a-number', message: range };
+  const value = Number(text);
+  if (value < min) return { ok: false, reason: 'too-low', message: range };
+  if (value > max) return { ok: false, reason: 'too-high', message: range };
+  return { ok: true, kg: toKg(value, unit) };
+}
+
+/** "30 kg" or "66 lb (30 kg)": how a saved weight is written back to the reader. */
+export function dogWeightText(kg: number, unit: 'kg' | 'lb'): string {
+  return unit === 'kg' ? `${fmtAmount(kg)} kg` : `${Math.round(kg * LB_PER_KG)} lb (${fmtAmount(kg)} kg)`;
+}

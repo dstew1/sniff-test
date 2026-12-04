@@ -82,35 +82,55 @@ main.wrap { padding-block: 40px 64px; display: flex; flex-direction: column; gap
 .stack { display: flex; flex-direction: column; gap: var(--gap, 12px); min-width: 0; }
 .row { display: flex; flex-wrap: wrap; gap: var(--gap, 12px); align-items: center; }
 
+/* Things that depend on the reader's saved weight, and on JavaScript being there at all */
+html:not([data-has-weight]) [data-when='weight'] { display: none !important; }
+html[data-has-weight] [data-when='no-weight'] { display: none !important; }
+html:not([data-js]) .js-only { display: none !important; }
+
 /* Banner, header, footer */
-.banner { background: var(--ink); color: var(--paper); font-size: 15px; }
-.banner .wrap { padding-block: 8px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
-.banner a { color: var(--paper); }
-.tag { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid currentColor; padding: 2px 8px; border-radius: 4px; }
+.skip-link { position: absolute; left: 8px; top: -100px; z-index: 10; background: var(--ink); color: var(--paper); padding: 12px 16px; border-radius: 8px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+main:focus { outline: none; }
+.banner { background: var(--ink); color: var(--paper); font-size: 14px; }
+.banner .wrap { padding-block: 6px; display: flex; gap: 10px; align-items: center; }
+.banner a { color: var(--paper); display: inline-block; padding-block: 6px; }
+.tag { flex: none; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid currentColor; padding: 1px 6px; border-radius: 4px; }
 .site-header { background: var(--card); border-bottom: 1px solid var(--rule); }
-.site-header .wrap { padding-block: 14px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.site-header .wrap { padding-block: 8px; display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); min-height: 44px; margin-right: auto; }
 .brand-mark { display: flex; gap: 2px; padding: 3px; border: 1.5px solid var(--ink); border-radius: 4px; }
-.brand-mark span { display: block; width: 6px; height: 18px; }
-.brand-name { font-family: var(--f-display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
-.nav { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; font-size: 16px; }
-.nav a { color: var(--ink); text-decoration: none; padding-block: 10px; }
+.brand-mark span { display: block; width: 5px; height: 16px; }
+.brand-name { font-family: var(--f-display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+.nav { display: flex; gap: 4px 24px; align-items: center; font-size: 16px; }
+.nav a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .nav a[aria-current='page'] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* The way to the danger list, in an owner's words, on every page. */
+.btn-urgent { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 2px solid var(--neg); border-radius: 999px; color: var(--neg); font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.btn-urgent:hover, .btn-urgent[aria-current='page'] { background: var(--neg); color: var(--card); }
+@media (max-width: 599px) {
+  /* Phone: brand and the urgent button share the first row, the two links sit under them. */
+  .site-header .wrap { padding-bottom: 0; }
+  .nav { order: 3; flex: 1 0 100%; }
+  .btn-urgent { font-size: 14px; padding: 0 12px; }
+}
 .site-footer { background: var(--card); border-top: 1px solid var(--rule); }
 .site-footer .wrap { padding-block: 32px 48px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; }
 .site-footer nav { display: flex; flex-direction: column; gap: 4px; }
 .site-footer nav a { padding-block: 8px; }
 
-/* Weight bar */
-.weight-bar { border-bottom: 1px solid var(--rule); background: var(--paper); }
-.weight-bar .wrap { padding-block: 12px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
-.weight-bar label { font-weight: 700; }
-.stepper { display: flex; align-items: center; gap: 6px; }
-.btn-square { width: 44px; height: 44px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 8px; font-size: 22px; line-height: 1; }
-.weight-input { width: 88px; height: 44px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--card); color: var(--ink); font-size: 18px; text-align: center; font-family: var(--f-mono); }
+/* Weight box: sits beside the amounts it changes */
+.weight-box { display: flex; flex-direction: column; gap: 8px; }
+.weight-box label { font-weight: 700; }
+.weight-input { width: 104px; height: 48px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--card); color: var(--ink); font-size: 19px; text-align: center; font-family: var(--f-mono); }
+.weight-input::placeholder { color: var(--muted); font-family: var(--f-body); font-size: 16px; }
+.weight-input[aria-invalid='true'] { border-color: var(--neg); border-width: 2.5px; }
+.weight-error { color: var(--neg); font-weight: 700; }
 .toggle { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; }
-.toggle button { min-width: 52px; height: 41px; border: 0; background: transparent; color: var(--ink); font-family: var(--f-mono); }
+.toggle button { min-width: 56px; height: 45px; border: 0; background: transparent; color: var(--ink); font-family: var(--f-mono); font-size: 16px; }
 .toggle button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.link-btn { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.boundary { padding: 10px 12px; border-radius: 8px; background: var(--paper); font-size: 16px; }
+.card .boundary { border: 1px solid var(--rule); }
 
 /* Big type */
 .display { font-size: clamp(42px, 10vw, 116px); line-height: 0.92; font-weight: 800; letter-spacing: -0.035em; }
@@ -121,7 +141,7 @@ main.wrap { padding-block: 40px 64px; display: flex; flex-direction: column; gap
 .stamp { flex: none; display: grid; place-items: center; background: var(--ink); width: var(--s, 120px); height: var(--s, 120px); }
 .stamp > span { display: grid; place-items: center; width: calc(var(--s, 120px) - var(--b, 14px)); height: calc(var(--s, 120px) - var(--b, 14px)); font-family: var(--f-display); font-weight: 800; font-size: calc(var(--s, 120px) * 0.53); line-height: 1; }
 .stamp, .stamp > span { clip-path: var(--clip); }
-.stamp--lg { --s: 120px; --b: 14px; transform: rotate(-4deg); }
+.stamp--lg { --s: clamp(76px, 21vw, 120px); --b: clamp(9px, 2.5vw, 14px); transform: rotate(-4deg); }
 .stamp--sm { --s: 60px; --b: 8px; }
 .stamp--A { --clip: circle(50% at 50% 50%); } .stamp--A > span { background: var(--g-a); color: #fff; }
 .stamp--B { --clip: inset(0 round 16%); } .stamp--B > span { background: var(--g-b); color: #fff; }
@@ -138,6 +158,23 @@ main.wrap { padding-block: 40px 64px; display: flex; flex-direction: column; gap
 .indicator-marker span { position: absolute; top: 0; transform: translateX(-50%); width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid var(--ink); }
 .indicator-labels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; font-size: 12px; margin-top: 6px; color: var(--muted); font-family: var(--f-mono); }
 
+/* Verdict: the first thing on an ingredient page. Stamp, words, what the studies found. */
+.verdict { display: flex; flex-direction: column; gap: 20px; padding: 18px; max-width: 760px; }
+.verdict-claim + .verdict-claim { border-top: 1px solid var(--rule); padding-top: 20px; }
+.verdict-words { font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 6.5vw, 30px); line-height: 1.1; }
+.verdict-words--sm { font-size: 20px; }
+.verdict-summary { font-size: 19px; line-height: 1.4; max-width: 60ch; }
+.flag-worse { display: flex; align-items: center; gap: 10px; color: var(--neg); font-weight: 700; }
+.flag-worse .dot { position: static; transform: none; flex: none; width: 16px; height: 16px; }
+.jump { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; max-width: 760px; }
+.jump a { display: grid; place-items: center; min-height: 48px; padding: 0 6px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; text-align: center; }
+.jump a:hover { background: var(--hi); }
+.dose-big { font-size: clamp(28px, 7.5vw, 44px); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; align-self: flex-start; }
+.facts { margin: 0; gap: 16px 24px; }
+.facts dd { margin: 4px 0 0; font-size: 18px; font-weight: 700; }
+/* The word that goes with a stamp wherever a stamp is shown small. */
+.grade-words { font-weight: 700; }
+
 /* Chips */
 .chip { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 9px; color: var(--muted); white-space: nowrap; }
 .chip--ink { border-color: var(--ink); color: var(--ink); }
@@ -147,22 +184,29 @@ main.wrap { padding-block: 40px 64px; display: flex; flex-direction: column; gap
 
 /* Receipts: tap the mark next to a number to see where it came from */
 .receipt { display: inline-block; vertical-align: middle; }
-.receipt > summary { list-style: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; color: var(--accent); cursor: pointer; }
+.receipt > summary { list-style: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; border-radius: 8px; color: var(--accent); cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .receipt > summary::-webkit-details-marker { display: none; }
-.receipt > summary:hover { background: var(--hi); }
+.receipt > summary:hover { color: var(--ink); }
 .receipt-card { margin-top: 8px; max-width: 62ch; background: var(--card); border: 1.5px dashed var(--ink); border-radius: 6px; padding: 14px 16px; font-family: var(--f-mono); font-size: 14px; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; }
 .receipt-block { display: block; }
 
 /* Evidence strip */
 .strip { position: relative; }
 .strip-track { position: relative; border-bottom: 2px solid var(--ink); }
-.strip-band { position: absolute; top: 0; bottom: 0; left: 60%; right: 0; background: var(--paper); }
-.card .strip-band, .claim-row .strip-band { background: var(--card); }
+/* The "very high quality" zone. Tinted with ink so it shows on paper and on cards, in both themes. */
+.strip-band { position: absolute; top: 0; bottom: 0; left: 60%; right: 0; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+/* Big strip: fits any width. Side padding leaves room for half a mark at either end. */
+.strip-card { padding: 16px 28px 12px; display: flex; flex-direction: column; gap: 6px; }
+.strip-bands { position: absolute; inset: 0; display: grid; }
+.strip-bands > div { border-right: 1px dashed var(--muted); }
+.strip-bands > .strip-top-band { border-right: 0; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.strip-band-labels { display: grid; text-align: center; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
 .dot { position: absolute; display: block; transform: translateX(-50%); border: 2px solid var(--ink); background: var(--ink); }
 .dot--circle { border-radius: 50%; }
 .dot--square { border-radius: 2px; }
 .dot--hollow { background: var(--card); }
-.dot--red { background: var(--neg); border-color: var(--neg); }
+/* "Made things worse": red, plus a bar across the mark so it never depends on colour alone. */
+.dot--red { border-color: var(--neg); background: linear-gradient(var(--card), var(--card)) center / 58% 20% no-repeat var(--neg); }
 .dot--half { background: linear-gradient(90deg, var(--ink) 50%, var(--card) 50%); }
 .dot--striped { background: repeating-linear-gradient(45deg, var(--ink) 0 2px, transparent 2px 5px); }
 .dot--faded { opacity: 0.4; }
@@ -189,16 +233,48 @@ a.dot:hover, a.dot:focus-visible { outline: 3px solid var(--accent); outline-off
 
 /* Claim rows on goal pages */
 .claim-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.claim-row { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; padding-block: 22px; border-top: 1px solid var(--rule); }
+.claim-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-start; padding-block: 18px; border-top: 1px solid var(--rule); }
 .claim-row[hidden] { display: none; }
-.claim-main { flex: 3 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.claim-main { flex: 3 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.claim-main h3 { font-size: 21px; }
 .claim-strip { flex: 2 1 220px; min-width: 0; }
 .claim-dose { flex: 1 1 210px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+/* Phones get the short row: stamp, name, grade words, one line. Strips and amounts are for wider screens. */
+@media (max-width: 759px) { .wide-only { display: none !important; } }
+@media (min-width: 760px) { .claim-row { gap: 16px 28px; align-items: center; padding-block: 22px; } .claim-main { flex-basis: 300px; } }
 .claim-name { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .claim-name:hover { text-decoration-thickness: 2px; }
 
+/* Danger list: the call block, the picker and the folded-away study notes */
+.display--sm { font-size: clamp(34px, 7vw, 72px); line-height: 1; }
+.call-card { background: var(--card); border: 2px solid var(--neg); border-radius: 14px; padding: 16px; max-width: 640px; }
+.call-lead { font-family: var(--f-display); font-weight: 700; font-size: 24px; line-height: 1.15; }
+.btn-call { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; padding: 8px 16px; border-radius: 10px; background: var(--neg); color: var(--card); text-decoration: none; }
+.btn-call:hover { color: var(--card); filter: brightness(0.92); }
+.btn-call-name { font-weight: 700; font-size: 16px; }
+.btn-call-num { font-family: var(--f-mono); font-weight: 600; font-size: 23px; line-height: 1.15; }
+.call-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--neg); font-weight: 700; }
+.card--alert { border: 2px solid var(--neg); }
+.picker { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px; }
+.picker a { display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 8px 14px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; height: 100%; }
+.picker a:hover { background: var(--hi); }
+.picker-label { font-weight: 700; }
+.picker-sub { font-size: 14px; color: var(--muted); }
+.more > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+/* Jumping to a section shouldn't tuck its heading under the top edge. */
+section[id], [id^='grade-'], #call { scroll-margin-top: 12px; }
+
 .callout-danger { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; border: 2px solid var(--neg); border-radius: 14px; padding: 22px 24px; background: var(--card); }
 .callout-danger svg { color: var(--neg); flex: none; margin-top: 2px; }
+
+/* How we grade: what each grade means, A to F */
+.meanings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-width: 760px; }
+.meanings li { display: flex; gap: 14px; align-items: flex-start; padding-block: 14px; border-top: 1px solid var(--rule); }
+.meanings li:first-child { border-top: 0; }
+.meanings li:target { background: var(--hi); outline: 8px solid var(--hi); border-radius: 4px; }
+.not-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.not-list li { display: flex; gap: 10px; align-items: flex-start; }
+.not-list svg { flex: none; margin-top: 5px; }
 
 table.rules { width: 100%; border-collapse: collapse; font-size: 16px; }
 table.rules th, table.rules td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--rule); }

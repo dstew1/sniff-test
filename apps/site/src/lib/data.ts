@@ -10,6 +10,7 @@ import {
   type ClaimT,
   type DoseRange,
   type EvidenceRow,
+  type GradeT,
   type IngredientT,
   type StudyT,
 } from '@sniff/data';
@@ -20,7 +21,6 @@ if (problems.length) throw new Error(`Sniff Test data has ${problems.length} pro
 
 export const ingredientsById = byId(ds.ingredients);
 export const studiesById = byId(ds.studies);
-export const DEFAULT_KG = 20;
 export const BUILD_DATE = new Date().toISOString().slice(0, 10);
 /** Early preview until every claim is verified: final grade set AND its counted studies checked by a person. */
 export const anyDraft = ds.claims.some((c) => c.status !== 'verified');
@@ -85,8 +85,42 @@ export function claimsForOutcome(outcome: string): ClaimView[] {
   return ds.claims
     .filter((c) => c.outcome === outcome)
     .map(claimView)
-    .sort((a, b) => gradeRank(a.grade.grade) - gradeRank(b.grade.grade) || a.claim.title.localeCompare(b.claim.title));
+    .sort(byGradeThenProof);
 }
+
+/**
+ * List order. Best grade first. Inside one grade (ten of the first fifteen claims are a C), the
+ * ones a reader can lean on most come first: tested in pet dogs, then grades a person has set,
+ * then ingredients allowed in Canada, then A to Z.
+ */
+export function byGradeThenProof(a: ClaimView, b: ClaimView): number {
+  return (
+    gradeRank(a.grade.grade) - gradeRank(b.grade.grade) ||
+    Number(b.petEvidence) - Number(a.petEvidence) ||
+    Number(a.grade.isDraft) - Number(b.grade.isDraft) ||
+    Number(b.canada.listed) - Number(a.canada.listed) ||
+    a.claim.title.localeCompare(b.claim.title)
+  );
+}
+
+/**
+ * What each grade means, in one plain sentence, for "How we grade" and the links beside every stamp.
+ * These restate the rules in grade.ts for a reader. If a rule changes, change the sentence with it.
+ */
+export const GRADE_MEANINGS: Record<GradeT, string> = {
+  A: 'Two or more well-run studies in pet dogs, from different research groups, found it helps. At least one was paid for independently, and no well-run pet-dog study found nothing or harm.',
+  B: 'At least one well-run study in pet dogs found it helps, or two well-run lab studies from different groups did. No well-run pet-dog study found nothing or harm.',
+  C: "Some sign it helps, but short of a B: the studies are few or small, only in lab dogs, don't agree, or had no comparison group.",
+  D: 'No well-run trial in dogs has tested it. There are only weak studies or patterns seen in dogs, and none found it helps.',
+  F: "Tested in dogs and didn't help, or made things worse.",
+  'not-graded': 'No dog studies, or never tested on its own.',
+};
+
+/** "an A", "a B", "an F". */
+export const gradeArticle = (g: string) => (g === 'A' || g === 'F' ? 'an' : 'a');
+
+/** Counted trial arms on a claim that made things worse. Shown as its own flag beside the grade, so harm is never folded into a letter. */
+export const worseCount = (rows: EvidenceRow[]) => new Set(rows.filter((r) => r.counts && r.result === 'negative').map((r) => r.study.id)).size;
 
 /** A grade as words go in a sentence: "C", or "not graded". */
 export const gradeLabel = (g: string) => (g === 'not-graded' ? 'not graded' : g);

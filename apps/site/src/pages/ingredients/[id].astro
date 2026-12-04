@@ -6,6 +6,7 @@ import Receipt from '../../components/Receipt.astro';
 import Strip from '../../components/Strip.astro';
 import StudyCard from '../../components/StudyCard.astro';
 import DoseLine from '../../components/DoseLine.astro';
+import WeightBox from '../../components/WeightBox.astro';
 import {
   claimsForPage,
   dogsSummary,
@@ -18,7 +19,7 @@ import {
   type ClaimT,
   type EvidenceRow,
 } from '@sniff/data';
-import { canadaStatus, claimView, DEFAULT_KG, ds, gradeLabel, ingredientsById } from '../../lib/data';
+import { canadaStatus, claimView, ds, gradeArticle, gradeLabel, ingredientsById, worseCount } from '../../lib/data';
 
 export function getStaticPaths() {
   return ds.ingredients
@@ -58,143 +59,188 @@ const doseSources = (v: (typeof views)[number]) => {
   const assumed = used.some((r) => r.study.arms.find((a) => a.id === r.armId)?.doses.some((d) => d.assumed_bw_kg));
   return { shorts, assumed };
 };
+const withDose = views.filter((v) => v.ranges.length > 0);
+/** Claims whose amounts get worked out for a weight: the graded ones that found something. */
+const scalable = (v: (typeof views)[number]) => v.grade.grade !== 'F' && v.grade.grade !== 'not-graded';
+// Training and new experiences aren't something a dog swallows, so that page has no safety section unless notes exist.
+const showSafety = ing.kind !== 'behaviour' || ing.safety.length > 0;
 const description = `${ing.name} for dogs: ${primary.claim.summary}`.slice(0, 300);
+const status = (v: (typeof views)[number]) =>
+  v.grade.isDraft
+    ? `Draft, suggested by our grading rules: ${v.grade.suggestion.reason}`
+    : v.claim.grade.override_reason
+      ? `Grade set by ${v.setBy?.by} on ${v.setBy?.date}, overruling our rules, which suggested ${v.grade.suggestion.grade}. Why: ${v.claim.grade.override_reason}`
+      : `Grade set by ${v.setBy?.by} on ${v.setBy?.date}, matching our rules: ${v.grade.suggestion.reason}`;
 ---
 <Base title={`${ing.name}: Sniff Test`} description={description}>
-  <section aria-labelledby="ingredient-name" class="row" style="--gap: 32px 48px; align-items: flex-start">
-    <div class="stack" style="flex: 999 1 520px; --gap: 18px">
-      <nav aria-label="Breadcrumb" class="label">
-        {goal ? <a href="/senior-brain/" style="color: var(--muted)">{goal.name}</a> : outcome?.name} / Ingredient
-      </nav>
-      <h1 id="ingredient-name" class="display">{ing.name}</h1>
+  <section aria-labelledby="ingredient-name" class="stack" style="--gap: 14px">
+    <nav aria-label="Breadcrumb" class="label">
+      {goal ? <a href="/senior-brain/" style="color: var(--muted); display: inline-block; padding-block: 6px">{goal.name}</a> : outcome?.name}
+    </nav>
+    <h1 id="ingredient-name" class="display display--sm">{ing.name}</h1>
+
+    {/* The verdict comes first: grade, its words, and what the studies found, before anything else. */}
+    <div class="verdict card card--strong">
       {
-        ing.aliases.length > 0 && (
-          <p class="muted" style="font-size: 16px">
-            On labels as <span class="num" style="font-size: 14px; color: var(--ink)">{ing.aliases.join(' · ')}</span>
-          </p>
-        )
+        views.map((v, i) => {
+          const g = v.grade.grade;
+          const worse = worseCount(v.rows);
+          return (
+            <div class="verdict-claim stack" style="--gap: 12px">
+              <div class="row" style="--gap: 12px 16px; flex-wrap: nowrap; align-items: center">
+                <GradeStamp grade={g} size={i === 0 ? 'lg' : 'sm'} />
+                <div class="stack" style="--gap: 2px">
+                  {views.length > 1 && <p style="font-weight: 700">{v.claim.title}</p>}
+                  <p class={`verdict-words ${i === 0 ? '' : 'verdict-words--sm'}`}>{GRADE_WORDS[g]}</p>
+                  <p class="muted" style="font-size: 15px">
+                    For {outcome?.name.toLowerCase()}, {v.claim.context_label.toLowerCase()}
+                  </p>
+                </div>
+              </div>
+              {i === 0 && <Indicator grade={g} />}
+              <p class="verdict-summary">{v.claim.summary}</p>
+              {worse > 0 && (
+                <p class="flag-worse">
+                  <span class="dot dot--circle dot--red" aria-hidden="true" />
+                  Made things worse in {worse === 1 ? 'one trial' : `${worse} trials`}.
+                </p>
+              )}
+              <div class="row" style="--gap: 8px">
+                <span class="chip chip--ink">{v.funding}</span>
+                {v.labOnly && <span class="chip chip--ink">Lab dogs only</span>}
+              </div>
+              <p class="muted" style="font-size: 15px">
+                {status(v)}
+                {!v.grade.isDraft && v.uncheckedStudies > 0 && (
+                  <>
+                    {' '}
+                    {v.uncheckedStudies === 1 ? "The study behind it hasn't" : `${v.uncheckedStudies} of the studies behind it haven't`} been checked against the
+                    paper yet.
+                  </>
+                )}{' '}
+                <a href={`/how-we-grade/#grade-${g}`} style="font-weight: 700; white-space: nowrap">
+                  {g === 'not-graded' ? 'Why some things aren\'t graded' : `What ${gradeArticle(g)} ${g} means`}
+                </a>
+              </p>
+            </div>
+          );
+        })
       }
-      <p class="lede">{primary.claim.summary}</p>
-      <dl class="grid-auto" style="--min: 160px; margin: 6px 0 0; gap: 16px 24px; border-top: 1px solid var(--rule); padding-top: 18px">
-        <div><dt class="label">Studies</dt><dd style="margin: 4px 0 0; font-size: 18px; font-weight: 700">{studies.length || 'None found'}</dd></div>
-        <div><dt class="label">Dogs</dt><dd style="margin: 4px 0 0; font-size: 18px; font-weight: 700">{dogsSummary(studies)}</dd></div>
-        <div><dt class="label">Paid for by</dt><dd style="margin: 4px 0 0; font-size: 18px; font-weight: 700">{fundersSummary(studies)}</dd></div>
-        <div><dt class="label">In Canada</dt><dd style="margin: 4px 0 0; font-size: 18px; font-weight: 700">{canada.text}</dd></div>
-      </dl>
     </div>
 
-    <aside aria-label="Grades" class="card card--strong stack" style="flex: 1 1 300px; --gap: 22px">
-      {
-        views.map((v, i) => (
-          <div class="stack" style="--gap: 14px">
-            <div class="row" style="--gap: 12px 18px">
-              <GradeStamp grade={v.grade.grade} size={i === 0 ? 'lg' : 'sm'} />
-              <div class="stack" style="--gap: 4px">
-                <p class="label">{outcome?.name}, {v.claim.context_label.toLowerCase()}</p>
-                {i > 0 && <p style="font-weight: 700">{v.claim.title}</p>}
-                <p style={`font-family: var(--f-display); font-weight: 700; font-size: ${i === 0 ? 28 : 20}px; line-height: 1.1`}>{GRADE_WORDS[v.grade.grade]}</p>
-              </div>
-            </div>
-            {i === 0 && <Indicator grade={v.grade.grade} />}
-            <p class="muted" style="font-size: 15px">
-              {v.grade.isDraft
-                ? `Draft, suggested by our grading rules (${RULES_VERSION}): ${v.grade.suggestion.reason}`
-                : v.claim.grade.override_reason
-                  ? `Grade set by ${v.setBy?.by} on ${v.setBy?.date}, overruling our rules (${RULES_VERSION}), which suggested ${v.grade.suggestion.grade}. Why: ${v.claim.grade.override_reason}`
-                  : `Grade set by ${v.setBy?.by} on ${v.setBy?.date}, matching our rules (${RULES_VERSION}): ${v.grade.suggestion.reason}`}
-              {!v.grade.isDraft && v.uncheckedStudies > 0 && (
-                <>
-                  {' '}
-                  {v.uncheckedStudies === 1 ? 'The study behind it hasn\'t' : `${v.uncheckedStudies} of the studies behind it haven't`} been checked against the
-                  paper yet.
-                </>
-              )}
-            </p>
-            <div class="row" style="--gap: 8px">
-              <span class="chip chip--ink">{v.funding}</span>
-              {v.labOnly && <span class="chip chip--ink">Lab dogs only</span>}
-            </div>
-          </div>
-        ))
-      }
-      <a href="/how-we-grade/" style="font-weight: 700">How grades work</a>
-    </aside>
+    <nav aria-label="On this page" class="jump">
+      {withDose.length > 0 && <a href="#dose">How much</a>}
+      {showSafety && <a href="#safety">Is it safe?</a>}
+      {studies.length > 0 && <a href="#studies">The studies</a>}
+    </nav>
   </section>
 
   {
-    views.some((v) => v.ranges.length > 0) && (
-      <section aria-labelledby="dose-h" class="section">
-        <div class="section-head">
-          <h2 id="dose-h">How much the studies used</h2>
-          <p class="muted" style="max-width: 46ch">Worked out for your dog's weight. This is what was tested, not a recommendation.</p>
-        </div>
+    withDose.length > 0 && (
+      <section id="dose" aria-labelledby="dose-h" class="section">
+        <h2 id="dose-h">How much the studies used</h2>
+        {withDose.some(scalable) && <WeightBox id="w-dose" />}
         <div class="grid-auto" style="--min: 340px">
-          {views
-            .filter((v) => v.ranges.length > 0)
-            .map((v) => {
-              const failed = v.grade.grade === 'F';
-              const notGraded = v.grade.grade === 'not-graded';
-              const src = doseSources(v);
-              return (
-                <div class="card stack" style="--gap: 10px">
-                  <p class="label">{views.length > 1 ? `${v.claim.title}, ${v.claim.context_label.toLowerCase()}` : v.claim.context_label}</p>
-                  {failed || notGraded ? (
-                    <>
-                      <p style="font-weight: 700">{failed ? "Didn't help at this dose" : 'Only ever tested inside blends'}</p>
+          {withDose.map((v) => {
+            const failed = v.grade.grade === 'F';
+            const notGraded = v.grade.grade === 'not-graded';
+            const src = doseSources(v);
+            return (
+              <div class="card stack" style="--gap: 10px">
+                {views.length > 1 && <p style="font-weight: 700">{v.claim.title}, {v.claim.context_label.toLowerCase()}</p>}
+                {failed || notGraded ? (
+                  <>
+                    <p class="label">{failed ? "Didn't help at this amount, per day" : 'Only ever tested inside blends, per day'}</p>
+                    {v.ranges.map((r) => (
+                      <p class="num" style="font-size: 20px; font-weight: 600">
+                        {r.label ? `${r.label}: ` : ''}
+                        {perKg(r.lo, r.hi, r.unit)}
+                      </p>
+                    ))}
+                  </>
+                ) : (
+                  <>
+                    <p class="label">
+                      <span data-when="no-weight">What the study dogs got, per day</span>
+                      <span data-when="weight">
+                        Scaled to a <span data-dog-label /> dog, per day
+                      </span>
+                    </p>
+                    <span class="stack" style="--gap: 2px">
                       {v.ranges.map((r) => (
-                        <p class="num" style="font-size: 20px; font-weight: 600">
-                          {r.label ? `${r.label}: ` : ''}
-                          {perKg(r.lo, r.hi, r.unit)}
-                        </p>
-                      ))}
-                    </>
-                  ) : (
-                    <>
-                      <p class="label">
-                        For a <span data-dog-label>{DEFAULT_KG} kg</span> dog, per day
-                      </p>
-                      <div class="row" style="--gap: 8px 12px">
-                        <span class="stack" style="--gap: 2px">
-                          {v.ranges.map((r) => (
-                            <span class="num highlight" style="font-size: clamp(30px, 4.5vw, 48px); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em">
-                              {r.label ? <span style="font-size: 0.5em">{r.label} </span> : null}
-                              <DoseLine lo={r.lo} hi={r.hi} unit={r.unit} />
-                            </span>
-                          ))}
+                        <span class="num highlight dose-big">
+                          {r.label ? <span style="font-size: 0.5em">{r.label} </span> : null}
+                          <DoseLine lo={r.lo} hi={r.hi} unit={r.unit} />
                         </span>
-                        <Receipt label="Show where this dose comes from">
-                          <span>From: {src.shorts.join('; ')}.</span>
-                          <span>
-                            {v.ranges.map((r) => `${r.label ? `${r.label} ` : ''}${perKg(r.lo, r.hi, r.unit)}`).join('; ')}, times your dog's weight.
-                          </span>
-                          {src.assumed && (
-                            <span>
-                              Food-based doses were converted to per-kg amounts by Blanchard et al. 2025 assuming a 10 kg dog. Bigger dogs eat less per kg, so
-                              treat this as approximate.
-                            </span>
-                          )}
-                        </Receipt>
-                      </div>
-                      <p class="num muted" style="font-size: 14px">
-                        Studied: {v.ranges.map((r) => `${r.label ? `${r.label} ` : ''}${perKg(r.lo, r.hi, r.unit)}`).join('; ')}
-                      </p>
-                    </>
-                  )}
-                  {v.claim.dose_note && <p>{v.claim.dose_note}</p>}
-                </div>
-              );
-            })}
+                      ))}
+                    </span>
+                    <p class="num muted" style="font-size: 14px" data-when="weight">
+                      Studied: {v.ranges.map((r) => `${r.label ? `${r.label} ` : ''}${perKg(r.lo, r.hi, r.unit)}`).join('; ')}
+                    </p>
+                    <p class="muted" style="font-size: 15px" data-when="no-weight">
+                      "Per kg" means for each kilogram the dog weighs.
+                    </p>
+                  </>
+                )}
+                {v.claim.dose_note && <p>{v.claim.dose_note}</p>}
+                <p class="boundary">
+                  <strong>This is what researchers gave. It is not a dose for your dog.</strong> Ask your vet.
+                </p>
+                {!failed && !notGraded && (
+                  <Receipt label="Where this number comes from">
+                    <span>From: {src.shorts.join('; ')}.</span>
+                    <span>{v.ranges.map((r) => `${r.label ? `${r.label} ` : ''}${perKg(r.lo, r.hi, r.unit)}`).join('; ')}.</span>
+                    {src.assumed && (
+                      <span>
+                        Food-based doses were converted to per-kg amounts by Blanchard et al. 2025 assuming a 10 kg dog. Bigger dogs eat less per kg, so
+                        treat this as approximate.
+                      </span>
+                    )}
+                  </Receipt>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
     )
   }
 
-  <section aria-labelledby="evidence-h" class="section">
-    <div class="section-head">
-      <h2 id="evidence-h">Every study, at a glance</h2>
-      <p class="muted" style="max-width: 52ch">Placed by quality score from the 2025 systematic review (Blanchard et al.).</p>
-    </div>
+  {
+    showSafety && (
+  <section id="safety" aria-labelledby="safety-h" class="section">
+    <h2 id="safety-h">Is it safe?</h2>
+    {
+      ing.safety.length > 0 ? (
+        <ul style="margin: 0; padding-left: 20px; max-width: 70ch" class="stack">
+          {ing.safety.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      ) : (
+        <p style="max-width: 70ch">
+          We haven't written safety notes for {ing.name} yet. Ask your vet before {ing.kind === 'diet' ? 'switching to it' : 'adding it'}, especially if your dog has a health
+          condition or takes medicine.
+        </p>
+      )
+    }
+    <p class="muted" style="max-width: 70ch">A grade is about whether it helps. It says nothing about safety.</p>
+  </section>
+    )
+  }
+
+  <section id="studies" aria-labelledby="evidence-h" class="section">
+    <h2 id="evidence-h">Every study, at a glance</h2>
     {pageRows.length ? <Strip rows={pageRows} size="lg" /> : <p class="card">We found no dog studies on this yet.</p>}
+    {
+      studies.length > 0 && (
+        <dl class="grid-auto facts" style="--min: 160px">
+          <div><dt class="label">Studies</dt><dd>{studies.length}</dd></div>
+          <div><dt class="label">Dogs</dt><dd>{dogsSummary(studies)}</dd></div>
+          <div><dt class="label">Paid for by</dt><dd>{fundersSummary(studies)}</dd></div>
+        </dl>
+      )
+    }
   </section>
 
   {
@@ -230,6 +276,7 @@ const description = `${ing.name} for dogs: ${primary.claim.summary}`.slice(0, 30
       }
       <div class="stack" style="--gap: 10px">
         <h2 style="font-size: 24px">Rules in Canada</h2>
+        <p style="font-weight: 700">{canada.text}</p>
         <p>
           {
             ing.ca_list_c?.status === 'listed'
@@ -261,14 +308,10 @@ const description = `${ing.name} for dogs: ${primary.claim.summary}`.slice(0, 30
         }
       </div>
       {
-        ing.safety.length > 0 && (
+        ing.aliases.length > 0 && (
           <div class="stack" style="--gap: 10px">
-            <h2 style="font-size: 24px">Safety</h2>
-            <ul style="margin: 0; padding-left: 20px" class="stack">
-              {ing.safety.map((s) => (
-                <li>{s}</li>
-              ))}
-            </ul>
+            <h2 style="font-size: 24px">Names on labels</h2>
+            <p>{ing.aliases.join(', ')}</p>
           </div>
         )
       }
@@ -279,7 +322,9 @@ const description = `${ing.name} for dogs: ${primary.claim.summary}`.slice(0, 30
     {
       views.map((v) => (
         <div class="card stack" style="--gap: 12px">
-          <h2 style="font-size: 24px">What would change {views.length > 1 ? `the ${v.claim.context_label.toLowerCase()} grade` : 'this grade'}</h2>
+          <h2 style="font-size: 24px">
+            What would change {views.length > 1 ? `the grade for ${v.claim.title} (${v.claim.context_label.toLowerCase()})` : 'this grade'}
+          </h2>
           <p>
             <strong>Up:</strong> {v.claim.would_change?.up ?? 'An independent, well-run trial in pet dogs that tests it on its own and finds a benefit.'}
           </p>

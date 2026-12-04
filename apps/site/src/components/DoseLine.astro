@@ -1,7 +1,7 @@
 ---
-// A dose worked out for the reader's dog. Rendered for the default weight; the weight script rewrites it in the browser.
-import { forDog, type Unit } from '@sniff/data';
-import { DEFAULT_KG } from '../lib/data';
+// An amount from the studies. Rendered per kg, as reported. If the reader has entered a weight,
+// the weight script rewrites it for that weight in the browser. No weight is ever assumed.
+import { perKgText, type Unit } from '@sniff/data';
 
 interface Props {
   lo: number;
@@ -11,4 +11,4 @@ interface Props {
 }
 const { lo, hi, unit, class: cls = '' } = Astro.props;
 ---
-<span class={cls} data-dose data-lo={lo} data-hi={hi} data-unit={unit}>{forDog(lo, hi, unit, DEFAULT_KG)}</span>
+<span class={cls} data-dose data-lo={lo} data-hi={hi} data-unit={unit}>{perKgText(lo, hi, unit)}</span>

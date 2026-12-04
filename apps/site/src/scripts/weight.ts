@@ -1,22 +1,24 @@
-// The "for your dog" weight. Stored in this browser only. Rewrites every [data-dose] on the page.
-import { forDog, fmtAmount, LB_PER_KG, toKg, type Unit } from '@sniff/data/dose';
+// The reader's dog weight. Stored in this browser only. Until a weight is entered, every amount on the
+// site stays per kg, as the studies reported it. Nothing is ever worked out for a weight nobody typed.
+import { LB_PER_KG, dogWeightText, forDog, parseWeight, perKgText, type Unit } from '@sniff/data/dose';
 
 type WeightUnit = 'kg' | 'lb';
 interface State {
-  kg: number;
+  kg: number | null;
   unit: WeightUnit;
 }
 const KEY = 'sniff-test:dog';
-const DEFAULT: State = { kg: 20, unit: 'kg' };
 
 function load(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-    if (s && typeof s.kg === 'number' && s.kg > 0 && (s.unit === 'kg' || s.unit === 'lb')) return s;
+    const unit: WeightUnit = s?.unit === 'lb' ? 'lb' : 'kg';
+    if (s && typeof s.kg === 'number' && s.kg > 0) return { kg: s.kg, unit };
+    return { kg: null, unit };
   } catch {
-    /* storage blocked or empty: use the default */
+    /* storage blocked or empty: start with no weight */
   }
-  return { ...DEFAULT };
+  return { kg: null, unit: 'kg' };
 }
 function save(s: State) {
   try {
@@ -27,40 +29,94 @@ function save(s: State) {
 }
 
 let state = load();
-const shown = (s: State) => (s.unit === 'kg' ? Math.round(s.kg * 10) / 10 : Math.round(s.kg * LB_PER_KG));
-const dogLabel = (s: State) => (s.unit === 'kg' ? `${fmtAmount(s.kg)} kg` : `${shown(s)} lb (${fmtAmount(s.kg)} kg)`);
+let error = '';
 
-function render(fromInput = false) {
-  const input = document.getElementById('dog-weight') as HTMLInputElement | null;
-  if (input && !fromInput) input.value = String(shown(state));
-  document.querySelectorAll<HTMLButtonElement>('[data-unit-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.unitBtn === state.unit)));
-  document.querySelectorAll<HTMLElement>('[data-dose]').forEach((el) => {
-    el.textContent = forDog(Number(el.dataset.lo), Number(el.dataset.hi), el.dataset.unit as Unit, state.kg);
+/** The number to show in the box for the saved weight, in the reader's unit. */
+const shown = (s: State) => (s.kg === null ? '' : String(s.unit === 'kg' ? Math.round(s.kg * 10) / 10 : Math.round(s.kg * LB_PER_KG)));
+
+const inputs = () => document.querySelectorAll<HTMLInputElement>('[data-weight-input]');
+
+function render(typingIn?: HTMLInputElement) {
+  const root = document.documentElement;
+  root.toggleAttribute('data-has-weight', state.kg !== null);
+
+  // Leave the box someone is typing in alone; keep any other box on the page in step with it.
+  inputs().forEach((input) => {
+    if (input !== typingIn) input.value = shown(state);
+    input.setAttribute('aria-invalid', String(error !== ''));
   });
-  document.querySelectorAll<HTMLElement>('[data-dog-label]').forEach((el) => (el.textContent = dogLabel(state)));
+  document.querySelectorAll<HTMLButtonElement>('[data-unit-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.unitBtn === state.unit)));
+
+  document.querySelectorAll<HTMLElement>('[data-dose]').forEach((el) => {
+    const lo = Number(el.dataset.lo);
+    const hi = Number(el.dataset.hi);
+    const unit = el.dataset.unit as Unit;
+    el.textContent = state.kg === null ? perKgText(lo, hi, unit) : forDog(lo, hi, unit, state.kg);
+  });
+  document.querySelectorAll<HTMLElement>('[data-dog-label]').forEach((el) => {
+    if (state.kg !== null) el.textContent = dogWeightText(state.kg, state.unit);
+  });
+  document.querySelectorAll<HTMLElement>('[data-weight-error]').forEach((el) => {
+    el.textContent = error;
+    el.hidden = error === '';
+  });
 }
 
-const input = document.getElementById('dog-weight') as HTMLInputElement | null;
-input?.addEventListener('input', () => {
-  const v = parseFloat(input.value);
-  if (!isFinite(v) || v <= 0 || v > 200) return;
-  state = { ...state, kg: toKg(v, state.unit) };
-  save(state);
-  render(true);
-});
-document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-  b.addEventListener('click', () => {
-    const next = Math.max(1, Math.round(shown(state)) + Number(b.dataset.step));
-    state = { ...state, kg: toKg(next, state.unit) };
-    save(state);
-    render();
+function announce() {
+  const status = document.querySelector<HTMLElement>('[data-weight-status]');
+  if (!status) return;
+  status.textContent = state.kg === null ? 'Amounts are shown per kg of body weight.' : `Amounts are now shown for a ${dogWeightText(state.kg, state.unit)} dog.`;
+}
+
+inputs().forEach((input) =>
+  input.addEventListener('input', () => {
+    const r = parseWeight(input.value, state.unit);
+    if (r.ok) {
+      state = { ...state, kg: r.kg };
+      error = '';
+      save(state);
+    } else {
+      // Never leave amounts for an old weight on screen beside a box that now says something else.
+      state = { ...state, kg: null };
+      error = r.reason === 'empty' ? '' : r.message;
+      if (r.reason === 'empty') save(state);
+    }
+    render(input);
+    announce();
   }),
 );
+
 document.querySelectorAll<HTMLButtonElement>('[data-unit-btn]').forEach((b) =>
   b.addEventListener('click', () => {
     state = { ...state, unit: b.dataset.unitBtn as WeightUnit };
+    // If the box holds something that couldn't be used, read it again in the new unit.
+    if (state.kg === null) {
+      const typed = [...inputs()].map((i) => i.value).find((v) => v.trim() !== '');
+      if (typed !== undefined) {
+        const r = parseWeight(typed, state.unit);
+        if (r.ok) {
+          state = { ...state, kg: r.kg };
+          error = '';
+        } else {
+          error = r.message;
+        }
+      }
+    }
+    save(state);
+    // A unit switch keeps the dog the same weight, so the box shows the converted number.
+    render();
+    announce();
+  }),
+);
+
+document.querySelectorAll<HTMLButtonElement>('[data-weight-clear]').forEach((b) =>
+  b.addEventListener('click', () => {
+    state = { ...state, kg: null };
+    error = '';
     save(state);
     render();
+    announce();
+    b.closest('[data-weight-box]')?.querySelector<HTMLInputElement>('[data-weight-input]')?.focus();
   }),
 );
 

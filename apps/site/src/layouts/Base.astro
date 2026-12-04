@@ -5,20 +5,19 @@ import '@fontsource/atkinson-hyperlegible/700.css';
 import '@fontsource/atkinson-hyperlegible/400-italic.css';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import { anyDraft, DEFAULT_KG } from '../lib/data';
+import { anyDraft } from '../lib/data';
 
 interface Props {
   title: string;
   description: string;
   current?: string;
-  showWeight?: boolean;
+  /** The danger list drops the preview banner so the call block is the first thing on the screen. */
+  banner?: boolean;
 }
-const { title, description, current = '', showWeight = true } = Astro.props;
+const { title, description, current = '', banner = true } = Astro.props;
 const nav = [
   { href: '/senior-brain/', label: 'Senior brain', key: 'senior-brain' },
-  { href: '/danger-list/', label: 'Danger list', key: 'danger-list' },
   { href: '/how-we-grade/', label: 'How we grade', key: 'how-we-grade' },
-  { href: '/changelog/', label: 'Changelog', key: 'changelog' },
 ];
 ---
 <!doctype html>
@@ -31,16 +30,27 @@ const nav = [
     {/* Keep draft grades out of search results. Lifts automatically once every grade is signed off. */}
     {anyDraft && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* Runs before first paint so a saved weight never flashes the per-kg version first. */}
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.setAttribute('data-js', '');
+        try {
+          var s = JSON.parse(localStorage.getItem('sniff-test:dog') || 'null');
+          if (s && typeof s.kg === 'number' && s.kg > 0) d.setAttribute('data-has-weight', '');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     {
-      anyDraft && (
+      anyDraft && banner && (
         <div class="banner">
           <div class="wrap">
-            <span class="tag">Early preview</span>
+            <span class="tag">Preview</span>
             <span>
-              Most grades here are still drafts suggested by our rules, and the studies behind them haven't all been checked against the papers yet.{' '}
-              <a href="/how-we-grade/#drafts">What that means</a>
+              Grades are drafts. <a href="/how-we-grade/#drafts">What that means</a>
             </span>
           </div>
         </div>
@@ -61,28 +71,10 @@ const nav = [
         <nav class="nav" aria-label="Main">
           {nav.map((n) => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}
         </nav>
+        <a class="btn-urgent" href="/danger-list/" aria-current={current === 'danger-list' ? 'page' : undefined}>Dog ate something?</a>
       </div>
     </header>
-    {
-      showWeight && (
-        <section class="weight-bar" aria-label="Your dog's weight">
-          <div class="wrap">
-            <label for="dog-weight">Doses shown for your dog</label>
-            <div class="stepper">
-              <button type="button" class="btn-square" data-step="-1" aria-label="Decrease weight by one">−</button>
-              <input id="dog-weight" class="weight-input" type="number" inputmode="decimal" min="1" max="200" step="any" value={DEFAULT_KG} />
-              <button type="button" class="btn-square" data-step="1" aria-label="Increase weight by one">+</button>
-            </div>
-            <div class="toggle" role="group" aria-label="Weight unit">
-              <button type="button" data-unit-btn="kg" aria-pressed="true">kg</button>
-              <button type="button" data-unit-btn="lb" aria-pressed="false">lb</button>
-            </div>
-            <span class="muted" style="font-size: 15px">Stays on this device. No account needed.</span>
-          </div>
-        </section>
-      )
-    }
-    <main class="wrap" id="main">
+    <main class="wrap" id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">
@@ -98,12 +90,15 @@ const nav = [
           </p>
         </div>
         <nav aria-label="Footer" style="flex: 1 1 200px">
+          <a href="/senior-brain/">Senior brain</a>
+          <a href="/danger-list/">Danger list</a>
           <a href="/how-we-grade/">How we grade</a>
           <a href="/changelog/">Changelog</a>
-          <a href="/danger-list/">Danger list</a>
         </nav>
       </div>
     </footer>
+    {/* Screen readers hear weight changes here; sighted readers see the amounts change. */}
+    <p class="sr-only" aria-live="polite" data-weight-status></p>
     <script>
       import '../scripts/weight.ts';
     </script>

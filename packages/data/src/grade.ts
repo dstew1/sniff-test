@@ -146,11 +146,17 @@ export function shownGrade(claim: ClaimT, ds: Pick<Dataset, 'studies'>): { grade
 export const GRADE_ORDER: GradeT[] = ['A', 'B', 'C', 'D', 'F', 'not-graded'];
 export const gradeRank = (g: GradeT) => GRADE_ORDER.indexOf(g);
 
+/**
+ * The words that always sit beside a grade letter. Worded so a reader can't take a letter for more
+ * than it says (wording set by Daniel, 2026-12-03). Changing these changes no grade and no rule.
+ */
 export const GRADE_WORDS: Record<GradeT, string> = {
-  A: 'Strong evidence',
-  B: 'Good evidence',
-  C: 'Promising, but thin',
-  D: 'Weak evidence',
-  F: 'Failed in trials',
-  'not-graded': 'Not graded',
+  A: 'Strong evidence it helps',
+  B: 'Good evidence it helps',
+  C: 'Some evidence, not settled',
+  D: 'Unproven in dogs',
+  F: "Tested: didn't help",
+  // "Not graded" covers two cases: no dog studies at all, and dog studies that only ever gave it in a
+  // mix (tryptophan). "Not tested alone" is true in both. "Not studied in dogs" was false for the second.
+  'not-graded': 'Not tested alone in dogs',
 };

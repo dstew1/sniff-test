@@ -1,0 +1,32 @@
+---
+// The weight box. Sits beside the amounts it changes. Until someone types a weight, amounts stay per kg.
+// Needs JavaScript; without it the box is hidden and the page shows the per-kg amounts, which are complete on their own.
+interface Props {
+  /** Must be unique on the page: it ties the label and messages to the input. */
+  id: string;
+  label?: string;
+}
+const { id, label = 'Show amounts for a dog that weighs' } = Astro.props;
+---
+<div class="weight-box js-only" data-weight-box>
+  <label for={id}>{label}</label>
+  <div class="row" style="--gap: 8px">
+    <input
+      id={id}
+      class="weight-input"
+      type="text"
+      inputmode="decimal"
+      autocomplete="off"
+      placeholder="Weight"
+      data-weight-input
+      aria-describedby={`${id}-err ${id}-help`}
+    />
+    <div class="toggle" role="group" aria-label="Weight unit">
+      <button type="button" data-unit-btn="kg" aria-pressed="true">kg</button>
+      <button type="button" data-unit-btn="lb" aria-pressed="false">lb</button>
+    </div>
+    <button type="button" class="link-btn" data-weight-clear data-when="weight">Clear</button>
+  </div>
+  <p id={`${id}-err`} class="weight-error" data-weight-error role="alert" hidden></p>
+  <p id={`${id}-help`} class="muted" style="font-size: 14px">Saved on this device only. No account.</p>
+</div>
