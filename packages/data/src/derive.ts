@@ -114,7 +114,7 @@ export function measureLine(rows: EvidenceRow[]): string {
     const n = t.trials;
     if (t.worse) return `worse in ${t.worse} of ${n} ${n === 1 ? 'trial' : 'trials'}`;
     if (n === 1) return t.better ? 'better (1 trial)' : 'no difference (1 trial)';
-    if (t.better === n) return `better in all ${n} trials`;
+    if (t.better === n) return n === 2 ? 'better in both trials' : `better in all ${n} trials`;
     if (t.better === 0) return n === 2 ? 'no difference in either trial' : `no difference in any of ${n} trials`;
     return `better in ${t.better} of ${n} trials`;
   };

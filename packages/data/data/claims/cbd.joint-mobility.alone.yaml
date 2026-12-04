@@ -16,7 +16,8 @@ evidence:
   - { study: mejia-2021, arm: cbd, counts: true }
   - { study: gamble-2018, arm: cbd-oil, counts: true }
   - { study: griebeler-2025, arm: cannabis-extract, counts: true }
-  - { study: benjamin-2026, arm: cannabis-oil, counts: true }
+  # Daniel, 2026-12-04: CBD-rich oils with a little THC count (Gamble, Griebeler). Benjamin's doesn't.
+  - { study: benjamin-2026, arm: cannabis-oil, counts: false, why_not: "A cannabis oil, not a CBD oil. CBD was about a fifth of what was in it, and THC about a quarter." }
   - { study: verrico-2020, arm: cbd, counts: true }
   - { study: brioschi-2020, arm: cbd-oil, counts: true }
   - { study: kogan-2020, arm: cbd-oil, counts: true }

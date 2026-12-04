@@ -9,10 +9,12 @@ citation:
   pmid: "41897881"
   doi: "10.3390/ani16060900"
 research_group: mayor-benjamin
-population: { type: pet, n: 27, condition: "Dogs with long-term arthritis, all on pain drugs, in three groups: cannabis oil, placebo, and pain drugs alone" }
+# Corrected 2026-12-04 at Daniel's request. Full text: "The 27 selected patients were randomly distributed
+# into three study groups of nine dogs each" and "This research was conducted without any external funding."
+population: { type: pet, n: 27, n_smallest_group: 9, condition: "Dogs with long-term arthritis, all on pain drugs, in three groups: cannabis oil, placebo, and pain drugs alone" }
 design: { type: parallel, randomized: "yes", blinding: double, duration_days: 42, measures: [owner-questionnaire], compared_with: placebo }
 quality: null
-funding: { flag: unknown }
+funding: { flag: independent, who: No outside funding }
 arms:
   - id: cannabis-oil
     label: Full-spectrum cannabis oil (CBD, CBDA, THC and THCA)
@@ -27,9 +29,9 @@ arms:
 provenance:
   read: [abstract, full-text]
   note: >-
-    Read the abstract and parts of the full paper. The paper says the authors have no conflicts;
-    who paid isn't stated in what we read. No amount is shown because it is of mixed cannabinoids,
-    not CBD alone. The abstract doesn't say the dogs were pets; they had arthritis that arose on its
+    Read the abstract and the full paper. The paper says the authors have no conflicts and there was
+    no outside funding. No amount is shown because it is of mixed cannabinoids, not CBD alone: per
+    drop, THC 0.4725 mg, THCA 0.09635 mg, CBDA 1.2345 mg and CBD 0.51888 mg (Methods). The abstract doesn't say the dogs were pets; they had arthritis that arose on its
     own, so they are recorded as pet dogs.
 status: draft
 verified: null

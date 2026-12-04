@@ -90,6 +90,10 @@ test('the per-measure line counts only trials with a comparison group, and only 
   // Hielm-Björkman 2012's secondary owner question doesn't count as an owner result.
   const fish = measureTallies(evidenceRows(claim('omega-3.joint-mobility.alone'), ds)).find((t) => t.measure === 'owner-questionnaire')!;
   assert.equal(fish.better, 0);
+  // Two trials that both found a benefit read "both", never "all 2" (CBD: Gamble 2018 and Talsma 2024 vet scores).
+  const cbd = measureLine(evidenceRows(claim('cbd.joint-mobility.alone'), ds));
+  assert.ok(!/all 2 trials/.test(cbd), cbd);
+  assert.match(cbd, /Vets: better in both trials\./);
   // Senior brain domains aren't measures, so its rows get no line.
   assert.equal(measureLine(evidenceRows(claim('mct-oil.senior-cognition.alone'), ds)), '');
 });

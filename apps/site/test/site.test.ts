@@ -44,6 +44,11 @@ test('"compared with dogs that didn\'t get it" is only said when some dogs went 
   // McCarthy 2007: glucosamine and chondroitin against a pain drug.
   const mccarthy = ds.studies.find((s) => s.id === 'mccarthy-2007')!;
   assert.equal(howItWasDone(mccarthy.design).split('.')[0], 'Dogs were split into groups');
+  // Brioschi 2020: every dog stayed on its pain drugs, and only some also got CBD. Those dogs went without it.
+  const brioschi = ds.studies.find((s) => s.id === 'brioschi-2020')!;
+  assert.equal(brioschi.design.compared_with, 'usual-care');
+  assert.match(howItWasDone(brioschi.design), /^Compared with dogs that didn't get it\. Every dog stayed on the same treatment\. Only some also got it\. There was no placebo\./);
+  assert.equal(brioschi.arms[0].design, 'controlled');
   // A placebo trial keeps its words.
   const placebo = ds.studies.find((s) => s.design.type === 'parallel' && s.design.compared_with === 'placebo')!;
   assert.match(howItWasDone(placebo.design), new RegExp(`^${NONE_WITHOUT}\\.`));

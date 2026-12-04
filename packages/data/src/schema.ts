@@ -21,8 +21,12 @@ export const MEASURES = Measure.options;
 export const OBJECTIVE_MEASURES: readonly z.infer<typeof Measure>[] = ['force-plate', 'activity-monitor'];
 /** A domains key ending in this is a secondary question: shown on the study, never used for the result. */
 export const SECONDARY_SUFFIX = '-secondary';
-/** What the other dogs got. drug-only, other-supplement, dose-comparison and none mean no dogs went without it. */
-export const ComparedWith = z.enum(['placebo', 'control-food', 'untreated', 'drug-only', 'other-supplement', 'dose-comparison', 'none']);
+/**
+ * What the other dogs got. drug-only, other-supplement, dose-comparison and none mean no dogs went without it.
+ * usual-care: every dog stayed on the same treatment and only some also got the supplement, with no placebo.
+ * Those other dogs did go without it, so it is a comparison (Brioschi 2020).
+ */
+export const ComparedWith = z.enum(['placebo', 'control-food', 'untreated', 'usual-care', 'drug-only', 'other-supplement', 'dose-comparison', 'none']);
 export const UNCONTROLLED_COMPARISONS: readonly z.infer<typeof ComparedWith>[] = ['drug-only', 'other-supplement', 'dose-comparison', 'none'];
 /** The reviews a study can be read through. Blanchard 2025 is the Senior brain review and the default. */
 export const Review = z.enum(['blanchard-2025', 'barbeau-gregoire-2022', 'patikorn-2023']);

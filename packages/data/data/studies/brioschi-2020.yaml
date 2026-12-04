@@ -10,7 +10,12 @@ citation:
   doi: "10.3390/ani10091505"
 research_group: milan-brioschi
 population: { type: pet, n: 21, n_smallest_group: 9, condition: "Pet dogs with arthritis, all on pain drugs. 9 also got CBD and 12 didn't" }
-design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 84, measures: [owner-questionnaire], compared_with: drug-only }
+# Corrected 2026-12-04 at Daniel's request (full text, PMC7552307):
+# - Comparison: "all subjects were randomly assigned to two groups (CBD and C)" and "In C group, the
+#   administration of CBD was not included." Both groups had the same pain drugs, so 12 dogs went without CBD.
+# - Blinding: owners were blinded only to "the existence of another treatment group". They gave the CBD
+#   themselves and there was no placebo oil, so they knew which dogs got it. Owners did the scoring.
+design: { type: parallel, randomized: "yes", blinding: none, duration_days: 84, measures: [owner-questionnaire], compared_with: usual-care }
 quality: null
 funding: { flag: independent, who: No outside funding }
 arms:
@@ -18,15 +23,21 @@ arms:
     label: CBD oil on the gums, with pain drugs
     ingredients: [cbd]
     context: alone
-    design: uncontrolled
+    design: controlled
     result: positive
+    # "Pain Severity Score was significantly lower in CBD than in C group at T1 (p = 0.0002), T2 (p = 0.0043)
+    # and T3 (p = 0.016)."
+    domains: { owner-questionnaire: positive }
     doses:
       - { ingredient: cbd, lo: 4, unit: mg, basis: per-kg-bw-day, as_given: "2 mg per kg every 12 hours, on the gums", source: Brioschi 2020 abstract }
     summary: >-
-      Compared with dogs on pain drugs alone, with no placebo. Owners' pain scores were lower in the
-      CBD dogs at weeks 1, 2 and 4.
+      Compared with dogs on the same pain drugs without CBD, with no placebo. Owners' pain scores were
+      lower in the CBD dogs at weeks 1, 2 and 4. The owners gave the CBD, so they knew which dogs got it.
 provenance:
   read: [abstract, full-text]
-  note: Read the abstract and parts of the full paper.
+  note: >-
+    Read the abstract and the full paper. Owners weren't told there was another group, but they gave
+    the CBD oil themselves and there was no placebo oil, so they knew their dog got CBD. The owners
+    scored the pain.
 status: draft
 verified: null

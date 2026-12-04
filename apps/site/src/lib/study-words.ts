@@ -58,6 +58,7 @@ export const COMPARED_WORDS: Record<NonNullable<StudyT['design']['compared_with'
   placebo: 'The other dogs got a dummy treatment (a placebo).',
   'control-food': 'The other dogs ate a food without it.',
   untreated: 'The other dogs got nothing.',
+  'usual-care': 'Every dog stayed on the same treatment. Only some also got it. There was no placebo.',
   'drug-only': 'The other dogs got a pain drug. There was no placebo.',
   'other-supplement': 'The other dogs got another supplement. There was no placebo.',
   'dose-comparison': 'Every dog got some. The groups got different amounts.',
