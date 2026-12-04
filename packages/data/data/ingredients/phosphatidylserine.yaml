@@ -10,6 +10,11 @@ why: >-
 people_vs_dogs: >-
   Sold to people for memory. In dogs it has only been tested inside blends, never
   on its own.
+safety:
+  - >-
+    In dogs it has only been tested in a mix with ginkgo, vitamin E and vitamin B6. Ginkgo
+    carries its own warning about bleeding disorders.
+  - Not for pregnant or nursing dogs. Health Canada requires that warning on the label.
 ca_list_c:
   status: listed
   species: [cats, dogs]

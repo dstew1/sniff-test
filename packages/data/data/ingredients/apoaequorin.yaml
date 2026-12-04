@@ -5,6 +5,10 @@ page: true
 why: >-
   A calcium-binding protein first found in jellyfish. The idea is that it buffers
   calcium inside nerve cells, which goes out of balance in ageing brains.
+safety:
+  - >-
+    We found no safety study in dogs. The two dog trials lasted 32 days each, and we
+    haven't been able to read the full paper.
 ca_list_c:
   status: not-listed
   checked_on: "2026-12-03"

@@ -7,6 +7,10 @@ aliases:
 why: >-
   Acts on GABA receptors, which calm nerve signalling, and can bind amyloid, the
   protein that builds up in ageing brains.
+safety:
+  - >-
+    We found no safety study in dogs. The published summary of the one dog trial doesn't
+    mention side effects, and we haven't been able to read the full paper.
 ca_list_c:
   status: not-listed
   checked_on: "2026-12-03"

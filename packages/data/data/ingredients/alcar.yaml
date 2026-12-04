@@ -10,8 +10,19 @@ why: >-
   Supplies the building blocks for acetylcholine, a messenger the brain uses for
   memory, and helps cells burn fat for energy. It gets into the brain more easily
   than plain L-carnitine.
+safety:
+  - >-
+    In the one trial that tested it alone, a blood marker of oxidative damage was higher in
+    the dogs that got it than in the dogs that didn't.
+  - >-
+    Health Canada requires two label warnings: not for pregnant or nursing animals, and not
+    for animals with low thyroid, seizures, or kidney or liver disease, unless a vet says so.
 ca_list_c:
   status: listed
   species: [cats, dogs, horses]
   routes: [oral]
+  label_statements:
+    - Do not use in pregnant or lactating animals, unless directed by a veterinarian
+    - Do not use in animals with hypothyroidism, seizures, kidney or liver disease, unless directed by a veterinarian
+  effective: "2025-01-31"
   checked_on: "2026-12-03"

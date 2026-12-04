@@ -10,7 +10,7 @@ summary: >-
 dose_parts:
   - label: ""
     ingredients: [mct-oil]
-dose_note: Mixed into food. Nobody has tested oil poured over a meal.
+dose_note: Mixed into food. Nobody has tested oil poured over a meal in senior dogs.
 evidence:
   - { study: pan-2010-mct, arm: mct, counts: true }
   - { study: pan-2018-cds-diet, arm: mct-6-5, counts: false, why_not: "MCT was mixed with omega-3, antioxidants, arginine and B vitamins." }

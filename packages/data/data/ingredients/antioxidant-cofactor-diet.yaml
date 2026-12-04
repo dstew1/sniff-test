@@ -9,6 +9,13 @@ why: >-
 people_vs_dogs: >-
   Sold as prescription brain-ageing dog foods. The trials tested whole diets, so no
   single ingredient gets the credit.
+safety:
+  - >-
+    The published summaries of the trials don't mention side effects. We haven't been able
+    to read the full papers.
+  - >-
+    The study foods contained lipoic acid. Cats are much more sensitive to it than dogs, and
+    these foods were only tested in dogs.
 ca_list_c:
   status: not-applicable
   note: This is a food, not a supplement. Vitamin E, L-carnitine and lipoic acid each have their own List C entry.
