@@ -1,21 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import DoseLine from '../components/DoseLine.astro';
-import { fmtPerKg } from '@sniff/data';
-import { DEFAULT_KG, ds } from '../lib/data';
+import { fmtPerKg, unitLabel } from '@sniff/data';
+import { DEFAULT_KG, ds, ingredientsById } from '../lib/data';
+
+const hazards = [...ds.hazards].sort((a, b) => a.name.localeCompare(b.name));
 ---
-<Base title="Danger list: Sniff Test" description="Human supplements that can poison dogs, with the doses that caused harm." current="danger-list">
+<Base title="Danger list: Sniff Test" description="Things in human supplements that can poison dogs, with the doses that caused harm." current="danger-list">
   <section class="stack" style="--gap: 16px">
     <p class="label" style="color: var(--neg)">Safety</p>
     <h1 class="display">Danger list</h1>
-    <p class="lede">Things in human supplements that can poison dogs. Short for now: we only list what we've read the research on.</p>
+    <p class="lede">Things in human supplements and remedies that can poison dogs. We only list what we've read the research on.</p>
     <p class="callout-danger" style="font-weight: 700">
       If your dog ate something on this list, call your vet or an animal poison control line now. Don't wait for signs.
     </p>
+    <nav aria-label="On this page" class="row" style="--gap: 8px">
+      {hazards.map((h) => <a class="chip chip--ink" href={`#${h.id}`} style="text-decoration: none; padding: 6px 12px; font-size: 12px; white-space: normal">{h.name}</a>)}
+    </nav>
   </section>
 
   {
-    ds.hazards.map((h) => (
+    hazards.map((h) => (
       <section id={h.id} aria-labelledby={`${h.id}-h`} class="section">
         <div class="section-head">
           <h2 id={`${h.id}-h`}>{h.name}</h2>
@@ -32,9 +37,20 @@ import { DEFAULT_KG, ds } from '../lib/data';
               ))}
             </ul>
             {h.ca_list_c_note && <p class="muted">{h.ca_list_c_note}</p>}
+            {h.related.length > 0 && (
+              <p>
+                See also:{' '}
+                {h.related.map((r, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={`/ingredients/${r}/`}>{ingredientsById.get(r)?.name}</a>
+                  </>
+                ))}
+              </p>
+            )}
           </div>
           <div class="stack" style="--gap: 12px">
-            {h.thresholds.length > 0 ? (
+            {h.thresholds.length > 0 && (
               <div class="card stack" style="--gap: 10px; border: 2px solid var(--neg)">
                 <p class="label">
                   For a <span data-dog-label>{DEFAULT_KG} kg</span> dog
@@ -42,21 +58,27 @@ import { DEFAULT_KG, ds } from '../lib/data';
                 {h.thresholds.map((t) => (
                   <div class="stack" style="--gap: 2px">
                     <p class="num" style="font-size: 28px; font-weight: 600">
-                      <DoseLine lo={t.mg_per_kg} hi={t.mg_per_kg} unit="mg" />
+                      <DoseLine lo={t.per_kg} hi={t.per_kg} unit={t.unit} />
                     </p>
                     <p class="muted" style="font-size: 15px">
-                      {t.label} ({fmtPerKg(t.mg_per_kg)} mg/kg, {t.source})
+                      {t.label} ({fmtPerKg(t.per_kg)} {unitLabel(t.unit)}/kg, {t.source})
                     </p>
                   </div>
                 ))}
-                <p style="font-size: 15px">These are the lowest doses reported in one case series. Smaller amounts are not proven safe.</p>
+                <p style="font-size: 15px">These are the lowest harmful doses reported, not safe limits. Smaller amounts are not proven safe.</p>
               </div>
+            )}
+            {h.threshold_note ? (
+              <p class="card">{h.threshold_note}</p>
             ) : (
-              <p class="card">We haven't added dose thresholds for {h.name} yet. Treat any amount as an emergency.</p>
+              h.thresholds.length === 0 && <p class="card">We haven't added dose thresholds for {h.name} yet. If your dog ate a human product containing it, call your vet.</p>
             )}
             {h.facts.map((f) => (
               <p>
-                {f.text} <span class="num muted" style="font-size: 13px">({f.source})</span>
+                {f.text}{' '}
+                <span class="num muted" style="font-size: 13px">
+                  ({f.url ? <a href={f.url} rel="noopener">{f.source}</a> : f.source})
+                </span>
               </p>
             ))}
           </div>

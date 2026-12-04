@@ -1,0 +1,20 @@
+id: tea-tree-oil
+name: Tea tree oil
+aliases: [melaleuca oil, Melaleuca alternifolia, TTO]
+what_happens: >-
+  Drooling, lethargy, weak or wobbly back legs and tremors, starting 2 to 12 hours after
+  exposure and lasting up to 3 days. Putting it on the skin is enough: half the cases in
+  the biggest study came from skin use alone.
+found_in:
+  - Undiluted (100%) tea tree oil sold for people
+  - Home remedies for skin problems
+threshold_note: The poisonings involved 100% oil, in amounts from 0.1 to 85 mL. Never use undiluted essential oils on a dog.
+facts:
+  - { text: "In 443 poisonings of dogs and cats with 100% tea tree oil, 89% happened because an owner used it on purpose.", source: Khan et al. 2014 }
+  - { text: Most cases followed using the oil at high doses to treat skin conditions., source: Villar et al. 1994 }
+sources:
+  - { pmid: "24344857", first_author: Khan, year: 2014, journal: J Am Vet Med Assoc, title: "Concentrated tea tree oil toxicosis in dogs and cats: 443 cases (2002-2012)" }
+  - { pmid: "8197716", first_author: Villar, year: 1994, journal: Vet Hum Toxicol, title: Toxicity of melaleuca oil and related essential oils applied topically on dogs and cats }
+ca_list_c_note: >-
+  Health Canada allows tea tree oil in dog products only on the skin (at 10% or less) or
+  in the ears, never on wounds, not for long-term use, and never for cats.

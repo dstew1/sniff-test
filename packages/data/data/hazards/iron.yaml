@@ -1,0 +1,20 @@
+id: iron
+name: Iron
+aliases: [ferrous sulfate, ferrous fumarate, ferrous gluconate, reduced iron]
+what_happens: >-
+  Vomiting and black, tarry stool. In one reported case the dog needed a drug to pull
+  iron out of the blood, and its liver values were still raised 3 months later.
+found_in:
+  - Human iron pills and multivitamins
+  - Oxygen-absorber sachets in packets of jerky and dog treats
+threshold_note: >-
+  Dog foods and supplements contain iron on purpose; the danger is the dose. We haven't
+  found a dog study of iron pill doses yet. If your dog ate a human iron product or an
+  oxygen-absorber sachet, call your vet.
+facts:
+  - { text: A review of pet poisonings by human medicines names iron salts among the supplements involved., source: Cortinovis et al. 2015 }
+  - { text: "A 7-month-old terrier that ate one or two oxygen-absorber sachets from a bag of dog treats needed treatment for iron poisoning. The sachets were 50 to 70% iron, and the packet didn't say so.", source: Brutlag et al. 2012 }
+sources:
+  - { pmid: "25475169", first_author: Cortinovis, year: 2015, journal: Vet J, title: Poisoning of dogs and cats by drugs intended for human use }
+  - { pmid: "22190175", first_author: Brutlag, year: 2012, journal: J Med Toxicol, title: Iron intoxication in a dog consequent to the ingestion of oxygen absorber sachets in pet treat packaging }
+ca_list_c_note: Many iron compounds are on Health Canada's List C for dogs, so dog products can contain iron.

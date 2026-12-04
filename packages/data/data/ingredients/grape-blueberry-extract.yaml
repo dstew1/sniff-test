@@ -10,6 +10,14 @@ why: >-
   Polyphenols are plant antioxidants. The hope is that they limit the oxidative
   damage that builds up in ageing brains.
 safety:
-  - Grapes and raisins can cause kidney failure in dogs. We haven't yet researched whether grape extracts carry the same risk.
+  - Grapes and raisins can cause sudden kidney injury in dogs, probably from tartaric acid. No study we found has tested whether grape extracts carry the same risk. See the danger list.
 ca_list_c:
-  status: not-checked
+  status: not-listed
+  species: []
+  routes: []
+  note: >-
+    Blueberry fruit extract is on List C for dogs, by mouth. Grape seed extract is listed too,
+    but for dogs only in products put on the skin, and we found no entry for grape fruit or skin
+    extract. So a grape and blueberry extract taken by mouth doesn't fit List C for dogs as
+    written (our reading).
+  checked_on: "2026-12-03"

@@ -1,0 +1,17 @@
+id: guarana-ma-huang
+name: Guarana and ma huang
+aliases: [guarana, Paullinia cupana, ma huang, ephedra, ephedrine, caffeine]
+what_happens: >-
+  Caffeine (from guarana) and ephedrine (from ma huang) overstimulate the brain and
+  heart: hyperactivity, tremors, seizures, vomiting, a racing heart and overheating.
+  Most dogs show signs within 8 hours, and signs can last up to 2 days.
+found_in:
+  - Herbal weight-loss and energy supplements made for people
+thresholds:
+  - { label: Lowest dose of guarana (the herb) that killed a dog, per_kg: 19.1, unit: mg, source: Ooms et al. 2001 }
+  - { label: Lowest dose of ma huang (the herb) that killed a dog, per_kg: 5.8, unit: mg, source: Ooms et al. 2001 }
+facts:
+  - { text: "Of 47 dogs that ate a herbal supplement made mostly of guarana and ma huang, 17% died or were put down.", source: Ooms et al. 2001 }
+sources:
+  - { pmid: "11195828", first_author: Ooms, year: 2001, journal: J Am Vet Med Assoc, title: "Suspected caffeine and ephedrine toxicosis resulting from ingestion of an herbal supplement containing guarana and ma huang in dogs: 47 cases (1997-1999)" }
+ca_list_c_note: Guarana, ma huang (ephedra) and caffeine are not on Health Canada's List C.

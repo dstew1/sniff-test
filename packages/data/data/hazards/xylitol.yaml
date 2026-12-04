@@ -1,6 +1,6 @@
 id: xylitol
 name: Xylitol
-aliases: [xylitol]
+aliases: [xylitol, birch sugar, birch sap]
 what_happens: >-
   Blood sugar can crash within hours, and some dogs go on to liver failure and
   bleeding problems.
@@ -8,8 +8,12 @@ found_in:
   - Sugar-free gum and candy
   - Chewable and gummy supplements made for people
   - Fast-dissolve tablets
+threshold_note: We haven't added dose thresholds for xylitol yet. Treat any amount as an emergency.
 facts:
   - { text: One human 5-HTP fast-dissolve tablet product poisoned a dog with xylitol and 5-HTP at the same time., source: Ortolani et al. 2019 }
+  - text: Some labels call it "birch sugar" or "birch sap" instead of xylitol, so check for those words too.
+    source: Colorado State University veterinary school
+    url: https://vetmedbiosci.colostate.edu/vth/animal-health/birch-sugar-is-the-same-thing-as-xylitol-and-its-toxic-to-dogs/
 sources:
   - { pmid: "30064708", first_author: Murphy, year: 2018, journal: Vet Clin North Am Small Anim Pract, title: "Xylitol Toxicosis in Dogs: An Update" }
   - { pmid: "30655997", first_author: Ortolani, year: 2019, journal: Clin Case Rep, title: Xylitol toxicosis and serotonin-like syndrome occurring simultaneously in a dog secondary to ingestion of Natrol 5-HTP Fast Dissolve Tablets }

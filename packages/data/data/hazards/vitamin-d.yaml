@@ -1,0 +1,23 @@
+id: vitamin-d
+name: Vitamin D (high doses)
+aliases: [vitamin D3, cholecalciferol, vitamin D2, ergocalciferol]
+what_happens: >-
+  Too much vitamin D drives blood calcium up, which affects many organs: loss of
+  appetite, vomiting, weakness, drinking and peeing more, and in bad cases bleeding
+  from the gut and calcium deposits in soft tissues.
+found_in:
+  - Human vitamin D supplements and medicines
+  - Rat and mouse poisons that use vitamin D3
+  - Dog food over-supplemented by mistake
+threshold_note: >-
+  Dog foods and supplements contain vitamin D on purpose; the danger is the dose. We
+  haven't added a threshold yet because the figures we found don't agree, so we're
+  checking the original papers. If your dog ate a human vitamin D product, call your vet.
+facts:
+  - { text: Two dogs fed the same commercial dog food developed dangerously high calcium because the food contained too much vitamin D., source: Mellanby et al. 2005 }
+  - { text: A review of pet poisonings by human medicines names vitamin D among the supplements involved., source: Cortinovis et al. 2015 }
+sources:
+  - { pmid: "23796485", first_author: Peterson, year: 2013, journal: Top Companion Anim Med, title: Cholecalciferol }
+  - { pmid: "16035450", first_author: Mellanby, year: 2005, journal: J Small Anim Pract, title: Hypercalcaemia in two dogs caused by excessive dietary supplementation of vitamin D }
+  - { pmid: "25475169", first_author: Cortinovis, year: 2015, journal: Vet J, title: Poisoning of dogs and cats by drugs intended for human use }
+ca_list_c_note: Vitamin D is on Health Canada's List C for dogs, so dog products can contain it.

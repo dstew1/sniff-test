@@ -9,8 +9,8 @@ found_in:
   - Human mood and sleep supplements
   - Fast-dissolve tablets, some of which also contain xylitol
 thresholds:
-  - { label: Lowest dose that caused poisoning, mg_per_kg: 23.6, source: Gwaltney-Brant et al. 2000 }
-  - { label: Lowest dose that killed a dog, mg_per_kg: 128, source: Gwaltney-Brant et al. 2000 }
+  - { label: Lowest dose that caused poisoning, per_kg: 23.6, unit: mg, source: Gwaltney-Brant et al. 2000 }
+  - { label: Lowest dose that killed a dog, per_kg: 128, unit: mg, source: Gwaltney-Brant et al. 2000 }
 facts:
   - { text: 19 of 21 dogs that ate 5-HTP got sick and 3 died., source: Gwaltney-Brant et al. 2000 }
   - { text: One human 5-HTP fast-dissolve tablet product poisoned a dog with 5-HTP and xylitol at the same time., source: Ortolani et al. 2019 }

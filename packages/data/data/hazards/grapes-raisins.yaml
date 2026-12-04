@@ -1,0 +1,19 @@
+id: grapes-raisins
+name: Grapes, raisins and tartaric acid
+aliases: [grapes, raisins, sultanas, currants, tamarind, cream of tartar, tartaric acid]
+what_happens: >-
+  Sudden kidney injury in some dogs. Most dogs that eat grapes or raisins stay well, but
+  in the worst cases the kidneys stop making urine.
+found_in:
+  - Grapes, raisins and foods made with them
+  - Tamarinds and cream of tartar
+threshold_note: We haven't found a reliable dose threshold. If your dog ate grapes, raisins, tamarind or cream of tartar, call your vet.
+facts:
+  - { text: "Of 139 dogs seen after eating grapes or raisins, 6.7% of those tested developed kidney injury and 1 died.", source: Reich et al. 2020 }
+  - { text: "Dogs that ate tamarinds or cream of tartar developed the same kidney injury, which points to tartaric acid as the toxic part of grapes.", source: Wegenast et al. 2022 }
+  - { text: No study we found has tested whether grape extracts in supplements carry this risk., source: Our PubMed search on 2026-12-03 }
+related: [grape-blueberry-extract]
+sources:
+  - { pmid: "31714003", first_author: Reich, year: 2020, journal: J Vet Emerg Crit Care (San Antonio), title: "Retrospective evaluation of the clinical course and outcome following grape or raisin ingestion in dogs (2005-2014): 139 cases" }
+  - { pmid: "35869755", first_author: Wegenast, year: 2022, journal: J Vet Emerg Crit Care (San Antonio), title: Acute kidney injury in dogs following ingestion of cream of tartar and tamarinds and the connection to tartaric acid as the proposed toxic principle in grapes and raisins }
+ca_list_c_note: Grape seed extract is on Health Canada's List C, but for dogs only in products put on the skin.

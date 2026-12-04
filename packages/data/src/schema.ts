@@ -145,9 +145,13 @@ export const Hazard = z.object({
   what_happens: z.string().min(1),
   found_in: z.array(z.string()).default([]),
   thresholds: z
-    .array(z.object({ label: z.string(), mg_per_kg: z.number().positive(), source: z.string() }))
+    .array(z.object({ label: z.string(), per_kg: z.number().positive(), unit: z.enum(['g', 'mg', 'ug']).default('mg'), source: z.string() }))
     .default([]),
-  facts: z.array(z.object({ text: z.string(), source: z.string() })).default([]),
+  /** Shown instead of thresholds when there are none, or under them. Needed when "any amount" would be wrong (vitamin D, iron). */
+  threshold_note: z.string().optional(),
+  facts: z.array(z.object({ text: z.string(), source: z.string(), url: z.string().url().optional() })).default([]),
+  /** Ingredient pages this hazard relates to. */
+  related: z.array(Id).default([]),
   sources: z
     .array(
       z.object({

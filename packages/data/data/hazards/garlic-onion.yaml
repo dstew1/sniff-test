@@ -1,0 +1,26 @@
+id: garlic-onion
+name: Garlic and onion
+aliases: [garlic, Allium sativum, garlic powder, garlic extract, onion, Allium cepa, onion powder]
+what_happens: >-
+  Compounds in garlic and onion damage red blood cells. Damaged cells show up within a
+  day of a big dose, and the red cell count can fall over the following days, sometimes
+  enough to cause anemia.
+found_in:
+  - Garlic supplements and garlic-flavoured treats
+  - Onion and garlic powder in human food
+thresholds:
+  - { label: "Garlic dose that damaged red blood cells when given daily for a week (as an extract, counted as whole garlic)", per_kg: 5, unit: g, source: Lee et al. 2000 }
+threshold_note: Dose matters. Small amounts of aged garlic extract caused no harm in one 12-week study (below).
+facts:
+  - { text: "Dogs given garlic extract equal to 5 g of whole garlic per kg a day for a week had damaged red blood cells and falling red cell counts, though none became anemic.", source: Lee et al. 2000 }
+  - { text: "A single dose of dried onion damaged red blood cells within a day, and the dogs' red cell volume fell by an average of 19 points by day 5.", source: Harvey et al. 1985 }
+  - { text: "A dog that ate baked garlic developed anemia and high blood pressure.", source: Kang et al. 2010 }
+  - { text: "Aged garlic extract at 90 mg per kg a day for 12 weeks caused no red blood cell damage in beagles.", source: Yamato et al. 2018 }
+sources:
+  - { pmid: "11108195", first_author: Lee, year: 2000, journal: Am J Vet Res, title: Hematologic changes associated with the appearance of eccentrocytes after intragastric administration of garlic extract to dogs }
+  - { pmid: "4035943", first_author: Harvey, year: 1985, journal: Vet Pathol, title: Experimental onion-induced hemolytic anemia in dogs }
+  - { pmid: "20009420", first_author: Kang, year: 2010, journal: J Vet Med Sci, title: Hypertension after ingestion of baked garlic (Allium sativum) in a dog }
+  - { pmid: "30497454", first_author: Yamato, year: 2018, journal: BMC Vet Res, title: "Safety and efficacy of aged garlic extract in dogs: upregulation of the nuclear factor erythroid 2-related factor 2 (Nrf2) signaling pathway and Nrf2-regulated phase II antioxidant enzymes" }
+ca_list_c_note: >-
+  Garlic is on Health Canada's List C for dogs, with a warning for dogs with bleeding
+  disorders and a limit of 0.0005% for extracts given in drinking water.

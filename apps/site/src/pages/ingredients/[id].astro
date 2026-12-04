@@ -235,7 +235,9 @@ const description = `${ing.name} for dogs: ${primary.claim.summary}`.slice(0, 30
             ing.ca_list_c?.status === 'listed'
               ? `On Health Canada's List C of ingredients allowed in pet health products, for ${ing.ca_list_c.species.join(', ')}, given ${ing.ca_list_c.routes.join(' or ')}.`
               : ing.ca_list_c?.status === 'not-listed'
-                ? "Not on Health Canada's List C, so it can't be sold in Canada as a pet health product."
+                ? ing.ca_list_c.note
+                  ? "Doesn't fit Health Canada's List C for dogs as written."
+                  : "Not on Health Canada's List C, so it can't be sold in Canada as a pet health product."
                 : ing.ca_list_c?.status === 'not-applicable'
                   ? 'Not sold as a pet health product, so List C doesn\'t apply.'
                   : "We haven't checked Health Canada's List C for this yet."

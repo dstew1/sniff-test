@@ -71,6 +71,13 @@ export function checkIntegrity(ds: Dataset): string[] {
     }
   }
 
+  for (const h of ds.hazards)
+    for (const r of h.related) {
+      const ing = ingredients.get(r);
+      if (!ing) problems.push(`hazard ${h.id}: unknown related ingredient ${r}`);
+      else if (!ing.page) problems.push(`hazard ${h.id}: related ingredient ${r} has no page`);
+    }
+
   for (const g of ds.goals) {
     if (!outcomes.has(g.outcome)) problems.push(`goal ${g.id}: unknown outcome ${g.outcome}`);
     for (const f of g.findings) for (const sid of f.studies) if (!studies.has(sid)) problems.push(`goal ${g.id}: unknown study ${sid}`);

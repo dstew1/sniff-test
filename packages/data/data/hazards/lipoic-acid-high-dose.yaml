@@ -1,0 +1,20 @@
+id: lipoic-acid-high-dose
+name: Lipoic acid (high doses)
+aliases: [alpha-lipoic acid, thioctic acid]
+what_happens: >-
+  Low blood sugar, liver injury and kidney failure. In two reported cases, one dog
+  recovered with intensive care and the other was put down.
+found_in:
+  - Human alpha-lipoic acid capsules
+threshold_note: >-
+  The case reports don't give doses we could check. Dog products can contain lipoic
+  acid; the danger is a human-sized dose. If your dog ate a human capsule, call your vet.
+facts:
+  - { text: "Beagles fed food containing lipoic acid for 6 months showed signs of toxicity only at the highest level tested, 4,500 parts per million.", source: Zicker et al. 2002 }
+  - { text: "Cats are far more sensitive. One study's title puts it at 10 times more toxic in cats than reported in dogs.", source: Hill et al. 2004 }
+related: [lipoic-acid]
+sources:
+  - { pmid: "19821894", first_author: Loftin, year: 2009, journal: J Vet Emerg Crit Care (San Antonio), title: Therapy and outcome of suspected alpha lipoic acid toxicity in two dogs }
+  - { pmid: "19750748", first_author: Zicker, year: 2002, journal: Vet Ther, title: "Safety of long-term feeding of dl-alpha-lipoic acid and its effect on reduced glutathione:oxidized glutathione ratios in beagles" }
+  - { pmid: "15059240", first_author: Hill, year: 2004, journal: J Anim Physiol Anim Nutr (Berl), title: "Lipoic acid is 10 times more toxic in cats than reported in humans, dogs or rats" }
+ca_list_c_note: Lipoic acid is on Health Canada's List C for dogs but not for cats.
