@@ -1,0 +1,40 @@
+id: schafer-2026
+species: dog
+citation:
+  short: Schäfer et al. 2026
+  first_author: Schäfer
+  year: 2026
+  title: Effects of a Dietary Supplementation of Bovine Colostrum in Dogs With Atopic Dermatitis.
+  journal: Vet Dermatol
+  pmid: "42847764"
+  doi: "10.1111/vde.70132"
+research_group: schafer-giessen
+# Abstract: "Twenty client-owned dogs with non-seasonal, environmentally induced cAD were enrolled in this
+# prospective, double-blinded, placebo-controlled study." Group sizes and how the groups were formed aren't stated.
+population: { type: pet, n: 20, condition: "Pet dogs with year-round itchy skin (atopic dermatitis), in two groups" }
+design: { type: parallel, randomized: unknown, blinding: double, duration_days: 28, measures: [lesion-score, itch-score, owner-questionnaire, coat-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: colostrum
+    label: Bovine colostrum in the food
+    ingredients: [colostrum]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Abstract: "No significant diet effects were detected for the clinical and immunological parameters evaluated."
+    domains: { lesion-score: no-effect, itch-score: no-effect, owner-questionnaire: no-effect, coat-score: no-effect }
+    doses:
+      - { ingredient: colostrum, lo: 0.2, unit: g, basis: pct-diet, as_given: "0.2% of the food's dry weight", source: Schäfer 2026 abstract }
+    summary: >-
+      After 4 weeks, nothing differed from placebo: not vets' skin sore scores, owners' itch scores,
+      quality of life, owners' overall rating or coat. Immune tests in blood and stool didn't differ
+      either.
+provenance:
+  read: [abstract]
+  note: >-
+    Read only as an abstract. It doesn't say how the dogs were split into groups or how many were in
+    each, or what the placebo was. All dogs ate the same standard food for 2 weeks first. Funding
+    isn't in the abstract.
+status: draft
+verified: null

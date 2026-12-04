@@ -1,0 +1,47 @@
+id: logas-1994
+species: dog
+citation:
+  short: Logas and Kunkle 1994
+  first_author: Logas
+  year: 1994
+  title: Double-blinded Crossover Study with Marine Oil Supplementation Containing High-dose icosapentaenoic Acid for the Treatment of Canine Pruritic Skin Disease.
+  journal: Vet Dermatol
+  pmid: "34645070"
+  doi: "10.1111/j.1365-3164.1994.tb00020.x"
+research_group: logas-florida
+# Abstract: "Sixteen dogs that completed this study had clinical signs related to idiopathic pruritus, confirmed
+# atopy and/or flea allergy." Each dog had both oils, so the 16 that finished are the smallest group.
+population: { type: pet, n: 16, n_smallest_group: 16, condition: "Itchy dogs with atopic dermatitis, flea allergy or itch with no known cause. 16 finished, and each had both oils" }
+# Abstract: "Each dog was randomly placed on" one oil "for 6 weeks. After a 3-week washout period in which no
+# supplement was given, each subject was crossed over to the other supplement for an additional 6 weeks."
+design: { type: crossover, randomized: "yes", blinding: double, duration_days: 42, measures: [itch-score, lesion-score, coat-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: fish-oil
+    label: Fish oil
+    ingredients: [omega-3]
+    context: alone
+    design: controlled
+    result: positive
+    # Abstract: "When compared to the corn oil control over time, marine oil supplementation significantly
+    # improved pruritus (P < 0.02), alopecia (P < 0.05) and coat character (P < 0.001)." Hair loss is recorded
+    # as a skin lesion result. Self-trauma improved within the fish oil turn only (P < 0.05).
+    domains: { itch-score: positive, lesion-score: positive, coat-score: positive }
+    # Abstract: one capsule of "1 ml of marine oil (180mg EPA and 120mg DHA) ... per 4.55 kg of body weight
+    # q 24 h". 180 / 4.55 = 39.6 and 120 / 4.55 = 26.4 mg per kg a day.
+    doses:
+      - { ingredient: epa, lo: 39.6, unit: mg, basis: per-kg-bw-day, as_given: "1 capsule a day for each 4.55 kg of body weight. Each capsule held 180 mg EPA and 120 mg DHA", source: "Logas 1994 abstract (180 mg divided by 4.55 kg)" }
+      - { ingredient: dha, lo: 26.4, unit: mg, basis: per-kg-bw-day, source: "Logas 1994 abstract (120 mg divided by 4.55 kg)" }
+    summary: >-
+      Each dog had 6 weeks on fish oil and 6 weeks on corn oil, with 3 weeks of nothing in between.
+      On fish oil, itch, hair loss and coat were better than on corn oil.
+provenance:
+  read: [abstract]
+  note: >-
+    The comparison oil was corn oil, which is itself an omega-6 oil, not an inert dummy. The abstract
+    doesn't say the dogs were pets; they had itchy skin that arose on its own, so they are recorded
+    as pet dogs. It names the fish oil's maker but doesn't say who paid, how many dogs started, or
+    who didn't know which oil each dog got.
+status: draft
+verified: null

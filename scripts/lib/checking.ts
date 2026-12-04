@@ -67,6 +67,27 @@ export const REVIEWS: Record<ReviewId, ReviewInfo> = {
     fullText: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10540436/',
     doi: 'https://doi.org/10.3389/fvets.2023.1248417',
   },
+  // Skin and coat (2026-12-04). Titles and ids from the saved PubMed records (PMID 40603066, 36139024).
+  'pacheco-2025': {
+    id: 'pacheco-2025',
+    name: 'the 2025 probiotic review',
+    short: 'Pacheco and others, 2025',
+    title: 'Probiotics as an adjunct in the treatment of canine atopic dermatitis: a systematic review and meta-analysis of in vivo studies in dogs',
+    journal: 'The Journal of Veterinary Medical Science',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/40603066/',
+    fullText: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12417725/',
+    doi: 'https://doi.org/10.1292/jvms.24-0471',
+  },
+  'della-rocca-2022': {
+    id: 'della-rocca-2022',
+    name: 'a 2022 review of PEA',
+    short: 'Della Rocca and Re, 2022',
+    title: 'Palmitoylethanolamide and Related ALIAmides for Small Animal Health: State of the Art',
+    journal: 'Biomolecules',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/36139024/',
+    fullText: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9496254/',
+    doi: 'https://doi.org/10.3390/biom12091186',
+  },
 };
 
 /** The review a person needs open to check this study, or null when every line is checked in the paper. */

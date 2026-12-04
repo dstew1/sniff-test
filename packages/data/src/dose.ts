@@ -2,17 +2,20 @@
 
 export const LB_PER_KG = 2.20462;
 
-export type Unit = 'g' | 'mg' | 'ug';
+export type Unit = 'g' | 'mg' | 'ug' | 'IU' | 'CFU';
 
-/** 1234 -> "1,234", 22.4 -> "22", 5.46 -> "5.5". For amounts given to a dog. */
+/** 1234 -> "1,234", 22.4 -> "22", 5.46 -> "5.5". For amounts given to a dog. Bacteria counts read as words: "1 billion". */
 export function fmtAmount(x: number): string {
+  if (x >= 1e9) return `${fmtAmount(x / 1e9)} billion`;
+  if (x >= 1e6) return `${fmtAmount(x / 1e6)} million`;
   if (x >= 1000) return Math.round(x).toLocaleString('en-CA');
   if (x >= 10) return String(Math.round(x));
   return String(Math.round(x * 10) / 10);
 }
 
-/** Per-kg doses as the studies reported them: 94.5 stays 94.5, 0.25 stays 0.25. */
+/** Per-kg doses as the studies reported them: 94.5 stays 94.5, 0.25 stays 0.25. Bacteria counts read as words. */
 export function fmtPerKg(x: number): string {
+  if (x >= 1e6) return fmtAmount(x);
   return String(Math.round(x * 100) / 100);
 }
 
@@ -27,6 +30,7 @@ export function forDog(loPerKg: number, hiPerKg: number, unit: Unit, kg: number)
   return rangeText(loPerKg * kg, hiPerKg * kg, unitLabel(unit), fmtAmount);
 }
 
+/** "µg" for ug. IU (vitamin E) and CFU (bacteria counted) print as they are. */
 export function unitLabel(unit: Unit): string {
   return unit === 'ug' ? 'µg' : unit;
 }

@@ -1,0 +1,170 @@
+id: skin-coat
+name: Skin and coat
+outcomes: [itchy-skin, coat-skin]
+intro: Supplements sold for itchy skin, skin allergies and a healthy coat, graded on dog studies only.
+blurb: Supplements sold for itchy skin, allergies and coat.
+steps:
+  - Find what's on your bottle. Type a name from the label.
+  - See what dog studies found, and how much the study dogs got.
+  - Take it to your vet. Nothing here is a dose for your dog, or a reason to change an itch drug.
+short_note: Many trials added the supplement to an itch drug the dogs already took. Coat in healthy dogs has only a few small trials.
+find_hint: fish oil, evening primrose, probiotic
+label_names: true
+# Schafer and Thom 2024 and Saevik 2004: owners changed the drug dose at home by the trial's written plan.
+# Muller 2016: the dose changed at vet visits by a set rule. So "a set plan from the trial's vets", not "vets made every change".
+list_note: >-
+  A lesion score is a vet's rating of how much of the skin is red, sore, thick or bald, and how
+  badly. An itch score is how itchy the owner thinks the dog is, usually marked on a scale from 0 to
+  10. "Itch drug
+  needed" means dogs already on an itch drug needed less of it than dogs on a placebo. Every dose
+  change followed a set plan from the trial's vets.
+side_notes:
+  - text: "Sold for skin, but never tested alone in dogs: quercetin, collagen, ceramides taken by mouth, nucleotides and Phellodendron."
+  - text: Vitamin D3 was tested once against a placebo in itchy dogs, but we don't know the dose the dogs got. Vitamin D can poison dogs.
+    href: /danger-list/#vitamin-d
+    link_text: Vitamin D on the danger list
+based_on: >-
+  Based on 96 dog studies found in PubMed up to 2026-12-04, the 2026 ICADA treatment guidelines for
+  skin allergy in dogs and a 2025 review of probiotic trials, plus the papers themselves where we
+  could read them.
+searched_on: "2026-12-04"
+findings:
+  - title: Many were add-ons to an itch drug
+    text: >-
+      In many trials, dogs stayed on their usual itch drug and got the supplement or a placebo on
+      top. In two omega-3 trials, dogs on omega-3 ended up needing less of the drug than dogs on a
+      placebo. Each dose change followed a set plan from the trial's vets.
+    source: Schäfer and Thom 2024. Müller et al. 2016.
+    studies: [schafer-2024, muller-2016]
+  - title: Itch got better on placebo too
+    text: >-
+      In a 60-dog trial, itch and skin scores improved over 12 weeks in both groups, the placebo
+      group included. In another, dogs on a placebo oil needed less itch drug in the first month.
+      That is why a trial needs a group that didn't get the supplement.
+    source: Saevik et al. 2004. Schäfer and Thom 2024.
+    studies: [saevik-2004, schafer-2024]
+  - title: Many placebos were oils
+    text: >-
+      Instead of a dummy pill, many trials gave the other dogs an oil: corn, sunflower, olive,
+      sesame or mineral oil. Corn and sunflower oil are rich in omega-6 fats, so those trials
+      compared one fatty acid oil with another.
+    source: Logas and Kunkle 1994. Nishiyama et al. 2023. Bond and Lloyd 1992. Loewinger et al. 2022. Schäfer and Thom 2024.
+    studies: [logas-1994, nishiyama-2023, bond-1992, loewinger-2022, schafer-2024]
+  - title: Skin food makers paid for their own trials
+    text: >-
+      In all 6 fatty acid skin food trials that say who paid, the food's maker paid for the trial or
+      the food. In one maker's own trial, a skin food with nearly twice the omega-3 did no better
+      than the maker's other skin food.
+    source: Funding statements in the six trials, read 2026-12-04. Yanes et al. 2026.
+  - title: A Notification Number isn't proof it works
+    text: >-
+      Pet health products sold in Canada carry a Notification Number (NN). It means Health Canada was
+      told about the product, and its ingredients are on the allowed list. Companies are meant to keep
+      their own evidence that it works, and Health Canada can ask to see it, for example after a
+      complaint.
+    source: Health Canada, Veterinary Health Products pages, read 2026-12-04.
+mixes:
+  # Skin foods (decision 3: listed by what was in them, no brand names, no grade).
+  - what: A skin food with extra omega-3, vitamin E and plant polyphenols
+    dogs: 40 pet dogs starting an itch drug
+    found: Lesion scores no different from an ordinary food on any day, though lesions fell by a bigger share by day 60. Itch no different.
+    source: { pmid: "34798876", first_author: de Santiago, year: 2021, journal: BMC Vet Res, title: "Randomized, double-blind, placebo-controlled clinical trial measuring the effect of a dietetic food on dermatologic scoring and pruritus in dogs with atopic dermatitis." }
+  - what: A skin food with fish oil, turmeric and licorice extracts, extra linoleic acid and vitamin E
+    dogs: 40 pet dogs, up to 9 months
+    found: No test between the foods was printed. Itch and drug use fell only in the skin food group.
+    source: { pmid: "34545649", first_author: Watson, year: 2022, journal: Vet Dermatol, title: A novel therapeutic diet can significantly reduce the medication score and pruritus of dogs with atopic dermatitis during a nine-month controlled study. }
+  - what: A skin food with omega-3 from algae, turmeric and licorice extracts
+    dogs: 42 pet dogs with skin allergies and ear inflammation
+    found: Fewer dogs had an ear flare-up, 4 of 16 against 11 of 18 on the other food. Itch and drug use lower at the end. Skin lesions no different.
+    source: { pmid: "40785348", first_author: Watson, year: 2026, journal: Vet Dermatol, title: "Incidence Rate of Otitis Externa Episodes in Atopic Dogs Is Reduced by a Therapeutic Diet in a 6-Month Randomised, Blinded, Controlled, Clinical Trial." }
+  - what: A skin food with nearly twice the omega-3 and egg protein, against another skin food
+    dogs: 39 pet dogs finished
+    found: No difference on anything measured.
+    source: { pmid: "42581583", first_author: Yanes, year: 2026, journal: J Anim Sci, title: "A randomized, double-blinded trial to evaluate two therapeutic foods as adjunctive therapies in dogs with environmental and/or food-induced atopic dermatitis." }
+  - what: Three vet skin foods, against a supermarket food
+    dogs: 50 dogs with skin allergies
+    found: No test between the foods was printed. Two skin foods and the supermarket food each improved something within their own group.
+    source: { pmid: "18699815", first_author: Glos, year: 2008, journal: Vet Dermatol, title: The efficacy of commercially available veterinary diets recommended for dogs with atopic dermatitis. }
+  - what: Two fatty acid-rich skin foods, against each other
+    dogs: 31 pet dogs; 7 in each group finished
+    found: Both groups improved a little. No difference was reported.
+    source: { pmid: "34425605", first_author: Boehm, year: 2021, journal: Tierarztl Prax Ausg K Kleintiere Heimtiere, title: Clinical effects of 2 commercially available diets on canine atopic dermatitis. }
+  - what: A fatty acid-enriched skin food, against home-cooked fish and potato
+    dogs: 20 dogs, each took a turn on both; 16 finished
+    found: Lesions fell during the month on the skin food. No formal test between the foods.
+    source: { pmid: "18477332", first_author: Bensignor, year: 2008, journal: Vet Dermatol, title: "Efficacy of an essential fatty acid-enriched diet in managing canine atopic dermatitis: a randomized, single-blinded, cross-over study." }
+  - what: Four foods with different amounts and ratios of omega-3
+    dogs: 72 itchy dogs
+    found: No difference between the four foods. No group got a plain food.
+    source: { pmid: "15238557", first_author: Nesbitt, year: 2004, journal: J Am Anim Hosp Assoc, title: "Correlations of fatty acid supplementation, aeroallergens, shampoo, and ear cleanser with multiple parameters in pruritic dogs." }
+  - what: A lamb and rice food with omega-6 and omega-3 at 5.5 to 1
+    dogs: 18 dogs with skin allergies, no separate comparison group
+    found: Itch was controlled in 8 of 18. It came back when the food was stopped and went away again when it was restarted.
+    source: { pmid: "9114966", first_author: Scott, year: 1997, journal: Can J Vet Res, title: "Effect of an omega-3/omega-6 fatty acid-containing commercial lamb and rice diet on pruritus in atopic dogs: results of a single-blinded study." }
+  - what: A food with an extract of monk fruit (Siraitia grosvenorii)
+    dogs: 32 dogs with skin allergies, on a standard food first and the test food after
+    found: Lesions, itch and skin water loss were better on the test food. The order wasn't random, so time or season could explain it.
+    source: { pmid: "41194120", first_author: Park, year: 2025, journal: BMC Vet Res, title: "Clinical evaluation of a functional diet containing Siraitia grosvenorii residual extract for atopic dermatitis in dogs: a self-controlled study." }
+  - what: A skin food with omega-3 and omega-6, antioxidants and plant polyphenols
+    dogs: 48 pet dogs started and 17 were counted, no comparison group
+    found: Vets' scores fell over 8 weeks.
+    source: { pmid: "31253166", first_author: Witzel-Rollins, year: 2019, journal: BMC Vet Res, title: "Non-controlled, open-label clinical trial to assess the effectiveness of a dietetic food on pruritus and dermatologic scoring in atopic dogs." }
+  # Other mixes.
+  - what: A whey protein powder with iron, zinc, copper, manganese, vitamins A, D3, E and C, and fruit and plant extracts
+    dogs: 38 pet dogs on their usual itch treatment
+    found: More dogs met the trial's goal for lesions (61% against 18%) and for itch (55% against 17%) than on a food powder placebo. The test group started with worse lesions.
+    source: { pmid: "41487474", first_author: Frizzo-Ramos, year: 2025, journal: Front Vet Sci, title: "Lymph food to improve canine atopic dermatitis: a randomized, double-blinded, controlled trial in dogs with standard-care treatment." }
+  - what: Six probiotic species, vitamin E, B vitamins, lutein, fibre and a yeast product
+    dogs: 105 pet dogs; 62 counted for itch
+    found: Owners' itch scores were better than placebo at week 2 only. Nothing differed at week 10.
+    source: { pmid: "38338095", first_author: Tate, year: 2024, journal: Animals (Basel), title: A Randomized Controlled Trial to Evaluate the Impact of a Novel Probiotic and Nutraceutical Supplement on Pruritic Dermatitis and the Gut Microbiota in Privately Owned Dogs. }
+  - what: A Chinese herbal product (the herbs aren't named)
+    dogs: 50 dogs; 47 in the main result
+    found: 9 of 24 improved, against 3 of 23 on placebo. Not a clear difference.
+    source: { pmid: "11906651", first_author: Nagle, year: 2001, journal: Vet Dermatol, title: "A randomized, double-blind, placebo-controlled trial to investigate the efficacy and safety of a Chinese herbal product (P07P) for the treatment of canine atopic dermatitis." }
+  - what: A blend of plant extracts (the plants aren't named), at three doses
+    dogs: 120 dogs
+    found: Lesions fell most at the middle dose, which clearly beat placebo only in dogs with worse lesions. Side effects were more common at higher doses.
+    source: { pmid: "16827666", first_author: Ferguson, year: 2006, journal: Vet Dermatol, title: "Management of canine atopic dermatitis using the plant extract PYM00217: a randomized, double-blind, placebo-controlled clinical study." }
+  - what: A blend of plant extracts
+    dogs: 22 dogs on a steroid
+    found: Steroid dose and itch lower than on placebo. Lesions and owners' ratings no different.
+    source: { pmid: "20187915", first_author: Schmidt, year: 2010, journal: Vet Dermatol, title: The glucocorticoid sparing efficacy of Phytopica in the management of canine atopic dermatitis. }
+  - what: Five nutrients in food (nicotinamide, pantothenate, histidine, inositol and choline), from before birth to age 1
+    dogs: Labrador puppies from 11 litters
+    found: At 3 to 4 years, owners reported allergy signs in 2 of 24 dogs fed the nutrients, against 10 of 33 fed the other food.
+    source: { pmid: "26097705", first_author: van Beeck, year: 2015, journal: J Nutr Sci, title: The effect of long-term feeding of skin barrier-fortified diets on the owner-assessed incidence of atopic dermatitis symptoms in Labrador retrievers. }
+  - what: An oil mix of hoki fish oil, flaxseed, mussel and sunflower oil, with lecithin
+    dogs: 12 healthy kennel dogs, each took a turn on both
+    found: Coat brightness, softness and skin scores were better than on the same food without the oil.
+    source: { pmid: "42376104", first_author: Cai, year: 2026, journal: Open Vet J, title: PUFA-rich oil supplement improves hair condition of cats and dogs. }
+  - what: A Chinese herbal capsule at three doses
+    dogs: 60 dogs, against oclacitinib (an itch drug)
+    found: The two higher doses did about as well as the drug over 14 days. There was no placebo.
+    source: { pmid: "38490043", first_author: Qin, year: 2024, journal: Res Vet Sci, title: "A randomized double-blind clinical trial: Comparison of oclacitinib with a traditional Chinese herbal medicine product (Dihuang Guiqin capsule) in the treatment of canine atopic dermatitis." }
+  - what: Nucleotides, hyaluronic acid, dermatan sulfate and fish oil
+    dogs: 8 dogs, no comparison group
+    found: Itch fell over 30 days.
+    source: { pmid: "38474135", first_author: Segarra, year: 2024, journal: Int J Mol Sci, title: Yeast-Derived Nucleotides Enhance Fibroblast Migration and Proliferation and Provide Clinical Benefits in Atopic Dermatitis. }
+  - what: A probiotic (Lactobacillus paracasei M-1) with kestose, a sugar that feeds it
+    dogs: 15 dogs on a steroid, no comparison group
+    found: Lesions, itch and steroid use fell over 90 days.
+    source: { pmid: "36961289", first_author: Kawano, year: 2023, journal: Pol J Vet Sci, title: Clinical effects of combined Lactobacillus paracasei and kestose on canine atopic dermatitis. }
+  - what: Three probiotic species
+    dogs: 23 dogs with skin allergies, no comparison group
+    found: Skin scores fell. 19 of 23 dogs improved.
+    source: { pmid: "40264044", first_author: Song, year: 2025, journal: BMC Microbiol, title: Probiotics ameliorate atopic dermatitis by modulating the dysbiosis of the gut microbiota in dogs. }
+  - what: Two probiotic strains (Lactococcus cremoris and Lacticaseibacillus paracasei)
+    dogs: 8 dogs, no comparison group
+    found: Skin and itch scores tended to fall over 60 days.
+    source: { pmid: "41227429", first_author: Huang, year: 2025, journal: Animals (Basel), title: Evaluating the Adjuvant Therapeutic Effects of Probiotic Strains Lactococcus cremoris and Lacticaseibacillus paracasei on Canine Atopic Dermatitis and Their Impact on the Gut and Skin Microbiome. }
+  - what: A hypoallergenic food with blackcurrant seed oil, heat-killed L. reuteri, zinc oxide and nucleotides
+    dogs: 32 dogs, no comparison group
+    found: Itch and lesion scores fell over 60 days.
+    source: { pmid: "34680004", first_author: Guidi, year: 2021, journal: Animals (Basel), title: Effects of Feeding a Hypoallergenic Diet with a Nutraceutical on Fecal Dysbiosis Index and Clinical Manifestations of Canine Atopic Dermatitis. }
+warning:
+  title: Dog swallowed a coin or licked zinc cream? Call your vet or a poison line now.
+  text: >-
+    Swallowed coins and metal can poison dogs with zinc. So can zinc oxide cream licked or eaten day
+    after day. In one study of 55 dogs poisoned by swallowed metal, 10 died or were put to sleep.
+  hazard: zinc-coins-creams

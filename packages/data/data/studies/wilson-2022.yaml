@@ -1,0 +1,43 @@
+id: wilson-2022
+species: dog
+citation:
+  short: Wilson et al. 2022
+  first_author: Wilson
+  year: 2022
+  title: Effects of a Saccharomyces cerevisiae fermentation product-supplemented diet on circulating immune cells and oxidative stress markers of dogs.
+  journal: J Anim Sci
+  pmid: "36044986"
+  doi: "10.1093/jas/skac245"
+research_group: swanson-illinois
+# Abstract: "Sixteen adult English Pointer dogs ... were used in a randomized crossover design study"; 10 weeks on each
+# food with "A 6-wk washout" between.
+population: { type: lab, n: 16, n_smallest_group: 16, condition: "Healthy adult English pointers. Each dog had 10 weeks on a control food and 10 weeks on the same food with a yeast fermentation product" }
+design: { type: crossover, randomized: "yes", blinding: unknown, duration_days: 70, measures: [coat-score, skin-water-loss], compared_with: control-food }
+quality: null
+funding: { flag: unknown, who: "Not stated in the abstract. Authors' workplaces include Blue Buffalo and Cargill" }
+arms:
+  - id: yeast-product
+    label: Yeast (Saccharomyces cerevisiae) fermentation product in the food
+    ingredients: [yeast-fermentation-product]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Abstract: "TEWL change was lower (P < 0.05) on the back of controls, but lower (P = 0.054) on the ear of SCFP-fed
+    # dogs" and "Other skin and coat measures and scores were not affected by diet." Water loss went different ways at
+    # different spots, so it is recorded as no difference overall; the summary gives both.
+    domains: { coat-score: no-effect, skin-water-loss: no-effect }
+    doses:
+      - { ingredient: yeast-fermentation-product, lo: 0.13, unit: g, basis: pct-diet, as_given: "0.13% active yeast fermentation product in the food", source: Wilson 2022 abstract }
+    summary: >-
+      Coat scores didn't differ from the control food. Skin water loss on the back went in the better
+      direction (lower) on the control food (P < 0.05), while on the ear it tended to do better on the
+      yeast product (P = 0.054).
+provenance:
+  read: [abstract]
+  note: >-
+    Read only as an abstract (the saved full text holds only the abstract). The abstract concludes
+    the product "positively impacts" skin and coat, but its own results show no coat difference. It
+    doesn't say where the dogs lived; healthy research dogs at a university are recorded as lab dogs
+    (inference). A yeast fermentation product is not the same as brewer's yeast.
+status: draft
+verified: null

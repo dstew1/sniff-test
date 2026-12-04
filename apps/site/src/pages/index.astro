@@ -2,14 +2,15 @@
 import Base from '../layouts/Base.astro';
 import GradeStamp from '../components/GradeStamp.astro';
 import { GRADE_WORDS, studiesForClaims } from '@sniff/data';
-import { claimsForOutcome, contextTag, ds, hrefFromGoal, oneOfEachGrade } from '../lib/data';
+import { byGradeThenProof, claimsForGoal, contextTag, ds, hrefFromGoal, oneOfEachGrade } from '../lib/data';
 
 // One card per goal, oldest first, each with a few real grades from its own list.
-const ORDER = ['senior-brain', 'joints'];
+const ORDER = ['senior-brain', 'joints', 'skin-coat'];
 const cards = [...ds.goals]
   .sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
   .map((goal) => {
-    const all = claimsForOutcome(goal.outcome);
+    // A goal with two outcomes (Skin and coat) shows examples from both, best grade first.
+    const all = claimsForGoal(goal).sort(byGradeThenProof);
     // The same list the goal page shows, so the two pages can't give different counts.
     const list = all.filter((v) => v.claim.id !== goal.free_option);
     const studyCount = studiesForClaims(

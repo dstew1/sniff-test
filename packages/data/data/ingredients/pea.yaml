@@ -1,0 +1,25 @@
+id: pea
+name: PEA (palmitoylethanolamide)
+kind: single
+page: true
+# Noli 2015 abstract: "a naturally occurring bioactive lipid, produced on-demand by damage-exposed cells".
+what: A fat-like compound the body makes itself when cells are damaged.
+why: The authors of the main dog trial say it helps calm inflammation, itch and pain.
+aliases:
+  - palmitoylethanolamide
+  - ultra-micronized PEA
+  - micronized PEA
+# The abbreviation the 2015 trial uses for its form of PEA.
+search_names: [PEA-um]
+safety:
+  - Not for pregnant or nursing dogs.
+  # Noli 2015 abstract: "only four dogs reporting treatment associated reversible adverse events".
+  - In an 8-week trial of 160 dogs, 4 had side effects that went away. The paper's summary doesn't say what they were.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements:
+    - Do not use in pregnant or lactating animals
+  effective: "2021-04-21"
+  checked_on: "2026-12-04"

@@ -1,0 +1,33 @@
+id: cbd.itchy-skin.alone
+page: cbd
+outcome: itchy-skin
+context: alone
+title: CBD (cannabidiol)
+context_label: On its own
+summary: >-
+  In the best-run trial (29 pet dogs, 4 weeks), owners saw less itch on CBD than on a placebo oil,
+  but skin sores didn't change. Two smaller trials found no difference from a placebo oil.
+dose_parts:
+  - label: ""
+    ingredients: [cbd]
+dose_note: Most products tested also held a little THC, which can poison dogs.
+# Research doc Part 7.3. CBD-rich oils with a little THC count (Daniel, 2026-12-04, Joints: Gamble, Griebeler).
+evidence:
+  - { study: loewinger-2022, arm: cbd-oil, counts: true }
+  - { study: mariga-2023, arm: cannabis-oil, counts: true }
+  - { study: mariga-2026, arm: cannabis-oil, counts: true }
+  - { study: mogi-2022, arm: cbd-oil, counts: true }
+  - { study: morris-2021, arm: cbd-treats, counts: false, why_not: "Healthy kennel dogs, not dogs with itchy skin. Scratching was a side question; the main one was how active the dogs were." }
+would_change:
+  up: A second well-run placebo trial in pet dogs that finds less itch. The best trial so far found less itch but no change in skin sores.
+  down: A well-run trial that finds CBD made the skin or itch worse.
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. In the best-run trial, owners saw less itch, but skin sores didn't change. Two smaller trials found no difference. Recommended by Claude (AI)."
+status: draft

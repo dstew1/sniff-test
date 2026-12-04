@@ -1,0 +1,12 @@
+# A probiotic strain. Its grade shows on the Probiotics and postbiotics page (also_on).
+id: fk-23
+name: Enterococcus faecalis FK-23 (heat-killed)
+kind: single
+page: false
+aliases:
+  - Enterococcus faecalis FK-23
+  - heat-killed Enterococcus faecalis
+ca_list_c:
+  status: not-listed
+  note: No List C entry names Enterococcus faecalis.
+  checked_on: "2026-12-04"

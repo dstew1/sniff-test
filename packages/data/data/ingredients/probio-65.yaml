@@ -1,0 +1,18 @@
+# A probiotic strain. Its grade shows on the Probiotics and postbiotics page (also_on).
+id: probio-65
+name: Lactobacillus sakei proBio65
+kind: single
+page: false
+aliases:
+  - Lactobacillus sakei proBio65
+  - Latilactobacillus sakei proBio65
+  - Lactobacillus sakei Probio-65
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements:
+    - Do not use in immunosuppressed animals
+  effective: "2026-08-31"
+  note: Listed as Latilactobacillus sakei proBio65, this strain only.
+  checked_on: "2026-12-04"

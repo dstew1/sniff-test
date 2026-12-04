@@ -1,0 +1,33 @@
+id: gla-oils
+name: Evening primrose, borage and blackcurrant seed oil
+kind: single
+page: true
+what: Oils from plant seeds. They supply GLA (gamma-linolenic acid), an omega-6 fat.
+# Bond and Lloyd 1992 abstract: dihomogammalinolenic acid is "a precursor of potentially antiinflammatory mediators".
+why: The body can turn GLA into substances that may calm inflammation.
+aliases:
+  - evening primrose oil
+  - borage seed oil
+  - blackcurrant seed oil
+  - borage oil
+  - Oenothera biennis
+  - Borago officinalis
+  - GLA
+  - gamma-linolenic acid
+safety:
+  - Not for dogs with bleeding disorders unless a vet says so.
+  - "Borage oil: not for pregnant or nursing dogs."
+  # List C row "Ribes nigrum (also known as Black currant)", leaf or seed, read in the saved copy of the 2026-08-31 list.
+  - "Blackcurrant: not for dogs with heart or kidney disease unless a vet says so, and not for young, pregnant or nursing dogs."
+  - We found no dog study that looked for harm from these oils.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses not for food]
+  routes: [oral]
+  label_statements:
+    - Do not use in animals with bleeding disorders, unless directed by a veterinarian
+  effective: "2017-11-13"
+  note: >-
+    Shown here is the entry for GLA. Evening primrose, borage and blackcurrant each have their own
+    entry. Borage and blackcurrant add the warnings given above under safety.
+  checked_on: "2026-12-04"

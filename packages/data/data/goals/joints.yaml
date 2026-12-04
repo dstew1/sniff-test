@@ -1,6 +1,6 @@
 id: joints
 name: Joints and mobility
-outcome: joint-mobility
+outcomes: [joint-mobility]
 intro: Supplements sold for stiff or sore joints, graded on dog studies only.
 blurb: Supplements sold for stiff or sore joints.
 steps:
@@ -38,6 +38,7 @@ findings:
       18 of the 41 trials here were paid for, in full or in part, by a company that sells the
       product. Only 3 were clearly paid for independently, and 20 don't say.
     source: Funding statements and author affiliations, read 2026-12-03.
+mixes_intro: Most joint chews mix several of these.
 mixes:
   - what: Herbs, omega-3, glucosamine, chondroitin, MSM and more
     dogs: 32 pet dogs

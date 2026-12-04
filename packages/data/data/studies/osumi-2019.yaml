@@ -1,0 +1,43 @@
+id: osumi-2019
+species: dog
+citation:
+  short: Osumi et al. 2019
+  first_author: Osumi
+  year: 2019
+  title: A double-blind, placebo-controlled evaluation of orally administered heat-killed Enterococcus faecalis FK-23 preparation in atopic dogs.
+  journal: Vet Dermatol
+  pmid: "30663154"
+  doi: "10.1111/vde.12725"
+research_group: osumi-tokyo
+# Abstract: "Thirty-nine client-owned dogs with clinical signs of nonseasonal cAD were enrolled by 10 veterinarians at
+# 15 hospitals." Group sizes and how many were analysed aren't stated.
+population: { type: pet, n: 39, condition: "Pet dogs with year-round itchy skin (atopic dermatitis), from 15 animal hospitals. Two groups, sizes not given" }
+# Abstract: "Dogs were randomized to either FK-23p ... or placebo"; "double-blinded"; assessed on days 0 to 84. The
+# owners' and clinicians' "overall response to treatment" are recorded as owner-questionnaire and vet-exam.
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 84, measures: [lesion-score, itch-score, drug-dose, owner-questionnaire, vet-exam], compared_with: placebo }
+quality: null
+funding: { flag: unknown, who: "Not stated. One author works for NichiNichi Pharmaceutical" }
+arms:
+  - id: fk-23
+    label: Heat-killed Enterococcus faecalis FK-23, added to usual care
+    ingredients: [fk-23]
+    context: alone
+    design: controlled
+    result: mixed
+    # Abstract: "The CADESI-4 significantly decreased in the FK-23p group compared to the placebo group, by Day 84
+    # (P = 0.035 ...). There was no significant difference in pVAS and DMS between the groups. Owners and clinicians
+    # reported significantly better RTT ... (P = 0.043 and 0.002".
+    domains: { lesion-score: positive, itch-score: no-effect, drug-dose: no-effect, owner-questionnaire: positive, vet-exam: positive }
+    doses:
+      - { ingredient: fk-23, lo: 100, unit: mg, basis: per-kg-bw-day, as_given: "At least 100 mg per kg a day of the heat-killed preparation", source: Osumi 2019 abstract }
+    summary: >-
+      By 12 weeks, vets scored skin sores lower than on placebo (P = 0.035), and owners and vets
+      rated the dogs as doing better overall. Owners' itch scores and the amount of other medicine
+      the dogs needed didn't differ.
+provenance:
+  read: [abstract]
+  note: >-
+    Read only as an abstract. It names no main measure, so the split result is recorded as mixed.
+    Group sizes, what the placebo was and funding aren't in the abstract. No side effects were seen.
+status: draft
+verified: null

@@ -1,0 +1,47 @@
+id: morris-2021
+species: dog
+citation:
+  short: Morris et al. 2021
+  first_author: Morris
+  year: 2021
+  title: Feeding Cannabidiol (CBD)-Containing Treats Did Not Affect Canine Daily Voluntary Activity.
+  journal: Front Vet Sci
+  pmid: "33996972"
+  doi: "10.3389/fvets.2021.645667"
+research_group: morris-kentucky
+# Methods: 24 shelter dogs "individually housed ... within one of two dog kennels"; "n = 8 dogs/treatment".
+population: { type: kennel, n: 24, n_smallest_group: 8, condition: "Healthy young adult dogs from a shelter, kept in research kennels. Not dogs with itchy skin. 8 got no CBD and 16 got one of two amounts" }
+# Main question: activity ("The objective of this study was to evaluate the impact of CBD on the daily activity").
+# Scratching was also read off the same collars. Blinding isn't mentioned. Treats for 7 days, then 14 days of data.
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 21, measures: [activity-monitor], main_measure: activity-monitor, compared_with: placebo }
+quality: null
+# Funding note in the full text: "this study received funding from AgTech Scientific, Paris, KY", which made the
+# hemp extract ("a proprietary industrial hemp extract (AgTech Scientific, Paris, KY)").
+funding: { flag: industry, who: "AgTech Scientific, which made the hemp extract" }
+arms:
+  - id: cbd-treats
+    label: Treats with a hemp extract rich in CBD
+    ingredients: [cbd]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Table 3: daily activity points CON vs CBD not different. Table 4: scratching in the quiet and music sessions
+    # 4.18 s (CON) vs 2.29 and 2.62 s, P = 0.030. Total daily scratching P = 0.071.
+    domains: { activity-monitor: no-effect, activity-monitor-secondary: positive }
+    doses:
+      # Methods: "the mean doses of CBD were 1.8 and 4.5 mg CBD/kg BW/day for the LOW and HIGH treatments" and
+      # "trace THC was present in both LOW and HIGH treatments".
+      - { ingredient: cbd, lo: 1.8, hi: 4.5, unit: mg, basis: per-kg-bw-day, as_given: "Aimed at 2.5 or 5 mg per kg a day in two treats; the dogs got 1.8 or 4.5 mg per kg a day. The treats held a trace of THC", source: Morris 2021 full text }
+    summary: >-
+      CBD treats didn't change how active the dogs were, the main question. Activity collars also
+      picked up less scratching on CBD during two quiet daily sessions (P = 0.030); over the whole day
+      it was not clearly lower (P = 0.071).
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    Healthy dogs, so the scratching result says little about dogs with itchy skin. The control dogs
+    got the same treats without the hemp extract. The conflict statement says there are no conflicts,
+    beside a funding line naming the extract's maker. Found in the full text 2026-12-04; the research
+    notes read only the abstract.
+status: draft
+verified: null

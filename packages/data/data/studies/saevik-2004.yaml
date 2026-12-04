@@ -1,0 +1,53 @@
+id: saevik-2004
+species: dog
+citation:
+  short: Saevik et al. 2004
+  first_author: Saevik
+  year: 2004
+  title: A randomized, controlled study to evaluate the steroid sparing effect of essential fatty acid supplementation in the treatment of canine atopic dermatitis.
+  journal: Vet Dermatol
+  pmid: "15214949"
+  doi: "10.1111/j.1365-3164.2004.00378.x"
+research_group: saevik-oslo
+# Abstract: "undertaken in 60 dogs with atopic dermatitis"; "All dogs received a standardized basal diet". Group
+# sizes and the number analysed are not in the abstract.
+population: { type: pet, n: 60, condition: "Dogs with atopic dermatitis, all on prednisolone (a steroid) and the same food" }
+# The title names the question ("steroid sparing effect"), so the steroid dose is the main measure (decision 2).
+# Abstract: "Owners of the dogs recorded pruritus daily using a 10 cm visual analog scale and the dosage of
+# prednisolone was established based on the pruritus score, according to written instructions"; "The
+# investigators graded the skin lesions at days 0, 42 and 84."
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 84, measures: [drug-dose, itch-score, lesion-score], main_measure: drug-dose, compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: borage-fish-oil
+    label: Borage seed oil with fish oil, added to a steroid
+    ingredients: [omega-3, gla-oils]
+    context: combo
+    design: controlled
+    # Abstract: "The use of prednisolone during the test period was lower in the active group, but the difference
+    # was not statistically significant (P = 0.32)." After the period was split six ways, "On day 64, the
+    # difference ... reached statistical significance (P = 0.04)". "At the end of the study, both the pruritus
+    # score and the total clinical score were lower in the active group" (no p-value printed).
+    # Main session, 2026-12-04, applying Daniel's decision 7 (same as Joints: no test between groups printed = no
+    # difference until the full paper shows one, as for Gupta 2012 and Roush 2010a). The research notes and the
+    # blind reader read itch and lesions as positive, which made the arm mixed. Coded this way, the arm is no-effect
+    # and the fish oil + GLA oil pair comes out F, not C. Flagged for Daniel at sign-off; Saevik is on the
+    # full-text list.
+    result: no-effect
+    domains: { drug-dose: no-effect, itch-score: no-effect, lesion-score: no-effect }
+    summary: >-
+      Every dog was on a steroid. Over the whole 12 weeks, dogs on the oils didn't need clearly less
+      steroid than dogs on a placebo (P = 0.32), the main question. When the weeks were split up, a
+      difference showed from day 64 on (P = 0.04). At the end, itch and skin scores were lower in the
+      oil group, but the abstract gives no test between the groups, so this counts as no difference
+      until the full paper shows one. Itch and skin improved in both groups over time.
+provenance:
+  read: [abstract]
+  note: >-
+    The abstract doesn't give the amounts, the product, what the placebo was, how many dogs were in
+    each group, or who paid. Owners changed the steroid dose by written instructions based on daily
+    itch scores. It doesn't say the dogs were pets; owners scored them at home, so they are recorded
+    as pet dogs.
+status: draft
+verified: null

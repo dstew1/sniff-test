@@ -143,7 +143,8 @@ export function claimView(claim: ClaimT): ClaimView {
     ranges: claimDoseRanges(claim, ds),
     petEvidence: counted.some((r) => r.population === 'pet'),
     labOnly: counted.length > 0 && counted.every((r) => r.population !== 'pet'),
-    canada: canadaStatus(page),
+    // A claim for one probiotic strain is allowed or not by that strain's own List C entry, not the page's.
+    canada: canadaStatus(variantOf(claim) ?? page),
     funding: fundingChip(rows),
     href: `/ingredients/${claim.page}/`,
     checked: isChecked(claim),
@@ -151,6 +152,12 @@ export function claimView(claim: ClaimT): ClaimView {
     uncheckedStudies: new Set(rows.filter((r) => r.study.status !== 'verified').map((r) => r.study.id)).size,
     setBy: claim.grade.final !== null && claim.grade.history.length ? { by: claim.grade.history.at(-1)!.by, date: claim.grade.history.at(-1)!.date } : null,
   };
+}
+
+/** The ingredient a four-part claim id ends with (probiotics.itchy-skin.alone.lgg: the LGG strain). */
+export function variantOf(claim: Pick<ClaimT, 'id'>): IngredientT | undefined {
+  const v = claim.id.split('.')[3];
+  return v ? ingredientsById.get(v) : undefined;
 }
 
 export function claimsForOutcome(outcome: string): ClaimView[] {
@@ -176,17 +183,57 @@ export function claimNames(claim: ClaimT): string[] {
 /** "On the label, look for": the first few label names of each ingredient in a claim. Never a code name or a brand. */
 export function claimLabelNames(claim: ClaimT, perIngredient = 3): string[] {
   const names: string[] = [];
-  for (const id of [claim.page, ...claim.also_on]) names.push(...(ingredientsById.get(id)?.aliases.slice(0, perIngredient) ?? []));
+  // A strain's row names the strain, not "probiotic": that is what tells one product from another on a label.
+  const variant = variantOf(claim);
+  for (const id of variant ? [variant.id] : [claim.page, ...claim.also_on]) names.push(...(ingredientsById.get(id)?.aliases.slice(0, perIngredient) ?? []));
   return [...new Set(names)];
 }
 
-/** The goals an ingredient page has grades for, in the order the page shows them: newest goal first (Joints above Senior brain). */
+/** The goals an ingredient page has grades for, in the order the page shows them: newest goal first. */
 export function goalsForPage(pageId: string): GoalT[] {
   const outcomes = new Set(claimsForPage(pageId, ds).map((c) => c.outcome));
-  return ds.goals.filter((g) => outcomes.has(g.outcome)).sort((a, b) => GOAL_ORDER.indexOf(a.id) - GOAL_ORDER.indexOf(b.id));
+  return ds.goals.filter((g) => g.outcomes.some((o) => outcomes.has(o))).sort((a, b) => GOAL_ORDER.indexOf(a.id) - GOAL_ORDER.indexOf(b.id));
 }
-/** Goal order wherever two goals share a page (decision 4, 2026-12-03: the Joints grades sit above the Senior brain grades). */
-export const GOAL_ORDER = ['joints', 'senior-brain'];
+/**
+ * Goal order wherever goals share a page: newest first (decision 4, 2026-12-03, put Joints above Senior brain;
+ * Skin and coat, built 2026-12-04, goes above both).
+ */
+export const GOAL_ORDER = ['skin-coat', 'joints', 'senior-brain'];
+
+/** Every claim on a goal, across its outcomes, in list order. For counts that cover the whole goal. */
+export function claimsForGoal(goal: GoalT): ClaimView[] {
+  return goal.outcomes.flatMap((o) => claimsForOutcome(o));
+}
+
+/** The goal an outcome belongs to. */
+export const goalOfOutcome = (outcome: string) => ds.goals.find((g) => g.outcomes.includes(outcome));
+
+/**
+ * A goal page's list, with claims that share a page, outcome and context (one per probiotic strain) gathered into
+ * one row that opens to show each. A group sits where its best claim would sit. Each claim keeps its own grade.
+ */
+export type ListItem = { kind: 'claim'; view: ClaimView } | { kind: 'group'; page: IngredientT; views: ClaimView[] };
+export function listItems(views: ClaimView[]): ListItem[] {
+  const key = (v: ClaimView) => `${v.claim.page}.${v.claim.outcome}.${v.claim.context}`;
+  const counts = new Map<string, number>();
+  for (const v of views) counts.set(key(v), (counts.get(key(v)) ?? 0) + 1);
+  const out: ListItem[] = [];
+  const groups = new Map<string, { kind: 'group'; page: IngredientT; views: ClaimView[] }>();
+  for (const v of views) {
+    if ((counts.get(key(v)) ?? 0) < 2) {
+      out.push({ kind: 'claim', view: v });
+      continue;
+    }
+    let g = groups.get(key(v));
+    if (!g) {
+      g = { kind: 'group', page: v.page, views: [] };
+      groups.set(key(v), g);
+      out.push(g);
+    }
+    g.views.push(v);
+  }
+  return out;
+}
 
 /** A goal page's link to an ingredient page. Pages with grades for two goals open on the goal the reader came from. */
 export const hrefFromGoal = (pageId: string, goalId: string) =>

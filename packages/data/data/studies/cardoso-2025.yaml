@@ -1,0 +1,43 @@
+id: cardoso-2025
+species: dog
+citation:
+  short: Cardoso et al. 2025
+  first_author: Cardoso
+  year: 2025
+  title: "Efficacy of Lacticaseibacillus rhamnosus GG in the treatment of canine atopic dermatitis: A randomized controlled study."
+  journal: Braz J Microbiol
+  pmid: "40839184"
+  doi: "10.1007/s42770-025-01767-x"
+research_group: cardoso-caxias
+# Abstract: "Forty dogs were randomly divided into two groups"; "All dogs maintained their standard oclacitinib
+# therapy." Group sizes aren't stated.
+population: { type: pet, n: 40, condition: "Dogs with mild to moderate itchy skin (atopic dermatitis), all kept on oclacitinib, an itch drug. Two groups, sizes not given" }
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 90, measures: [lesion-score, itch-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown, who: "Not stated. The authors declare no conflicts" }
+arms:
+  - id: lgg
+    label: Lactobacillus rhamnosus GG, added to an itch drug
+    ingredients: [lgg]
+    context: alone
+    design: controlled
+    result: positive
+    # Abstract: "Significant reductions in CADESI-04 scores were observed in the probiotic group compared to the placebo
+    # (p < 0.01), while pVAS scores improved only in the probiotic group." The itch result is within each group only,
+    # with no test between groups, so it is left out of domains.
+    domains: { lesion-score: positive }
+    doses:
+      - { ingredient: lgg, lo: 1000000000, unit: CFU, basis: per-dog-day, as_given: "1 billion CFU a day", source: Cardoso 2025 abstract }
+    summary: >-
+      After 90 days, vets' skin sore scores fell more on LGG than on placebo (p < 0.01). Owners' itch
+      scores improved only in the LGG group, but the abstract gives no test of itch between the
+      groups.
+provenance:
+  read: [abstract]
+  note: >-
+    A short report, read as an abstract (the saved full text holds only the abstract). It doesn't
+    say whether anyone was blinded, how many dogs were in each group or finished, what the placebo
+    was, or who paid. The dogs weren't called pets; they had skin disease that arose on its own,
+    so they are recorded as pet dogs. No side effects were reported.
+status: draft
+verified: null

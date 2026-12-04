@@ -1,0 +1,41 @@
+id: timlin-2026
+species: dog
+citation:
+  short: Timlin et al. 2026
+  first_author: Timlin
+  year: 2026
+  title: Gait, skin and coat, and plasma cytokine changes in response to exercise and trace mineral source.
+  journal: J Anim Sci
+  pmid: "41124031"
+  doi: "10.1093/jas/skaf361"
+# Same kennel as Varney 2022 (Joints).
+research_group: four-rivers-kennel
+# Abstract: "Forty healthy, adult dogs ... inorganic minerals (ING, n = 20) or amino acid complexed minerals (TMC,
+# n = 20)".
+population: { type: kennel, n: 40, n_smallest_group: 20, condition: "Healthy young working Labradors in a kennel, on a running program. 20 got minerals in the usual form and 20 a bound form" }
+# Methods: "randomly assigned to 1 of 2 dietary treatments, differing only in trace mineral source"; "All technicians
+# involved with animal handling, data collection, and data analysis were blinded". Skin and coat scored at d0, d43
+# and "end of the study (d74)".
+design: { type: parallel, randomized: "yes", blinding: single, duration_days: 74, measures: [coat-score, force-plate, owner-questionnaire], compared_with: other-supplement }
+quality: null
+# The XML funding block names Zinpro. Conflict statement: three authors "are employees of Zinpro".
+funding: { flag: industry, who: "Zinpro, which makes the bound mineral forms tested. Three authors work there" }
+arms:
+  - id: bound-minerals
+    label: Zinc, manganese, copper, iron and selenium bound to amino acids, in the food
+    ingredients: [zinc, manganese, copper, iron, selenium]
+    context: blend
+    design: uncontrolled
+    result: no-effect
+    # Abstract: "Skin and coat condition did not differ between the diets (P ≤ 0.15)."
+    summary: >-
+      Both groups got the same amounts of the minerals; only the form differed. Skin and coat scores
+      didn't differ between the two foods. No dogs went without zinc.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    A test of mineral forms, not of zinc against none, so it can't say whether zinc helps. The main
+    questions were walking and inflammation during exercise; the walkway and the questionnaires
+    (filled in by kennel staff) are recorded but not used here.
+status: draft
+verified: null

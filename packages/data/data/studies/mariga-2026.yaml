@@ -1,0 +1,49 @@
+id: mariga-2026
+species: dog
+citation:
+  short: Mariga et al. 2026
+  first_author: Mariga
+  year: 2026
+  title: Clinical observations during adjunctive Cannabis treatment and subsequent oclacitinib dose reduction in dogs with atopic dermatitis.
+  journal: Front Allergy
+  pmid: "42952978"
+  doi: "10.3389/falgy.2026.1852631"
+research_group: mariga-brazil
+# Results: adverse effects in the placebo month "(N = 16)" and the cannabis month "(N = 16)"; two dogs left before
+# T90 "after completion of the previous evaluation periods". So 16 dogs had both the placebo and cannabis months.
+population: { type: pet, n: 16, n_smallest_group: 16, condition: "Pet dogs with itchy skin (atopic dermatitis), all on oclacitinib, an itch drug. All 16 had a month on mineral oil and then a month on cannabis oil; 14 finished the last month" }
+# Methods: "all animals underwent the same treatment stages in the following fixed chronological order". Both the
+# dermatologist and the owner "were blinded to the identity of the experimental oil". "The primary planned contrast
+# was T30 versus T60" (placebo month against cannabis month).
+design: { type: crossover, randomized: "no", blinding: double, duration_days: 30, measures: [lesion-score, itch-score], compared_with: placebo }
+quality: null
+# Funding: CAPES and CNPq. Methods: oil "donated by Hippie Hounds® Treats"; Acknowledgements: the company also covered
+# "the associated importation costs".
+funding: { flag: mixed, who: "Public research funding. A company that sells CBD treats gave the oil and paid to import it" }
+arms:
+  - id: cannabis-oil
+    label: Full-spectrum cannabis oil rich in CBD, added to an itch drug
+    ingredients: [cbd]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Results: lesions T30 vs T60 "ratio = 1.872; 95% CI: 0.931–3.760; p = 0.0882"; itch T30 vs T60 "p = 0.0889".
+    domains: { lesion-score: no-effect, itch-score: no-effect }
+    doses:
+      # Methods: "Cannabis oil at a dose of 2.0 mg/kg of CBD, PO, BID". Discussion: the oil "contains mainly CBD
+      # (73.7%) but also includes Δ9-tetrahydrocannabinol (Δ9-THC, 2.11%)".
+      - { ingredient: cbd, lo: 4, unit: mg, basis: per-kg-bw-day, as_given: "2 mg of CBD per kg twice a day, in a full-spectrum oil that also held a little THC", source: Mariga 2026 full text }
+    summary: >-
+      Each dog had a month on a mineral oil placebo, then a month on cannabis oil, in that order.
+      Skin sores (p = 0.088) and owners' itch scores (p = 0.089) didn't differ between the two months.
+      Itch was lower than at the start, before either oil, but that can't be split from time passing.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    Not randomized: every dog got the placebo month first. The abstract says the cannabis oil
+    "contributed to improved pruritus control", but the planned placebo-against-cannabis comparison
+    found no difference. The vet and owners didn't know which oil was given. Itch was scored on a
+    0 to 5 scale. Then the itch drug was halved for a month on cannabis oil, with no placebo month to
+    compare.
+status: draft
+verified: null

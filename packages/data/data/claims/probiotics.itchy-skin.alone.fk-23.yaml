@@ -1,0 +1,26 @@
+id: probiotics.itchy-skin.alone.fk-23
+page: probiotics
+also_on: [fk-23]
+outcome: itchy-skin
+context: alone
+title: Heat-killed Enterococcus faecalis FK-23
+context_label: On its own
+summary: >-
+  One placebo trial in 39 pet dogs with itchy skin, added to their usual care. After 12 weeks, vets
+  scored skin sores lower and dogs were rated better overall, but itch and drug use didn't differ.
+dose_parts:
+  - label: ""
+    ingredients: [fk-23]
+dose_note: The bacteria were killed by heat, so the amount is a weight, not a count of live bacteria.
+evidence:
+  - { study: osumi-2019, arm: fk-23, counts: true }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One trial, with mixed results. Recommended by Claude (AI)."
+status: draft

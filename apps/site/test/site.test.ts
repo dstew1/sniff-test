@@ -6,6 +6,7 @@ import { BANDS, LEGEND, LOW_SHARE, MIN_TAP, QS_MAX, QS_MIN, pctFit, placeDots } 
 import {
   byGradeThenProof,
   canadaStatus,
+  claimLabelNames,
   claimNames,
   claimsForOutcome,
   claimView,
@@ -15,6 +16,7 @@ import {
   fundingTally,
   GRADE_MEANINGS,
   isChecked,
+  listItems,
   oneOfEachGrade,
   STATUS_WORDS,
   statusWords,
@@ -267,9 +269,35 @@ test('the name box finds a supplement by its name or by what a label calls it', 
   assert.deepEqual(found('not a real supplement'), []);
 });
 
+test('each probiotic strain shows its own Canada status, not the probiotics page status', () => {
+  const page = ds.ingredients.find((i) => i.id === 'probiotics')!;
+  assert.equal(canadaStatus(page).listed, true);
+  // Enterococcus faecalis has no List C entry, so the FK-23 row must not say it is allowed.
+  const fk = claimView(ds.claims.find((c) => c.id === 'probiotics.itchy-skin.alone.fk-23')!);
+  assert.equal(fk.canada.listed, false);
+  const lgg = claimView(ds.claims.find((c) => c.id === 'probiotics.itchy-skin.alone.lgg')!);
+  assert.equal(lgg.canada.listed, true);
+  // Its "look for" line names the strain, not the word "probiotic".
+  const look = claimLabelNames(lgg.claim);
+  assert.ok(look.includes('LGG') && !look.includes('probiotic'), look.join(', '));
+});
+
+test('strains share one row on the goal page; every other claim keeps its own', () => {
+  const items = listItems(claimsForOutcome('itchy-skin'));
+  const groups = items.filter((i) => i.kind === 'group');
+  assert.equal(groups.length, 1);
+  const g = groups[0] as Extract<(typeof items)[number], { kind: 'group' }>;
+  assert.equal(g.page.id, 'probiotics');
+  assert.ok(g.views.every((v) => v.claim.page === 'probiotics' && v.claim.id.split('.').length === 4));
+  // Each strain keeps its own grade inside the group.
+  assert.ok(new Set(g.views.map((v) => v.grade.grade)).size > 1);
+  // Joints has no group at all.
+  assert.ok(listItems(claimsForOutcome('joint-mobility')).every((i) => i.kind === 'claim'));
+});
+
 test('the home page examples are real grades, one of each, in list order', () => {
   const goal = ds.goals.find((g) => g.id === 'senior-brain')!;
-  const list = claimsForOutcome(goal.outcome).filter((v) => v.claim.id !== goal.free_option);
+  const list = claimsForOutcome(goal.outcomes[0]).filter((v) => v.claim.id !== goal.free_option);
   const ex = oneOfEachGrade(list);
   assert.ok(ex.length >= 2 && ex.length <= 4);
   assert.equal(new Set(ex.map((v) => v.grade.grade)).size, ex.length, 'two examples share a grade');

@@ -1,0 +1,21 @@
+# A postbiotic. Its grade shows on the Probiotics and postbiotics page (also_on).
+id: pediococcus-postbiotic
+name: Pediococcus acidilactici postbiotic (heat-treated)
+kind: single
+page: false
+aliases:
+  - Pediococcus acidilactici
+  - heat-treated Pediococcus acidilactici
+  - Pediococcus acidilactici fermentation product
+# The ingredient used in Sordillo 2025, named in its Methods. Find box only, never shown beside a grade.
+search_names: [Superculture Pet Immune]
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements: []
+  effective: "2026-02-09"
+  note: >-
+    Listed by species as Pediococcus acidilactici, for 9 kinds of animal, cats and dogs among them.
+    The strain must be named when the product is notified.
+  checked_on: "2026-12-04"

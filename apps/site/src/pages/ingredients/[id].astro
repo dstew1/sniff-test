@@ -26,7 +26,7 @@ const multi = goals.length > 1;
 const allViews = claimsForPage(id, ds).map(claimView);
 const ownFirst = (a: ClaimView, b: ClaimView) => Number(b.claim.page === id) - Number(a.claim.page === id);
 const groups: { goal: GoalT | undefined; views: ClaimView[] }[] = goals.length
-  ? goals.map((goal) => ({ goal, views: allViews.filter((v) => v.claim.outcome === goal.outcome).sort(ownFirst) }))
+  ? goals.map((goal) => ({ goal, views: allViews.filter((v) => goal.outcomes.includes(v.claim.outcome)).sort(ownFirst) }))
   : [{ goal: undefined, views: [...allViews].sort(ownFirst) }];
 const views = groups.flatMap((g) => g.views);
 const primary = views[0];

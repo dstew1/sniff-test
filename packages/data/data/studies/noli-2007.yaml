@@ -1,0 +1,54 @@
+id: noli-2007
+species: dog
+citation:
+  short: Noli et al. 2007
+  first_author: Noli
+  year: 2007
+  title: "Conjugated linoleic acid and black currant seed oil in the treatment of canine atopic dermatitis: a preliminary report."
+  journal: Vet J
+  pmid: "16495095"
+  doi: "10.1016/j.tvjl.2005.12.006"
+research_group: noli-cuneo
+# Abstract: "Twenty-four dogs with AD were randomly allocated to four groups". Group sizes are not given.
+population: { type: pet, n: 24, condition: "Dogs with atopic dermatitis, in four groups" }
+# Abstract: "treated orally each day for two months" (recorded as 60 days) with "1 mL/10 kg CLA (80% purity), 1
+# mL/10 kg pure BSO, 1 mL/10 kg CLA+1 mL/10 kg BSO, or 1 mL/10 kg sugar syrup (placebo)"; "the owners were asked
+# to assess pruritus and the veterinarians evaluated any skin lesions present". Blinding is not in the abstract.
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 60, measures: [itch-score, lesion-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+# The amounts are in mL, which the data can't hold (no mL unit, and the oils' weight per mL isn't given), so they are
+# in the summaries instead of as doses.
+arms:
+  - id: blackcurrant
+    label: Blackcurrant seed oil
+    ingredients: [gla-oils]
+    context: alone
+    design: controlled
+    # Abstract: "Although the best clinical results occurred with BSO treatment alone, improvement of clinical signs
+    # and pruritus was not significant with any of the treatments."
+    result: no-effect
+    domains: { itch-score: no-effect, lesion-score: no-effect }
+    summary: >-
+      Dogs got 1 mL of blackcurrant seed oil per 10 kg a day for 2 months; other dogs got sugar syrup
+      as a placebo. The improvement in itch and skin signs wasn't significant, though this group did
+      best of the four.
+  - id: cla
+    label: Conjugated linoleic acid (CLA)
+    ingredients: [cla]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { itch-score: no-effect, lesion-score: no-effect }
+    summary: >-
+      Dogs got 1 mL of CLA per 10 kg a day for 2 months; other dogs got sugar syrup as a placebo. The
+      improvement in itch and skin signs wasn't significant.
+provenance:
+  read: [abstract]
+  note: >-
+    About 6 dogs per group if the groups were equal; the abstract doesn't say. A fourth group got
+    both oils and didn't improve significantly either. The abstract doesn't say who was blinded or
+    who paid. It doesn't say the dogs were pets; owners scored itch at home, so they are recorded as
+    pet dogs.
+status: draft
+verified: null

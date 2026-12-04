@@ -1,0 +1,43 @@
+id: frigg-1989
+species: dog
+citation:
+  short: Frigg et al. 1989
+  first_author: Frigg
+  year: 1989
+  title: Clinical study on the effect of biotin on skin conditions in dogs.
+  journal: Schweiz Arch Tierheilkd
+  pmid: "2602924"
+research_group: frigg-1989
+# Abstract: "In total 119 cases could be treated which were reported to show symptoms such as dull coat, brittle hair,
+# loss of hair, scaly skin, pruritus or dermatitis."
+population: { type: pet, n: 119, condition: "Dogs with coat or skin problems (dull coat, brittle hair, hair loss, scaly skin, itch or inflamed skin), treated by vets in practice. Dogs that needed other treatment, such as steroids, were left out" }
+# A case series from practices: every dog got biotin, for 3 to 5 weeks. Vets reported the outcome.
+design: { type: open-label, randomized: "no", blinding: none, measures: [vet-exam], compared_with: none }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: biotin
+    label: Biotin by mouth
+    ingredients: [biotin]
+    context: alone
+    design: uncontrolled
+    # Kept positive: an arm with no comparison group is coded from change over time and counts only as weak.
+    result: positive
+    doses:
+      # Abstract: "approximately 5 mg biotin/10 kg body weight/day". 5 mg per 10 kg is 0.5 mg per kg.
+      - { ingredient: biotin, lo: 0.5, unit: mg, basis: per-kg-bw-day, as_given: "About 5 mg per 10 kg of body weight a day", source: Frigg 1989 abstract }
+    # Abstract: "In 60% of the cases all symptoms were reported to be cured ... in a further 31% an improvement was
+    # noted; in only 9% no effect was recorded." Poodles: "no response in 6 out of 11 cases".
+    summary: >-
+      Every dog got biotin for 3 to 5 weeks; no group went without it. Vets reported 60% of dogs
+      cured, 31% better and 9% no change. Poodles did worst: 6 of 11 showed no change.
+provenance:
+  read: [abstract]
+  note: >-
+    Read only as the English abstract. With no comparison group, the change can't be split from time
+    passing or other care. The abstract doesn't say the dogs were pets; they were treated by vets in
+    practice, so they are recorded as pet dogs. Counted under coat, not itchy skin, because most of
+    the problems listed are coat problems (research doc, Part 3). Funding and the authors' workplaces
+    aren't in the abstract. PubMed lists no DOI.
+status: draft
+verified: null

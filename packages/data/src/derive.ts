@@ -26,14 +26,22 @@ export interface DoseRange {
  */
 export function claimDoseRanges(claim: ClaimT, ds: Pick<Dataset, 'studies'>): DoseRange[] {
   const rows = evidenceRows(claim, ds);
-  const pick = (): [typeof rows, DoseRange['basis']] => {
-    const pc = rows.filter((r) => r.counts && r.result === 'positive');
-    if (pc.length) return [pc, 'positive-counted'];
-    const c = rows.filter((r) => r.counts);
-    if (c.length) return [c, 'counted'];
-    return [rows, 'all'];
-  };
-  const [chosen, basis] = pick();
+  // The counted arms that found a benefit, else every counted arm, else everything shown. A set whose arms give
+  // no amount at all is skipped for the next one (CBD for itch: the one positive arm gave no amount, 2026-12-04).
+  const sets: [typeof rows, DoseRange['basis']][] = [
+    [rows.filter((r) => r.counts && r.result === 'positive'), 'positive-counted'],
+    [rows.filter((r) => r.counts), 'counted'],
+    [rows, 'all'],
+  ];
+  for (const [set, basis] of sets) {
+    if (!set.length) continue;
+    const out = rangesFrom(claim, set, basis);
+    if (out.length) return out;
+  }
+  return [];
+}
+
+function rangesFrom(claim: ClaimT, chosen: EvidenceRow[], basis: DoseRange['basis']): DoseRange[] {
   const out: DoseRange[] = [];
   const range = (part: ClaimT['dose_parts'][number], doseBasis: 'per-kg-bw-day' | 'per-dog-day') => {
     let lo = Infinity;
@@ -71,9 +79,29 @@ export const MEASURE_NAMES: Record<MeasureT, string> = {
   'activity-monitor': 'Activity collar',
   'vet-exam': 'Vets',
   'owner-questionnaire': 'Owners',
+  'lesion-score': 'Skin lesions',
+  'itch-score': 'Itch',
+  'drug-dose': 'Itch drug needed',
+  'coat-score': 'Coat',
+  'skin-water-loss': 'Skin water loss',
+  'lab-tests': 'Blood and hair tests',
 };
-/** The order measures are listed in: objective ones first. */
-const LINE_ORDER: MeasureT[] = ['force-plate', 'activity-monitor', 'vet-exam', 'owner-questionnaire', 'tasks'];
+/** The order measures are listed in: objective ones first, then the skin measures a reader asks about first. */
+const LINE_ORDER: MeasureT[] = [
+  'force-plate',
+  'activity-monitor',
+  'vet-exam',
+  'owner-questionnaire',
+  'tasks',
+  'drug-dose',
+  'itch-score',
+  'lesion-score',
+  'coat-score',
+  'skin-water-loss',
+  'lab-tests',
+];
+/** "Better" in plain words, for a measure where lower is the good direction. */
+const BETTER_WORD: Partial<Record<MeasureT, string>> = { 'drug-dose': 'less' };
 
 export interface MeasureTally {
   measure: MeasureT;
@@ -112,11 +140,13 @@ export function measureTallies(rows: EvidenceRow[]): MeasureTally[] {
 export function measureLine(rows: EvidenceRow[]): string {
   const said = (t: MeasureTally) => {
     const n = t.trials;
-    if (t.worse) return `worse in ${t.worse} of ${n} ${n === 1 ? 'trial' : 'trials'}`;
-    if (n === 1) return t.better ? 'better (1 trial)' : 'no difference (1 trial)';
-    if (t.better === n) return n === 2 ? 'better in both trials' : `better in all ${n} trials`;
+    const better = BETTER_WORD[t.measure] ?? 'better';
+    const worse = better === 'less' ? 'more' : 'worse';
+    if (t.worse) return `${worse} in ${t.worse} of ${n} ${n === 1 ? 'trial' : 'trials'}`;
+    if (n === 1) return t.better ? `${better} (1 trial)` : 'no difference (1 trial)';
+    if (t.better === n) return n === 2 ? `${better} in both trials` : `${better} in all ${n} trials`;
     if (t.better === 0) return n === 2 ? 'no difference in either trial' : `no difference in any of ${n} trials`;
-    return `better in ${t.better} of ${n} trials`;
+    return `${better} in ${t.better} of ${n} trials`;
   };
   return measureTallies(rows)
     .map((t) => `${MEASURE_NAMES[t.measure]}: ${said(t)}.`)

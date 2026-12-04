@@ -1,0 +1,59 @@
+id: schafer-2024
+species: dog
+citation:
+  short: Schäfer and Thom 2024
+  first_author: Schäfer
+  year: 2024
+  title: A placebo-controlled, double-blind study evaluating the effect of orally administered polyunsaturated fatty acids on the oclacitinib dose for atopic dogs.
+  journal: Vet Dermatol
+  pmid: "38465482"
+  doi: "10.1111/vde.13246"
+research_group: schafer-giessen
+# Results: "Twenty-five dogs were included in the study. Three dogs dropped out" and "Twenty-two dogs completed
+# the trial (11 placebo and 11 PUFA)".
+population: { type: pet, n: 22, n_enrolled: 25, n_smallest_group: 11, condition: "Pet dogs with year-round atopic dermatitis, all kept on oclacitinib (an itch drug). 11 got fish oil and 11 a dummy oil" }
+# Methods: "a 16-week, randomised, double-blinded and placebo-controlled trial"; "randomised ... by a third person
+# not involved in any other aspect of this study"; "Paraffin oil for medical purposes served as placebo".
+# Introduction: "The primary objective of this study was to determine if supplementation with PUFA reduces the
+# dose of oclacitinib". Coat was rated by owners but only compared within each group, so it is left out here.
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 112, measures: [drug-dose, itch-score, lesion-score, owner-questionnaire], main_measure: drug-dose, compared_with: placebo }
+quality: null
+funding: { flag: industry, who: "WDT, which sells the fish oil, supplied both oils and is named as sponsor" }
+arms:
+  - id: fish-oil
+    label: Fish oil, added to an itch drug
+    ingredients: [omega-3]
+    context: alone
+    design: controlled
+    result: positive
+    # Introduction: "Secondary objectives were to evaluate the effect of oral administration of PUFA on pruritus,
+    # lesion scores, QoL and quality-of-coat". So itch, lesions and owners' ratings are secondary questions
+    # (the Hielm-Björkman 2012 precedent). Results: oclacitinib "mean doses were significantly different between
+    # the two groups (p = 0.0168) at the end of the study (D85-112)"; PVAS on D112 2.8 vs 4.2, p = 0.0375;
+    # "no significant difference in CADESI-04 between the groups"; "no significant difference for QoL scores";
+    # "GA was higher in the PUFA group compared to the placebo group on D112 (p = 0.0078)".
+    domains: { drug-dose: positive, itch-score-secondary: positive, lesion-score-secondary: no-effect, owner-questionnaire-secondary: positive }
+    # Methods: "3 mL/10 kg" once a day of "a fish oil containing 180 mg/mL eicosapentaenoic acid (EPA) and 117
+    # mg/mL docosahexaenoic acid (DHA)". 0.3 mL per kg x 180 = 54 mg EPA; 0.3 x 117 = 35.1 mg DHA.
+    doses:
+      - { ingredient: epa, lo: 54, unit: mg, basis: per-kg-bw-day, as_given: "3 mL of fish oil for each 10 kg, once a day. Each mL held 180 mg EPA and 117 mg DHA", source: "Schäfer 2024 full text (0.3 mL per kg x 180 mg)" }
+      - { ingredient: dha, lo: 35.1, unit: mg, basis: per-kg-bw-day, source: "Schäfer 2024 full text (0.3 mL per kg x 117 mg)" }
+    summary: >-
+      Every dog stayed on its itch drug. By the last 4 weeks, dogs on fish oil needed less of the drug
+      than dogs on paraffin oil (p = 0.0168), the main question. Owners scored less itch at 16 weeks
+      (p = 0.0375) and rated the fish oil dogs better overall. Skin sores and quality of life didn't
+      differ. Every dose change followed a written plan the vets set.
+provenance:
+  read: [full-text, abstract]
+  # Methods: "Owners were instructed to record the daily PVAS and oclacitinib dose in a diary" and "Instructions on
+  # how to adjust the dose of oclacitinib were given (Figure 1). Individual variations from the dose adjustment
+  # scheme were allowed after consultation with the investigators." Results: "Adverse events were mild polyuria and
+  # polydipsia in one dog from the placebo group"; a fish oil dog had flatulence. The abstract says "No adverse
+  # events were observed".
+  note: >-
+    The dogs on the dummy oil started on a higher dose of the itch drug, though not by a clear margin
+    (p = 0.1303). Their dose also fell a little in the first month. Owners rated the coat better
+    over time in the fish oil group only; the paper gives no test of coat between the groups. 8 of
+    the 22 dogs ate a dry food high in these fats. Read from a copy of the paper.
+status: draft
+verified: null

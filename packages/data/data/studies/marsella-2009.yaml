@@ -1,0 +1,41 @@
+id: marsella-2009
+species: dog
+citation:
+  short: Marsella 2009
+  first_author: Marsella
+  year: 2009
+  title: Evaluation of Lactobacillus rhamnosus strain GG for the prevention of atopic dermatitis in dogs.
+  journal: Am J Vet Res
+  pmid: "19496662"
+  doi: "10.2460/ajvr.70.6.735"
+research_group: marsella-florida
+# Abstract: "2 adult Beagles with severe AD and 16 puppies"; first litter "7 of 7 puppies", second litter "7 of 9".
+population: { type: lab, n: 16, n_smallest_group: 7, condition: "Lab beagle puppies bred from two parents with severe allergic skin disease. 9 in the litter that got LGG and 7 in an earlier litter that didn't" }
+# Abstract: "The 2 adult Beagles were bred twice, with a year between breedings. Lactobacillus rhamnosus GG was
+# administered to the bitch during the second pregnancy and to the puppies of the second litter from 3 weeks to 6
+# months of age." Two litters a year apart, so not randomized.
+design: { type: parallel, randomized: "no", blinding: unknown, measures: [lesion-score], compared_with: untreated }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: lgg
+    label: LGG given to the mother in pregnancy and to the puppies to 6 months old
+    ingredients: [lgg]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Abstract: "Clinical scores did not differ between litters." Allergy antibody (IgE) and skin test results are
+    # lab results, kept to the summary.
+    domains: { lesion-score: no-effect }
+    summary: >-
+      At 6 months old, after both litters were exposed to dust mites, skin signs were no milder in the
+      LGG litter than in the earlier litter. Allergy antibodies in the blood were lower in the LGG
+      litter.
+provenance:
+  read: [abstract]
+  note: >-
+    A lab model of allergic skin disease, not pet dogs. The two litters were born a year apart, so
+    litter and year can't be split from the effect of LGG. The amount of LGG and funding aren't in the
+    abstract. Marsella 2012 tested the same dogs 3 years later.
+status: draft
+verified: null

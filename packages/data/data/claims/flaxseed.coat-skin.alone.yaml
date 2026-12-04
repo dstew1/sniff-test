@@ -1,0 +1,27 @@
+id: flaxseed.coat-skin.alone
+page: flaxseed
+outcome: coat-skin
+context: alone
+title: Flaxseed for the coat
+context_label: On its own
+summary: >-
+  Two trials in healthy dogs compared flax with other plant oils or seeds, not with dogs that got none.
+  Coats improved a little in every group, and flax did no better than the others.
+dose_parts:
+  - label: ""
+    ingredients: [flaxseed]
+dose_note: One trial made flaxseed oil 8.2% of the food. The other doesn't give its amount.
+evidence:
+  - { study: rees-2001, arm: flax-seed, counts: true }
+  - { study: richards-2023, arm: flax-oil, counts: true }
+  - { study: wyrostek-2023, arm: linseed-oil, counts: false, why_not: "It measured fats in the hair and blood, not the coat, and had no comparison group." }
+grade:
+  final: D
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: D
+      by: Daniel
+      reason: "Agrees with the rules. Two small trials compared it with other oils, not with dogs that got none, and neither found a benefit. Recommended by Claude (AI)."
+status: draft

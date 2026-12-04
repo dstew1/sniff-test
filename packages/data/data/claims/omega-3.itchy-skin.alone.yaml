@@ -1,0 +1,38 @@
+id: omega-3.itchy-skin.alone
+page: omega-3
+outcome: itchy-skin
+context: alone
+title: Omega-3 (fish oil) as a supplement
+context_label: As a supplement
+summary: >-
+  In two trials of dogs on an itch drug, dogs given fish oil needed less of the drug and itched less
+  than dogs on a placebo, but their skin sores didn't improve more. In a small trial, itch, hair loss
+  and coat were better on fish oil than on corn oil.
+dose_parts:
+  - label: EPA + DHA
+    ingredients: [omega-3, epa, dha]
+dose_note: Fish oil, given on top of the food. In the two drug trials, every dog also stayed on its itch drug.
+evidence:
+  - { study: logas-1994, arm: fish-oil, counts: true }
+  - { study: schafer-2024, arm: fish-oil, counts: true }
+  - { study: muller-2016, arm: omega-3-product, counts: true }
+  - { study: mueller-2004, arm: epa-dha, counts: true }
+  - { study: ziener-2014, arm: fish-oil, counts: false, why_not: "Dogs with a claw disease, not itchy skin. Fish oil was compared with a drug, so no dogs went without treatment." }
+  - { study: nishiyama-2023, arm: mussel-oil, counts: false, why_not: "A green-lipped mussel oil, so it counts on the green-lipped mussel page." }
+# Research doc, Part 3: up to A if Logas 1994's full text shows pet dogs and independent funding; down to C if
+# Mueller 2004's full text shows 10 or more dogs a group and no difference.
+would_change:
+  up: >-
+    The full paper of the 1994 corn oil trial showing its dogs were pets and it was paid for
+    independently, or a new well-run trial in pet dogs, paid for independently, that finds a benefit.
+  down: A full paper showing the 2004 trial had 10 or more dogs in each group and found no difference from placebo.
+grade:
+  final: B
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: B
+      by: Daniel
+      reason: "Agrees with the rules. Two well-run placebo trials in pet dogs found a benefit: dogs already on an itch drug needed less of it, and in a small trial dogs itched less than on corn oil. No trial says it was paid for independently. Recommended by Claude (AI)."
+status: draft

@@ -1,0 +1,33 @@
+id: gla-oils.itchy-skin.alone
+page: gla-oils
+outcome: itchy-skin
+context: alone
+title: Evening primrose or blackcurrant seed oil
+context_label: On its own
+summary: >-
+  In 35 dogs, evening primrose oil reduced skin redness compared with a placebo, but the abstract
+  reports no other skin sign. Blackcurrant seed oil did no better than sugar syrup in a trial of 24
+  dogs split four ways.
+dose_parts:
+  - label: ""
+    ingredients: [gla-oils]
+dose_note: >-
+  The blackcurrant seed oil trial gave 1 mL of oil per 10 kg of body weight a day. The evening primrose
+  oil trial doesn't give its amount.
+evidence:
+  - { study: scarff-1992, arm: evening-primrose, counts: true }
+  - { study: noli-2007, arm: blackcurrant, counts: true }
+# Research doc, Part 3: F if Scarff's single redness result were coded no-effect.
+would_change:
+  up: A well-run placebo trial in pet dogs, with 10 or more dogs in each group, that finds less itch or fewer skin sores.
+  down: A full paper showing the evening primrose oil trial's redness result wasn't a real difference from placebo.
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One small placebo trial found less skin redness with evening primrose oil. A blackcurrant seed oil trial found no difference. Recommended by Claude (AI)."
+status: draft

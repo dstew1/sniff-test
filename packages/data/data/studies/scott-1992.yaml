@@ -1,0 +1,41 @@
+id: scott-1992
+species: dog
+citation:
+  short: Scott et al. 1992
+  first_author: Scott
+  year: 1992
+  title: "Comparison of the clinical efficacy of two commercial fatty acid supplements (EfaVet and DVM Derm Caps), evening primrose oil, and cold water marine fish oil in the management of allergic pruritus in dogs: a double-blinded study."
+  journal: Cornell Vet
+  pmid: "1643883"
+# Shares an author (Scott DW, Cornell) with Scott 1990 and Paradis 1991.
+research_group: scott-cornell
+population: { type: pet, n: 20, condition: "Itchy dogs with atopic dermatitis or itch with no known cause. Each dog had four oil products in turn" }
+# Abstract: "a double-blinded clinical trial with computer-randomized and computer-generated sequences of 4 fatty
+# acid-containing products ... Each dog received each product for a 2-week period." No placebo turn.
+design: { type: crossover, randomized: "yes", blinding: double, duration_days: 14, measures: [itch-score], compared_with: other-supplement }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: fatty-acid-products
+    label: Two fatty acid products sold for dogs
+    ingredients: [omega-3, gla-oils]
+    context: combo
+    design: uncontrolled
+    # Abstract: "Five of 20 dogs (25%) had a good-to-excellent reduction in their level of pruritus with at least 1
+    # of the products: evening primrose oil (2 dogs), DVM Derm Caps (1), EfaVet (1), DVM Derm Caps and cold water
+    # marine fish oil (1)." So 3 dogs did well on one of the two products. Helped a few dogs: mixed.
+    result: mixed
+    summary: >-
+      Each dog had 2 weeks on each of four oil products, with no placebo. Itch fell a lot in 3 of 20
+      dogs on one of the two ready-made products. Of the single oils, 2 dogs did well on evening
+      primrose oil and 1 on fish oil.
+provenance:
+  read: [abstract]
+  note: >-
+    The abstract doesn't list what is in the two ready-made products. They are counted with fish oil
+    and evening primrose or borage oil because our research notes describe one of them as an omega-6
+    and omega-3 product. The trial also gave evening primrose oil alone and fish oil alone. The
+    abstract doesn't give the amounts or who paid. It doesn't say the dogs were pets; they had itchy
+    skin that arose on its own, so they are recorded as pet dogs.
+status: draft
+verified: null

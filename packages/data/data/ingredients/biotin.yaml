@@ -1,0 +1,17 @@
+id: biotin
+name: Biotin
+kind: single
+page: true
+what: A B vitamin.
+# Not from the research notes: common label names for biotin.
+aliases: [d-biotin, vitamin B7, vitamin H]
+safety:
+  - We found no dog study that reported harm from biotin.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements: []
+  effective: "2025-08-29"
+  note: Listed for 14 kinds of animal, cats and dogs among them.
+  checked_on: "2026-12-04"

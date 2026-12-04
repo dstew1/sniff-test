@@ -1,0 +1,38 @@
+id: kiewsiri-2026
+species: dog
+citation:
+  short: Kiewsiri et al. 2026
+  first_author: Kiewsiri
+  year: 2026
+  title: Efficacy of Heat-Killed Lactobacillus plantarum L-137 Supplementation in Treatment of Canine Atopic Dermatitis.
+  journal: Vet Dermatol
+  pmid: "42947398"
+  doi: "10.1111/vde.70139"
+research_group: kiewsiri-bangkok
+# Abstract: "Twelve client-owned dogs with cAD"; "Dogs were divided into two groups (n = 6) and received oral HK L-137
+# or placebo once daily for 12 weeks. After a 2-week washout period, they received the alternative treatment." It
+# mentions no dogs leaving, so the number that had both is recorded as 12.
+population: { type: pet, n: 12, n_smallest_group: 12, condition: "Pet dogs with itchy skin (atopic dermatitis). Each dog had 12 weeks on L-137 and 12 weeks on a placebo. Oclacitinib, an itch drug, was allowed" }
+design: { type: crossover, randomized: "yes", blinding: double, duration_days: 84, measures: [itch-score, lesion-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: l-137
+    label: Heat-killed Lactobacillus plantarum L-137
+    ingredients: [l-137]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Abstract: "PVAS scores mildly improved in both groups, with greater reduction in the HK L-137 group, yet this
+    # was not statistically significant" and "No significant changes were observed in CADESI-04".
+    domains: { itch-score: no-effect, lesion-score: no-effect }
+    summary: >-
+      Owners' itch scores fell a little in both turns, a bit more on L-137, but the gap could be
+      chance. Vets' skin sore scores didn't change.
+provenance:
+  read: [abstract]
+  note: >-
+    Read only as an abstract. The amount isn't in it, nor what the placebo was or who paid. A blood
+    marker linked to allergy (CCL17) fell during the L-137 turn; that is a lab result.
+status: draft
+verified: null

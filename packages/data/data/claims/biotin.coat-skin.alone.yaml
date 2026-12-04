@@ -1,0 +1,25 @@
+id: biotin.coat-skin.alone
+page: biotin
+outcome: coat-skin
+context: alone
+title: Biotin
+context_label: On its own
+summary: >-
+  One 1989 study of 119 dogs with coat or skin problems, with no comparison group. Vets reported 60%
+  cured and 31% better after 3 to 5 weeks.
+dose_parts:
+  - label: ""
+    ingredients: [biotin]
+dose_note: From one study with no comparison group.
+evidence:
+  - { study: frigg-1989, arm: biotin, counts: true }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. Only one study, from 1989, with no comparison group. Recommended by Claude (AI)."
+status: draft

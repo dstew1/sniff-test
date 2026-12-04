@@ -1,0 +1,43 @@
+id: mcfadden-2017
+species: dog
+citation:
+  short: McFadden et al. 2017
+  first_author: McFadden
+  year: 2017
+  title: A double-blinded, randomized, controlled, crossover evaluation of a zinc methionine supplement as an adjunctive treatment for canine atopic dermatitis.
+  journal: Vet Dermatol
+  pmid: "28736909"
+  doi: "10.1111/vde.12466"
+research_group: mcfadden-minnesota
+# Abstract: "Twenty seven client-owned dogs with chronic CAD receiving ciclosporin or glucocorticoids." How many
+# finished both periods isn't stated, so the smallest group is left unset.
+population: { type: pet, n: 27, condition: "Pet dogs with long-term itchy skin (atopic dermatitis), all on ciclosporin or a steroid. Each dog had 12 weeks on each product" }
+# Abstract: "A 24 week, randomized, double-blinded, controlled study with crossover at week 12". Compared with the same
+# fatty acid and biotin product without zinc, which counts as a placebo (research doc 7.1, item 6).
+design: { type: crossover, randomized: "yes", blinding: double, duration_days: 84, measures: [drug-dose, lesion-score, itch-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown, who: "Not stated. One author works for Zinpro, which makes zinc methionine" }
+arms:
+  - id: zinc
+    label: Zinc methionine added to a fatty acid and biotin product
+    ingredients: [zinc]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Abstract: drugs cut "for at least four weeks, in 63% of dogs receiving the zinc supplement and 37% of dogs
+    # receiving the control. This difference was not significant (P = 0.1027)." Lesion and itch results are within
+    # each period only, so they are left out of domains.
+    domains: { drug-dose: no-effect }
+    summary: >-
+      Each dog had 12 weeks on a fatty acid and biotin product with zinc, and 12 weeks on the same
+      product without it. More dogs could cut their itch drugs for 4 weeks or more on zinc (63%
+      against 37%), but the gap could be chance (P = 0.10). Skin sore and itch scores were only
+      compared with each dog's own start.
+provenance:
+  read: [abstract]
+  note: >-
+    Counted as zinc tested alone: the only difference between the two products was the zinc (the
+    Blees 2026 rule from Joints). The amount of zinc isn't in the abstract. 78% of the dogs were
+    treated for skin infections during the study. How many dogs finished isn't in the abstract.
+status: draft
+verified: null

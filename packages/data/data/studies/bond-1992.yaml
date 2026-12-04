@@ -1,0 +1,41 @@
+id: bond-1992
+species: dog
+citation:
+  short: Bond and Lloyd 1992
+  first_author: Bond
+  year: 1992
+  title: A double-blind comparison of olive oil and a combination of evening primrose oil and fish oil in the management of canine atopy.
+  journal: Vet Rec
+  pmid: "1481346"
+# Bond 1992, Bond 1994 and Scarff 1992 share an author (Lloyd DH) and the Royal Veterinary College.
+research_group: lloyd-rvc
+# Abstract: "Nine of the 11 dogs which continued to receive this combination ... eight of the 10 dogs switched to
+# olive oil".
+population: { type: pet, n: 21, n_smallest_group: 10, condition: "Dogs with atopic dermatitis already doing well on evening primrose oil and fish oil. 11 stayed on the oils and 10 were switched to olive oil" }
+# Abstract: "A randomised double-blind parallel study lasting eight weeks". Dogs' clinical signs were judged
+# unchanged or worse; who judged them isn't stated, so it is recorded as an overall vet rating.
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 56, measures: [vet-exam], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: primrose-fish-oil
+    label: Staying on evening primrose oil with fish oil
+    ingredients: [omega-3, gla-oils]
+    context: combo
+    design: controlled
+    result: no-effect
+    domains: { vet-exam: no-effect }
+    summary: >-
+      Nine of 11 dogs kept on the oils stayed the same, while 8 of 10 dogs switched to olive oil got
+      worse. The abstract gives no test between the groups, so this counts as no difference until the
+      full paper shows one.
+provenance:
+  read: [abstract]
+  note: >-
+    Recorded as no effect by the test every skin trial gets: did the study dogs do better than the
+    dogs that didn't get it? The counts lean toward the oils, but no test is printed. Every dog had
+    already done well on the oils before the trial. The abstract doesn't give the amounts or who
+    paid. It doesn't say the dogs were pets; they had atopic dermatitis that arose on its own, so
+    they are recorded as pet dogs.
+status: draft
+verified: null

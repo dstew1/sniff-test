@@ -1,0 +1,31 @@
+id: flaxseed
+name: Flaxseed (plant omega-3)
+kind: single
+page: true
+# Lindqvist 2023 abstract: flaxseed cake gave "No significant modification" of EPA + DHA in red blood cells; krill and fish did. Sponsor: Aker Biomarine.
+what: >-
+  Seeds or oil of the flax plant, also called linseed. It supplies ALA, a plant omega-3, not the
+  EPA and DHA in fish oil. In one dog study, flaxseed didn't raise the EPA and DHA in red blood
+  cells, while fish and krill did. A krill company paid for that study.
+aliases:
+  - flaxseed
+  - flax oil
+  - linseed oil
+  - flaxseed oil
+  - Linum usitatissimum
+  - ALA
+  - alpha-linolenic acid
+safety:
+  - Not for dogs with bleeding disorders unless a vet says so. Health Canada asks for this warning on flaxseed extracts.
+  - We found no dog study that looked for harm from flaxseed.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral, topical]
+  label_statements:
+    - Do not use orally in animals with bleeding disorders, unless directed by a veterinarian
+  effective: "2024-07-31"
+  note: >-
+    Listed for 10 kinds of animal, cats and dogs among them. The warning is for extracts.
+    Alpha-linolenic acid (ALA) has its own entry with the same warning.
+  checked_on: "2026-12-04"

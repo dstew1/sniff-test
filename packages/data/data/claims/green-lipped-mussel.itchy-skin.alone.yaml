@@ -1,0 +1,30 @@
+id: green-lipped-mussel.itchy-skin.alone
+page: green-lipped-mussel
+outcome: itchy-skin
+context: alone
+title: Green-lipped mussel oil
+context_label: On its own
+summary: >-
+  In 17 dogs on an itch drug, dogs given mussel oil had better skin sore scores than dogs on sunflower
+  oil at 4 and 6 weeks. Each group had 8 or 9 dogs, and the abstract doesn't compare itch between the
+  groups.
+dose_parts:
+  - label: ""
+    ingredients: [green-lipped-mussel]
+dose_note: The trial's abstract doesn't give the amount. Every dog also stayed on its itch drug.
+evidence:
+  - { study: nishiyama-2023, arm: mussel-oil, counts: true }
+# Research doc, Part 3: can't reach B on this trial (9 and 8 dogs); needs a second trial.
+would_change:
+  up: A well-run trial with 10 or more dogs in each group that finds a benefit over placebo.
+  down: A full paper showing the skin sore difference wasn't real, with no other trial finding a benefit.
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One small trial (8 and 9 dogs on an itch drug) found better skin scores than on sunflower oil. It hasn't been repeated. Recommended by Claude (AI)."
+status: draft

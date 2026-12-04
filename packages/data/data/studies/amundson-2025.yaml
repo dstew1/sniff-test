@@ -1,0 +1,40 @@
+id: amundson-2025
+species: dog
+citation:
+  short: Amundson et al. 2025
+  first_author: Amundson
+  year: 2025
+  title: Effect of Supplemental Trace Mineral Source on Haircoat and Activity Levels in Senior Dogs.
+  journal: Animals (Basel)
+  pmid: "40075969"
+  doi: "10.3390/ani15050686"
+research_group: zinpro
+# Methods: "A total of 46 dogs ... were enrolled in the study at a USDA-certified research kennel"; two died of
+# causes not linked to diet. Abstract: Control n = 10, TMC n = 17, TMC-LG n = 16.
+population: { type: kennel, n: 43, n_enrolled: 46, n_smallest_group: 10, condition: "Healthy older dogs (Labradors, golden retrievers and Rottweilers) in a research kennel. 10 got minerals in the usual form, 17 and 16 got two bound forms" }
+# Methods: "randomly assigned to 1 of 3 dietary treatments"; "Animal technicians caring for the study animals were
+# blinded to the dietary treatment". Every group got zinc, so no dogs went without it.
+design: { type: parallel, randomized: "yes", blinding: single, duration_days: 90, measures: [coat-score, activity-monitor], compared_with: other-supplement }
+quality: null
+funding: { flag: industry, who: "Zinpro, which makes the bound mineral forms tested. Four authors work there" }
+arms:
+  - id: bound-minerals
+    label: Zinc, manganese, copper and iron bound to amino acids, in the food
+    ingredients: [zinc, manganese, copper, iron]
+    context: blend
+    design: uncontrolled
+    result: positive
+    # Abstract: "Control-100 ppm Zn, 5 ppm Mn, 12 ppm Cu, 45 ppm Fe" vs "TMC and TMC-LG-100 ppm Zn, 25 ppm Mn, 7 ppm Cu,
+    # 45 ppm Fe (DM basis)". Hair 26.43 and 27.87 mm vs 18.93 mm (p ≤ 0.05).
+    summary: >-
+      Every group got the same amount of zinc; only the form differed, and manganese and copper
+      amounts differed too. Dogs on the two bound forms had longer hair than dogs on the usual forms.
+      No dogs went without zinc.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    A test of mineral forms, not of zinc against none, so it can't say whether zinc helps. Hair
+    length, growth and shed hair were measured with a ruler and a scale, not scored; they are
+    recorded under coat. Activity was read off collar monitors.
+status: draft
+verified: null

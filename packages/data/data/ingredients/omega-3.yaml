@@ -11,6 +11,7 @@ aliases:
   - krill oil
   - algal oil
   - salmon oil
+  - marine oil
 why: >-
   DHA is one of the main fats in the brain. It keeps cell membranes flexible and
   has anti-inflammatory and antioxidant effects. Because it oxidizes easily, most
@@ -20,7 +21,17 @@ people_vs_dogs: >-
   survey of owners of dogs with cognitive decline, it was the supplement they used most.
 safety:
   - Not for dogs with bleeding disorders unless a vet says so.
+  # Westgarth 2018 abstract: fish oil "appears to augment" aspirin's inhibition of platelet function; fish oil alone changed no test.
+  - In healthy dogs, fish oil made low-dose aspirin's effect on platelets (the blood cells that help clotting) stronger. Fish oil alone didn't change any clotting test.
   - In a 16-week joint trial, owners reported vomiting, diarrhoea and itching about as often on corn oil as on fish oil.
+  # Schafer and Thom 2024 full text, Results: "One dog from the PUFA group developed increased flatulence for several days".
+  - In a 16-week skin trial, one dog on fish oil had gas for a few days, which went away on its own.
+  # Dahms 2016 abstract: dry flaky skin at the two top doses of a 9-month lab study. The doses are left out on purpose: a harm figure is not a safe limit.
+  - In a 9-month lab study, beagles given very high doses of DHA by stomach tube got dry, flaky skin, which cleared after dosing stopped. The doses were far higher than in any skin trial.
+  # Martinez 2020 abstract: "Only 46.3 per cent of respondents who used them were aware of the oxidation of EFAs."
+  - Fish oil can go off (oxidize). In a survey of 309 vets who use these oils for skin disease, fewer than half knew this.
+  # Ober 2025 abstract: 11 products, 2010 and 2021; six instances of missing a label claim by more than 5%; three vitamin D claims.
+  - Of 11 dog fish oils tested, none held mercury, lead, cadmium or PCBs, but six times a product missed its label amount of EPA or DHA. Some also contain vitamin D, which is on the danger list at high doses.
   - "A 2013 review lists possible side effects in dogs: stomach upset, slower blood clotting, slower wound healing and weight gain."
 ca_list_c:
   status: listed

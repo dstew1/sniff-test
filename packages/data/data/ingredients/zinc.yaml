@@ -1,0 +1,30 @@
+id: zinc
+name: Zinc
+kind: single
+page: true
+# Pestalozzi 2026 abstract: "The most prevalent essential mineral was zinc (68 products)" of 70.
+what: A mineral. Dog foods contain it, and it was in 68 of 70 dog and cat supplements tested in one study.
+# Colombini and Dunstan 1997 abstract: 17 northern-breed dogs with zinc-responsive dermatosis.
+why: >-
+  Some dogs, mostly northern breeds, get a skin disease that clears up with zinc. That is a
+  different problem from skin allergies.
+aliases:
+  - zinc methionine
+  - zinc gluconate
+  - zinc sulfate
+  - zinc oxide
+safety:
+  - Swallowed coins and metal, and zinc cream licked or eaten day after day, have poisoned dogs. See the danger list.
+  # Pestalozzi 2026 abstract.
+  - In a test of 70 dog and cat supplements, 8 of the 18 that listed mineral amounts missed at least one. Lead turned up in 16 products and cadmium in 10.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses not for food, rodents]
+  routes: [oral]
+  label_statements: []
+  effective: "2025-08-29"
+  note: >-
+    Shown here is the entry for zinc. Zinc methionine, gluconate, sulfate, oxide and other forms
+    each have their own entry, none with a warning for dogs. Zinc oxide in a product for the skin is
+    capped at 25%.
+  checked_on: "2026-12-04"

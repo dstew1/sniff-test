@@ -1,0 +1,40 @@
+id: marsella-2012
+species: dog
+citation:
+  short: Marsella et al. 2012
+  first_author: Marsella
+  year: 2012
+  title: Early exposure to probiotics in a canine model of atopic dermatitis has long-term clinical and immunological effects.
+  journal: Vet Immunol Immunopathol
+  pmid: "22436376"
+  doi: "10.1016/j.vetimm.2012.02.013"
+research_group: marsella-florida
+# Abstract: "This study is a follow-up three years after discontinuation of LGG"; "Analyses included seven dogs in
+# the non-probiotic and nine in the probiotic litter." The same dogs as Marsella 2009.
+population: { type: lab, n: 16, n_smallest_group: 7, condition: "The same lab beagles as Marsella 2009, 3 years after LGG stopped. 9 from the LGG litter and 7 from the earlier litter. Normal dogs were also tested" }
+design: { type: parallel, randomized: "no", blinding: unknown, measures: [lesion-score], compared_with: untreated }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: lgg
+    label: LGG given early in life, tested 3 years later
+    ingredients: [lgg]
+    context: alone
+    design: controlled
+    result: positive
+    # Abstract: "For clinical scores, a 2-Group × 9-Time Analysis of Variance showed significant effects of group
+    # (p=0.0003, probiotic<controls)". Allergy antibodies (IgE) didn't differ between litters.
+    domains: { lesion-score: positive }
+    summary: >-
+      After a challenge with allergens, skin signs were milder in the dogs given LGG as puppies than
+      in the earlier litter (p = 0.0003). Allergy antibodies in the blood didn't differ.
+provenance:
+  read: [abstract]
+  note: >-
+    The same 16 dogs as Marsella 2009, tested again, so it isn't a second trial. The abstract says
+    "probiotic<controls" and also included normal dogs "as controls", so it is not fully clear which
+    dogs the LGG dogs were compared with; the two-group analysis fits the two litters. The abstract
+    says LGG "partially prevents AD in the first 6 months", while Marsella 2009 found skin signs
+    didn't differ at 6 months. Amount and funding aren't in the abstract.
+status: draft
+verified: null

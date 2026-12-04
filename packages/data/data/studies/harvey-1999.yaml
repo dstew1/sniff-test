@@ -1,0 +1,49 @@
+id: harvey-1999
+species: dog
+citation:
+  short: Harvey 1999
+  first_author: Harvey
+  year: 1999
+  title: A blinded, placebo-controlled study of the efficacy of borage seed oil and fish oil in the management of canine atopy.
+  journal: Vet Rec
+  pmid: "10331227"
+  doi: "10.1136/vr.144.15.405"
+# The abstract gives no affiliation.
+research_group: harvey-1999
+# Abstract: "Twenty-one dogs with atopy ... were randomly divided into three groups". Group sizes are not given.
+population: { type: pet, n: 21, condition: "Dogs with atopic dermatitis, in three groups" }
+# Abstract: "a blinded, placebo-controlled study lasting eight weeks". It doesn't say who was blinded, so this is
+# recorded as single. Dogs were "re-examined after four and eight weeks and scored for pruritus, erythema, oedema,
+# alopecia and self-excoriation".
+design: { type: parallel, randomized: "yes", blinding: single, duration_days: 56, measures: [itch-score, lesion-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: borage-fish-oil
+    label: Borage seed oil with fish oil, 2 amounts
+    ingredients: [omega-3, gla-oils]
+    context: combo
+    design: controlled
+    result: no-effect
+    domains: { itch-score: no-effect, lesion-score: no-effect }
+    # Abstract: "borage seed oil and fish oil in combination ... to provide 176 mg/kg or 88 mg/kg borage seed oil";
+    # "all given supplementary oils orally once daily". The fish oil amount is not given.
+    doses:
+      - { ingredient: gla-oils, lo: 88, hi: 176, unit: mg, basis: per-kg-bw-day, as_given: "borage seed oil, once a day, with fish oil (amount not given)", source: Harvey 1999 abstract }
+    # Abstract: "After eight weeks the scores for erythema and self-excoriation, and the total score for the dogs
+    # in group A, and the total score for the dogs in group B were significantly reduced (P < 0.05). The dogs in
+    # group C showed no significant improvement."
+    summary: >-
+      Skin scores fell over 8 weeks in both oil groups, and not in the dogs given olive oil. The
+      abstract gives no test against the olive oil dogs, so this counts as no difference until the
+      full paper shows one.
+provenance:
+  read: [abstract]
+  note: >-
+    Recorded as no effect by the test every skin trial gets: did the study dogs do better than the
+    dogs that didn't get it? The olive oil dogs got 204 mg per kg a day as a placebo. The abstract
+    names the product's maker but doesn't say who paid, who didn't know which dogs got what, or how
+    many dogs were in each group. It doesn't say the dogs were pets; they had atopic dermatitis that
+    arose on its own, so they are recorded as pet dogs.
+status: draft
+verified: null

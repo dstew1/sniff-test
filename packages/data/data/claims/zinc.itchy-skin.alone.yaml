@@ -1,0 +1,32 @@
+id: zinc.itchy-skin.alone
+page: zinc
+outcome: itchy-skin
+context: alone
+title: Zinc
+context_label: On its own
+summary: >-
+  One trial of 27 dogs on itch drugs compared a fatty acid and biotin product with and without zinc.
+  More dogs could cut their itch drugs on zinc (63% against 37%), but the gap could be chance.
+dose_parts:
+  - label: ""
+    ingredients: [zinc]
+dose_note: The amount of zinc isn't in what we read.
+# Research doc Part 7.3. McFadden counts as zinc alone: the control was the same product without zinc (the Blees 2026
+# rule from Joints).
+evidence:
+  - { study: mcfadden-2017, arm: zinc, counts: true }
+  - { study: amundson-2025, arm: bound-minerals, counts: false, why_not: "Healthy kennel dogs, and every group got zinc. It compared forms of zinc and other minerals, not zinc against none." }
+  - { study: timlin-2026, arm: bound-minerals, counts: false, why_not: "Healthy kennel dogs, and every group got zinc. It compared forms of zinc and other minerals, not zinc against none." }
+would_change:
+  up: The full paper showing less itch or fewer skin sores on zinc than on the same product without it, or a new trial that finds a benefit.
+  down: Nothing lower. This is already the lowest grade.
+grade:
+  final: F
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: F
+      by: Daniel
+      reason: "Agrees with the rules. The one trial that tested it found no clear difference. Recommended by Claude (AI)."
+status: draft

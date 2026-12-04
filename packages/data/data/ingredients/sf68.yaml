@@ -1,0 +1,16 @@
+# A probiotic strain. Its grade shows on the Probiotics and postbiotics page (also_on).
+id: sf68
+name: Enterococcus faecium SF68
+kind: single
+page: false
+aliases:
+  - Enterococcus faecium SF68
+  - E. faecium SF68
+# The product used in Yamazaki 2019, named in its abstract. Find box only, never shown beside a grade.
+search_names: [FortiFlora]
+ca_list_c:
+  status: not-checked
+  note: >-
+    List C has an entry for Enterococcus lactis NCIMB 10415, formerly Enterococcus faecium. We haven't
+    checked whether that is the SF68 strain.
+  checked_on: "2026-12-04"

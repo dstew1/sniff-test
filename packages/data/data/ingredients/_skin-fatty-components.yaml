@@ -1,0 +1,6 @@
+# Fatty acid ingredients that appear in skin trials but have no page of their own (yet).
+# CLA: one arm of Noli 2007 (itchy skin). The research doc lists it as a second-wave claim, Daniel's call.
+- id: cla
+  name: CLA (conjugated linoleic acid)
+  kind: component
+  aliases: [conjugated linoleic acid, CLA]

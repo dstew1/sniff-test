@@ -15,6 +15,8 @@ aliases:
 safety:
   - A liver blood value (ALP) went up in dogs on CBD in most trials that checked, in 9 of 16 dogs in one trial and 14 of 23 in another. Healthy dogs given CBD for 6 to 9 months showed the same rise.
   - The rise was bigger when CBD was given with anti-inflammatory pain drugs.
+  # Loewinger 2022 full text, Results: "ALP was elevated outside the reference range in six of 17 treatment group dogs at D28"; two of the six were high at D0. Its abstract says four of 17.
+  - In a 4-week trial in itchy dogs, ALP was above normal in 6 of 17 dogs on CBD at the end, and in 4 of them it had been normal at the start. Owners also reported sleepiness, bringing food back up, gas and uneven appetite.
   - Some hemp products contain THC, which poisons dogs. In 223 dogs treated for THC poisoning, the most common signs were wobbliness, jumpiness and leaking urine.
 ca_list_c:
   status: not-listed

@@ -1,0 +1,24 @@
+# Moved out of _components.yaml on 2026-12-04 to get its own page (Skin and coat). Same id: Senior brain arms use it.
+id: vitamin-e
+name: Vitamin E
+kind: single
+page: true
+what: A vitamin that works as an antioxidant. Dog foods contain it, and supplements add more.
+# Plevnik Kapun 2014 abstract: plasma vitamin E and antioxidant capacity rose on vitamin E.
+why: >-
+  It is an antioxidant. In the one skin trial, dogs given vitamin E had more of it in their blood
+  and more antioxidant activity.
+aliases: [tocopherol, alpha-tocopherol, vitamin E acetate]
+safety:
+  - We found no dog study that reported harm from vitamin E. The studies were small and short.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral, topical]
+  label_statements:
+    - Discontinue use and consult a veterinarian if redness, discharge or discomfort occurs after otic use
+  effective: "2021-04-21"
+  note: >-
+    Listed for 14 kinds of animal, cats and dogs among them. It is also allowed in the ear, and its
+    one warning for dogs is about ear use.
+  checked_on: "2026-12-04"

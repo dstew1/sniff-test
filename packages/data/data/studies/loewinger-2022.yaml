@@ -1,0 +1,47 @@
+id: loewinger-2022
+species: dog
+citation:
+  short: Loewinger et al. 2022
+  first_author: Loewinger
+  year: 2022
+  title: The effect of a mixed cannabidiol and cannabidiolic acid based oil on client-owned dogs with atopic dermatitis.
+  journal: Vet Dermatol
+  pmid: "35644533"
+  doi: "10.1111/vde.13077"
+# Same group id as Gamble 2018 (Joints): Wakshlag is an author on both, and both used ElleVet's oil.
+research_group: cornell-gamble
+# Results: "Thirty-two dogs were enrolled ... Twenty-nine dogs (17 treatment, 12 placebo) were included in the
+# complete statistical evaluation."
+population: { type: pet, n: 29, n_enrolled: 32, n_smallest_group: 12, condition: "Pet dogs with itchy skin (atopic dermatitis). 17 on CBD oil and 12 on a placebo oil were analysed. Usual treatments were allowed if they didn't change" }
+# Introduction: "The primary objective of this study was to determine if CBD/CBDA-rich hemp extract decreased
+# pruritus and cutaneous lesions". Two named main measures that split, so no single main_measure (rule P1: mixed).
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 28, measures: [itch-score, lesion-score], compared_with: placebo }
+quality: null
+funding: { flag: industry, who: "ElleVet Sciences (the maker), which also gave the oil and placebo. One author is its medical director, another is on its advisory board" }
+arms:
+  - id: cbd-oil
+    label: CBD and CBDA oil, with a little THC
+    ingredients: [cbd]
+    context: alone
+    design: controlled
+    result: mixed
+    # Results: "The pVAS scores were statistically significantly lower for the treatment group at both time points
+    # (D14: p = 0.04, D28: p = 0.01)". CADESI-04: no significant difference.
+    domains: { itch-score: positive, lesion-score: no-effect }
+    doses:
+      # Methods: "approximately 30 mg/ml CBD, 31 mg/ml CBDA, 1.2 mg Δ9-THC and 1.3 mg/ml THCA". Results: "4.48 mg/kg
+      # daily equally divided in a twice-daily dosing regimen (range: 3.69–5.97, median: 4.40)".
+      - { ingredient: cbd, lo: 4.48, unit: mg, basis: per-kg-bw-day, as_given: "About 2 mg per kg twice a day of an equal CBD and CBDA mix. The dogs analysed got 4.48 mg per kg a day on average (3.69 to 5.97). The oil also held a little THC", source: Loewinger 2022 full text }
+    summary: >-
+      Owners scored itch lower on the CBD oil than on a placebo oil at 2 weeks (p = 0.04) and 4
+      weeks (p = 0.01). The drop in itch from the start differed at 2 weeks but not at 4 weeks
+      (p = 0.054). Vets' skin sore scores didn't differ.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    The paper named itch and skin sores together as its main question, and only itch improved, so
+    it is recorded as mixed. The placebo was sesame oil. A liver blood value (ALP) was above normal
+    in 6 of 17 CBD dogs at day 28, 4 of them new; the abstract says 4 of 17. The paper says "4.48
+    mg/kg" without saying whether that is CBD alone or CBD with CBDA.
+status: draft
+verified: null

@@ -36,6 +36,12 @@ export const MEASURE_WORDS: Record<MeasureT, string> = {
   'activity-monitor': 'an activity collar',
   'vet-exam': 'a vet exam',
   'owner-questionnaire': "owners' questionnaires",
+  'lesion-score': "a vet's score of the skin sores and redness",
+  'itch-score': 'an itch score',
+  'drug-dose': 'how much itch drug the dogs needed',
+  'coat-score': 'a coat score',
+  'skin-water-loss': 'how much water the skin lets out (a sign of a weak skin barrier)',
+  'lab-tests': 'blood and hair tests',
 };
 
 /** "thinking tasks", "a force plate and a vet exam", "a, b and c". */
@@ -51,6 +57,12 @@ export const MEASURE_LABELS: Record<MeasureT, string> = {
   'activity-monitor': 'Activity collar',
   'vet-exam': 'Vet exam',
   'owner-questionnaire': 'Owners',
+  'lesion-score': 'Skin lesions',
+  'itch-score': 'Itch',
+  'drug-dose': 'Itch drug needed',
+  'coat-score': 'Coat',
+  'skin-water-loss': 'Skin water loss',
+  'lab-tests': 'Blood and hair tests',
 };
 
 /** What the other dogs in a trial got, as a sentence after "how it was done". */
@@ -59,7 +71,8 @@ export const COMPARED_WORDS: Record<NonNullable<StudyT['design']['compared_with'
   'control-food': 'The other dogs ate a similar food with none of it, or much less of it.',
   untreated: 'The other dogs got nothing.',
   'usual-care': 'Every dog stayed on the same treatment. Only some also got it. There was no placebo.',
-  'drug-only': 'The other dogs got a pain drug. There was no placebo.',
+  // A pain drug in the joint trials, an itch drug or an antihistamine in the skin trials.
+  'drug-only': 'The other dogs got a drug instead. There was no placebo.',
   'other-supplement': 'The other dogs got another supplement. There was no placebo.',
   'dose-comparison': 'Every dog got some. The groups got different amounts.',
   none: 'The same dogs were followed over time.',
@@ -85,6 +98,8 @@ export const REVIEW_WORDS: Record<StudyT['provenance']['review'], string> = {
   'blanchard-2025': "the 2025 review's tables",
   'barbeau-gregoire-2022': 'the 2022 joint review',
   'patikorn-2023': 'the 2023 CBD review',
+  'pacheco-2025': 'the 2025 probiotic review',
+  'della-rocca-2022': 'a 2022 review of PEA',
 };
 
 export const READ_WORDS: Record<Exclude<StudyT['provenance']['read'][number], 'via-review'>, string> = {

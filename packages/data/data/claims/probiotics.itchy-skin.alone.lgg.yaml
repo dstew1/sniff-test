@@ -1,0 +1,35 @@
+id: probiotics.itchy-skin.alone.lgg
+page: probiotics
+also_on: [lgg]
+outcome: itchy-skin
+context: alone
+title: Lactobacillus rhamnosus GG (LGG)
+context_label: On its own
+summary: >-
+  In 40 dogs kept on an itch drug, vets scored skin sores lower on LGG than on placebo after 90 days.
+  In lab beagles given LGG as puppies, skin signs were no milder at 6 months, but milder 3 years later.
+dose_parts:
+  - label: ""
+    ingredients: [lgg]
+dose_note: Live bacteria, counted in CFU (colony-forming units).
+# Research doc Part 7.3. Marsella 2009 and 2012 are the same 16 lab dogs (research doc Part 6: "Record 2009 and 2012
+# as one study of the same dogs"), so they are counted once, as Marsella 2009, the trial's planned 6-month test
+# (the Chapagain precedent from Senior brain). Marsella 2013 (skin barrier protein only) has no study record: no
+# measure in the schema fits it.
+evidence:
+  - { study: cardoso-2025, arm: lgg, counts: true }
+  - { study: marsella-2009, arm: lgg, counts: true }
+  - { study: marsella-2012, arm: lgg, counts: false, why_not: "The same lab dogs as Marsella 2009, tested again 3 years later. Counted once, as Marsella 2009." }
+would_change:
+  up: The full paper showing the trial in pet dogs was double-blind with at least 10 dogs in each group, or a second well-run trial that finds a benefit.
+  down: A well-run trial that finds LGG made the skin worse.
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One trial in pet dogs on an itch drug found better skin scores. A study in lab puppies found no difference. Recommended by Claude (AI)."
+status: draft

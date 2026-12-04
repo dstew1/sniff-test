@@ -1,0 +1,49 @@
+id: muller-2016
+species: dog
+citation:
+  short: Müller et al. 2016
+  first_author: Müller
+  year: 2016
+  title: Evaluation of cyclosporine-sparing effects of polyunsaturated fatty acids in the treatment of canine atopic dermatitis.
+  journal: Vet J
+  pmid: "26975448"
+  doi: "10.1016/j.tvjl.2015.11.012"
+# Shared authors with Mueller 2004, Glos 2008 and Klinger 2018 (decision 7.2 in the skin research doc).
+research_group: mueller-munich
+# Abstract: "A randomised, double-blinded, placebo-controlled multicentre trial was conducted in 36 dogs with atopic
+# dermatitis". Group sizes and the number analysed are not in the abstract.
+population: { type: pet, n: 36, condition: "Dogs with atopic dermatitis, all kept on ciclosporin (an itch drug)" }
+# The title names the question ("cyclosporine-sparing effects"), so the itch drug dose is the main measure
+# (decision 2, 2026-12-04). Abstract: "If the dog's CADESI-03 and/or pruritus score improved by at least 25% compared
+# with the previous visit, the cyclosporine dosage was decreased by approximately 25%."
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 84, measures: [drug-dose, itch-score, lesion-score], main_measure: drug-dose, compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: omega-3-product
+    label: A mainly omega-3 product, added to an itch drug
+    ingredients: [omega-3]
+    context: alone
+    design: controlled
+    result: positive
+    # Abstract: ciclosporin "decreased in the active group from 4.1 mg to 2.6 mg and in the placebo group from
+    # 3.5 mg to 3.3 mg ... The difference between the two groups was significant (P = 0.009)"; pruritus
+    # improvement "significantly greater in the active group" (P = 0.04); "no significant difference in
+    # CADESI-03 changes between groups (P = 0.38)".
+    domains: { drug-dose: positive, itch-score: positive, lesion-score: no-effect }
+    summary: >-
+      Every dog stayed on its itch drug. Over 12 weeks, the daily drug dose fell more in dogs on the
+      omega-3 product than in dogs on a placebo (P = 0.009), and their itch improved more (P = 0.04).
+      Skin sores didn't differ. Vets changed doses at each visit by a set rule.
+provenance:
+  read: [abstract]
+  # Abstract: "a mainly omega-3 fatty acid product with a minor omega-6 fatty acid fraction". A search summary
+  # gave a dose for this trial; it could not be checked, so it is not used.
+  note: >-
+    The product was mainly omega-3 with a small share of omega-6. The abstract doesn't give the
+    amount, the product, what the placebo was, how many dogs were in each group, or who paid. Two of
+    the seven authors worked at Novartis Animal Health. Owners also scored quality of life, overall
+    condition and coat, but the abstract doesn't give those results. It doesn't say the dogs were
+    pets; owners scored them at home, so they are recorded as pet dogs.
+status: draft
+verified: null

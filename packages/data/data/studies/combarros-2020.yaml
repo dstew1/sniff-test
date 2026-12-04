@@ -1,0 +1,46 @@
+id: combarros-2020
+species: dog
+citation:
+  short: Combarros et al. 2020
+  first_author: Combarros
+  year: 2020
+  title: A prospective, randomized, double blind, placebo-controlled evaluation of the effects of an n-3 essential fatty acids supplement (Agepi® ω3) on clinical signs, and fatty acid concentrations in the erythrocyte membrane, hair shafts and skin surface of dogs with poor quality coats.
+  journal: Prostaglandins Leukot Essent Fatty Acids
+  pmid: "32505998"
+  doi: "10.1016/j.plefa.2020.102140"
+research_group: combarros-toulouse
+# Abstract: "Twenty-four dogs with poor haircoat received a placebo or n-3 oil capsules". Group sizes are not given.
+population: { type: pet, n: 24, condition: "Dogs with a poor coat, in two groups" }
+# Title: "prospective, randomized, double blind, placebo-controlled". Abstract: "daily for 90 days. Clinical
+# assessments and tissue sampling were performed monthly from day (D)0 to D180."
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 90, measures: [coat-score], compared_with: placebo }
+quality: null
+# Conflict statement: "DC, ECC, LAL and CP declare that they have no competing interests. MCC has previously been a
+# consultant for MP Labo." Who paid is not in the abstract.
+funding: { flag: unknown }
+arms:
+  - id: omega-3-capsules
+    label: Omega-3 capsules (EPA and DHA)
+    ingredients: [omega-3]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { coat-score: no-effect }
+    # Abstract: "n-3 oil capsules (110 mg EPA/68 mg DHA) daily". How many capsules each dog got is not given, so no
+    # daily amount is recorded.
+    # Abstract: "The clinical score in treated dogs was significantly reduced from D60, then attained a plateau and
+    # returned to baseline levels on D180."
+    summary: >-
+      Coat scores in the dogs given the capsules got better from day 60, then went back to where they
+      started by day 180, after the capsules had stopped at day 90. The abstract gives no test against
+      placebo, so this counts as no difference until the full paper shows one.
+provenance:
+  read: [abstract]
+  note: >-
+    Recorded as no effect by the test every coat trial gets: did the study dogs do better than the
+    dogs that didn't get it? Each capsule held 110 mg EPA and 68 mg DHA; the abstract doesn't say
+    how many each dog got. It doesn't say how many dogs were in each group or who paid; one author
+    was once a consultant for a company. It doesn't say the dogs were pets; they had a coat problem
+    that arose on its own, so they are recorded as pet dogs.
+status: draft
+verified: null

@@ -38,6 +38,29 @@ const EXPECTED: Record<string, string> = {
   'turmeric.joint-mobility.alone': 'C',
   'msm.joint-mobility.alone': 'not-graded',
   'same.joint-mobility.alone': 'F',
+  // Skin and coat (rules v1, built 2026-12-04). The scenarios in the skin and coat research doc, part 3, with
+  // Daniel's answers applied. The fish oil + GLA oil pair is F, not the doc's C: decision 7 codes Saevik 2004's
+  // itch and lesion results, which print no test between the groups, as no difference.
+  'omega-3.itchy-skin.alone': 'B',
+  'omega-3.itchy-skin.combo': 'F',
+  'gla-oils.itchy-skin.alone': 'C',
+  'flaxseed.itchy-skin.alone': 'F',
+  'green-lipped-mussel.itchy-skin.alone': 'C',
+  'cbd.itchy-skin.alone': 'C',
+  'vitamin-e.itchy-skin.alone': 'C',
+  'zinc.itchy-skin.alone': 'F',
+  'pea.itchy-skin.alone': 'C',
+  'colostrum.itchy-skin.alone': 'F',
+  'probiotics.itchy-skin.alone.fk-23': 'C',
+  'probiotics.itchy-skin.alone.lgg': 'C',
+  'probiotics.itchy-skin.alone.sf68': 'F',
+  'probiotics.itchy-skin.alone.l-137': 'F',
+  'probiotics.itchy-skin.alone.pediococcus-postbiotic': 'C',
+  'probiotics.itchy-skin.alone.k71': 'C',
+  'omega-3.coat-skin.alone': 'F',
+  'flaxseed.coat-skin.alone': 'D',
+  'biotin.coat-skin.alone': 'C',
+  'brewers-yeast.coat-skin.alone': 'F',
 };
 
 test('every launch claim gets the expected suggested grade', () => {
@@ -102,6 +125,20 @@ test('rule P1: an arm result follows its per-measure results', () => {
   // A secondary question never moves the result (Hielm-Björkman 2012).
   assert.deepEqual(allowedResults({ 'force-plate': 'no-effect', 'owner-questionnaire-secondary': 'positive' }), ['no-effect']);
   assert.deepEqual(allowedResults({ 'force-plate': 'negative', 'vet-exam': 'positive' }), ['negative', 'mixed']);
+});
+
+test('rule P1 with skin measures (Daniel, 2026-12-04): no skin measure outranks another', () => {
+  assert.deepEqual(allowedResults({ 'itch-score': 'positive', 'lesion-score': 'positive' }), ['positive']);
+  assert.deepEqual(allowedResults({ 'itch-score': 'no-effect', 'lesion-score': 'no-effect' }), ['no-effect']);
+  // A split with no named main measure is mixed: itch better, lesions no different.
+  assert.deepEqual(allowedResults({ 'itch-score': 'positive', 'lesion-score': 'no-effect' }), ['mixed']);
+  // The named main measure decides: less itch drug needed than dogs on placebo is a benefit (Schafer 2024 style).
+  assert.deepEqual(allowedResults({ 'drug-dose': 'positive', 'itch-score': 'positive', 'lesion-score': 'no-effect' }, 'drug-dose'), ['positive']);
+  assert.deepEqual(allowedResults({ 'drug-dose': 'no-effect', 'itch-score': 'positive' }, 'drug-dose'), ['mixed']);
+  // Skin water loss is a side question in itch trials and never decides.
+  assert.deepEqual(allowedResults({ 'lesion-score': 'no-effect', 'skin-water-loss-secondary': 'positive' }), ['no-effect']);
+  // A coat score on its own decides a coat trial.
+  assert.deepEqual(allowedResults({ 'coat-score': 'no-effect' }), ['no-effect']);
 });
 
 // Synthetic rows for rules the launch data doesn't reach yet.

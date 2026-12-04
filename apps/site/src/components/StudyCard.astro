@@ -29,15 +29,18 @@ const doseText = (d: StudyT['arms'][number]['doses'][number]) => {
 const perMeasure = (arm: StudyT['arms'][number]) =>
   MEASURES.filter((m) => arm.domains?.[m] && arm.domains[m] !== 'not-tested' && study.design.measures.includes(m)).map((m) => ({
     label: MEASURE_LABELS[m],
-    result: arm.domains![m],
+    words: domainWords(m, arm.domains![m]),
     main: study.design.main_measure === m,
   }));
 const secondary = (arm: StudyT['arms'][number]) =>
-  Object.entries(arm.domains ?? {}).filter(([k, v]) => k.endsWith(SECONDARY_SUFFIX) && v !== 'not-tested').map(([k, v]) => ({
-    label: MEASURE_LABELS[k.slice(0, -SECONDARY_SUFFIX.length) as keyof typeof MEASURE_LABELS],
-    result: v,
-  }));
+  Object.entries(arm.domains ?? {}).filter(([k, v]) => k.endsWith(SECONDARY_SUFFIX) && v !== 'not-tested').map(([k, v]) => {
+    const m = k.slice(0, -SECONDARY_SUFFIX.length) as keyof typeof MEASURE_LABELS;
+    return { label: MEASURE_LABELS[m], words: domainWords(m, v) };
+  });
 const DOMAIN_WORDS = { positive: 'better than the other dogs', 'no-effect': 'no difference', negative: 'worse than the other dogs', 'not-tested': '' } as const;
+// Less itch drug is the good direction, so "better" would read wrong beside it.
+const domainWords = (m: string, r: keyof typeof DOMAIN_WORDS) =>
+  m === 'drug-dose' && r === 'positive' ? 'less than the other dogs' : m === 'drug-dose' && r === 'negative' ? 'more than the other dogs' : DOMAIN_WORDS[r];
 // Unscored trials (Joints) are weighed on their facts. Say which way each one came out, in words.
 const facts = !study.quality ? strengthWord(study) : null;
 const doses = arms.flatMap((a) => a.doses);
@@ -75,12 +78,12 @@ const link = study.citation.pmid
             <ul class="measures" aria-label="What each measure found">
               {perMeasure(arm).map((m) => (
                 <li>
-                  <strong>{m.label}{m.main ? ' (main measure)' : ''}:</strong> {DOMAIN_WORDS[m.result]}
+                  <strong>{m.label}{m.main ? ' (main measure)' : ''}:</strong> {m.words}
                 </li>
               ))}
               {secondary(arm).map((m) => (
                 <li>
-                  <strong>{m.label} (a secondary question):</strong> {DOMAIN_WORDS[m.result]}
+                  <strong>{m.label} (a secondary question):</strong> {m.words}
                 </li>
               ))}
             </ul>

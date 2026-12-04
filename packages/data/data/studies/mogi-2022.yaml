@@ -1,0 +1,35 @@
+id: mogi-2022
+species: dog
+citation:
+  short: Mogi et al. 2022
+  first_author: Mogi
+  year: 2022
+  title: "Effects of cannabidiol without delta-9-tetrahydrocannabinol on canine atopic dermatitis: A retrospective assessment of 8 cases."
+  journal: Can Vet J
+  pmid: "35368394"
+research_group: mogi-tokyo
+population: { type: pet, n: 8, condition: "Dogs with itchy skin (atopic dermatitis) diagnosed by vet skin specialists, given CBD alongside other drugs" }
+# Abstract: "In this retrospective case series ... The medical records of dogs supplemented with CBD-containing hemp
+# oil were evaluated". No comparison group.
+design: { type: observational, randomized: "no", blinding: none, measures: [lesion-score, itch-score], compared_with: none }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: cbd-oil
+    label: Hemp oil with CBD and no THC
+    ingredients: [cbd]
+    context: alone
+    design: uncontrolled
+    # Kept positive: an arm with no comparison group is coded from change over time and counts only as weak.
+    result: positive
+    summary: >-
+      A look back at the records of 8 dogs given CBD oil with their other drugs. The authors say CBD
+      was well tolerated and itch went down. There was no group that went without CBD.
+provenance:
+  read: [abstract]
+  note: >-
+    The abstract gives no numbers for itch or skin sores, and no amount of CBD. The dogs were clinic
+    patients with skin disease that arose on its own, so they are recorded as pet dogs. Funding
+    isn't in the abstract. PubMed lists no DOI.
+status: draft
+verified: null

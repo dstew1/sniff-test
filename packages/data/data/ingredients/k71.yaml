@@ -1,0 +1,18 @@
+# A probiotic strain. Its grade shows on the Probiotics and postbiotics page (also_on).
+id: k71
+name: Lactobacillus paracasei K71
+kind: single
+page: false
+aliases:
+  - Lactobacillus paracasei K71
+  - Lacticaseibacillus paracasei K71
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements: []
+  effective: "2026-02-09"
+  note: >-
+    Listed by species as Lacticaseibacillus paracasei, for 9 kinds of animal, cats and dogs among
+    them. The strain must be named when the product is notified.
+  checked_on: "2026-12-04"

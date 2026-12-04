@@ -1,0 +1,39 @@
+id: omega-3.itchy-skin.combo
+page: omega-3
+also_on: [gla-oils]
+outcome: itchy-skin
+context: combo
+title: Omega-3 (fish oil) + evening primrose or borage oil
+context_label: Together
+summary: >-
+  In the largest trial, 60 dogs on a steroid, dogs given the oils didn't need clearly less steroid than
+  dogs on a placebo over 12 weeks, though a difference showed from day 64. No other trial gave a clear
+  test against dogs that didn't get the oils.
+dose_parts:
+  - label: Borage seed oil
+    ingredients: [gla-oils]
+dose_note: From one trial, which also gave fish oil but doesn't say how much. The other trials don't give amounts per day.
+evidence:
+  - { study: saevik-2004, arm: borage-fish-oil, counts: true }
+  - { study: bond-1992, arm: primrose-fish-oil, counts: true }
+  - { study: harvey-1999, arm: borage-fish-oil, counts: true }
+  - { study: scott-1990, arm: double-dose, counts: true }
+  - { study: paradis-1991, arm: product-alone, counts: true }
+  - { study: scott-1992, arm: fatty-acid-products, counts: true }
+  - { study: bond-1994, arm: concentrate, counts: true }
+  - { study: abba-2005, arm: epa-dha-gla, counts: true }
+# Research doc, Part 3: B only if Bond 1992's full text shows a difference between groups. It gives no "down"; the
+# one below is what the rules would need for F.
+would_change:
+  up: A full paper showing that the dogs kept on the oils in the 1992 trial did better than the dogs switched to olive oil.
+  down: A full paper showing the 60-dog trial found no real difference in itch or skin scores either.
+grade:
+  final: C
+  override_reason: "Several trials leaned toward a benefit, but none printed a clear test against dogs that didn't get the oils. In one, 8 of 10 dogs switched to olive oil got worse; in another, dogs needed less steroid from day 64 on. That is unsettled evidence, not proof it didn't help."
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Set above the F the rules suggest, for the reason below. Recommended by Claude (AI)."
+status: draft

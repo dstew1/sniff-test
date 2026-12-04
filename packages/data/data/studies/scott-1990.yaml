@@ -1,0 +1,42 @@
+id: scott-1990
+species: dog
+citation:
+  short: Scott and Miller 1990
+  first_author: Scott
+  year: 1990
+  title: "Nonsteroidal management of canine pruritus: chlorpheniramine and a fatty acid supplement (DVM Derm Caps) in combination, and the fatty acid supplement at twice the manufacturer's recommended dosage."
+  journal: Cornell Vet
+  pmid: "2209017"
+# Scott 1990, Scott 1992 and Paradis 1991 share an author (Scott DW, Cornell).
+research_group: scott-cornell
+# Abstract: "Forty-three dogs ... were randomly assigned to 1 of 2 treatment protocols. Twenty-three dogs received
+# chlorpheniramine in combination with a fatty acid supplement ... Twenty dogs received the fatty acid supplement
+# at twice the manufacturer's recommended dosage." All 43 "were known to be unresponsive" to either at the label dose.
+population: { type: pet, n: 43, n_smallest_group: 20, condition: "Itchy dogs that hadn't responded to the product or to an antihistamine. 20 got twice the label amount of the product; 23 got the product with an antihistamine" }
+# Every dog got the product, so no dogs went without it.
+design: { type: parallel, randomized: "yes", blinding: unknown, measures: [itch-score], compared_with: dose-comparison }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: double-dose
+    label: A fatty acid product at twice the label amount
+    ingredients: [omega-3, gla-oils]
+    context: combo
+    design: uncontrolled
+    result: no-effect
+    # Abstract: "No dog in the double DVM Derm Caps protocol showed a beneficial response."
+    summary: >-
+      Every dog got the product; the other group also got an antihistamine. No dog on twice the label
+      amount of the product alone was helped. These dogs had already failed it at the label amount.
+provenance:
+  read: [abstract]
+  # Research notes (fatty-acids.md, Q1): the product is an omega-6 and omega-3 product. The abstract only calls it
+  # "a fatty acid supplement".
+  note: >-
+    The abstract calls the product only a fatty acid supplement and doesn't list its oils. It is
+    counted with fish oil and evening primrose or borage oil because our research notes describe it
+    as an omega-6 and omega-3 product. The abstract doesn't give the trial's length, the amount, who
+    paid, or whether anyone was blinded. It doesn't say the dogs were pets; they had itchy skin that
+    arose on its own, so they are recorded as pet dogs.
+status: draft
+verified: null

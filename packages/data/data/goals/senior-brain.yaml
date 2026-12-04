@@ -1,6 +1,6 @@
 id: senior-brain
 name: Senior brain
-outcome: senior-cognition
+outcomes: [senior-cognition]
 intro: Supplements sold for older dogs' thinking and memory, graded on dog studies only.
 blurb: Supplements sold for older dogs' thinking and memory.
 short_note: Most of the studies used lab beagles, not pet dogs.

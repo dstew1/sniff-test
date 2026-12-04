@@ -1,0 +1,30 @@
+id: flaxseed.itchy-skin.alone
+page: flaxseed
+outcome: itchy-skin
+context: alone
+title: Flaxseed oil
+context_label: On its own
+summary: >-
+  One placebo trial gave flax oil to dogs with atopic dermatitis for 10 weeks. Their skin scores
+  improved, but the abstract gives no test against the placebo dogs, so it counts as no difference
+  until the full paper shows one.
+dose_parts:
+  - label: Flax oil
+    ingredients: [flaxseed]
+dose_note: Flax oil gives a plant omega-3 (ALA), not the EPA and DHA in fish oil.
+evidence:
+  - { study: mueller-2004, arm: flax-oil, counts: true }
+# Research doc, Part 3: C if Mueller 2004's full text shows a difference between groups.
+would_change:
+  up: A full paper showing the flax oil dogs did better than the placebo dogs, or a new trial that finds a benefit.
+  down: Nothing lower. This is already the lowest grade.
+grade:
+  final: F
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: F
+      by: Daniel
+      reason: "Agrees with the rules. The one placebo trial prints no test between the groups, so it counts as no difference until the full paper shows one. Recommended by Claude (AI)."
+status: draft

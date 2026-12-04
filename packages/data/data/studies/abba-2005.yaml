@@ -1,0 +1,42 @@
+id: abba-2005
+species: dog
+citation:
+  short: Abba et al. 2005
+  first_author: Abba
+  year: 2005
+  title: Essential fatty acids supplementation in different-stage atopic dogs fed on a controlled diet.
+  journal: J Anim Physiol Anim Nutr (Berl)
+  pmid: "15787996"
+  doi: "10.1111/j.1439-0396.2005.00541.x"
+research_group: abba-turin
+# Abstract: "Twenty-two non-seasonal atopic dogs ... group A 'pre-immunotherapy' (15 cases) ... group B
+# 'post-immunotherapy' (seven cases)". Every dog got the supplement.
+population: { type: pet, n: 22, condition: "Dogs with year-round atopic dermatitis: 15 in an early stage and 7 with long-standing disease" }
+# Abstract: "Clinical evaluations were performed at the beginning, on day 30 and at the end of the trial"; "a great
+# difference was found between the two groups on pruritus score". The 2-month trial is recorded as 60 days.
+design: { type: open-label, randomized: "no", blinding: unknown, duration_days: 60, measures: [itch-score, vet-exam], compared_with: none }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: epa-dha-gla
+    label: EPA, DHA and GLA
+    ingredients: [omega-3, gla-oils]
+    context: combo
+    design: uncontrolled
+    # Abstract: "Better clinical results were obtained in group A". Helped the early-stage dogs more: mixed.
+    result: mixed
+    # Abstract: "[17 mg/kg eicosapentaenoic acid (EPA) + 5 mg/kg docosahexaenoic acid (DHA) + 35 mg/kg
+    # gammalinolenic acid (GLA)]". "Per day" is not written, so no dose is recorded as per day. The GLA figure is mg
+    # of the fat itself, not of an oil.
+    summary: >-
+      Every dog got the supplement; there was no comparison group. Dogs in an early stage of the
+      disease did better on itch than dogs with long-standing disease. The abstract gives the amounts
+      as 17 mg EPA, 5 mg DHA and 35 mg GLA per kg, but doesn't say per day.
+provenance:
+  read: [abstract]
+  note: >-
+    GLA is the fat in evening primrose and borage oil; the abstract doesn't say which oil it came
+    from. All dogs ate the same food. The abstract doesn't say who paid. It doesn't say the dogs were
+    pets; they had atopic dermatitis that arose on its own, so they are recorded as pet dogs.
+status: draft
+verified: null

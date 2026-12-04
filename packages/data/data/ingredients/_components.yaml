@@ -7,10 +7,6 @@
   name: EPA (eicosapentaenoic acid)
   kind: component
   aliases: [eicosapentaenoic acid, EPA]
-- id: vitamin-e
-  name: Vitamin E
-  kind: component
-  aliases: [tocopherol, alpha-tocopherol, vitamin E acetate]
 - id: vitamin-c
   name: Vitamin C
   kind: component

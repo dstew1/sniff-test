@@ -1,0 +1,23 @@
+# Ingredients that only appear in listed (not counted) skin and coat studies. No pages of their own.
+# Agent B, 2026-12-04. Amundson 2025 and Timlin 2026 compared mineral forms; Wilson 2022 tested a yeast product.
+# Aliases are the forms named in those papers (Timlin 2026, Table 1 footnotes).
+- id: manganese
+  name: Manganese
+  kind: component
+  aliases: [manganese sulfate]
+- id: copper
+  name: Copper
+  kind: component
+  aliases: [copper sulfate]
+- id: iron
+  name: Iron
+  kind: component
+  aliases: [ferrous sulfate]
+- id: selenium
+  name: Selenium
+  kind: component
+  aliases: [sodium selenite]
+- id: yeast-fermentation-product
+  name: Yeast fermentation product
+  kind: component
+  aliases: [Saccharomyces cerevisiae fermentation product, SCFP]

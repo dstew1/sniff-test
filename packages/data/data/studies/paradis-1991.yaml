@@ -1,0 +1,43 @@
+id: paradis-1991
+species: dog
+citation:
+  short: Paradis et al. 1991
+  first_author: Paradis
+  year: 1991
+  title: The Efficacy of Clemastine (Tavist), a Fatty Acid-containing Product (Derm Caps), and the Combination of Both Products in the Management of Canine Pruritus.
+  journal: Vet Dermatol
+  pmid: "34644829"
+  doi: "10.1111/j.1365-3164.1991.tb00105.x"
+# Shares an author (Scott DW, Cornell) with Scott 1990 and 1992.
+research_group: scott-cornell
+# Abstract: "Thirty dogs having pruritus associated with atopy or idiopathy were treated with" clemastine, the
+# product, "and both products simultaneously. Each product, and the combination of the two, were given for a two
+# week period."
+population: { type: pet, n: 30, condition: "Itchy dogs with atopic dermatitis or itch with no known cause. Each dog had each treatment in turn" }
+# The order, randomization and blinding are not in the abstract.
+design: { type: crossover, randomized: unknown, blinding: unknown, duration_days: 14, measures: [itch-score], compared_with: drug-only }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: product-alone
+    label: A fatty acid product
+    ingredients: [omega-3, gla-oils]
+    context: combo
+    design: uncontrolled
+    # Abstract: the product "afforded satisfactory control of pruritus in 26.7 per cent of the dogs", the same as
+    # clemastine. Helped some dogs but not most: mixed.
+    result: mixed
+    summary: >-
+      Each dog had 2 weeks on the product, 2 weeks on an antihistamine, and 2 weeks on both. The
+      product alone kept itch under control in 26.7% of dogs, the same share as the antihistamine.
+      There was no placebo.
+provenance:
+  read: [abstract]
+  note: >-
+    The abstract calls the product only a fatty acid product and doesn't list its oils. It is
+    counted with fish oil and evening primrose or borage oil because our research notes describe it
+    as an omega-6 and omega-3 product. The abstract doesn't give the amount, the order of treatments,
+    or who paid. It doesn't say the dogs were pets; they had itchy skin that arose on its own, so
+    they are recorded as pet dogs.
+status: draft
+verified: null

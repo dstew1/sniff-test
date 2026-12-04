@@ -1,0 +1,19 @@
+# A postbiotic strain. Its grade shows on the Probiotics and postbiotics page (also_on).
+id: l-137
+name: Lactobacillus plantarum L-137 (heat-killed)
+kind: single
+page: false
+aliases:
+  - Lactobacillus plantarum L-137
+  - heat-killed Lactobacillus plantarum L-137
+  - HK L-137
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements: []
+  effective: "2026-02-09"
+  note: >-
+    Listed by species as Lactiplantibacillus plantarum, for 10 kinds of animal, cats and dogs among
+    them. The strain must be named when the product is notified.
+  checked_on: "2026-12-04"

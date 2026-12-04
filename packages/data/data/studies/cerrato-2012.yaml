@@ -1,0 +1,39 @@
+id: cerrato-2012
+species: dog
+citation:
+  short: Cerrato et al. 2012
+  first_author: Cerrato
+  year: 2012
+  title: Effects of palmitoylethanolamide on the cutaneous allergic inflammatory response in Ascaris hypersensitive Beagle dogs.
+  journal: Vet J
+  pmid: "21601500"
+  doi: "10.1016/j.tvjl.2011.04.002"
+research_group: cerrato-barcelona
+# Abstract: "Six spontaneously Ascaris hypersensitive Beagle dogs were challenged ... before and after a single oral
+# administration of PEA at doses of 3, 10 and 30 mg/kg."
+population: { type: lab, n: 6, condition: "Lab beagles allergic to a roundworm protein. Each dog had skin tests before and after one dose of PEA" }
+design: { type: open-label, randomized: unknown, blinding: unknown, measures: [lesion-score], compared_with: none }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: pea
+    label: One dose of PEA by mouth (3, 10 or 30 mg per kg)
+    ingredients: [pea]
+    context: alone
+    design: uncontrolled
+    # Kept positive: an arm with no comparison group is coded from change over time and counts only as weak.
+    result: positive
+    # Abstract: "A significant reduction in wheal area induced by both antigen and anti-canine IgE challenge was
+    # observed after PEA administration. No significant differences were observed between the two higher doses".
+    summary: >-
+      The skin bumps raised by allergy skin tests were smaller after one dose of PEA than before it.
+      The two higher amounts did about the same. No dogs got a placebo.
+provenance:
+  read: [abstract]
+  note: >-
+    A lab test of skin reactions, not a trial in dogs with itchy skin. The bump size is recorded as a
+    skin lesion measure. Each amount was a single dose, not a daily one, so no daily amount is shown.
+    Two authors (Della Valle, Miolo) have the same names as Innovet staff on Noli 2015; the abstract
+    doesn't list their workplace. Funding isn't in the abstract.
+status: draft
+verified: null

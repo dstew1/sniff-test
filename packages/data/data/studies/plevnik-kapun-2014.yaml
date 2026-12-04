@@ -1,0 +1,43 @@
+id: plevnik-kapun-2014
+species: dog
+citation:
+  short: Plevnik Kapun et al. 2014
+  first_author: Plevnik Kapun
+  year: 2014
+  title: "Vitamin E supplementation in canine atopic dermatitis: improvement of clinical signs and effects on oxidative stress markers."
+  journal: Vet Rec
+  pmid: "25205675"
+  doi: "10.1136/vr.102547"
+research_group: plevnik-kapun-ljubljana
+# Abstract: "Twenty-nine dogs with CAD were included in the study. Fourteen received vitamin E ... and 15 received
+# mineral oil as placebo (orally). All dogs were treated with antihistamine fexofenadine."
+population: { type: pet, n: 29, n_smallest_group: 14, condition: "Dogs with itchy skin (atopic dermatitis), all on an antihistamine. 14 got vitamin E and 15 a placebo oil" }
+# The abstract doesn't use the words randomized or blinded (PubMed tags it as a randomized controlled trial).
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 56, measures: [lesion-score, itch-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown, who: "Not stated. The first author's listed workplace is GlaxoSmithKline" }
+arms:
+  - id: vitamin-e
+    label: Vitamin E by mouth, added to an antihistamine
+    ingredients: [vitamin-e]
+    context: alone
+    design: controlled
+    result: positive
+    # Abstract: "CADESI-03 scores determined throughout the treatment in the vitamin E group were significantly lower
+    # than in the placebo group." No p-value printed. Itch was measured, but no itch result is given, so it is left
+    # out of domains.
+    domains: { lesion-score: positive }
+    doses:
+      - { ingredient: vitamin-e, lo: 8.1, unit: IU, basis: per-kg-bw-day, as_given: "8.1 IU per kg once a day, by mouth", source: Plevnik Kapun 2014 abstract }
+    summary: >-
+      Vets scored skin sores lower on vitamin E than on a mineral oil placebo throughout the 8 weeks.
+      Itch was measured, but the abstract doesn't give the result.
+provenance:
+  read: [abstract]
+  note: >-
+    Read only as an abstract. It doesn't say whether the trial was randomized or blinded, or give a
+    p-value for the skin sore result. Vitamin E levels in the blood were higher on vitamin E. The
+    abstract doesn't say the dogs were pets; they had skin disease that arose on its own, so they are
+    recorded as pet dogs. Funding isn't in the abstract.
+status: draft
+verified: null

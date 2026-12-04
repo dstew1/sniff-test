@@ -1,0 +1,40 @@
+id: wyrostek-2023
+species: dog
+citation:
+  short: Wyrostek et al. 2023
+  first_author: Wyrostek
+  year: 2023
+  title: The Effect of Ethyl Esters of Linseed Oil on the Changes in the Fatty Acid Profile of Hair Coat Sebum, Blood Serum and Erythrocyte Membranes in Healthy Dogs.
+  journal: Animals (Basel)
+  pmid: "37508027"
+  doi: "10.3390/ani13142250"
+research_group: wyrostek-wroclaw
+# Methods: "The experiment was conducted on 8 healthy adult beagle dogs (3–5 years old, both sexes) weighing 9–13 kg
+# and kept in the Department of Reproduction and Clinic of Farm Animals"; run twice (summer and winter), each time 16
+# weeks: "all dogs received an additional supplement ... once a day after morning feeding for 8 weeks".
+population: { type: lab, n: 8, condition: "Healthy lab beagles, one group, tested in summer and again in winter" }
+# Discussion: "the lack of a control group" is a limitation. The paper measured fats in hair grease, blood and red
+# blood cells, with blood counts to check health. It gave no coat score, so its only measure is lab-tests.
+design: { type: open-label, randomized: "no", blinding: none, duration_days: 56, measures: [lab-tests], compared_with: none }
+quality: null
+funding: { flag: independent, who: No outside funding }
+arms:
+  - id: linseed-oil
+    label: Linseed (flaxseed) oil, as ethyl esters
+    ingredients: [flaxseed]
+    context: alone
+    design: uncontrolled
+    # Results: omega-3 fats rose in hair sebum, serum and red cell membranes. No coat result.
+    result: no-effect
+    # Methods: "The average amount of the supplement was 35 mL/day/dog." There is no mL unit, so it is not recorded
+    # as a dose.
+    summary: >-
+      Every dog got about 35 mL of a linseed oil product a day for 8 weeks, with no comparison group.
+      Omega-3 fats rose in the grease on the hair and in the blood. The paper didn't score the coat.
+provenance:
+  read: [full-text]
+  note: >-
+    A study of fats in the hair and blood, not of how the coat looked or felt. The amount for each
+    dog was set so the food and supplement together had equal amounts of two fats (ALA and LA).
+status: draft
+verified: null

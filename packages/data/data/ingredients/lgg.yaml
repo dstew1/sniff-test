@@ -1,0 +1,19 @@
+# A probiotic strain. Its grade shows on the Probiotics and postbiotics page (also_on).
+id: lgg
+name: Lactobacillus rhamnosus GG (LGG)
+kind: single
+page: false
+aliases:
+  - Lactobacillus rhamnosus GG
+  - Lacticaseibacillus rhamnosus GG
+  - LGG
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements: []
+  effective: "2026-02-09"
+  note: >-
+    Listed by species as Lacticaseibacillus rhamnosus, for 9 kinds of animal, cats and dogs among
+    them. The strain must be named when the product is notified.
+  checked_on: "2026-12-04"

@@ -1,0 +1,40 @@
+id: ohshima-terada-2015
+species: dog
+citation:
+  short: Ohshima-Terada et al. 2015
+  first_author: Ohshima-Terada
+  year: 2015
+  title: Complementary effect of oral administration of Lactobacillus paracasei K71 on canine atopic dermatitis.
+  journal: Vet Dermatol
+  pmid: "26123498"
+  doi: "10.1111/vde.12224"
+research_group: ohshima-terada-tokyo
+# Abstract: "Forty one dogs with mild to moderate cAD were recruited by19 animal hospitals"; "K71 group; n = 20" and
+# "cetirizine hydrochloride (control group; n = 21)". "Pet owners assessed their dogs".
+population: { type: pet, n: 41, n_smallest_group: 20, condition: "Pet dogs with mild to moderate itchy skin (atopic dermatitis), from 19 animal hospitals. 20 got K71 and 21 an antihistamine drug. Earlier medicines were allowed to continue" }
+# Abstract: "Dogs were assigned to receive either the investigational agent ... or cetirizine". How they were assigned
+# and any blinding aren't stated. Compared with a drug, so no dogs went without treatment.
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 84, measures: [lesion-score, itch-score, drug-dose], compared_with: drug-only }
+quality: null
+funding: { flag: unknown, who: "Not stated. Two authors work for Kameda Seika" }
+arms:
+  - id: k71
+    label: Lactobacillus paracasei K71
+    ingredients: [k71]
+    context: alone
+    design: uncontrolled
+    # Abstract: "The CADESI and pruritus scores in the K71 group were slightly lower than those in the control group and
+    # the reduction of medication scores in the K71 group was significantly lower compared with the control group
+    # (P < 0.05". The conclusion calls it "a steroid-sparing effect". Recorded as mixed.
+    result: mixed
+    summary: >-
+      K71 was compared with an antihistamine drug, not with a placebo. Skin sore and itch scores
+      were "slightly lower" on K71, with no test given. A medicine-use score differed between the
+      groups (P < 0.05); the authors call it steroid-sparing, but the sentence can be read either way.
+provenance:
+  read: [abstract]
+  note: >-
+    Read only as an abstract. Both groups improved from the start. The amount of K71 and funding
+    aren't in the abstract. A Japanese-language report on K71 (Akaguma 2013) was not read.
+status: draft
+verified: null

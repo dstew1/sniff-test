@@ -1,0 +1,45 @@
+id: nishiyama-2023
+species: dog
+citation:
+  short: Nishiyama et al. 2023
+  first_author: Nishiyama
+  year: 2023
+  title: A randomised, double-blinded, controlled trial to determine the efficacy of combined therapy of oclacitinib and marine oil extract PCSO-524 in dogs with atopic dermatitis.
+  journal: Vet Dermatol
+  pmid: "37485602"
+  doi: "10.1111/vde.13193"
+research_group: nishiyama-chiba
+# Abstract: "Seventeen client-owned dogs with cAD"; "randomly divided into two groups: PCSO-524 (n = 9) and
+# sunflower oil (n = 8)". The number analysed isn't stated separately.
+population: { type: pet, n: 17, n_smallest_group: 8, condition: "Pet dogs with atopic dermatitis, all on oclacitinib (an itch drug). 9 got mussel oil and 8 sunflower oil" }
+# Abstract: "A randomised, double-blinded, controlled trial"; oclacitinib "twice a day for 14 days, then once a day
+# until Day (D)42". Skin water loss (TEWL) is a side question in itch trials.
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 42, measures: [lesion-score, itch-score, skin-water-loss], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: mussel-oil
+    label: Green-lipped mussel oil, added to an itch drug
+    ingredients: [green-lipped-mussel]
+    context: alone
+    design: controlled
+    result: positive
+    # Abstract: CADESI-04 "significant difference between the PCSO-524 and the control group at D28 (p = 0.04) and
+    # D42 (p = 0.03)"; TEWL "significant decrease at D28 and D42 in the PCSO-524 group, compared to the control
+    # group (p = 0.002 and p < 0.001)". pVAS is compared only with each group's own start, so itch has no result
+    # between the groups (not-tested), as in the research doc.
+    domains: { lesion-score: positive, itch-score: not-tested, skin-water-loss-secondary: positive }
+    summary: >-
+      Every dog was on an itch drug. Skin sores were better than on sunflower oil at 4 and 6 weeks
+      (p = 0.04 and p = 0.03), and the skin lost less water. Itch fell in both groups, and the
+      abstract doesn't compare the groups on itch.
+provenance:
+  read: [abstract]
+  # Vijarnsorn 2019 full text (studies/vijarnsorn-2019.yaml): PCSO-524 is "extracted from the New Zealand
+  # green-lipped mussel".
+  note: >-
+    The abstract calls the product only a marine oil extract, by a code name. The full text of a
+    joint trial of the same product says it is extracted from green-lipped mussel. The abstract
+    doesn't give the amount or who paid. Each group had fewer than 10 dogs.
+status: draft
+verified: null

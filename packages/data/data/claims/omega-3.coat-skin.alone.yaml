@@ -1,0 +1,36 @@
+id: omega-3.coat-skin.alone
+page: omega-3
+outcome: coat-skin
+context: alone
+title: Omega-3 (fish or krill oil) for the coat
+context_label: As a supplement
+summary: >-
+  In 12 healthy lab beagles, a snack with a very small amount of krill oil didn't change a blinded coat
+  score. In 24 dogs with a poor coat, coat scores improved on omega-3 capsules and then faded, with no
+  test against placebo in the abstract.
+dose_parts:
+  - label: EPA + DHA
+    ingredients: [omega-3, epa, dha]
+dose_note: >-
+  From the krill oil snack trial, the same amount for every dog. The capsule trial gave capsules of 110
+  mg EPA and 68 mg DHA but doesn't say how many.
+evidence:
+  - { study: wang-2025, arm: krill-oil, counts: true }
+  - { study: combarros-2020, arm: omega-3-capsules, counts: true }
+# Research doc, Part 3: C if Wang 2025 is read as mixed (the blind reader's reading, counting the hair scales seen
+# under a microscope).
+would_change:
+  up: >-
+    A well-run trial that finds a better coat than placebo. One trial so far gave a very small
+    amount, and the other gives no test against placebo in its abstract.
+  down: Nothing lower. This is already the lowest grade.
+grade:
+  final: F
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: F
+      by: Daniel
+      reason: "Agrees with the rules. Two placebo trials found no difference in coat: one at a very low dose, one with no test between the groups. Recommended by Claude (AI)."
+status: draft

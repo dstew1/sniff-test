@@ -1,0 +1,28 @@
+id: vitamin-e.itchy-skin.alone
+page: vitamin-e
+outcome: itchy-skin
+context: alone
+title: Vitamin E
+context_label: On its own
+summary: >-
+  One trial of 29 dogs with itchy skin, all also on an antihistamine. Vets scored skin sores lower on
+  vitamin E than on a placebo oil; the itch result isn't in what we read.
+dose_parts:
+  - label: ""
+    ingredients: [vitamin-e]
+dose_note: Given once a day by mouth. Every dog in the trial was also on an antihistamine.
+evidence:
+  - { study: plevnik-kapun-2014, arm: vitamin-e, counts: true }
+would_change:
+  up: The full paper showing the trial was randomized and double-blind, or a second well-run trial that finds a benefit.
+  down: A well-run trial that finds vitamin E made the skin worse.
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One placebo trial of 29 dogs found better skin scores. It hasn't been repeated. Recommended by Claude (AI)."
+status: draft

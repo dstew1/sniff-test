@@ -100,6 +100,47 @@ test('the per-measure line counts only trials with a comparison group, and only 
   assert.equal(measureLine(evidenceRows(claim('mct-oil.senior-cognition.alone'), ds)), '');
 });
 
+test('when the counted arms that found a benefit give no amount, the amount comes from the other counted arms', () => {
+  // CBD for itch: the one positive arm (Mogi 2022, no comparison group) gave no amount; the controlled trials did.
+  const cbd = claimDoseRanges(claim('cbd.itchy-skin.alone'), ds);
+  assert.ok(cbd.length > 0);
+  assert.equal(cbd[0].basis, 'counted');
+  // Glucosamine + chondroitin: the one positive arm (McCarthy 2007) gave no amount, so the F row shows what the
+  // placebo trials gave (Gupta 2012, D'Altilio 2007: 2,000 mg a dog), as its dose note says.
+  const gc = claimDoseRanges(claim('glucosamine.joint-mobility.combo'), ds);
+  assert.deepEqual(gc.map((r) => [r.lo, r.hi, r.unit, r.per, r.basis]), [[2000, 2000, 'mg', 'dog', 'counted']]);
+  // A claim whose positive arms do give an amount keeps using only those (fish oil for itch: Logas, Schafer).
+  for (const r of claimDoseRanges(claim('omega-3.itchy-skin.alone'), ds)) assert.equal(r.basis, 'positive-counted');
+});
+
+test('vitamin E in IU and probiotics in CFU read as people say them, and per-dog amounts never scale', () => {
+  assert.equal(perDogText(400, 400, 'IU'), '400 IU per dog');
+  assert.equal(perDogText(1e9, 1e9, 'CFU'), '1 billion CFU per dog');
+  assert.equal(perDogText(5e8, 2e9, 'CFU'), '500 million to 2 billion CFU per dog');
+  assert.equal(fmtAmount(1.5e9), '1.5 billion');
+  for (const kg of [null, 5, 30]) assert.equal(doseText('dog', 1e9, 1e9, 'CFU', kg), '1 billion CFU per dog');
+  // A per-kg IU amount still scales.
+  assert.equal(doseText('kg', 10, 10, 'IU', 20), '200 IU');
+});
+
+test('a fourth part in a claim id names an ingredient the claim lists in also_on', () => {
+  const base = ds.claims.find((c) => c.page === 'omega-3')!;
+  const bad = { ...base, id: `${base.page}.${base.outcome}.${base.context}.no-such-ingredient` };
+  const problems = checkIntegrity({ ...ds, claims: [...ds.claims.filter((c) => c.id !== base.id), bad] });
+  assert.ok(problems.some((p) => p.includes('no-such-ingredient, which is not an ingredient')), problems.join('\n'));
+  assert.ok(problems.some((p) => p.includes('so also_on must list it')), problems.join('\n'));
+  const good = { ...base, id: `${base.page}.${base.outcome}.${base.context}.dha`, also_on: [...base.also_on, 'dha'] };
+  const ok = checkIntegrity({ ...ds, claims: [...ds.claims.filter((c) => c.id !== base.id), good] });
+  assert.ok(!ok.some((p) => p.includes(good.id)), ok.join('\n'));
+});
+
+test('every goal names at least one outcome, and every outcome it names exists', () => {
+  for (const g of ds.goals) {
+    assert.ok(g.outcomes.length > 0, g.id);
+    for (const o of g.outcomes) assert.ok(ds.outcomes.some((x) => x.id === o), `${g.id}: ${o}`);
+  }
+});
+
 test('dose for a dog', () => {
   assert.equal(forDog(18, 20, 'mg', 20), '360 to 400 mg');
   assert.equal(forDog(70, 94.5, 'mg', 20), '1,400 to 1,890 mg');

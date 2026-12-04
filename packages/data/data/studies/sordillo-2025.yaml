@@ -1,0 +1,49 @@
+id: sordillo-2025
+species: dog
+citation:
+  short: Sordillo et al. 2025
+  first_author: Sordillo
+  year: 2025
+  title: "An Indole-Rich Postbiotic Reduces Itching in Dogs: A Randomized, Double-Blinded Placebo-Controlled Study."
+  journal: Animals (Basel)
+  pmid: "40723482"
+  doi: "10.3390/ani15142019"
+# All authors work for the maker, which funded the trial (like the royal-canin and hills staff papers).
+research_group: kingdom-supercultures
+# Methods: "Thirty dogs were included in the intervention cohort and stratified randomly into 2 groups of 15"; dogs
+# scratching 300 s a day or more ("30% of participants") "were removed from the analysis". Table 1 participants by
+# day: postbiotic 10, 9, 10, 9, 9; placebo 9, 9, 8, 9, 9.
+population: { type: kennel, n: 19, n_enrolled: 30, n_smallest_group: 8, condition: "Beagles and small mixed-breed dogs from a research colony that itched more than usual but had no skin diagnosis. 15 and 15 were randomized; after the heaviest scratchers were left out, 8 to 10 a group were analysed" }
+# Methods: "stratified randomly"; "the individuals performing intervention administration, data collection, or data
+# analysis were blind to group assignments". Itch (PVAS) and the skin and coat survey were filled in by "a single
+# technician". Scratching was read off collar sensors.
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 28, measures: [itch-score, coat-score, activity-monitor], compared_with: placebo }
+quality: null
+funding: { flag: industry, who: "Kingdom Supercultures (the maker), which employs all the authors" }
+arms:
+  - id: postbiotic
+    label: Heat-treated Pediococcus acidilactici fermentation product, on the food
+    ingredients: [pediococcus-postbiotic]
+    context: alone
+    design: controlled
+    result: positive
+    # Results: "At Day 28, the PVAS score change from baseline was significantly lower in the CIHP group compared to the
+    # placebo (mean difference = 27%, p = 0.02". Coat: "Day 14 (... p-value = 0.01 ...) and at Day 28 (p-value = 0.02".
+    # Scratching on the collar sensors was compared only with each group's own start, so it is left out of domains.
+    domains: { itch-score: positive, coat-score: positive }
+    doses:
+      # Methods: "each dog received a 75-mg dose of CIHP or the placebo added to both their first and second meal of
+      # the day ... for a total daily dose of 150 mg". CIHP is the fermentation product on a maltodextrin carrier.
+      - { ingredient: pediococcus-postbiotic, lo: 150, unit: mg, basis: per-dog-day, as_given: "75 mg twice a day on the food. The amount includes the powder's maltodextrin carrier", source: Sordillo 2025 full text }
+    summary: >-
+      After 4 weeks, a staff member's itch scores had fallen more on the postbiotic than on the
+      carrier powder alone (p = 0.02), and more dogs' coats improved (p = 0.02). Scratching on collar
+      sensors fell 20% from the start on the postbiotic, but wasn't tested against the other group.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    The placebo was the product's own carrier, tapioca maltodextrin. The abstract's "reduced
+    scratching by 20%" compares the dogs with their own start, not with the placebo group. The
+    analysed groups were smaller than 10 dogs. No side effects were recorded.
+status: draft
+verified: null

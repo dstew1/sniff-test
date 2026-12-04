@@ -1,0 +1,27 @@
+id: probiotics.itchy-skin.alone.pediococcus-postbiotic
+page: probiotics
+also_on: [pediococcus-postbiotic]
+outcome: itchy-skin
+context: alone
+title: Heat-treated Pediococcus acidilactici (a postbiotic)
+context_label: On its own
+summary: >-
+  In kennel dogs that itched but had no skin diagnosis, a staff member scored itch and coat better
+  on the postbiotic than on its carrier powder after 4 weeks. The maker paid for the trial and all
+  the authors work for it.
+dose_parts:
+  - label: ""
+    ingredients: [pediococcus-postbiotic]
+dose_note: The amount includes the powder's carrier. The bacteria were heat-treated, so none were alive.
+evidence:
+  - { study: sordillo-2025, arm: postbiotic, counts: true }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One trial in kennel dogs found a benefit. It was paid for by the company that makes it. Recommended by Claude (AI)."
+status: draft

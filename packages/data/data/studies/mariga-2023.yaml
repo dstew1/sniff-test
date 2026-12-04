@@ -1,0 +1,46 @@
+id: mariga-2023
+species: dog
+citation:
+  short: Mariga et al. 2023
+  first_author: Mariga
+  year: 2023
+  title: "Dermatological evaluation in dogs with atopic dermatitis treated with full-spectrum high cannabidiol oil: a pre study part 1."
+  journal: Front Vet Sci
+  pmid: "38026679"
+  doi: "10.3389/fvets.2023.1285384"
+research_group: mariga-brazil
+# Methods: "The fourteen canines (Table 1) were divided into two groups". Table 1: 7 control, 7 CBD.
+population: { type: pet, n: 14, n_smallest_group: 7, condition: "Pet dogs with itchy skin (atopic dermatitis). 7 got cannabis oil and 7 olive oil" }
+# Methods: "Both the dermatologist and the owner were blinded to the treatment." How the groups were formed isn't
+# stated, so randomized is unknown.
+design: { type: parallel, randomized: unknown, blinding: double, duration_days: 60, measures: [lesion-score, itch-score], compared_with: placebo }
+quality: null
+# Funding statement: AMA+ME "supported with CBD oil and is partially funding the publication fees"; CAPES gave a
+# postgraduate scholarship. Acknowledgements also thank CAPES and CNPq for funding.
+funding: { flag: mixed, who: "Public research funding, and a Brazilian medical cannabis patients' group that gave the oil and helped pay publication fees" }
+arms:
+  - id: cannabis-oil
+    label: Full-spectrum cannabis oil rich in CBD (CBD to THC 21 to 1)
+    ingredients: [cbd]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Results: CADESI-4 "no difference ... between the treatments performed (p = 0.654)"; pruritus "no difference
+    # the tested treatments (p = 0.396)".
+    domains: { lesion-score: no-effect, itch-score: no-effect }
+    doses:
+      # Methods: "a full spectrum with a higher concentration of cannabidiol (CBD) at 1,500 mg, in a ratio of 21:1 for
+      # CBD:THC (AMA+ME®). The treatment involved administering 2.5 mg/kg, twice a day for 60 days."
+      - { ingredient: cbd, lo: 5, unit: mg, basis: per-kg-bw-day, as_given: "2.5 mg per kg twice a day of a full-spectrum cannabis oil, CBD to THC 21 to 1", source: Mariga 2023 full text }
+    summary: >-
+      No difference from olive oil after 60 days in vets' skin sore scores (p = 0.654) or owners'
+      itch scores (p = 0.396). Dogs on olive oil improved from the start; dogs on the cannabis oil
+      didn't.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    The olive oil was the cannabis oil's carrier, and the authors say it may not be inert. The paper
+    doesn't say how the dogs were split into groups. "2.5 mg/kg" is not spelled out as CBD alone or
+    all cannabinoids; it is recorded as CBD. Mast cell counts in skin samples didn't differ either.
+status: draft
+verified: null

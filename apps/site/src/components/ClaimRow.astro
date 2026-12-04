@@ -1,0 +1,101 @@
+---
+// One row on a goal page's list: stamp, name, grade words, summary, what each measure found, and the amounts.
+// `top` rows are the ones the find box and filters act on. Rows inside a group (one per probiotic strain) are not.
+import GradeStamp from './GradeStamp.astro';
+import Strip from './Strip.astro';
+import DoseLine from './DoseLine.astro';
+import { fmtPerKg, GRADE_WORDS, measureLine, perDogText, unitLabel, type DoseRange } from '@sniff/data';
+import { claimLabelNames, claimNames, contextTag, hrefFromGoal, type ClaimView } from '../lib/data';
+import { searchKey } from '../lib/find';
+
+interface Props {
+  v: ClaimView;
+  goalId: string;
+  labelNames: boolean;
+  top?: boolean;
+}
+const { v, goalId, labelNames, top = true } = Astro.props;
+const amount = (r: DoseRange) =>
+  `${r.label ? `${r.label} ` : ''}${r.per === 'dog' ? perDogText(r.lo, r.hi, r.unit) : `${r.lo === r.hi ? fmtPerKg(r.lo) : `${fmtPerKg(r.lo)} to ${fmtPerKg(r.hi)}`} ${unitLabel(r.unit)} per kg`}`;
+// Only per-kg amounts change with a weight. A row whose amounts are all per dog says "per day" and nothing more.
+const scales = (rs: DoseRange[]) => rs.some((r) => r.per === 'kg');
+const g = v.grade.grade;
+const graded = g !== 'F' && g !== 'not-graded';
+const line = measureLine(v.rows);
+const look = labelNames ? claimLabelNames(v.claim) : [];
+const attrs = top ? { 'data-claim-row': '', 'data-pet': String(v.petEvidence), 'data-canada': String(v.canada.listed), 'data-names': claimNames(v.claim).map(searchKey).join('|') } : {};
+---
+<li class="claim-row" {...attrs}>
+  <GradeStamp grade={g} size="sm" />
+  <div class="claim-main">
+    <h3>
+      <a class="claim-name" href={hrefFromGoal(v.claim.page, goalId)}>{v.claim.title}</a>
+    </h3>
+    <p>
+      <span class="grade-words">{GRADE_WORDS[g]}</span>
+      <span class="muted"> · {contextTag(v.claim)}{v.labOnly ? ' · only in lab dogs' : ''}</span>
+    </p>
+    <p class="muted" style="max-width: 62ch">{v.claim.summary}</p>
+    {line && <p class="measure-line">{line}</p>}
+    {
+      look.length > 0 && (
+        <p class="look-for">
+          <span class="muted">On the label, look for:</span> {look.join(', ')}
+        </p>
+      )
+    }
+  </div>
+  <div class="claim-strip wide-only">
+    <Strip rows={v.rows} />
+  </div>
+  <div class="claim-dose wide-only">
+    {
+      graded && v.ranges.length ? (
+        <>
+          <p class="label">
+            {scales(v.ranges) ? (
+              <>
+                <span data-when="no-weight">Study dogs got, per day</span>
+                <span data-when="weight">
+                  Scaled to a <span data-dog-label /> dog, per day
+                </span>
+              </>
+            ) : (
+              'Study dogs got, per day'
+            )}
+          </p>
+          <p class="num" style="font-size: 17px; font-weight: 600; line-height: 1.35">
+            {v.ranges.map((r) => (
+              <span style="display: block">
+                {r.label ? `${r.label} ` : ''}
+                <DoseLine lo={r.lo} hi={r.hi} unit={r.unit} per={r.per} />
+              </span>
+            ))}
+          </p>
+          {scales(v.ranges) && (
+            <p class="muted" style="font-size: 14px" data-when="weight">
+              Tested at {v.ranges.map(amount).join(', ')}.
+            </p>
+          )}
+        </>
+      ) : v.ranges.length ? (
+        <>
+          <p class="label">{g === 'F' ? "Didn't help at" : 'Tested at'}</p>
+          <p class="num" style="font-size: 17px; font-weight: 600">{v.ranges.map(amount).join(', ')}</p>
+          {v.claim.dose_note && <p class="muted" style="font-size: 14px">{v.claim.dose_note}</p>}
+        </>
+      ) : (
+        <>
+          <p class="label">Amount</p>
+          <p class="num" style="font-size: 17px; font-weight: 600">{v.rows.length ? 'Not reported' : 'No dog studies'}</p>
+        </>
+      )
+    }
+    <p class={v.canada.tone === 'neg' ? 'canada-no' : 'muted'} style="font-size: 14px">{v.canada.text}</p>
+    {/* At most two tags a row: who checked the grade, and who paid for the studies. */}
+    <div class="row" style="--gap: 6px; margin-top: 6px">
+      <span class="chip chip--ink">{v.status}</span>
+      <span class="chip">{v.funding}</span>
+    </div>
+  </div>
+</li>

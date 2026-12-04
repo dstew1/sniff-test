@@ -1,14 +1,14 @@
 ---
 // A goal page: every supplement graded for one goal, best evidence first. One template for every goal
-// (Senior brain, Joints); what differs between goals lives in the goal's YAML.
+// (Senior brain, Joints, Skin and coat); what differs between goals lives in the goal's YAML.
+// A goal with two outcomes (Skin and coat: itchy skin, and coat in healthy dogs) gets a list for each.
 import Base from '../layouts/Base.astro';
-import GradeStamp from './GradeStamp.astro';
 import Strip from './Strip.astro';
-import DoseLine from './DoseLine.astro';
 import WeightBox from './WeightBox.astro';
 import Byline from './Byline.astro';
-import { fmtPerKg, GRADE_ORDER, GRADE_WORDS, measureLine, perDogText, unitLabel, type DoseRange, type GradeT } from '@sniff/data';
-import { claimLabelNames, claimNames, claimsForOutcome, contextTag, ds, hrefFromGoal } from '../lib/data';
+import ClaimRow from './ClaimRow.astro';
+import { GRADE_ORDER, GRADE_WORDS, type GradeT } from '@sniff/data';
+import { claimNames, claimsForOutcome, ds, hrefFromGoal, listItems, type ClaimView } from '../lib/data';
 import { searchKey } from '../lib/find';
 import { stripAxis } from '../lib/strip';
 
@@ -16,16 +16,21 @@ interface Props {
   id: string;
 }
 const goal = ds.goals.find((g) => g.id === Astro.props.id)!;
-const all = claimsForOutcome(goal.outcome);
-const free = all.find((v) => v.claim.id === goal.free_option);
-const list = all.filter((v) => v.claim.id !== goal.free_option);
-const petCount = list.filter((v) => v.petEvidence).length;
-const canadaCount = list.filter((v) => v.canada.listed).length;
-const amount = (r: DoseRange) =>
-  `${r.label ? `${r.label} ` : ''}${r.per === 'dog' ? perDogText(r.lo, r.hi, r.unit) : `${r.lo === r.hi ? fmtPerKg(r.lo) : `${fmtPerKg(r.lo)} to ${fmtPerKg(r.hi)}`} ${unitLabel(r.unit)} per kg`}`;
-// Only per-kg amounts change with a weight. A row whose amounts are all per dog says "per day" and nothing more.
-const scales = (rs: DoseRange[]) => rs.some((r) => r.per === 'kg');
-// Score axis (Senior brain) or the three columns of the facts path (Joints).
+const multi = goal.outcomes.length > 1;
+const sections = goal.outcomes.map((o) => {
+  const outcome = ds.outcomes.find((x) => x.id === o)!;
+  const views = claimsForOutcome(o).filter((v) => v.claim.id !== goal.free_option);
+  return { outcome, views, items: listItems(views) };
+});
+const free = goal.free_option ? goal.outcomes.flatMap((o) => claimsForOutcome(o)).find((v) => v.claim.id === goal.free_option) : undefined;
+const list = sections.flatMap((s) => s.views);
+const items = sections.flatMap((s) => s.items);
+// Filters count rows a reader sees: a group counts once, and passes a filter if any claim in it does.
+const itemPet = (i: (typeof items)[number]) => (i.kind === 'claim' ? i.view.petEvidence : i.views.some((v) => v.petEvidence));
+const itemCanada = (i: (typeof items)[number]) => (i.kind === 'claim' ? i.view.canada.listed : i.views.some((v) => v.canada.listed));
+const petCount = items.filter(itemPet).length;
+const canadaCount = items.filter(itemCanada).length;
+// Score axis (Senior brain) or the three columns of the facts path (Joints, Skin and coat).
 const axis = stripAxis(list.flatMap((v) => v.rows));
 
 // The short answer, counted from the grades themselves so it can never drift from the list below.
@@ -39,11 +44,21 @@ const PHRASE: Record<GradeT, (n: number) => string> = {
   F: (n) => `${n} ${n === 1 ? 'was' : 'were'} tested and didn't help`,
   'not-graded': (n) => `${n} couldn't be graded`,
 };
-const parts = GRADE_ORDER.filter((g) => count(g) > 0).map((g) => PHRASE[g](count(g)));
-const tally = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : (parts[0] ?? '');
+const tallyOf = (vs: ClaimView[]) => {
+  const c = (g: GradeT) => vs.filter((v) => v.grade.grade === g).length;
+  const parts = GRADE_ORDER.filter((g) => c(g) > 0).map((g) => PHRASE[g](c(g)));
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : (parts[0] ?? '');
+};
+const tally = tallyOf(list);
 const strong = count('A');
 const headline = strong > 0 ? `${strong} of ${list.length} ${has(strong)} strong evidence.` : 'Nothing here has strong evidence yet.';
 const warnHref = goal.warning?.hazard ? `/danger-list/#${goal.warning.hazard}` : '/danger-list/';
+const listNote =
+  goal.list_note ??
+  (axis === 'strength'
+    ? 'A force plate is a pad that measures how much weight a dog puts on each leg. Under each supplement: what each kind of measure found, in the trials that compared dogs that got it with dogs that didn\'t.'
+    : undefined);
+const groupNames = (vs: ClaimView[]) => [...new Set(vs.flatMap((v) => claimNames(v.claim)))].map(searchKey).join('|');
 ---
 <Base title={`${goal.name}: Sniff Test`} description={goal.intro} current={goal.id}>
   <section aria-labelledby="goal-name" class="stack" style="--gap: 14px">
@@ -69,7 +84,7 @@ const warnHref = goal.warning?.hazard ? `/danger-list/#${goal.warning.hazard}` :
   <section id="claims" aria-labelledby="list-h" class="section" style="gap: 16px">
     <div class="section-head">
       <h2 id="list-h">Every supplement, best evidence first</h2>
-      <p class="num muted" style="font-size: 14px" role="status">Showing <span data-shown-count>{list.length}</span> of {list.length}</p>
+      <p class="num muted" style="font-size: 14px" role="status">Showing <span data-shown-count>{items.length}</span> of {items.length}</p>
     </div>
     <div class="find js-only">
       <label for="find">Find a supplement</label>
@@ -101,100 +116,80 @@ const warnHref = goal.warning?.hazard ? `/danger-list/#${goal.warning.hazard}` :
         <WeightBox id="w-list" />
       </div>
     </div>
-    {
-      axis === 'strength' && (
-        <p class="muted" style="font-size: 15px; max-width: 70ch">
-          A force plate is a pad that measures how much weight a dog puts on each leg. Under each supplement: what each kind of measure found, in the trials
-          that compared dogs that got it with dogs that didn't.
-        </p>
-      )
-    }
+    {listNote && <p class="muted" style="font-size: 15px; max-width: 70ch">{listNote}</p>}
 
-    <ul class="claim-list">
-      {
-        list.map((v) => {
-          const g = v.grade.grade;
-          const graded = g !== 'F' && g !== 'not-graded';
-          const line = measureLine(v.rows);
-          const look = goal.label_names ? claimLabelNames(v.claim) : [];
-          return (
-            <li class="claim-row" data-claim-row data-pet={String(v.petEvidence)} data-canada={String(v.canada.listed)} data-names={claimNames(v.claim).map(searchKey).join('|')}>
-              <GradeStamp grade={g} size="sm" />
-              <div class="claim-main">
-                <h3>
-                  <a class="claim-name" href={hrefFromGoal(v.claim.page, goal.id)}>{v.claim.title}</a>
-                </h3>
-                <p>
-                  <span class="grade-words">{GRADE_WORDS[g]}</span>
-                  <span class="muted"> · {contextTag(v.claim)}{v.labOnly ? ' · only in lab dogs' : ''}</span>
-                </p>
-                <p class="muted" style="max-width: 62ch">{v.claim.summary}</p>
-                {line && <p class="measure-line">{line}</p>}
-                {look.length > 0 && (
-                  <p class="look-for">
-                    <span class="muted">On the label, look for:</span> {look.join(', ')}
-                  </p>
-                )}
-              </div>
-              <div class="claim-strip wide-only">
-                <Strip rows={v.rows} />
-              </div>
-              <div class="claim-dose wide-only">
-                {graded && v.ranges.length ? (
-                  <>
-                    <p class="label">
-                      {scales(v.ranges) ? (
-                        <>
-                          <span data-when="no-weight">Study dogs got, per day</span>
-                          <span data-when="weight">
-                            Scaled to a <span data-dog-label /> dog, per day
-                          </span>
-                        </>
-                      ) : (
-                        'Study dogs got, per day'
-                      )}
+    {
+      sections.map((s) => (
+        <div class="stack" style="--gap: 0">
+          {multi && (
+            <div class="stack" style="--gap: 4px; margin-top: 12px">
+              <h3 class="outcome-head">{s.outcome.name}</h3>
+              <p class="muted" style="max-width: 70ch">
+                {s.outcome.description} {s.views.length} graded: {tallyOf(s.views)}.
+              </p>
+            </div>
+          )}
+          <ul class="claim-list">
+            {s.items.map((item) =>
+              item.kind === 'claim' ? (
+                <ClaimRow v={item.view} goalId={goal.id} labelNames={goal.label_names} />
+              ) : (
+                <li
+                  class="claim-row claim-group"
+                  data-claim-row
+                  data-pet={String(item.views.some((v) => v.petEvidence))}
+                  data-canada={String(item.views.some((v) => v.canada.listed))}
+                  data-names={groupNames(item.views)}
+                >
+                  <div class="group-count" aria-hidden="true">
+                    <span class="num">{item.views.length}</span>
+                  </div>
+                  <div class="claim-main">
+                    <h3>
+                      <a class="claim-name" href={hrefFromGoal(item.page.id, goal.id)}>{item.page.name}</a>
+                    </h3>
+                    <p>
+                      <span class="grade-words">{item.views.length} kinds, each graded on its own</span>
                     </p>
-                    <p class="num" style="font-size: 17px; font-weight: 600; line-height: 1.35">
-                      {v.ranges.map((r) => (
-                        <span style="display: block">
-                          {r.label ? `${r.label} ` : ''}
-                          <DoseLine lo={r.lo} hi={r.hi} unit={r.unit} per={r.per} />
-                        </span>
+                    <p class="muted" style="max-width: 62ch">
+                      Each was tested once, in its own trial. Of the {item.views.length}, {tallyOf(item.views)}.
+                    </p>
+                  </div>
+                  <details class="more group-more">
+                    <summary>See all {item.views.length}</summary>
+                    <ul class="claim-list claim-list--nested">
+                      {item.views.map((v) => (
+                        <ClaimRow v={v} goalId={goal.id} labelNames={goal.label_names} top={false} />
                       ))}
-                    </p>
-                    {scales(v.ranges) && (
-                      <p class="muted" style="font-size: 14px" data-when="weight">
-                        Tested at {v.ranges.map(amount).join(', ')}.
-                      </p>
-                    )}
-                  </>
-                ) : v.ranges.length ? (
-                  <>
-                    <p class="label">{g === 'F' ? "Didn't help at" : 'Tested at'}</p>
-                    <p class="num" style="font-size: 17px; font-weight: 600">{v.ranges.map(amount).join(', ')}</p>
-                    {v.claim.dose_note && <p class="muted" style="font-size: 14px">{v.claim.dose_note}</p>}
-                  </>
-                ) : (
-                  <>
-                    <p class="label">Amount</p>
-                    <p class="num" style="font-size: 17px; font-weight: 600">{v.rows.length ? 'Not reported' : 'No dog studies'}</p>
-                  </>
-                )}
-                <p class={v.canada.tone === 'neg' ? 'canada-no' : 'muted'} style="font-size: 14px">{v.canada.text}</p>
-                {/* At most two tags a row: who checked the grade, and who paid for the studies. */}
-                <div class="row" style="--gap: 6px; margin-top: 6px">
-                  <span class="chip chip--ink">{v.status}</span>
-                  <span class="chip">{v.funding}</span>
-                </div>
-              </div>
-            </li>
-          );
-        })
-      }
-    </ul>
+                    </ul>
+                  </details>
+                </li>
+              ),
+            )}
+          </ul>
+        </div>
+      ))
+    }
     <p data-find-empty hidden>
       Nothing on this list matches. We only list what we've read the dog studies on. <a href="/danger-list/">Dog ate something? See the danger list</a>
     </p>
+    {
+      goal.side_notes.length > 0 && (
+        <ul class="stack side-notes" style="--gap: 8px; max-width: 70ch">
+          {goal.side_notes.map((n) => (
+            <li>
+              {n.text}
+              {n.href && (
+                <>
+                  {' '}
+                  <a href={n.href}>{n.link_text ?? 'More'}</a>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      )
+    }
     <p class="muted" style="font-size: 15px">
       Amounts are what researchers gave the study dogs. They are not doses for your dog. <a href="/how-we-grade/">What the grades mean</a>
     </p>
@@ -212,7 +207,8 @@ const warnHref = goal.warning?.hazard ? `/danger-list/#${goal.warning.hazard}` :
       <section id="mixes" aria-labelledby="mixes-h" class="section">
         <h2 id="mixes-h">Mixes</h2>
         <p style="max-width: 70ch">
-          Most joint chews mix several of these. A trial of a mix can't say which part did the work, so none of these count toward a grade above.
+          {goal.mixes_intro ?? 'Many products mix several of these.'} A trial of a mix can't say which part did the work, so none of these count toward a
+          grade above.
         </p>
         <details class="more">
           <summary>The {goal.mixes.length} mixes we found trials of</summary>

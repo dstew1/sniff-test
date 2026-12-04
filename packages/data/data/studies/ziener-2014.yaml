@@ -1,0 +1,56 @@
+id: ziener-2014
+species: dog
+citation:
+  short: Ziener and Nødtvedt 2014
+  first_author: Ziener
+  year: 2014
+  title: A treatment study of canine symmetrical onychomadesis (symmetrical lupoid onychodystrophy) comparing fish oil and cyclosporine supplementation in addition to a diet rich in omega-3 fatty acids.
+  journal: Acta Vet Scand
+  pmid: "25280860"
+  doi: "10.1186/s13028-014-0066-y"
+research_group: ziener-norway
+# Methods: "Twelve Gordon setters and one English setter ... were recruited for a treatment trial at the first
+# author's clinic". Results, under Table 2: "Dog no. 3 in the cyclosporine group is the same dog as dog no. 7 in the
+# fish oil group." Seven per group.
+population: { type: pet, n: 13, n_smallest_group: 7, condition: "Pet setters with a claw disease in which the claws come loose and fall off. 7 got fish oil and 7 ciclosporin; one dog was in both groups" }
+# Methods: "the first dog was allocated to treatment group based on the toss of a coin and subsequently every other
+# dog entering the study received either fish oil ... or cyclosporine"; "the treatment allocation was not blinded
+# to the owner or to the responsible veterinarian". Taking turns is not picking by chance, so randomized is "no".
+# Six months of treatment, recorded as 182 days. Vets counted normal claws at each monthly visit.
+design: { type: parallel, randomized: "no", blinding: none, duration_days: 182, measures: [vet-exam], compared_with: drug-only }
+quality: null
+# Acknowledgements: "The study was funded by the Norwegian Kennel Club, The Norwegian Gordon Setter Club, Smidts
+# Stiftelse, Dr. Baddaky, Novartis and Eukanuba Veterinary Diets." Competing interests: the companies gave the fish
+# oil, ciclosporin and food free; "Neither of the companies provided salary or other financial contributions".
+funding: { flag: mixed, who: "Two kennel clubs, a foundation, and the makers of the fish oil, the ciclosporin and the food, which gave their products free" }
+arms:
+  - id: fish-oil
+    label: Fish oil
+    ingredients: [omega-3]
+    context: alone
+    design: uncontrolled
+    # An arm with no comparison group is coded from change over time (Vijarnsorn 2019 precedent). Results:
+    # "statistically significant improvement in the number of healthy claws after six months of treatment with a
+    # median increase of 13.5 claws for both groups"; between groups "P = 0.15"; power "30%".
+    result: positive
+    # Discussion: "Dr Baddaky fish oil® contains 165 mg EPA/ml, 106 mg DHA/ml ... each dog in the fish oil group
+    # received 10 ml daily for six months." 10 x 165 = 1,650 mg EPA; 10 x 106 = 1,060 mg DHA.
+    doses:
+      - { ingredient: epa, lo: 1650, unit: mg, basis: per-dog-day, as_given: "10 mL of fish oil a day. Each mL held 165 mg EPA and 106 mg DHA", source: "Ziener 2014 full text (10 mL x 165 mg)" }
+      - { ingredient: dha, lo: 1060, unit: mg, basis: per-dog-day, source: "Ziener 2014 full text (10 mL x 106 mg)" }
+    summary: >-
+      Fish oil was compared with a drug (ciclosporin), not with a placebo, so no dogs went without
+      treatment. Every dog also ate a skin food rich in omega-3. Normal claws grew back in both groups
+      over 6 months, with no clear difference between them (P = 0.15).
+provenance:
+  read: [full-text]
+  # Results: "the power of this study to detect a difference in number of healthy claws of four between the
+  # fish-oil and cyclosporine groups was 30%". Discussion: "each dog had a daily intake of 3.3 g EPA/DHA from the
+  # diet".
+  note: >-
+    A claw disease, not itchy skin. Dogs were put in groups by turns after a coin toss, and owners
+    and the vet knew which treatment each dog got. The authors say the trial was too small to show
+    a difference reliably. The food gave each dog 3.3 g of EPA and DHA a day on top of the fish
+    oil.
+status: draft
+verified: null

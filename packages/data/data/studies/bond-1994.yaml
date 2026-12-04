@@ -1,0 +1,39 @@
+id: bond-1994
+species: dog
+citation:
+  short: Bond and Lloyd 1994
+  first_author: Bond
+  year: 1994
+  title: Combined treatment with concentrated essential fatty acids and prednisolone in the management of canine atopy.
+  journal: Vet Rec
+  pmid: "8135003"
+  doi: "10.1136/vr.134.2.30"
+# Shares authors (Bond R, Lloyd DH, Royal Veterinary College) with Bond 1992 and Scarff 1992.
+research_group: lloyd-rvc
+# Abstract: "Eleven perennially affected atopic dogs which had previously responded poorly to dietary
+# supplementation with a combination of evening primrose oil and fish oil".
+population: { type: pet, n: 11, condition: "Dogs with year-round atopic dermatitis that had done poorly on evening primrose oil and fish oil, all on prednisolone (a steroid)" }
+design: { type: open-label, randomized: "no", blinding: unknown, duration_days: 84, measures: [drug-dose, vet-exam], compared_with: none }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: concentrate
+    label: A concentrate of GLA and EPA, with a steroid
+    ingredients: [omega-3, gla-oils]
+    context: combo
+    design: uncontrolled
+    # Abstract: "The prednisolone dose required for satisfactory control of the dogs' clinical signs was reduced in
+    # eight of the 11 cases when assessed after 12 weeks of supplementation, but there were no significant
+    # differences in mean clinical scores during the same period."
+    result: mixed
+    summary: >-
+      One group of dogs, with no comparison group. After 12 weeks on the concentrate, 8 of 11 dogs
+      needed less steroid, but their skin scores didn't change.
+provenance:
+  read: [abstract]
+  note: >-
+    The supplement held GLA (the fat in evening primrose and borage oil) and EPA (a fish oil fat).
+    The abstract doesn't give the amount or who paid. It doesn't say the dogs were pets; they had
+    atopic dermatitis that arose on its own, so they are recorded as pet dogs.
+status: draft
+verified: null

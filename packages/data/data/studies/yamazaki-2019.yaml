@@ -1,0 +1,46 @@
+id: yamazaki-2019
+species: dog
+citation:
+  short: Yamazaki et al. 2019
+  first_author: Yamazaki
+  year: 2019
+  title: Pilot evaluation of Enterococcus faecium SF68 as adjunctive therapy for oclacitinib-responsive adult atopic dermatitis in dogs.
+  journal: J Small Anim Pract
+  pmid: "31257599"
+  doi: "10.1111/jsap.13042"
+research_group: yamazaki-california
+# Abstract: "21 client-owned dogs". Group sizes from Pacheco 2025, Table 1: "Probiotic group (n=11) and Placebo
+# group (n=10)".
+population: { type: pet, n: 21, n_smallest_group: 10, condition: "Pet dogs with itchy skin (atopic dermatitis) kept well on oclacitinib, an itch drug, for 6 months or more. 11 got SF68 and 10 a placebo" }
+# Abstract: "blindly randomised to receive either SF68 ... or placebo for 12 weeks". Who was blinded isn't stated,
+# so blinding is unknown. Main question (objective): "the adjunctive effect ... on oclacitinib ... dose reduction".
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 84, measures: [drug-dose, itch-score, lesion-score], main_measure: drug-dose, compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: sf68
+    label: Enterococcus faecium SF68, added to an itch drug
+    ingredients: [sf68]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Abstract: "no difference in oclacitinib dose reduction versus placebo ... Clinical disease scores were not
+    # different between groups at study completion."
+    domains: { drug-dose: no-effect, itch-score: no-effect, lesion-score: no-effect }
+    doses:
+      # Abstract: "SF68 (1×108 colony forming units/g orally twice daily)". Pacheco 2025, Table 1: "1 × 10^8 CFU/ 1 g",
+      # twice daily; placebo "1 g/ oral/ 2 × daily".
+      - { ingredient: sf68, lo: 200000000, unit: CFU, basis: per-dog-day, as_given: "1 g twice a day of a powder with 100 million CFU per gram. The abstract doesn't give the grams; a 2025 review gives 1 g", source: Yamazaki 2019 abstract; grams from Pacheco 2025 review }
+    summary: >-
+      After 8 weeks, each dog's itch drug was cut by about a quarter. Dogs on SF68 managed the cut no
+      better than dogs on placebo, and itch and skin sore scores didn't differ at the end.
+provenance:
+  read: [abstract, via-review]
+  review: pacheco-2025
+  from_review: [population.n_smallest_group, doses]
+  note: >-
+    Group sizes and the 1 g amount come from a 2025 review (Pacheco), which the abstract doesn't
+    give. The abstract says "blindly randomised" without saying who didn't know. The review says the
+    placebo was a flavour powder. Funding isn't in the abstract.
+status: draft
+verified: null

@@ -1,0 +1,37 @@
+id: zinc-coins-creams
+name: "Zinc: coins, metal and zinc creams"
+aliases: [zinc oxide]
+what_happens: >-
+  Swallowed metal can sit in the stomach and keep letting out zinc. That can destroy red blood
+  cells and harm the liver, kidneys and pancreas. In one study of 55 dogs, 10 died or were put to
+  sleep. Most had swallowed US pennies. Two dogs were also poisoned by zinc oxide cream licked or
+  eaten day after day. One swallow of a zinc supplement or cream usually only upsets the stomach.
+found_in:
+  - US pennies made since 1982
+  - Galvanized nuts, bolts and wire
+  - Game dice, zippers, toys and jewellery
+  - Zinc oxide creams, including diaper rash creams
+# Action first: the danger list shows this note at the top of the entry. No amount on purpose: Merck's
+# LD50 for zinc salts is not for coins, not specific to dogs, and invites maths at home.
+threshold_note: >-
+  Call your vet or a poison line now if your dog swallowed a coin or a piece of metal, or has been
+  licking or eating a zinc cream. We show no amount, because nobody can tell how much zinc a
+  swallowed coin has let out.
+facts:
+  - { text: "Of 55 dogs treated at six university hospitals for zinc poisoning from swallowed metal, 10 died or were put to sleep. US pennies were the most common source, in about two of every three dogs.", source: Henke et al. 2023 }
+  - { text: "In 19 dogs with zinc poisoning, every dog had anemia and 17 survived. Young, small dogs seemed to be affected more often than older, large ones.", source: Gurnee and Drobatz 2007 }
+  - { text: "Two dogs got anemia from zinc oxide cream. One had a \"max strength\" diaper cream put on her every day for a week. The other ate large amounts of a cream put on her rear end over many days. Both recovered.", source: Ambar and Tovar 2022. Siow 2018 }
+  - { text: "A Canadian report of two dogs with anemia and pancreas damage from zinc: one died with a metal object in its stomach, and the other recovered after coins were taken out of its stomach.", source: Foote et al. 2020 }
+  - text: "One swallow of zinc oxide cream, a zinc lozenge or a zinc supplement is a low poisoning risk and rarely causes more than an upset stomach."
+    source: Merck Veterinary Manual, read 2026-12-04
+    url: https://www.merckvetmanual.com/toxicology/zinc-toxicosis/zinc-toxicosis-in-animals
+related: [zinc]
+sources:
+  - { pmid: "37846884", first_author: Henke, year: 2023, journal: J Vet Emerg Crit Care (San Antonio), title: "Retrospective evaluation of the clinical course and outcome of zinc toxicosis due to metallic foreign bodies in dogs (2005-2021): 55 cases." }
+  - { pmid: "17501656", first_author: Gurnee, year: 2007, journal: J Am Vet Med Assoc, title: "Zinc intoxication in dogs: 19 cases (1991-2003)." }
+  - { pmid: "34450683", first_author: Ambar, year: 2022, journal: J Vet Emerg Crit Care (San Antonio), title: 'Suspected hemolytic anemia secondary to acute zinc toxicity after ingestion of "max strength" (zinc oxide) diaper rash cream.' }
+  - { pmid: "30538939", first_author: Siow, year: 2018, journal: Open Vet J, title: Zinc toxicosis in a dog secondary to prolonged zinc oxide ingestion. }
+  - { pmid: "32020932", first_author: Foote, year: 2020, journal: Can Vet J, title: Zinc toxicosis - Associated hemolytic anemia and pancreatic disease in 2 dogs. }
+ca_list_c_note: >-
+  Zinc and many zinc forms are on Health Canada's List C for dogs by mouth, with no warning for
+  dogs. Zinc oxide in a product for the skin is capped at 25%.

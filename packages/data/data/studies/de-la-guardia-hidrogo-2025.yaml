@@ -1,0 +1,43 @@
+id: de-la-guardia-hidrogo-2025
+species: dog
+citation:
+  short: De La Guardia Hidrogo et al. 2025
+  first_author: De La Guardia Hidrogo
+  year: 2025
+  title: Effects of Yeast Products on the Apparent Total Tract Macronutrient Digestibility, Oxidative Stress Markers, Skin Measures, and Fecal Characteristics and Microbiota Populations of Healthy Adult Dogs.
+  journal: Animals (Basel)
+  pmid: "40218439"
+  doi: "10.3390/ani15071046"
+research_group: swanson-illinois
+# Methods: "Twelve adult female beagle dogs" housed at the University of Illinois; "a replicated 4 × 4 Latin square
+# design with four 35 d periods (n = 12/group)". Each dog ate all four foods in turn.
+population: { type: lab, n: 12, n_smallest_group: 12, condition: "Healthy adult lab beagles. Each dog ate a plain food and three foods with brewer's yeast, 35 days each" }
+# Methods: "Dogs were randomly assigned to each dietary treatment, and the diets were coded so that the researchers
+# were blinded to the treatment identities". Skin water loss, skin moisture and skin oil were measured on day 35.
+design: { type: crossover, randomized: "yes", blinding: single, duration_days: 35, measures: [skin-water-loss], compared_with: control-food }
+quality: null
+# Funding: "The funding for this experiment was provided by Wilbur-Ellis Nutrition". Conflict statement: one author
+# "was employed by Wilbur-Ellis Nutrition".
+funding: { flag: industry, who: "Wilbur-Ellis Nutrition, which employed one author" }
+arms:
+  - id: brewers-yeast
+    label: Brewer's yeast on a canola meal carrier, baked into the food, at three levels
+    ingredients: [brewers-yeast]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Results: "The skin sebum concentration, hydration status, and TEWL values were not affected in the back,
+    # inguinal, and ear regions among the treatment groups."
+    domains: { skin-water-loss: no-effect }
+    summary: >-
+      Skin water loss, skin moisture and skin oil didn't differ between the plain food and any of the
+      three yeast foods, on the back, belly or ear.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    The yeast came mixed into a canola meal made for carrying it, and the plain food had neither, so
+    the test is of the yeast and its carrier together. Counted as brewer's yeast on its own, as the
+    research doc planned; Daniel may want to call it a mix. The three yeast foods each had 1% of the
+    mix; how much of that was yeast isn't in the paper's text we read. No coat score was taken.
+status: draft
+verified: null

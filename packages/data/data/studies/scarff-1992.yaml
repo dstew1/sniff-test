@@ -1,0 +1,42 @@
+id: scarff-1992
+species: dog
+citation:
+  short: Scarff and Lloyd 1992
+  first_author: Scarff
+  year: 1992
+  title: Double blind, placebo-controlled, crossover study of evening primrose oil in the treatment of canine atopy.
+  journal: Vet Rec
+  pmid: "1523801"
+  doi: "10.1136/vr.131.5.97"
+# Shares an author (Lloyd DH, Royal Veterinary College) with Bond 1992 and 1994.
+research_group: lloyd-rvc
+# Abstract: "Thirty-five dogs with non-seasonal atopic dermatitis were used in a double-blind, placebo-controlled
+# crossover study". How many finished both turns is not in the abstract.
+population: { type: pet, n: 35, condition: "Dogs with year-round atopic dermatitis. Each had a turn on the oil and a turn on a placebo" }
+# Randomization, the length of each turn and the placebo's content are not in the abstract.
+design: { type: crossover, randomized: unknown, blinding: double, measures: [lesion-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: evening-primrose
+    label: Evening primrose oil
+    ingredients: [gla-oils]
+    context: alone
+    design: controlled
+    # Abstract: "There was a significant treatment effect (P less than 0.05) on erythema." No other skin sign is
+    # reported. The research notes and the blind reader read this as mixed (redness only). Under rule P1, a trial
+    # whose only reported measure found a benefit is positive; the summary says how narrow it is.
+    result: positive
+    domains: { lesion-score: positive }
+    summary: >-
+      Skin redness was better on evening primrose oil than on a placebo (P < 0.05). The abstract
+      reports no other skin sign, and nothing on itch.
+provenance:
+  read: [abstract]
+  note: >-
+    Only one result, redness, is reported against the placebo. The abstract doesn't give the amount,
+    what the placebo was, how long each turn lasted, whether the order was picked by chance, or who
+    paid. It doesn't say the dogs were pets; they had atopic dermatitis that arose on its own, so
+    they are recorded as pet dogs.
+status: draft
+verified: null

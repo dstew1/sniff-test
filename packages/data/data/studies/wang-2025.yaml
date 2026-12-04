@@ -1,0 +1,53 @@
+id: wang-2025
+species: dog
+citation:
+  short: Wang et al. 2025
+  first_author: Wang
+  year: 2025
+  title: Effects of supplementation with krill oil on blood parameters, hair quality, and fecal microbiota in male beagle dogs.
+  journal: Front Microbiol
+  pmid: "40822403"
+  doi: "10.3389/fmicb.2025.1587149"
+research_group: wang-chongqing
+# Methods: "Twelve healthy adult male unneutered beagle dogs with an average body weight (BW) of 14.2 ± 0.17 kg";
+# "randomly allocated to the control group (CONT group, n = 6) and krill oil group (KO group, n = 6)"; kept
+# "individually in cages".
+population: { type: lab, n: 12, n_smallest_group: 6, condition: "Healthy male lab beagles. 6 got a krill oil snack and 6 the same snack without it" }
+# Methods: "The study duration was 56 days (8 weeks)"; "The hair scoring was performed by three observers who were
+# blinded to the experimental treatment." Hair length and hair scales under a microscope are lab results, not
+# measures (decision 2), so they are in the summary only.
+design: { type: parallel, randomized: "yes", blinding: single, duration_days: 56, measures: [coat-score], compared_with: control-food }
+quality: null
+# Funding: "no financial support was received for the research and/or publication of this article." Conflicts:
+# "WW, LX, XW, and XM were employed by Chongqing Sweet Pet Products Co., Ltd."
+funding: { flag: industry, who: "No outside money. Four of the seven authors work for a pet snack company" }
+arms:
+  - id: krill-oil
+    label: Krill oil in a snack
+    ingredients: [omega-3]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Table 3, Day 56 hair score: 2.8 ± 0.19 vs 3.1 ± 0.13, p = 0.310. "The two groups showed no significant
+    # variation in hair score and length on Day 0 and Day 56 (p > 0.05)". Scale thickness "notably reduced in the
+    # KO group compared to the CONT group on Day 56 (p < 0.01)".
+    domains: { coat-score: no-effect }
+    # Methods: snacks "contained 0.5% KO"; dogs "received 15 g" of snack, two hours after the food (read as once a
+    # day); "The content of DHA and EPA in KO is 15.26% and 26.05%". 15 g x 0.5% = 75 mg krill oil, about 20 mg EPA
+    # and 11 mg DHA. Discussion: "our snacks provided 15 mg DHA and 18 mg EPA". The paper's own figures are used.
+    doses:
+      - { ingredient: epa, lo: 18, unit: mg, basis: per-dog-day, as_given: "15 g of a snack with 0.5% krill oil. The paper says 18 mg EPA and 15 mg DHA; its stated make-up gives about 20 mg EPA and 11 mg DHA", source: Wang 2025 full text (Discussion) }
+      - { ingredient: dha, lo: 15, unit: mg, basis: per-dog-day, source: Wang 2025 full text (Discussion) }
+    summary: >-
+      A blinded coat score after 8 weeks didn't differ from dogs given the same snack without krill
+      oil (p = 0.310). Under a microscope, the scales on new hairs were thinner in the krill oil dogs.
+provenance:
+  read: [full-text]
+  note: >-
+    The amount was very small: about 1.3 to 1.4 mg of EPA per kg of body weight a day for these
+    dogs (they averaged 14.2 kg), far less than in the itchy skin trials. The paper's two figures
+    for the amount don't quite agree.
+    The abstract says more krill oil dogs had an ideal coat score, but the paper gives no test for
+    that.
+status: draft
+verified: null

@@ -1,0 +1,30 @@
+id: brewers-yeast
+name: Brewer's yeast
+kind: single
+page: true
+# Baker and Farver 1983 abstract: brewer's yeast at 14 g a day "failed to repel or kill fleas".
+what: >-
+  A yeast from brewing, dried and sold as a supplement. Some people give it to keep fleas away, but
+  a 1983 dog study found it didn't repel or kill them.
+aliases:
+  - Saccharomyces cerevisiae
+  - yeast
+  - yeast extract
+safety:
+  - >-
+    Health Canada requires the warning "Do not use in immunosuppressed animals" on brewer's yeast.
+    Many itchy dogs take drugs that calm the immune system. The rule doesn't say whether it means
+    them, so ask your vet.
+  - We found no dog study that reported harm from brewer's yeast.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral, topical]
+  label_statements:
+    - Do not use in immunosuppressed animals
+  effective: "2024-02-21"
+  note: >-
+    Shown here is the entry that names brewer's yeast (listed as Saccharomyces boulardii), for 13
+    kinds of animal, cats and dogs among them. Plain yeast (Saccharomyces cerevisiae) and yeast
+    extract have their own entries, with no warning.
+  checked_on: "2026-12-04"

@@ -1,0 +1,27 @@
+id: probiotics.itchy-skin.alone.k71
+page: probiotics
+also_on: [k71]
+outcome: itchy-skin
+context: alone
+title: Lactobacillus paracasei K71
+context_label: On its own
+summary: >-
+  One trial of 41 pet dogs compared K71 with an antihistamine drug, not a placebo, so no dogs went
+  without treatment. The authors say K71 dogs needed less steroid, but the key sentence can be read
+  either way.
+dose_parts:
+  - label: ""
+    ingredients: [k71]
+dose_note: The amount isn't in what we read.
+evidence:
+  - { study: ohshima-terada-2015, arm: k71, counts: true }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One trial, which compared it with an antihistamine, not with dogs that got nothing. Recommended by Claude (AI)."
+status: draft

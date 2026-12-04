@@ -1,0 +1,22 @@
+id: colostrum
+name: Bovine colostrum
+kind: single
+page: true
+what: The first milk a cow makes after her calf is born.
+# Schafer 2026 abstract: "Bovine colostrum (BC) shows immunomodulatory properties".
+why: It can change how the immune system responds, which is why researchers tried it in dogs with skin allergies.
+aliases: [colostrum, bovine colostrum]
+# No safety lines: the research notes found no dog harm data.
+# List C (page dated 2026-08-31, saved copy read 2026-12-04, row "Colostrum - Bovine"): "When included as a nutritional
+# source only and not as a source of antibodies against infectious disease in oral formulation"; "May not be derived
+# from raw colostrum". Its only label statements are for in-feed use in farm animals.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses, dairy cattle, beef cattle, swine, sheep, goats]
+  routes: [oral, topical]
+  label_statements: []
+  effective: "2025-08-29"
+  note: >-
+    Allowed only as a source of nutrition, not as a source of antibodies against infection, and not
+    made from raw colostrum.
+  checked_on: "2026-12-04"

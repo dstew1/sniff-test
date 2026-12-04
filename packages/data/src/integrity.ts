@@ -59,8 +59,13 @@ export function checkIntegrity(ds: Dataset): string[] {
   }
 
   for (const c of ds.claims) {
-    const [pageId, outcomeId, ctx] = c.id.split('.');
+    const [pageId, outcomeId, ctx, variant] = c.id.split('.');
     if (pageId !== c.page) problems.push(`claim ${c.id}: id starts with ${pageId} but page is ${c.page}`);
+    // A fourth part names the one ingredient that sets this claim apart from the page's others (a probiotic strain).
+    if (variant !== undefined) {
+      if (!ingredients.has(variant)) problems.push(`claim ${c.id}: id ends with ${variant}, which is not an ingredient`);
+      if (!c.also_on.includes(variant)) problems.push(`claim ${c.id}: id ends with ${variant}, so also_on must list it`);
+    }
     if (outcomeId !== c.outcome) problems.push(`claim ${c.id}: id outcome ${outcomeId} but outcome is ${c.outcome}`);
     if (ctx !== c.context) problems.push(`claim ${c.id}: id context ${ctx} but context is ${c.context}`);
     const page = ingredients.get(c.page);
@@ -110,7 +115,7 @@ export function checkIntegrity(ds: Dataset): string[] {
   const hazards = byId(ds.hazards);
   const claimIds = new Set(ds.claims.map((c) => c.id));
   for (const g of ds.goals) {
-    if (!outcomes.has(g.outcome)) problems.push(`goal ${g.id}: unknown outcome ${g.outcome}`);
+    for (const o of g.outcomes) if (!outcomes.has(o)) problems.push(`goal ${g.id}: unknown outcome ${o}`);
     for (const f of g.findings) for (const sid of f.studies) if (!studies.has(sid)) problems.push(`goal ${g.id}: unknown study ${sid}`);
     if (g.free_option && !claimIds.has(g.free_option)) problems.push(`goal ${g.id}: unknown free option ${g.free_option}`);
     if (g.warning?.hazard && !hazards.has(g.warning.hazard)) problems.push(`goal ${g.id}: warning links to unknown hazard ${g.warning.hazard}`);

@@ -1,0 +1,39 @@
+id: rees-2001
+species: dog
+citation:
+  short: Rees et al. 2001
+  first_author: Rees
+  year: 2001
+  title: Effects of dietary flax seed and sunflower seed supplementation on normal canine serum polyunsaturated fatty acids and skin and hair coat condition scores.
+  journal: Vet Dermatol
+  pmid: "11360337"
+  doi: "10.1046/j.1365-3164.2001.00234.x"
+research_group: rees-texas
+# Abstract: "supplementing 18 normal dogs with flax seed (FLX) and sunflower seed (SUN)". Group sizes are not given.
+population: { type: pet, n: 18, condition: "Healthy dogs, in two groups: flax seed or sunflower seed" }
+# Abstract: "Skin and hair coat were evaluated in a double-blinded fashion using a numeric scoring system"; "a
+# 1-month supplementation". The exact length in days and randomization are not in the abstract. Every dog got a
+# seed, so no dogs went without one.
+design: { type: parallel, randomized: unknown, blinding: double, measures: [coat-score], compared_with: other-supplement }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: flax-seed
+    label: Flax seed
+    ingredients: [flaxseed]
+    context: alone
+    design: uncontrolled
+    # Abstract: "Although a numerical improvement was found in hair coat quality in both groups, this improvement was
+    # not sustained beyond 28 days." No test is printed. Coded no effect, as in the research doc.
+    result: no-effect
+    summary: >-
+      Flax seed was compared with sunflower seed, not with dogs that got none. Coat scores rose a
+      little in both groups, with no test printed, and the rise didn't last past 28 days.
+provenance:
+  read: [abstract]
+  note: >-
+    The dogs got the seeds for about one month; the abstract doesn't give the exact length or the
+    amounts, or who paid. It doesn't say whether these were pet or lab dogs. They are recorded as
+    pet dogs, as our research plan proposes when an abstract doesn't say.
+status: draft
+verified: null

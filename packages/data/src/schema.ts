@@ -13,9 +13,27 @@ export const Grade = z.enum(['A', 'B', 'C', 'D', 'F', 'not-graded']);
 export const Context = z.enum(['alone', 'combo', 'blend', 'diet', 'behaviour']);
 /**
  * How a result was measured. Pressure walkways and pressure plates count as force-plate.
- * Joint trials record a result for each of these in `arms[].domains`.
+ * Joint and skin trials record a result for each of these in `arms[].domains`.
+ * Skin (Daniel, 2026-12-04): lesion-score is a vet's lesion score (CADESI, CADLI); itch-score is itch rated by an
+ * owner or staff (PVAS); drug-dose is how much itch drug the dogs needed, against dogs on a placebo, with dose
+ * changes following a plan the trial set in advance (made by vets in some trials, by owners from written
+ * instructions in others); coat-score is coat rated by owners or blinded scorers; skin-water-loss is
+ * TEWL, a side measure (`-secondary`) in itch trials.
  */
-export const Measure = z.enum(['tasks', 'force-plate', 'activity-monitor', 'vet-exam', 'owner-questionnaire']);
+export const Measure = z.enum([
+  'tasks',
+  'force-plate',
+  'activity-monitor',
+  'vet-exam',
+  'owner-questionnaire',
+  'lesion-score',
+  'itch-score',
+  'drug-dose',
+  'coat-score',
+  'skin-water-loss',
+  // Fats or other markers in blood or hair, with nothing a dog or owner would notice. Never decides a grade on its own merits.
+  'lab-tests',
+]);
 export const MEASURES = Measure.options;
 /** Objective measures outrank ratings when a trial names no main measure (grading rules v1). */
 export const OBJECTIVE_MEASURES: readonly z.infer<typeof Measure>[] = ['force-plate', 'activity-monitor'];
@@ -29,7 +47,9 @@ export const SECONDARY_SUFFIX = '-secondary';
 export const ComparedWith = z.enum(['placebo', 'control-food', 'untreated', 'usual-care', 'drug-only', 'other-supplement', 'dose-comparison', 'none']);
 export const UNCONTROLLED_COMPARISONS: readonly z.infer<typeof ComparedWith>[] = ['drug-only', 'other-supplement', 'dose-comparison', 'none'];
 /** The reviews a study can be read through. Blanchard 2025 is the Senior brain review and the default. */
-export const Review = z.enum(['blanchard-2025', 'barbeau-gregoire-2022', 'patikorn-2023']);
+export const Review = z.enum(['blanchard-2025', 'barbeau-gregoire-2022', 'patikorn-2023', 'pacheco-2025', 'della-rocca-2022']);
+/** Dose units. IU for vitamin E, CFU (live or killed bacteria counted) for probiotics. */
+export const DoseUnit = z.enum(['g', 'mg', 'ug', 'IU', 'CFU']);
 
 export const Dose = z
   .object({
@@ -37,7 +57,7 @@ export const Dose = z
     lo: z.number().positive(),
     /** Only when the study had two dose groups. */
     hi: z.number().positive().optional(),
-    unit: z.enum(['g', 'mg', 'ug']),
+    unit: DoseUnit,
     /** Every dose says what it is per. Label Check only compares per-kg-bw-day doses. */
     basis: z.enum(['per-kg-bw-day', 'per-dog-day', 'pct-diet']),
     as_given: z.string().optional(),
@@ -149,7 +169,12 @@ export const Ingredient = z.object({
 
 export const Claim = z
   .object({
-    id: z.string().regex(/^[a-z0-9-]+\.[a-z0-9-]+\.[a-z0-9-]+$/, 'claim ids are page.outcome.context'),
+    /**
+     * page.outcome.context, plus a fourth part when one page holds several claims for the same outcome and
+     * context: a probiotic strain (probiotics.itchy-skin.alone.lgg). The fourth part is an ingredient id, and the
+     * claim lists it in also_on.
+     */
+    id: z.string().regex(/^[a-z0-9-]+\.[a-z0-9-]+\.[a-z0-9-]+(\.[a-z0-9-]+)?$/, 'claim ids are page.outcome.context, or page.outcome.context.variant'),
     page: Id,
     also_on: z.array(Id).default([]),
     outcome: Id,
@@ -184,7 +209,7 @@ export const Hazard = z.object({
   what_happens: z.string().min(1),
   found_in: z.array(z.string()).default([]),
   thresholds: z
-    .array(z.object({ label: z.string(), per_kg: z.number().positive(), unit: z.enum(['g', 'mg', 'ug']).default('mg'), source: z.string() }))
+    .array(z.object({ label: z.string(), per_kg: z.number().positive(), unit: DoseUnit.default('mg'), source: z.string() }))
     .default([]),
   /** Shown instead of thresholds when there are none, or under them. Needed when "any amount" would be wrong (vitamin D, iron). */
   threshold_note: z.string().optional(),
@@ -225,7 +250,8 @@ export const Source = z.object({
 export const Goal = z.object({
   id: Id,
   name: z.string(),
-  outcome: Id,
+  /** One or more outcomes. With more than one, the page shows a list for each, in this order (Skin and coat). */
+  outcomes: z.array(Id).min(1),
   intro: z.string(),
   /** One line for the home page card: what the goal page covers. */
   blurb: z.string().optional(),
@@ -237,11 +263,17 @@ export const Goal = z.object({
   find_hint: z.string().optional(),
   /** true = each row says what to look for on a label, from the ingredients' aliases. */
   label_names: z.boolean().default(false),
+  /** One short paragraph above the list: words a reader needs to read the rows (a force plate, a lesion score). */
+  list_note: z.string().optional(),
+  /** Short lines under the list: things sold for this goal that have no grade, and why. */
+  side_notes: z.array(z.object({ text: z.string(), href: z.string().optional(), link_text: z.string().optional() })).default([]),
   based_on: z.string(),
   /** When the searches behind this page were last run. */
   searched_on: IsoDate.optional(),
   free_option: z.string().optional(),
   findings: z.array(z.object({ title: z.string(), text: z.string(), source: z.string(), studies: z.array(Id).default([]) })),
+  /** The first sentence above the mixes ("Most joint chews mix several of these."). */
+  mixes_intro: z.string().optional(),
   /** Trials of mixes. A trial of a mix can't say which part did the work, so none of these count toward a grade. */
   mixes: z
     .array(z.object({ what: z.string(), dogs: z.string(), found: z.string(), source: Source }))
@@ -263,3 +295,4 @@ export type ResultT = z.infer<typeof Result>;
 export type MeasureT = z.infer<typeof Measure>;
 export type DomainResultT = z.infer<typeof DomainResult>;
 export type ComparedWithT = z.infer<typeof ComparedWith>;
+export type DoseUnitT = z.infer<typeof DoseUnit>;
