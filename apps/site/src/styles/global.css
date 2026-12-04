@@ -92,8 +92,8 @@ html:not([data-js]) .js-only { display: none !important; }
 .skip-link:focus { top: 8px; }
 main:focus { outline: none; }
 .banner { background: var(--ink); color: var(--paper); font-size: 14px; }
-.banner .wrap { padding-block: 6px; display: flex; gap: 10px; align-items: center; }
-.banner a { color: var(--paper); display: inline-block; padding-block: 6px; }
+.banner .wrap { padding-block: 0; display: flex; gap: 10px; align-items: center; }
+.banner a { color: var(--paper); display: inline-flex; align-items: center; min-height: 44px; }
 .site-header { background: var(--card); border-bottom: 1px solid var(--rule); }
 .site-header .wrap { padding-block: 8px; display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; }
 .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); min-height: 44px; margin-right: auto; }
@@ -114,8 +114,11 @@ main:focus { outline: none; }
 }
 .site-footer { background: var(--card); border-top: 1px solid var(--rule); }
 .site-footer .wrap { padding-block: 32px 48px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; }
-.site-footer nav { display: flex; flex-direction: column; gap: 4px; }
-.site-footer nav a { padding-block: 8px; }
+.site-footer nav { display: flex; flex-direction: column; gap: 2px; }
+.site-footer nav a { display: flex; align-items: center; min-height: 44px; }
+/* A text link in a heading or a row: the tap area grows to 44 px tall, the layout doesn't move. */
+.hit, .claim-name { position: relative; }
+.hit::after, .claim-name::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
 
 /* Weight box: sits beside the amounts it changes */
 .weight-box { display: flex; flex-direction: column; gap: 8px; }

@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { evidenceRows, GRADE_ORDER, gradeRank, loadData, suggestGrade, type EvidenceRow } from '@sniff/data';
 import { BANDS, LEGEND, LOW_SHARE, MIN_TAP, QS_MAX, QS_MIN, pctFit, placeDots } from '../src/lib/strip';
 import {
@@ -25,6 +26,14 @@ import { POISON_LINES, POISON_LINES_CHECKED_ON } from '../src/lib/poison-lines';
 import { CORRECTIONS_EMAIL, reportHref } from '../src/lib/site';
 
 const ds = loadData(undefined, { fresh: true });
+
+test('the site only goes live after every citation is re-checked, as the footer and How we grade promise', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'));
+  const steps = String(pkg.scripts.deploy).split('&&').map((s) => s.trim());
+  // Each step runs only if the one before it passed, so a citation that no longer matches stops the deploy.
+  assert.deepEqual(steps, ['npm run verify', 'npm run build', 'wrangler deploy']);
+  assert.match(pkg.scripts.build, /^npm run check && /);
+});
 
 test('the big strip squeezes the low zone and still runs left to right', () => {
   assert.equal(pctFit(QS_MIN), 0);

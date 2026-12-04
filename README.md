@@ -27,7 +27,7 @@ Needs Node 22.12 or later.
 npm install
 npm run check     # data checks + grade table (also runs before every build)
 npm test          # grading rules and dose maths
-npm run verify    # citation check against PubMed / Crossref (needs internet)
+npm run verify    # citation check against PubMed / Crossref (needs internet; deploy runs it first)
 npm run build     # check, then build the site into apps/site/dist
 npm run dev       # local dev server on http://localhost:4321
 npm run checklist # build checklist/index.html, the page for checking studies (local only, never deployed)

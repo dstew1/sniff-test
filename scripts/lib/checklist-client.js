@@ -4,16 +4,23 @@
 (function () {
   const DATA = JSON.parse(document.getElementById('data').textContent);
   const KEY = 'sniff-test:checklist:v1';
+  // [what was read, the words on the tick box, the word the marking command takes]
   const READS = [
     ['abstract', 'The abstract', 'abstract'],
     ['full-text', 'The full paper', 'paper'],
-    ['via-review', "The 2025 review's tables", 'review'],
+    ['via-review', "The review's tables", 'review'],
   ];
-  const WHERE = {
-    paper: 'Check it in the paper. The abstract is fine if it says so.',
-    review: 'Check it in the 2025 review.',
-    'paper-or-review': "Check it in the paper. If you can't see it there, the 2025 review's table counts.",
-  };
+  /** Each study names its own review, so a line never sends the person to the wrong one. */
+  const reviewName = (study) => (study.review ? study.review.name : 'the review');
+  const upFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const readsFor = (study) =>
+    READS.filter((r) => r[0] !== 'via-review' || study.review).map((r) => (r[0] === 'via-review' ? [r[0], `${upFirst(reviewName(study))}'s tables`, r[2]] : r));
+  const whereText = (study, where) =>
+    ({
+      paper: 'Check it in the paper. The abstract is fine if it says so.',
+      review: `Check it in ${reviewName(study)}.`,
+      'paper-or-review': `Check it in the paper. If you can't see it there, ${reviewName(study)}'s table counts.`,
+    })[where];
 
   function load() {
     const empty = { ticks: {}, read: {}, grades: {} };
@@ -50,7 +57,7 @@
     }
     return { ok, wrong, left: study.items.length - ok - wrong, total: study.items.length };
   }
-  const readOf = (study) => (state.read[study.id] || []).filter((r) => READS.some((x) => x[0] === r));
+  const readOf = (study) => (state.read[study.id] || []).filter((r) => readsFor(study).some((x) => x[0] === r));
   function command(study) {
     const read = readOf(study);
     return `npm run mark-checked study ${study.id} ${READS.filter((r) => read.includes(r[0])).map((r) => r[2]).join(' ')}`;
@@ -83,7 +90,7 @@
       <div class="item-main">
         <p class="item-label">${esc(item.label)}${item.grade ? ' <span class="chip">Can change a grade</span>' : ''}</p>
         <p class="item-value">${esc(item.value)}</p>
-        <p class="item-where">${esc(WHERE[item.where])}${item.hint ? ` ${esc(item.hint)}` : ''}</p>
+        <p class="item-where">${esc(whereText(study, item.where))}${item.hint ? ` ${esc(item.hint)}` : ''}</p>
       </div>
       ${buttons}
       ${note}
@@ -94,7 +101,7 @@
     if (study.checked) return '';
     const t = tally(study);
     const read = readOf(study);
-    const boxes = READS.map(
+    const boxes = readsFor(study).map(
       (r) => `<label class="read"><input type="checkbox" data-read="${r[0]}" ${read.includes(r[0]) ? 'checked' : ''}> ${esc(r[1])}</label>`,
     ).join('');
     let next;

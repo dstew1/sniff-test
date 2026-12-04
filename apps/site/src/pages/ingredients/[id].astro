@@ -82,7 +82,7 @@ const REORDER = `(function(){var f=new URLSearchParams(location.search).get('fro
           ? goals.map((g, i) => (
               <>
                 {i > 0 && <span aria-hidden="true"> · </span>}
-                <a href={`/${g.id}/`} style="color: var(--muted); display: inline-block; padding-block: 6px">
+                <a href={`/${g.id}/`} style="color: var(--muted); display: inline-flex; align-items: center; min-height: 44px">
                   {g.name}
                 </a>
               </>

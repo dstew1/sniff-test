@@ -3,7 +3,9 @@
 import type { ClaimT, Dataset, StudyT } from '../../packages/data/src/index';
 import { contextPhrase } from '../../apps/site/src/lib/data';
 import { POP_WORD, READ_WORDS } from '../../apps/site/src/lib/study-words';
-import { gradeCommand, gradeState, REVIEW, stamp, studyChecks } from './checking';
+import { gradeCommand, gradeState, reviewFor, REVIEWS, stamp, studyChecks } from './checking';
+
+const upFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** "MCT oil, tested alone": the claim as the site names it. */
 const claimName = (c: ClaimT) => `${c.title}, ${contextPhrase(c)}`;
@@ -14,10 +16,12 @@ export function pageData(ds: Dataset, generated: string) {
       const mine = c.evidence.filter((e) => e.study === s.id);
       return mine.length ? [{ title: claimName(c), counts: mine.some((e) => e.counts), final: c.grade.final }] : [];
     });
+    const checks = studyChecks(s, ds);
+    const review = reviewFor(s, checks);
     const links = [
       ...(s.citation.pmid ? [{ href: `https://pubmed.ncbi.nlm.nih.gov/${s.citation.pmid}/`, text: `The paper on PubMed (${s.citation.pmid})` }] : []),
       ...(s.citation.doi ? [{ href: `https://doi.org/${s.citation.doi}`, text: 'The paper at its publisher' }] : []),
-      { href: REVIEW.fullText, text: 'The 2025 review, full text' },
+      ...(review ? [{ href: review.fullText, text: `${upFirst(review.name)}, full text` }] : []),
     ];
     return {
       id: s.id,
@@ -33,7 +37,9 @@ export function pageData(ds: Dataset, generated: string) {
       usedBy: uses.map(({ title, counts }) => ({ title, counts })),
       // Studies behind a grade a person has already set come first: checking them is what lets that grade say "Checked by a person".
       unlocks: uses.some((u) => u.final !== null),
-      items: studyChecks(s, ds).map((i) => ({ ...i, stamp: stamp(i.value) })),
+      // Only set when a line or what was read sends the person to a review.
+      review: review ? { id: review.id, name: review.name } : null,
+      items: checks.map((i) => ({ ...i, stamp: stamp(i.value) })),
     };
   };
   const studies = ds.studies
@@ -64,7 +70,11 @@ export function pageData(ds: Dataset, generated: string) {
     })
     .sort((a, b) => Number(a.checked) - Number(b.checked) || Number(b.ready) - Number(a.ready) || Number(b.final !== null) - Number(a.final !== null) || a.title.localeCompare(b.title));
 
-  return { generated, studies, grades };
+  // The reviews the header lists: each one a study on this page points at, in the order of REVIEWS.
+  const usedReviews = new Set(studies.flatMap((s) => (s.review ? [s.review.id] : [])));
+  const reviews = Object.values(REVIEWS).filter((r) => usedReviews.has(r.id));
+
+  return { generated, studies, grades, reviews };
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -89,13 +99,16 @@ export function pageHtml(data: ReturnType<typeof pageData>, css: string, js: str
   <div class="card">
     <p><strong>How this works</strong></p>
     <ol class="steps">
-      <li>Open a study. Open the paper from its link, and the 2025 review where a line says so.</li>
+      <li>Open a study. Open the paper from its link, and the review where a line says so.</li>
       <li>For each line, press <strong>Matches</strong> if the source says the same thing. Press <strong>Wrong</strong> if it doesn't, and write what the source says.</li>
       <li>When every line matches, tick what you read. The page then shows a command. Run it in the SniffTest folder to mark the study as checked.</li>
       <li>When every study behind a grade is checked, the grade shows up as ready under "Grades", lower down.</li>
     </ol>
     <p class="muted">Ticks and notes are saved in this browser only. They change nothing in the data. If a record changes, its tick falls away so you look again.</p>
-    <p class="muted">The 2025 review is ${esc(REVIEW.short)}, "${esc(REVIEW.title)}", ${esc(REVIEW.journal)}: <a href="${REVIEW.fullText}" target="_blank" rel="noopener">full text</a>, <a href="${REVIEW.pubmed}" target="_blank" rel="noopener">PubMed</a>. Quality scores and amounts worked out per kg are the review's own work, so the review is the place to check them. Each amount names its table.</p>
+    <p class="muted">Each study names the review it was drawn from, if any. Quality scores and amounts worked out per kg are a review's own work, so that review is the place to check them. Each amount says where it came from.</p>
+    <ul class="muted">
+      ${data.reviews.map((r) => `<li>${esc(upFirst(r.name))} is ${esc(r.short)}, "${esc(r.title)}", ${esc(r.journal)}: <a href="${r.fullText}" target="_blank" rel="noopener">full text</a>, <a href="${r.pubmed}" target="_blank" rel="noopener">PubMed</a>.</li>`).join('\n      ')}
+    </ul>
     <div class="bar">
       <button type="button" id="copy-notes">Copy my notes</button>
       <button type="button" id="clear">Clear my ticks</button>

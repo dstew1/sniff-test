@@ -18,15 +18,62 @@ import {
 import { BLINDING_WORDS, COMPARED_WORDS, DESIGN_WORDS, FUNDER_KIND, lengthText, measuresText, POP_WORD, qualityBand, RESULT_WORDS } from '../../apps/site/src/lib/study-words';
 import { strengthWord } from '../../apps/site/src/lib/strip';
 
-/** The review most study records were first drawn from. Read on PubMed 2026-12-03: PMID, PMC id, DOI and title all match. */
-export const REVIEW = {
-  short: 'Blanchard and others, 2025',
-  title: 'Enhancing cognitive functions in aged dogs and cats: a systematic review of enriched diets and nutraceuticals',
-  journal: 'Geroscience',
-  pubmed: 'https://pubmed.ncbi.nlm.nih.gov/39827310/',
-  fullText: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12181554/',
-  doi: 'https://doi.org/10.1007/s11357-025-01521-z',
+type ReviewId = StudyT['provenance']['review'];
+export interface ReviewInfo {
+  id: ReviewId;
+  /** How the checklist names it in a sentence: "Check it in the 2025 review." */
+  name: string;
+  short: string;
+  title: string;
+  journal: string;
+  pubmed: string;
+  fullText: string;
+  doi: string;
+}
+
+/**
+ * The reviews a study record can be drawn from (`provenance.review`). Each was read on PubMed:
+ * Blanchard 2025 on 2026-12-03; Barbeau-Grégoire 2022 and Patikorn 2023 on 2026-12-04.
+ * PMID, PMC id, DOI and title match for all three.
+ */
+export const REVIEWS: Record<ReviewId, ReviewInfo> = {
+  'blanchard-2025': {
+    id: 'blanchard-2025',
+    name: 'the 2025 review',
+    short: 'Blanchard and others, 2025',
+    title: 'Enhancing cognitive functions in aged dogs and cats: a systematic review of enriched diets and nutraceuticals',
+    journal: 'Geroscience',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/39827310/',
+    fullText: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12181554/',
+    doi: 'https://doi.org/10.1007/s11357-025-01521-z',
+  },
+  'barbeau-gregoire-2022': {
+    id: 'barbeau-gregoire-2022',
+    name: 'the 2022 joint review',
+    short: 'Barbeau-Grégoire and others, 2022',
+    title: 'A 2022 Systematic Review and Meta-Analysis of Enriched Therapeutic Diets and Nutraceuticals in Canine and Feline Osteoarthritis',
+    journal: 'International Journal of Molecular Sciences',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/36142319/',
+    fullText: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9499673/',
+    doi: 'https://doi.org/10.3390/ijms231810384',
+  },
+  'patikorn-2023': {
+    id: 'patikorn-2023',
+    name: 'the 2023 CBD review',
+    short: 'Patikorn and others, 2023',
+    title: 'Efficacy and safety of cannabidiol for the treatment of canine osteoarthritis: a systematic review and meta-analysis of animal intervention studies',
+    journal: 'Frontiers in Veterinary Science',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/37781283/',
+    fullText: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10540436/',
+    doi: 'https://doi.org/10.3389/fvets.2023.1248417',
+  },
 };
+
+/** The review a person needs open to check this study, or null when every line is checked in the paper. */
+export function reviewFor(study: StudyT, items: CheckItem[]): ReviewInfo | null {
+  const needed = study.provenance.read.includes('via-review') || study.provenance.from_review.length > 0 || items.some((i) => i.where !== 'paper');
+  return needed ? REVIEWS[study.provenance.review] : null;
+}
 
 /**
  * Where a number should be checked.
@@ -168,7 +215,9 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
   for (const arm of shownArms(study, ds)) {
     const group = `Group: ${arm.label}`;
     const names = arm.ingredients.map((id) => ingredients.get(id)?.name ?? id);
-    items.push({ key: `arm:${arm.id}:what`, group, label: 'What the dogs got', value: `${names.join(', ')} (${ARM_CONTEXT[arm.context]})`, where: where('design'), hint: 'Only things given alone count toward a "tested alone" grade.', grade: true });
+    items.push({ key: `arm:${arm.id}:what`, group, label: 'What the dogs got', value: `${names.join(', ')} (${ARM_CONTEXT[arm.context]})`,
+      // `from_review: [arms]` means what the dogs got came from the review (Moreau 2003's abstract only says "a nutraceutical").
+      where: fromReview('arms.ingredients') ? 'paper-or-review' : where('design'), hint: 'Only things given alone count toward a "tested alone" grade.', grade: true });
     items.push({ key: `arm:${arm.id}:design`, group, label: 'Comparison', value: ARM_DESIGN[arm.design], where: where('design'), grade: true });
     items.push({ key: `arm:${arm.id}:result`, group, label: 'Result', value: RESULT_WORDS[arm.result], where: where('result'), grade: true });
     items.push({ key: `arm:${arm.id}:summary`, group, label: 'What the page says it found', value: arm.summary, where: where('result'), grade: false });
@@ -214,7 +263,7 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
         }
       : {
           key: 'quality',
-          group: 'From the 2025 review',
+          group: `From ${REVIEWS[study.provenance.review].name}`,
           label: 'How well it was run',
           value: study.quality ? `Score ${study.quality.score} (${q.word})` : 'Not scored',
           where: 'review',

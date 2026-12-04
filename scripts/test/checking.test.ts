@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { checkIntegrity, findDataDir, loadData, type ClaimT, type Dataset, type StudyT } from '../../packages/data/src/index';
-import { gradeCommand, gradeState, markClaimChecked, markStudyChecked, parseMarkArgs, stamp, studyChecks, studyCommand } from '../lib/checking';
+import { gradeCommand, gradeState, markClaimChecked, markStudyChecked, parseMarkArgs, REVIEWS, stamp, studyChecks, studyCommand } from '../lib/checking';
 import { pageData, pageHtml } from '../lib/checklist-page';
 import { commitPlan, planGradeMark, planStudyMark } from '../lib/mark-files';
 
@@ -173,6 +173,39 @@ test('the command reads plain words, with no dashes for PowerShell or npm to swa
     assert.deepEqual(parseMarkArgs(words.slice(3)), { kind: 'study', id: s.id, read: ['abstract', 'via-review'], by: 'Daniel' });
   }
   for (const c of ds.claims) assert.deepEqual(parseMarkArgs(gradeCommand(c.id).split(' ').slice(3)), { kind: 'grade', id: c.id, by: 'Daniel' });
+});
+
+test('each study sends the person to the review it was read through, and only when a line needs one', () => {
+  const data = pageData(ds, '2026-12-04');
+  const view = (id: string) => data.studies.find((s) => s.id === id)!;
+  const reviewLink = (id: string) => view(id).links.find((l) => /review/i.test(l.text));
+  // Senior brain studies were drawn from Blanchard 2025.
+  assert.equal(view('pan-2010-mct').review?.name, 'the 2025 review');
+  assert.equal(reviewLink('pan-2010-mct')?.href, REVIEWS['blanchard-2025'].fullText);
+  // Kogan 2020 was read through Patikorn 2023, and Moreau 2003's arms came from Barbeau-Grégoire 2022.
+  assert.equal(reviewLink('kogan-2020')?.href, REVIEWS['patikorn-2023'].fullText);
+  assert.equal(reviewLink('moreau-2003')?.href, REVIEWS['barbeau-gregoire-2022'].fullText);
+  // Moreau 2003's abstract says only "a nutraceutical": what the dogs got came from the review (from_review: [arms]).
+  // The result came from the abstract, so only the "what" line falls back to the review.
+  const moreau = studyChecks(study('moreau-2003'), ds);
+  assert.equal(moreau.find((i) => i.key === 'arm:gluc-chond:what')!.where, 'paper-or-review');
+  assert.equal(moreau.find((i) => i.key === 'arm:gluc-chond:result')!.where, 'paper');
+  const mejiaDose = studyChecks(study('mejia-2021'), ds).find((i) => i.key.includes(':dose:'))!;
+  assert.equal(mejiaDose.where, 'review');
+  assert.equal(view('mejia-2021').review?.name, 'the 2023 CBD review');
+  // A study read only from its own paper gets no review link, so no one goes looking in the wrong review.
+  assert.equal(view('kampa-2023').review, null);
+  assert.equal(reviewLink('kampa-2023'), undefined);
+  for (const s of data.studies) {
+    const st = study(s.id);
+    if (s.review) assert.equal(s.review.name, REVIEWS[st.provenance.review].name, `${s.id}: names the wrong review`);
+    if (st.provenance.read.includes('via-review') || st.provenance.from_review.length) assert.ok(s.review, `${s.id}: drawn from a review but names none`);
+  }
+  // The header lists each review a study points at, and no other.
+  const used = new Set(ds.studies.filter((st) => data.studies.find((s) => s.id === st.id)!.review).map((st) => st.provenance.review));
+  assert.deepEqual(data.reviews.map((r) => r.id).sort(), [...used].sort());
+  const html = pageHtml(data, 'body{}', '/* js */');
+  for (const r of data.reviews) assert.ok(html.includes(r.fullText) && html.includes(r.pubmed), `${r.id}: missing from the header`);
 });
 
 test('the page lists every study and grade once, with the ones that unlock a set grade first', () => {

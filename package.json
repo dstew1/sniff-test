@@ -16,7 +16,7 @@
     "test": "tsx --test packages/data/test/grade.test.ts packages/data/test/data.test.ts apps/site/test/site.test.ts scripts/test/checking.test.ts",
     "checklist": "tsx scripts/checklist.ts",
     "mark-checked": "tsx scripts/mark-checked.ts",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run verify && npm run build && wrangler deploy"
   },
   "devDependencies": {
     "tsx": "4.23.15",
