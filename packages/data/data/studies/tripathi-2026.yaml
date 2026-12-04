@@ -9,26 +9,35 @@ citation:
   pmid: "41929275"
   doi: "10.3389/fvets.2026.1536366"
 research_group: tripathi-mumbai
-population: { type: pet, n: 20, n_smallest_group: 10, condition: "Dogs with osteoarthritis. 10 got turmeric extract and 10 glucosamine with chondroitin" }
+# Corrected 2026-12-04 at Daniel's request (full text): "Initially 20 dogs (10/group) ... in the final
+# analysis a total number of 18 dogs (9/group) were included".
+population: { type: pet, n: 18, n_enrolled: 20, n_smallest_group: 9, condition: "Dogs with osteoarthritis. 10 got turmeric extract and 10 glucosamine with chondroitin; 9 in each group were counted" }
 design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 42, measures: [vet-exam, owner-questionnaire], compared_with: other-supplement }
 quality: null
 funding: { flag: industry, who: "The maker (its staff are authors)" }
 arms:
   - id: turmeric-extract
-    label: Turmeric extract
+    # Methods: "a standardized aqueous extract of C. longa ... enriched with turmerosaccharides (>10% w/w)
+    # with a negligible amount of curcuminoids".
+    label: Turmeric water extract, almost no curcumin
     ingredients: [turmeric]
     context: alone
     design: uncontrolled
+    # Kept positive: an arm with no comparison group is coded from change over time and counts only as weak.
     result: positive
     doses:
       - { ingredient: turmeric, lo: 15, unit: mg, basis: per-kg-bw-day, as_given: "300 mg per 20 kg of body weight, once a day", source: Tripathi 2026 abstract }
+    # Table 4: lameness, weight bearing and the overall score improved against day 0 in both groups. The vets'
+    # pain-on-palpation score has no significance mark for this group. No test of one group against the other
+    # is given for the vet or owner scores.
     summary: >-
-      Compared with glucosamine and chondroitin, not with a placebo. Vets and owners saw less pain
-      and fewer signs over 42 days.
+      Compared with glucosamine and chondroitin, not with a placebo. By day 42, vets saw less lameness
+      and better weight bearing than at the start, and so did the glucosamine group. Owners saw
+      improvement in both groups. The paper doesn't test one group against the other.
 provenance:
   read: [abstract, full-text]
   note: >-
-    Read the abstract and parts of the full paper. The abstract doesn't say the dogs were pets;
-    they had arthritis that arose on its own, so they are recorded as pet dogs.
+    Read the abstract and the full paper. Owners scored the dogs and signed consent, so they are pet
+    dogs. The extract is a water extract of turmeric with almost no curcumin in it.
 status: draft
 verified: null

@@ -10,7 +10,10 @@ summary: >-
 dose_parts:
   - label: ""
     ingredients: [turmeric]
-dose_note: The amount comes from the trial with no placebo. The placebo trial's amount isn't in its abstract.
+# Daniel, 2026-12-04: Tripathi 2026 keeps counting; say that its extract had almost no curcumin.
+dose_note: >-
+  The amount comes from the trial with no placebo, which used a turmeric water extract with almost no
+  curcumin. The placebo trial's amount isn't in its abstract.
 evidence:
   - { study: innes-2003, arm: turmeric-extract, counts: true }
   - { study: tripathi-2026, arm: turmeric-extract, counts: true }
