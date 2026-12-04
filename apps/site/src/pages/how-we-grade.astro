@@ -2,7 +2,11 @@
 import Base from '../layouts/Base.astro';
 import GradeStamp from '../components/GradeStamp.astro';
 import { GRADE_ORDER, GRADE_WORDS, RULES, RULES_VERSION } from '@sniff/data';
-import { GRADE_MEANINGS } from '../lib/data';
+import { checkedCount, ds, GRADE_MEANINGS, STATUS_WORDS } from '../lib/data';
+import { reportHref, RUN_BY } from '../lib/site';
+
+const report = reportHref('How we grade');
+const total = ds.claims.length;
 ---
 <Base title="How we grade: Sniff Test" description="The rules behind every Sniff Test grade." current="how-we-grade">
   <section class="stack" style="--gap: 16px">
@@ -42,7 +46,25 @@ import { GRADE_MEANINGS } from '../lib/data';
         </li>
       </ul>
     </div>
-    <p class="muted" style="max-width: 70ch">Grades apply to an ingredient for one goal and one way of taking it. MCT oil on its own and MCT oil inside a blend get separate grades.</p>
+    <p class="muted" style="max-width: 70ch">
+      A grade is for one ingredient, one goal and one way of giving it. Omega-3 tested alone and omega-3 tested in a mix get separate grades.
+    </p>
+  </section>
+
+  <section id="who" aria-labelledby="who-h" class="section">
+    <h2 id="who-h">Who's behind this</h2>
+    <p style="max-width: 70ch">
+      Sniff Test is a free hobby site run by one person, {RUN_BY}. He isn't a vet. AI helps find and draft the research. {RUN_BY} sets every final
+      grade, and a grade only says "{STATUS_WORDS.checked}" after its numbers have been checked against the papers.
+    </p>
+    <p style="max-width: 70ch">Nobody pays for a grade. The site sells nothing and has no ads or affiliate links.</p>
+    {
+      report && (
+        <p style="max-width: 70ch">
+          Found a mistake? <a href={report} style="font-weight: 700">Email us about it</a>. Say which page and what looks wrong. A link to the study helps.
+        </p>
+      )
+    }
   </section>
 
   <section aria-labelledby="rules-h" class="section">
@@ -50,40 +72,35 @@ import { GRADE_MEANINGS } from '../lib/data';
       <h2 id="rules-h">The exact rules ({RULES_VERSION})</h2>
       <p class="muted">Rules suggest a grade. A person makes the final call, and any time they overrule the rules, the page says why. First match wins, top to bottom.</p>
     </div>
-    <div class="table-scroll card" style="padding: 0">
-      <table class="rules">
-        <thead><tr><th scope="col">Grade</th><th scope="col">When</th></tr></thead>
-        <tbody>
-          {
-            RULES.map((r) => (
-              <tr>
-                <td>
-                  <div class="row" style="--gap: 12px; flex-wrap: nowrap">
-                    <GradeStamp grade={r.grade} size="sm" />
-                    <span style="font-weight: 700">{GRADE_WORDS[r.grade]}</span>
-                  </div>
-                </td>
-                <td>{r.text}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
+    <ol class="rules card" style="padding: 0">
+      {
+        RULES.map((r) => (
+          <li>
+            <div class="row" style="--gap: 12px; flex-wrap: nowrap">
+              <GradeStamp grade={r.grade} size="sm" />
+              <span style="font-weight: 700">{GRADE_WORDS[r.grade]}</span>
+            </div>
+            <p>{r.text}</p>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 
   <section aria-labelledby="strength-h" class="section">
     <h2 id="strength-h">How we weigh a study</h2>
     <div class="grid-auto" style="--min: 260px">
-      <div class="card stack"><h3 style="font-size: 20px">Strong</h3><p>Compared with a control group, and a quality score of 16 or more.</p></div>
-      <div class="card stack"><h3 style="font-size: 20px">Fair</h3><p>Compared with a control group, quality score 14 to 15.</p></div>
-      <div class="card stack"><h3 style="font-size: 20px">Weak</h3><p>No control group, or a quality score under 14.</p></div>
-      <div class="card stack"><h3 style="font-size: 20px">Observational</h3><p>Looks for patterns without changing anything. Can't show cause.</p></div>
+      <div class="card stack"><h3 style="font-size: 20px">Strong</h3><p>Compared with dogs that didn't get it, and scored 16 or more for how well it was run.</p></div>
+      <div class="card stack"><h3 style="font-size: 20px">Fair</h3><p>Compared with dogs that didn't get it, and scored 14 or 15.</p></div>
+      <div class="card stack"><h3 style="font-size: 20px">Weak</h3><p>No comparison group, or scored under 14.</p></div>
+      <div class="card stack"><h3 style="font-size: 20px">Only watched</h3><p>Looked for patterns without testing anything. Can't show cause. The rules call this "observational".</p></div>
     </div>
+    <p style="max-width: 70ch">In the rules above, a "controlled" study is one that compared dogs that got it with dogs that didn't.</p>
     <p style="max-width: 70ch">
-      Quality scores come from a published 19-item checklist (a modified CAMARADES list) used by Blanchard et al. 2025 to score every dog cognition
-      trial: study design, randomization, blinding, sample size, diet control, conflict-of-interest statements and more. 18 or more is very high,
-      16 to 17 good, 14 to 15 medium, under 14 low.
+      The scores for how well a study was run come from a 19-item checklist. A 2025 review of every dog thinking trial (Blanchard and others)
+      used it to score each one. It asks things like: was it left to chance which dogs got the supplement, did the people testing the dogs know
+      which dogs got it, were there enough dogs, was the dogs' food controlled, and did the authors declare any ties to companies. 18 or more is
+      very high, 16 to 17 good, 14 to 15 medium, under 14 low.
     </p>
     <p style="max-width: 70ch">
       We also track which dogs a study used. Lab beagles live in kennels; pet dogs live with families, eat different food and get more stimulation.
@@ -91,16 +108,25 @@ import { GRADE_MEANINGS } from '../lib/data';
     </p>
   </section>
 
-  <section id="drafts" aria-labelledby="drafts-h" class="section">
-    <h2 id="drafts-h">What "draft" means</h2>
+  <section id="checked" aria-labelledby="checked-h" class="section">
+    <h2 id="checked-h">Checked by a person, or not yet</h2>
+    <p style="max-width: 70ch">Every grade says one of two things.</p>
+    <ul style="margin: 0; padding-left: 20px; max-width: 70ch" class="stack">
+      <li>
+        <strong>{STATUS_WORDS.checked}.</strong> A person has set the grade and checked every study it rests on against the paper itself.
+      </li>
+      <li>
+        <strong>{STATUS_WORDS.unchecked}.</strong> The grade and its numbers come from research drafted with AI, and may still change. A person may
+        already have set the grade, but the studies behind it haven't all been checked against the papers.
+      </li>
+    </ul>
     <p style="max-width: 70ch">
-      A draft grade is the rules' suggestion before a person has made the call. When a person sets a grade, it gets a dated entry in the changelog,
-      and if they disagree with the rules they have to write down why.
+      Right now {checkedCount === 0 ? `none of the ${total} grades is` : `${checkedCount} of the ${total} grades ${checkedCount === 1 ? 'is' : 'are'}`} checked by a
+      person. The preview label at the top of the site stays until every one is.
     </p>
     <p style="max-width: 70ch">
-      Setting a grade and checking the studies are separate steps. Each study says whether a person has checked it against the paper, and each
-      grade says if any of its studies are still unchecked. The early-preview label stays until every grade is set and every study behind it is
-      checked.
+      Lower on each page, the grade history says who set the grade, when and why. If a person disagrees with what the rules suggest, they have to
+      write down why. Each study also says whether a person has checked it.
     </p>
   </section>
 
@@ -111,16 +137,15 @@ import { GRADE_MEANINGS } from '../lib/data';
       <li>Every citation is re-checked against PubMed or Crossref on each build. If a title, year or first author doesn't match exactly, the site doesn't build.</li>
       <li>Studies with no PubMed ID or DOI are flagged for a person to check against the paper.</li>
       <li>Every study says what we actually read: the abstract, the full paper, or a review's tables.</li>
-      <li>A person checks every number a page shows before its grade is signed off.</li>
+      <li>A person checks every number a page shows before its grade says "{STATUS_WORDS.checked}".</li>
     </ul>
   </section>
 
   <section aria-labelledby="coi-h" class="section">
     <h2 id="coi-h">Money and conflicts</h2>
     <p style="max-width: 70ch">
-      Sniff Test is free and sells nothing today. Most dog supplement trials are paid for by the companies that sell the products, so every study
-      shows who paid. If we ever sell a product, it will only use ingredients graded before the product was planned, every page about its
-      ingredients will say so, and every grade change will stay in the public changelog.
+      Most dog supplement trials are paid for by the companies that sell the products, so every study shows who paid. Sniff Test is free and
+      sells nothing. Every grade change stays in the public <a href="/changelog/">changelog</a>.
     </p>
   </section>
 </Base>

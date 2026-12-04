@@ -120,21 +120,4 @@ document.querySelectorAll<HTMLButtonElement>('[data-weight-clear]').forEach((b) 
   }),
 );
 
-// Filters on goal pages.
-const rows = document.querySelectorAll<HTMLElement>('[data-claim-row]');
-const count = document.querySelector<HTMLElement>('[data-shown-count]');
-document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) =>
-  b.addEventListener('click', () => {
-    const f = b.dataset.filter;
-    document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    let n = 0;
-    rows.forEach((r) => {
-      const show = f === 'all' || r.dataset[f as 'pet' | 'canada'] === 'true';
-      r.hidden = !show;
-      if (show) n++;
-    });
-    if (count) count.textContent = String(n);
-  }),
-);
-
 render();

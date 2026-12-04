@@ -1,37 +1,64 @@
 ---
 import Base from '../layouts/Base.astro';
-import { ds } from '../lib/data';
+import GradeStamp from '../components/GradeStamp.astro';
+import { GRADE_WORDS, studiesForClaims } from '@sniff/data';
+import { claimsForOutcome, contextTag, ds, oneOfEachGrade } from '../lib/data';
 
-const claimCount = ds.claims.length;
-const studyCount = ds.studies.length;
+const goal = ds.goals.find((g) => g.id === 'senior-brain')!;
+const all = claimsForOutcome(goal.outcome);
+// The same list the Senior brain page shows, so the two pages can't give different counts.
+const list = all.filter((v) => v.claim.id !== goal.free_option);
+const studyCount = studiesForClaims(
+  all.map((v) => v.claim),
+  ds,
+).length;
+const examples = oneOfEachGrade(list);
 ---
 <Base title="Sniff Test: what the dog studies actually say" description="Dog supplements, graded on dog studies only. Every number links to its source.">
   <section class="stack" style="--gap: 20px; padding-top: 12px">
     <h1 class="display" style="max-width: 14ch">What the dog studies actually say.</h1>
-    <p class="lede">
-      Dog supplements, graded on dog studies only. Human research doesn't count here, every number links to its source, and we say who paid for
-      each study.
-    </p>
+    <p class="lede">Dog supplements, graded on dog studies only. Every number links to its source, and we say who paid for each study.</p>
+  </section>
+
+  <section aria-labelledby="goal-h" class="card card--strong stack" style="--gap: 14px; max-width: 760px">
+    <p class="label">Goal</p>
+    <h2 id="goal-h">
+      <a class="claim-name" href="/senior-brain/">{goal.name}</a>
+    </h2>
+    <p>Supplements sold for older dogs' thinking and memory. We looked at {list.length}, across {studyCount} dog studies. A few of the grades:</p>
+    <ul class="examples">
+      {
+        examples.map((v) => (
+          <li>
+            <GradeStamp grade={v.grade.grade} size="sm" />
+            <div class="stack" style="--gap: 2px">
+              <a class="claim-name" href={v.href} style="font-weight: 700; font-size: 19px">
+                {v.claim.title}
+              </a>
+              <p>
+                <span class="grade-words">{GRADE_WORDS[v.grade.grade]}</span>
+                <span class="muted"> · {contextTag(v.claim)}</span>
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <a href="/senior-brain/" class="more-link">See all {list.length}, best evidence first</a>
   </section>
 
   <section class="grid-auto" style="--min: 280px">
-    <a href="/senior-brain/" class="card card--strong stack" style="--gap: 10px; text-decoration: none; color: var(--ink)">
-      <p class="label">Goal</p>
-      <h2>Senior brain</h2>
-      <p>Supplements sold for older dogs' thinking and memory. {claimCount} claims from {studyCount} studies, ranked by grade.</p>
-      <span style="color: var(--accent); font-weight: 700">See the grades</span>
-    </a>
     <a href="/danger-list/" class="card stack" style="--gap: 10px; text-decoration: none; color: var(--ink); border: 2px solid var(--neg)">
       <p class="label" style="color: var(--neg)">Safety</p>
       <h2>Danger list</h2>
-      <p>Human supplements that can poison dogs, with the doses that caused harm.</p>
+      <p>Human supplements that can poison dogs, and who to call.</p>
       <span style="color: var(--accent); font-weight: 700">Check the list</span>
     </a>
     <a href="/how-we-grade/" class="card stack" style="--gap: 10px; text-decoration: none; color: var(--ink)">
       <p class="label">Method</p>
       <h2>How we grade</h2>
-      <p>The rules behind every grade, how we score study quality, and how we keep AI honest.</p>
-      <span style="color: var(--accent); font-weight: 700">Read the rules</span>
+      <p>What each grade means, the rules behind it, and who's behind the site.</p>
+      <span style="color: var(--accent); font-weight: 700">Read how it works</span>
     </a>
   </section>
 </Base>

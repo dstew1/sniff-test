@@ -1,0 +1,22 @@
+---
+// Who wrote the page, in one line, with the way to report a mistake when there is an address for it.
+import { reportHref, RUN_BY } from '../lib/site';
+
+interface Props {
+  /** The page's name, for the subject line of a "Report a mistake" email. */
+  page: string;
+}
+const { page } = Astro.props;
+const report = reportHref(page);
+---
+<p class="byline">
+  By {RUN_BY}, who is not a vet. <a href="/how-we-grade/#who">Who's behind this</a>
+  {
+    report && (
+      <>
+        {' · '}
+        <a href={report}>Report a mistake</a>
+      </>
+    )
+  }
+</p>

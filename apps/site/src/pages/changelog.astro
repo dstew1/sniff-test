@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import GradeStamp from '../components/GradeStamp.astro';
-import { GRADE_WORDS, RULES_VERSION } from '@sniff/data';
-import { BUILD_DATE, claimView, ds, gradeLabel } from '../lib/data';
+import { GRADE_WORDS } from '@sniff/data';
+import { BUILD_DATE, claimView, contextTag, ds, gradeLabel, isChecked, STATUS_WORDS } from '../lib/data';
 
 const entries = ds.claims
   .flatMap((c) => c.grade.history.map((h) => ({ claim: c, ...h })))
   .sort((a, b) => b.date.localeCompare(a.date));
-const drafts = ds.claims.filter((c) => c.grade.final === null).map(claimView);
+const unchecked = ds.claims.filter((c) => !isChecked(c)).map(claimView);
 ---
 <Base title="Changelog: Sniff Test" description="Every grade change on Sniff Test, with the reason." current="changelog">
   <section class="stack" style="--gap: 16px">
@@ -31,23 +31,30 @@ const drafts = ds.claims.filter((c) => c.grade.final === null).map(claimView);
           ))}
         </ol>
       ) : (
-        <p class="card">No final grades yet. Every grade on the site is still a draft suggested by our rules ({RULES_VERSION}), as of {BUILD_DATE}.</p>
+        <p class="card">Nobody has set a grade yet. Every grade on the site is what our grading rules suggest, as of {BUILD_DATE}.</p>
       )
     }
   </section>
 
   {
-    drafts.length > 0 && (
-      <section aria-labelledby="drafts-h" class="section">
-        <h2 id="drafts-h">Waiting for a person to check</h2>
+    unchecked.length > 0 && (
+      <section aria-labelledby="unchecked-h" class="section">
+        <div class="section-head">
+          <h2 id="unchecked-h">{STATUS_WORDS.unchecked}</h2>
+          <p class="muted">
+            <a href="/how-we-grade/#checked">What that means</a>
+          </p>
+        </div>
         <ul style="list-style: none; margin: 0; padding: 0" class="grid-auto">
-          {drafts.map((v) => (
+          {unchecked.map((v) => (
             <li class="card row" style="--gap: 14px; flex-wrap: nowrap">
               <GradeStamp grade={v.grade.grade} size="sm" />
               <span class="stack" style="--gap: 2px">
                 <a href={v.href} style="font-weight: 700">{v.claim.title}</a>
                 <span class="grade-words" style="font-size: 15px">{GRADE_WORDS[v.grade.grade]}</span>
-                <span class="muted" style="font-size: 14px">{v.claim.context_label}</span>
+                <span class="muted" style="font-size: 14px">
+                  {contextTag(v.claim)} · {v.claim.grade.final === null ? 'Suggested by our rules' : `Set by ${v.setBy?.by}`}
+                </span>
               </span>
             </li>
           ))}

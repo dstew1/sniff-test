@@ -4,8 +4,10 @@ import GradeStamp from '../components/GradeStamp.astro';
 import Strip from '../components/Strip.astro';
 import DoseLine from '../components/DoseLine.astro';
 import WeightBox from '../components/WeightBox.astro';
+import Byline from '../components/Byline.astro';
 import { fmtPerKg, GRADE_ORDER, GRADE_WORDS, unitLabel, type GradeT } from '@sniff/data';
-import { claimsForOutcome, ds } from '../lib/data';
+import { claimNames, claimsForOutcome, contextTag, ds } from '../lib/data';
+import { searchKey } from '../lib/find';
 
 const goal = ds.goals.find((g) => g.id === 'senior-brain')!;
 const all = claimsForOutcome(goal.outcome);
@@ -14,7 +16,7 @@ const list = all.filter((v) => v.claim.id !== goal.free_option);
 const petCount = list.filter((v) => v.petEvidence).length;
 const canadaCount = list.filter((v) => v.canada.listed).length;
 const perKg = (r: (typeof list)[number]['ranges'][number]) =>
-  `${r.label ? `${r.label} ` : ''}${r.lo === r.hi ? fmtPerKg(r.lo) : `${fmtPerKg(r.lo)} to ${fmtPerKg(r.hi)}`} ${unitLabel(r.unit)}/kg`;
+  `${r.label ? `${r.label} ` : ''}${r.lo === r.hi ? fmtPerKg(r.lo) : `${fmtPerKg(r.lo)} to ${fmtPerKg(r.hi)}`} ${unitLabel(r.unit)} per kg`;
 
 // The short answer, counted from the grades themselves so it can never drift from the list below.
 const count = (g: GradeT) => list.filter((v) => v.grade.grade === g).length;
@@ -41,12 +43,17 @@ const headline = strong > 0 ? `${strong} of ${list.length} ${has(strong)} strong
       <p class="verdict-words">{headline}</p>
       <p>Of the {list.length} we looked at, {tally}. Most of the studies used lab beagles, not pet dogs.</p>
     </div>
+    <Byline page={goal.name} />
   </section>
 
   <section id="claims" aria-labelledby="list-h" class="section" style="gap: 16px">
     <div class="section-head">
       <h2 id="list-h">Every supplement, best evidence first</h2>
       <p class="num muted" style="font-size: 14px" role="status">Showing <span data-shown-count>{list.length}</span> of {list.length}</p>
+    </div>
+    <div class="find js-only">
+      <label for="find">Find a supplement</label>
+      <input id="find" class="find-input" type="search" autocomplete="off" spellcheck="false" placeholder="MCT oil, omega-3, SAMe" data-find />
     </div>
     <div role="group" aria-label="Filter the list" class="row" style="--gap: 8px">
       <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
@@ -75,7 +82,7 @@ const headline = strong > 0 ? `${strong} of ${list.length} ${has(strong)} strong
           const g = v.grade.grade;
           const graded = g !== 'F' && g !== 'not-graded';
           return (
-            <li class="claim-row" data-claim-row data-pet={String(v.petEvidence)} data-canada={String(v.canada.listed)}>
+            <li class="claim-row" data-claim-row data-pet={String(v.petEvidence)} data-canada={String(v.canada.listed)} data-names={claimNames(v.claim).map(searchKey).join('|')}>
               <GradeStamp grade={g} size="sm" />
               <div class="claim-main">
                 <h3>
@@ -83,7 +90,7 @@ const headline = strong > 0 ? `${strong} of ${list.length} ${has(strong)} strong
                 </h3>
                 <p>
                   <span class="grade-words">{GRADE_WORDS[g]}</span>
-                  <span class="muted"> · {v.claim.context_label}{v.labOnly ? ' · lab dogs only' : ''}</span>
+                  <span class="muted"> · {contextTag(v.claim)}{v.labOnly ? ' · only in lab dogs' : ''}</span>
                 </p>
                 <p class="muted" style="max-width: 62ch">{v.claim.summary}</p>
               </div>
@@ -121,10 +128,11 @@ const headline = strong > 0 ? `${strong} of ${list.length} ${has(strong)} strong
                     <p class="num" style="font-size: 17px; font-weight: 600">{v.rows.length ? 'Not reported' : 'No dog studies'}</p>
                   </>
                 )}
+                <p class={v.canada.tone === 'neg' ? 'canada-no' : 'muted'} style="font-size: 14px">{v.canada.text}</p>
+                {/* At most two tags a row: who checked the grade, and who paid for the studies. */}
                 <div class="row" style="--gap: 6px; margin-top: 6px">
-                  {v.grade.isDraft ? <span class="chip chip--ink">Draft grade</span> : <span class="chip chip--ink">Grade set {v.setBy?.date}</span>}
+                  <span class="chip chip--ink">{v.status}</span>
                   <span class="chip">{v.funding}</span>
-                  <span class={`chip ${v.canada.tone === 'neg' ? 'chip--neg' : ''}`}>{v.canada.text}</span>
                 </div>
               </div>
             </li>
@@ -132,6 +140,9 @@ const headline = strong > 0 ? `${strong} of ${list.length} ${has(strong)} strong
         })
       }
     </ul>
+    <p data-find-empty hidden>
+      Nothing on this list matches. We only list what we've read the dog studies on. <a href="/danger-list/">Dog ate something? See the danger list</a>
+    </p>
     <p class="muted" style="font-size: 15px">
       Amounts are what researchers gave the study dogs. They are not doses for your dog. <a href="/how-we-grade/">What the grades mean</a>
     </p>
@@ -190,3 +201,7 @@ const headline = strong > 0 ? `${strong} of ${list.length} ${has(strong)} strong
     </div>
   </aside>
 </Base>
+
+<script>
+  import '../scripts/list.ts';
+</script>

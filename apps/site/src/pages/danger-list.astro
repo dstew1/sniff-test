@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import DoseLine from '../components/DoseLine.astro';
 import WeightBox from '../components/WeightBox.astro';
+import Byline from '../components/Byline.astro';
 import { fmtPerKg, unitLabel } from '@sniff/data';
 import { ds, ingredientsById } from '../lib/data';
 import { POISON_LINES, POISON_LINES_CHECKED_ON } from '../lib/poison-lines';
@@ -181,5 +182,8 @@ const mentionedOn = (h: (typeof hazards)[number]) => {
     })
   }
 
-  <p class="muted">We only list what we've read the research on. If something isn't here, that doesn't mean it is safe.</p>
+  <div class="stack" style="--gap: 6px">
+    <p class="muted">We only list what we've read the research on. If something isn't here, that doesn't mean it is safe.</p>
+    <Byline page="Danger list" />
+  </div>
 </Base>

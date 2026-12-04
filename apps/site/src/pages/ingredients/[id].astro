@@ -7,19 +7,9 @@ import Strip from '../../components/Strip.astro';
 import StudyCard from '../../components/StudyCard.astro';
 import DoseLine from '../../components/DoseLine.astro';
 import WeightBox from '../../components/WeightBox.astro';
-import {
-  claimsForPage,
-  dogsSummary,
-  fmtPerKg,
-  fundersSummary,
-  GRADE_WORDS,
-  RULES_VERSION,
-  studiesForClaims,
-  unitLabel,
-  type ClaimT,
-  type EvidenceRow,
-} from '@sniff/data';
-import { canadaStatus, claimView, ds, gradeArticle, gradeLabel, ingredientsById, worseCount } from '../../lib/data';
+import Byline from '../../components/Byline.astro';
+import { claimsForPage, dogsSummary, fmtPerKg, GRADE_WORDS, studiesForClaims, unitLabel, type ClaimT, type EvidenceRow } from '@sniff/data';
+import { canadaStatus, claimView, contextPhrase, ds, fundingTally, gradeArticle, gradeLabel, ingredientsById, whyUnchecked, worseCount } from '../../lib/data';
 
 export function getStaticPaths() {
   return ds.ingredients
@@ -65,12 +55,9 @@ const scalable = (v: (typeof views)[number]) => v.grade.grade !== 'F' && v.grade
 // Training and new experiences aren't something a dog swallows, so that page has no safety section unless notes exist.
 const showSafety = ing.kind !== 'behaviour' || ing.safety.length > 0;
 const description = `${ing.name} for dogs: ${primary.claim.summary}`.slice(0, 300);
-const status = (v: (typeof views)[number]) =>
-  v.grade.isDraft
-    ? `Draft, suggested by our grading rules: ${v.grade.suggestion.reason}`
-    : v.claim.grade.override_reason
-      ? `Grade set by ${v.setBy?.by} on ${v.setBy?.date}, overruling our rules, which suggested ${v.grade.suggestion.grade}. Why: ${v.claim.grade.override_reason}`
-      : `Grade set by ${v.setBy?.by} on ${v.setBy?.date}, matching our rules: ${v.grade.suggestion.reason}`;
+// "by mouth or on the skin", "cats, dogs and horses not for food": Health Canada's list, in plain words.
+const ROUTE: Record<string, string> = { oral: 'by mouth', topical: 'on the skin' };
+const listWords = (items: string[], last: string) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} ${last} ${items.at(-1)}` : (items[0] ?? ''));
 ---
 <Base title={`${ing.name}: Sniff Test`} description={description}>
   <section aria-labelledby="ingredient-name" class="stack" style="--gap: 14px">
@@ -87,13 +74,19 @@ const status = (v: (typeof views)[number]) =>
           const worse = worseCount(v.rows);
           return (
             <div class="verdict-claim stack" style="--gap: 12px">
-              <div class="row" style="--gap: 12px 16px; flex-wrap: nowrap; align-items: center">
+              {/* Top-aligned, so a longer line of words beside the stamp never pushes the stamp down the screen. */}
+              <div class="row" style="--gap: 12px 16px; flex-wrap: nowrap; align-items: flex-start">
                 <GradeStamp grade={g} size={i === 0 ? 'lg' : 'sm'} />
                 <div class="stack" style="--gap: 2px">
                   {views.length > 1 && <p style="font-weight: 700">{v.claim.title}</p>}
                   <p class={`verdict-words ${i === 0 ? '' : 'verdict-words--sm'}`}>{GRADE_WORDS[g]}</p>
                   <p class="muted" style="font-size: 15px">
-                    For {outcome?.name.toLowerCase()}, {v.claim.context_label.toLowerCase()}
+                    For {outcome?.name.toLowerCase()}, {contextPhrase(v.claim)}
+                  </p>
+                  <p style="font-size: 15px">
+                    <a href={`/how-we-grade/#grade-${g}`} style="font-weight: 700">
+                      {g === 'not-graded' ? "Why some things aren't graded" : `What ${gradeArticle(g)} ${g} means`}
+                    </a>
                   </p>
                 </div>
               </div>
@@ -107,20 +100,17 @@ const status = (v: (typeof views)[number]) =>
               )}
               <div class="row" style="--gap: 8px">
                 <span class="chip chip--ink">{v.funding}</span>
-                {v.labOnly && <span class="chip chip--ink">Lab dogs only</span>}
+                {v.labOnly && <span class="chip chip--ink">Only tested in lab dogs</span>}
               </div>
-              <p class="muted" style="font-size: 15px">
-                {status(v)}
-                {!v.grade.isDraft && v.uncheckedStudies > 0 && (
-                  <>
-                    {' '}
-                    {v.uncheckedStudies === 1 ? "The study behind it hasn't" : `${v.uncheckedStudies} of the studies behind it haven't`} been checked against the
-                    paper yet.
-                  </>
-                )}{' '}
-                <a href={`/how-we-grade/#grade-${g}`} style="font-weight: 700; white-space: nowrap">
-                  {g === 'not-graded' ? 'Why some things aren\'t graded' : `What ${gradeArticle(g)} ${g} means`}
-                </a>
+              {/* One status per grade, in words. Who set the grade and why is in the grade history, lower down. */}
+              <p class="status">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke-dasharray={v.checked ? undefined : '3 3.4'}></circle>
+                  {v.checked && <path d="M8 12.5l3 3 5-6"></path>}
+                </svg>
+                <span>
+                  <strong>{v.status}.</strong> <a href="/how-we-grade/#checked">What that means</a>
+                </span>
               </p>
             </div>
           );
@@ -133,6 +123,8 @@ const status = (v: (typeof views)[number]) =>
       {showSafety && <a href="#safety">Is it safe?</a>}
       {studies.length > 0 && <a href="#studies">The studies</a>}
     </nav>
+    {/* Under the verdict, not over it: the grade stays on the first screen of a small phone. */}
+    <Byline page={ing.name} />
   </section>
 
   {
@@ -147,10 +139,10 @@ const status = (v: (typeof views)[number]) =>
             const src = doseSources(v);
             return (
               <div class="card stack" style="--gap: 10px">
-                {views.length > 1 && <p style="font-weight: 700">{v.claim.title}, {v.claim.context_label.toLowerCase()}</p>}
+                {views.length > 1 && <p style="font-weight: 700">{v.claim.title}, {contextPhrase(v.claim)}</p>}
                 {failed || notGraded ? (
                   <>
-                    <p class="label">{failed ? "Didn't help at this amount, per day" : 'Only ever tested inside blends, per day'}</p>
+                    <p class="label">{failed ? "Didn't help at this amount, per day" : 'Only ever tested in a mix, per day'}</p>
                     {v.ranges.map((r) => (
                       <p class="num" style="font-size: 20px; font-weight: 600">
                         {r.label ? `${r.label}: ` : ''}
@@ -192,8 +184,8 @@ const status = (v: (typeof views)[number]) =>
                     <span>{v.ranges.map((r) => `${r.label ? `${r.label} ` : ''}${perKg(r.lo, r.hi, r.unit)}`).join('; ')}.</span>
                     {src.assumed && (
                       <span>
-                        Food-based doses were converted to per-kg amounts by Blanchard et al. 2025 assuming a 10 kg dog. Bigger dogs eat less per kg, so
-                        treat this as approximate.
+                        The dogs got this in their food. A 2025 review (Blanchard and others) turned it into an amount per kg by assuming a 10 kg
+                        dog. Bigger dogs eat less per kg, so treat this as approximate.
                       </span>
                     )}
                   </Receipt>
@@ -237,7 +229,7 @@ const status = (v: (typeof views)[number]) =>
         <dl class="grid-auto facts" style="--min: 160px">
           <div><dt class="label">Studies</dt><dd>{studies.length}</dd></div>
           <div><dt class="label">Dogs</dt><dd>{dogsSummary(studies)}</dd></div>
-          <div><dt class="label">Paid for by</dt><dd>{fundersSummary(studies)}</dd></div>
+          <div><dt class="label">Who paid</dt><dd>{fundingTally(studies)}</dd></div>
         </dl>
       )
     }
@@ -247,7 +239,8 @@ const status = (v: (typeof views)[number]) =>
     studies.length > 0 && (
       <section aria-labelledby="studies-h" class="section">
         <h2 id="studies-h">The studies</h2>
-        <div class="grid-auto" style="--min: 360px">
+        <p class="muted">Tap a study to see what it did, what it found and who paid.</p>
+        <div class="grid-auto" style="--min: 360px; align-items: start">
           {studies.map((s) => (
             <StudyCard study={s} rows={rowsByStudy(s.id)} />
           ))}
@@ -280,14 +273,14 @@ const status = (v: (typeof views)[number]) =>
         <p>
           {
             ing.ca_list_c?.status === 'listed'
-              ? `On Health Canada's List C of ingredients allowed in pet health products, for ${ing.ca_list_c.species.join(', ')}, given ${ing.ca_list_c.routes.join(' or ')}.`
+              ? `On Health Canada's list of ingredients allowed in pet health products (List C), for ${listWords(ing.ca_list_c.species, 'and')}, given ${listWords(ing.ca_list_c.routes.map((r) => ROUTE[r] ?? r), 'or')}.`
               : ing.ca_list_c?.status === 'not-listed'
                 ? ing.ca_list_c.note
-                  ? "Doesn't fit Health Canada's List C for dogs as written."
-                  : "Not on Health Canada's List C, so it can't be sold in Canada as a pet health product."
+                  ? "Doesn't fit Health Canada's list of allowed ingredients (List C) for dogs as written."
+                  : "Not on Health Canada's list of ingredients allowed in pet health products (List C), so it can't be sold in Canada as one."
                 : ing.ca_list_c?.status === 'not-applicable'
-                  ? 'Not sold as a pet health product, so List C doesn\'t apply.'
-                  : "We haven't checked Health Canada's List C for this yet."
+                  ? "Not sold as a pet health product, so Health Canada's list of allowed ingredients doesn't cover it."
+                  : "We haven't checked Health Canada's list of allowed ingredients for this yet."
           }
         </p>
         {
@@ -323,10 +316,10 @@ const status = (v: (typeof views)[number]) =>
       views.map((v) => (
         <div class="card stack" style="--gap: 12px">
           <h2 style="font-size: 24px">
-            What would change {views.length > 1 ? `the grade for ${v.claim.title} (${v.claim.context_label.toLowerCase()})` : 'this grade'}
+            What would change {views.length > 1 ? `the grade for ${v.claim.title}, ${contextPhrase(v.claim)}` : 'this grade'}
           </h2>
           <p>
-            <strong>Up:</strong> {v.claim.would_change?.up ?? 'An independent, well-run trial in pet dogs that tests it on its own and finds a benefit.'}
+            <strong>Up:</strong> {v.claim.would_change?.up ?? 'A well-run trial in pet dogs, not paid for by a company that sells it, that tests it alone and finds a benefit.'}
           </p>
           <p>
             <strong>Down:</strong> {v.claim.would_change?.down ?? 'A well-run trial that finds no effect, or signs of harm.'}
@@ -344,10 +337,36 @@ const status = (v: (typeof views)[number]) =>
               ))}
             </ol>
           ) : (
-            <p class="muted">No final grade yet. Our rules ({RULES_VERSION}) suggest {v.grade.suggestion.grade === 'not-graded' ? 'not grading it' : v.grade.suggestion.grade}.</p>
+            <p>
+              Nobody has set this grade yet. Our grading rules suggest {v.grade.suggestion.grade === 'not-graded' ? 'not grading it' : v.grade.suggestion.grade}: {v.grade.suggestion.reason}
+            </p>
+          )}
+          {v.claim.grade.final !== null &&
+            (v.claim.grade.override_reason ? (
+              <p>
+                Our grading rules suggested {gradeLabel(v.grade.suggestion.grade)}. Why this grade is different: {v.claim.grade.override_reason}
+              </p>
+            ) : (
+              <p class="muted">Our grading rules suggest the same grade: {v.grade.suggestion.reason}</p>
+            ))}
+          {!v.checked && (
+            <p class="muted">
+              <strong>{v.status}.</strong> {whyUnchecked(v)}
+            </p>
           )}
         </div>
       ))
     }
   </section>
 </Base>
+
+<script>
+  // A mark on the strip links to its study card. Cards start closed, so open the one that was asked for.
+  const openTarget = (hash: string) => {
+    const el = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  };
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#study-"]').forEach((a) => a.addEventListener('click', () => openTarget(a.hash)));
+  window.addEventListener('hashchange', () => openTarget(location.hash));
+  openTarget(location.hash);
+</script>

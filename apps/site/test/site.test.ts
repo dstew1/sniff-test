@@ -2,8 +2,27 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { evidenceRows, GRADE_ORDER, gradeRank, loadData, suggestGrade, type EvidenceRow } from '@sniff/data';
 import { BANDS, LEGEND, LOW_SHARE, MIN_TAP, QS_MAX, QS_MIN, pctFit, placeDots } from '../src/lib/strip';
-import { byGradeThenProof, claimsForOutcome, GRADE_MEANINGS, worseCount } from '../src/lib/data';
+import {
+  byGradeThenProof,
+  canadaStatus,
+  claimNames,
+  claimsForOutcome,
+  claimView,
+  contextPhrase,
+  contextTag,
+  fundingChip,
+  fundingTally,
+  GRADE_MEANINGS,
+  isChecked,
+  oneOfEachGrade,
+  STATUS_WORDS,
+  statusWords,
+  whyUnchecked,
+  worseCount,
+} from '../src/lib/data';
+import { matchesNames, searchKey } from '../src/lib/find';
 import { POISON_LINES, POISON_LINES_CHECKED_ON } from '../src/lib/poison-lines';
+import { CORRECTIONS_EMAIL, reportHref } from '../src/lib/site';
 
 const ds = loadData(undefined, { fresh: true });
 
@@ -100,4 +119,120 @@ test('poison line links dial the number that is printed', () => {
     assert.equal(l.tel, `+1${printed}`, `${l.name}: the link and the printed number differ`);
     assert.match(l.source, /^https:\/\//);
   }
+});
+
+test('every grade carries exactly one of two statuses, and "checked" means the claim is verified', () => {
+  assert.equal(statusWords({ status: 'verified' }), 'Checked by a person');
+  assert.equal(statusWords({ status: 'draft' }), 'Not yet checked by a person');
+  for (const c of ds.claims) {
+    const v = claimView(c);
+    assert.ok(v.status === STATUS_WORDS.checked || v.status === STATUS_WORDS.unchecked);
+    assert.equal(v.checked, c.status === 'verified');
+    // A grade can't read "checked" while a study it rests on is still unchecked, or while nobody has set it.
+    if (isChecked(c)) {
+      assert.equal(v.uncheckedStudies, 0, `${c.id} says checked but has unchecked studies`);
+      assert.notEqual(c.grade.final, null, `${c.id} says checked but nobody set the grade`);
+    }
+  }
+});
+
+test('an unchecked grade says why, without claiming a person set a grade nobody set', () => {
+  const view = (final: string | null, uncheckedStudies: number) => ({ claim: { grade: { final } }, uncheckedStudies }) as unknown as Parameters<typeof whyUnchecked>[0];
+  assert.match(whyUnchecked(view(null, 0)), /^Nobody has set this grade yet\.$/);
+  assert.match(whyUnchecked(view(null, 2)), /^Nobody has set this grade yet, and 2 of the studies/);
+  assert.match(whyUnchecked(view('C', 1)), /^A person set this grade, but the study behind it hasn't been checked/);
+  assert.match(whyUnchecked(view('C', 0)), /^A person set this grade, but the last check/);
+});
+
+test('"paid for by a company that sells it" is only said outright when it is true of every study', () => {
+  const row = (id: string, funding: EvidenceRow['funding'], counts = true) => ({ study: { id }, funding, counts }) as unknown as EvidenceRow;
+  assert.equal(fundingChip([]), 'No studies');
+  assert.equal(fundingChip([row('a', 'industry'), row('b', 'industry')]), 'Paid for by a company that sells it');
+  assert.equal(fundingChip([row('a', 'industry'), row('b', 'independent')]), 'Partly paid for by a company that sells it');
+  assert.equal(fundingChip([row('a', 'mixed')]), 'Partly paid for by a company that sells it');
+  assert.equal(fundingChip([row('a', 'independent')]), 'Paid for independently');
+  assert.equal(fundingChip([row('a', 'unknown')]), "Doesn't say who paid");
+  assert.equal(fundingChip([row('a', 'unknown'), row('b', 'unknown')]), "The studies don't say who paid");
+  assert.equal(fundingChip([row('a', 'independent'), row('b', 'unknown')]), 'Not every study says who paid');
+  // Studies that don't count toward the grade don't colour its tag, unless nothing counts at all.
+  assert.equal(fundingChip([row('a', 'independent'), row('b', 'industry', false)]), 'Paid for independently');
+  assert.equal(fundingChip([row('b', 'industry', false)]), 'Paid for by a company that sells it');
+  // Two arms of one study are one study.
+  assert.equal(fundingChip([row('a', 'unknown'), row('a', 'unknown')]), "Doesn't say who paid");
+});
+
+test('the who-paid count adds up to the number of studies', () => {
+  const s = (flag: EvidenceRow['funding']) => ({ funding: { flag } });
+  assert.equal(fundingTally([]), 'No studies');
+  assert.equal(fundingTally([s('industry'), s('industry'), s('unknown')]), "2 of 3 by a company that sells it, 1 of 3 doesn't say");
+  assert.equal(fundingTally([s('mixed'), s('independent')]), '1 of 2 partly by a company that sells it, 1 of 2 independently');
+  assert.equal(fundingTally([s('unknown'), s('unknown')]), "2 of 2 don't say");
+  for (const c of ds.claims) {
+    const studies = [...new Map(evidenceRows(c, ds).map((r) => [r.study.id, r.study])).values()];
+    const counts = [...fundingTally(studies).matchAll(/(\d+) of \d+/g)].map((m) => Number(m[1]));
+    assert.equal(counts.reduce((a, b) => a + b, 0), studies.length, c.id);
+  }
+});
+
+test('how a thing was tested reads the same on every page', () => {
+  assert.equal(contextTag({ context: 'alone', context_label: 'On its own' }), 'Tested alone');
+  assert.equal(contextTag({ context: 'blend', context_label: 'In blends' }), 'Tested in a mix');
+  assert.equal(contextTag({ context: 'blend', context_label: 'With ginkgo, vitamin E, B6' }), 'Tested in a mix with ginkgo, vitamin E, B6');
+  assert.equal(contextTag({ context: 'combo', context_label: 'Together' }), 'Tested as a pair');
+  assert.equal(contextTag({ context: 'diet', context_label: 'Whole diet' }), 'A whole diet');
+  assert.equal(contextTag({ context: 'behaviour', context_label: 'Free' }), 'Free');
+  assert.equal(contextPhrase({ context: 'alone', context_label: 'On its own' }), 'tested alone');
+  // The old tag words are gone from every claim on the site.
+  for (const c of ds.claims) assert.doesNotMatch(contextTag(c), /on its own|in blends/i, c.id);
+});
+
+test('the name box finds a supplement by its name or by what a label calls it', () => {
+  assert.equal(searchKey('Omega-3 (DHA + EPA)'), 'omega3dhaepa');
+  assert.equal(searchKey('  Acetyl-L-carnitine '), 'acetyllcarnitine');
+  assert.equal(searchKey('Nestl\u00e9'), 'nestle');
+  assert.ok(matchesNames('', ['anything']), 'an empty box shows every row');
+  assert.ok(matchesNames('  ', ['anything']));
+  assert.ok(matchesNames('OMEGA 3', [searchKey('Omega-3 (DHA)')]));
+  assert.ok(!matchesNames('zinc', [searchKey('Omega-3 (DHA)')]));
+
+  const list = claimsForOutcome('senior-cognition');
+  const found = (typed: string) => list.filter((v) => matchesNames(typed, claimNames(v.claim).map(searchKey))).map((v) => v.claim.id);
+  // Every row can be found by its own title, and by every label name of the ingredients in it.
+  for (const v of list) for (const name of claimNames(v.claim)) assert.ok(found(name).includes(v.claim.id), `"${name}" doesn't find ${v.claim.id}`);
+  assert.deepEqual(found('mct'), ['mct-oil.senior-cognition.alone']);
+  assert.ok(found('caprylic').includes('mct-oil.senior-cognition.alone'));
+  // A mix shows up under each thing in it.
+  assert.ok(found('ginkgo').includes('phosphatidylserine.senior-cognition.blend'));
+  assert.deepEqual(found('not a real supplement'), []);
+});
+
+test('the home page examples are real grades, one of each, in list order', () => {
+  const goal = ds.goals.find((g) => g.id === 'senior-brain')!;
+  const list = claimsForOutcome(goal.outcome).filter((v) => v.claim.id !== goal.free_option);
+  const ex = oneOfEachGrade(list);
+  assert.ok(ex.length >= 2 && ex.length <= 4);
+  assert.equal(new Set(ex.map((v) => v.grade.grade)).size, ex.length, 'two examples share a grade');
+  for (const v of ex) {
+    assert.notEqual(v.grade.grade, 'not-graded');
+    // Each example is the first of its grade on the list, so it is the one the list itself leads with.
+    assert.equal(v.claim.id, list.find((x) => x.grade.grade === v.grade.grade)!.claim.id);
+  }
+  for (let i = 1; i < ex.length; i++) assert.ok(gradeRank(ex[i - 1].grade.grade) < gradeRank(ex[i].grade.grade));
+  assert.equal(oneOfEachGrade(list, 1).length, 1);
+});
+
+test('Canada wording never calls a food or training "not a supplement" as if that were a ruling', () => {
+  for (const ing of ds.ingredients.filter((i) => i.page)) {
+    const c = canadaStatus(ing);
+    assert.notEqual(c.text, 'Not a supplement');
+    if (ing.ca_list_c?.status === 'not-applicable') assert.match(c.text, /rules don't apply/);
+    assert.equal(c.listed, ing.ca_list_c?.status === 'listed');
+  }
+});
+
+test('"Report a mistake" stays hidden until there is an address for it', () => {
+  assert.equal(reportHref('MCT oil', ''), null);
+  assert.equal(reportHref('MCT oil', '   '), null);
+  assert.equal(reportHref('MCT oil', 'fixes@example.org'), 'mailto:fixes@example.org?subject=Mistake%20on%20Sniff%20Test%3A%20MCT%20oil');
+  assert.equal(reportHref('MCT oil') === null, CORRECTIONS_EMAIL.trim() === '');
 });

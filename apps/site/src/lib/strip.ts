@@ -129,7 +129,7 @@ export function placeDots(
       bottom,
       size,
       classes: ['dot', shape, fill, faded].filter(Boolean).join(' '),
-      label: `${r.study.citation.short}: ${r.study.population.n} ${pop}, quality score ${r.qs}, ${RESULT_WORDS[r.result]}${extra}`,
+      label: `${r.study.citation.short}: ${r.study.population.n} ${pop}, ${RESULT_WORDS[r.result]}${extra}. Scored ${r.qs} for how well it was run`,
       href: `#study-${r.study.id}`,
     });
   }

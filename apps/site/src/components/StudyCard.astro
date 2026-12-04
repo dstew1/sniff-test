@@ -1,6 +1,8 @@
 ---
+// One study. Closed, it is a short summary: who, how long, what it found, who paid. Open, it is the full card.
+// Works without JavaScript (it is a <details>). The strip's marks open the card they point at.
 import { fmtPerKg, unitLabel, type ClaimT, type EvidenceRow, type StudyT } from '@sniff/data';
-import { durationText, ingredientsById, POP_WORD, qualityBand } from '../lib/data';
+import { contextPhrase, durationText, FUNDER_KIND, FUNDING_WORDS, ingredientsById, POP_WORD, qualityBand } from '../lib/data';
 
 interface Props {
   study: StudyT;
@@ -10,76 +12,101 @@ const { study, rows } = Astro.props;
 const armIds = [...new Set(rows.map((r) => r.armId))];
 const arms = armIds.map((id) => study.arms.find((a) => a.id === id)!);
 const q = qualityBand(study.quality?.score);
-const RESULT = { positive: 'Found a benefit', 'no-effect': 'No effect', negative: 'Made things worse', mixed: 'Mixed' } as const;
-const DESIGN = { parallel: 'Compared with a control group', crossover: 'Crossover (each dog had both)', 'open-label': 'No control group', observational: 'Observational' } as const;
-const blinding = { double: ', double-blind', single: ', single-blind', none: '', unknown: '' }[study.design.blinding];
+const RESULT = { positive: 'Found a benefit', 'no-effect': 'No effect', negative: 'Made things worse', mixed: 'Mixed results' } as const;
+const results = [...new Set(arms.map((a) => a.result))];
+// A study can find a benefit and still not count: it gave the thing in a mix. Say so on the closed card,
+// so nobody reads "found a benefit" as proof for a grade it wasn't used for.
+const unused = rows.length > 0 && rows.every((r) => !r.counts);
+const DESIGN = {
+  parallel: "Compared with dogs that didn't get it",
+  crossover: 'Each dog took a turn with it and a turn without it',
+  'open-label': 'No comparison group',
+  observational: "Only watched, didn't test",
+} as const;
+const BLINDING = {
+  double: ' Neither the people caring for the dogs nor the people testing them knew which dogs got it.',
+  single: " Some of the people involved didn't know which dogs got it.",
+  none: '',
+  unknown: '',
+} as const;
+const MEASURES = { tasks: 'thinking tasks', questionnaire: 'owner or vet questionnaires', both: 'thinking tasks and questionnaires' } as const;
 const READ = { abstract: 'the abstract', 'full-text': 'the full paper', 'via-review': "the 2025 review's tables" } as const;
 const readText = study.provenance.read.map((r) => READ[r]).join(', ');
-const funding =
-  study.funding.flag === 'unknown' ? 'Not reported' : `${study.funding.flag[0].toUpperCase()}${study.funding.flag.slice(1)}${study.funding.who ? `: ${study.funding.who}` : ''}`;
+const funder = study.funding.flag === 'unknown' ? FUNDER_KIND.unknown : `${FUNDER_KIND[study.funding.flag]}${study.funding.who ? `: ${study.funding.who}` : ''}`;
 const doseText = (d: StudyT['arms'][number]['doses'][number]) => {
   const name = ingredientsById.get(d.ingredient)?.name ?? d.ingredient;
   const amt = d.hi ? `${fmtPerKg(d.lo)} to ${fmtPerKg(d.hi)}` : fmtPerKg(d.lo);
-  const per = d.basis === 'per-kg-bw-day' ? '/kg/day' : d.basis === 'per-dog-day' ? ' per dog per day' : '% of diet';
+  const per = d.basis === 'per-kg-bw-day' ? ' per kg a day' : d.basis === 'per-dog-day' ? ' per dog a day' : '% of the diet';
   return `${name}: ${amt} ${unitLabel(d.unit)}${per}${d.as_given ? ` (${d.as_given})` : ''}`;
 };
+const doses = arms.flatMap((a) => a.doses);
 const link = study.citation.pmid
   ? { href: `https://pubmed.ncbi.nlm.nih.gov/${study.citation.pmid}/`, text: `PubMed ${study.citation.pmid}` }
   : study.citation.doi
     ? { href: `https://doi.org/${study.citation.doi}`, text: `DOI ${study.citation.doi}` }
     : null;
 ---
-<article id={`study-${study.id}`} class="card stack" style="--gap: 14px">
-  <div class="num muted row" style="justify-content: space-between; font-size: 13px; --gap: 4px 12px">
-    <span>{study.citation.short}</span><span>{study.citation.journal}</span>
-  </div>
-  <h3>{study.population.n} {POP_WORD[study.population.type]} dogs, {durationText(study.design.duration_days)}</h3>
-  <p class="muted" style="font-size: 15px">{study.population.condition}.</p>
-  {
-    arms.map((arm) => (
-      <div class="note stack" style="--gap: 6px">
-        <div class="row" style="--gap: 8px">
-          <strong>{arm.label}</strong>
-          <span class={`arm-result ${arm.result === 'negative' ? 'arm-result--negative' : ''}`}>{RESULT[arm.result]}</span>
+<details id={`study-${study.id}`} class="study card">
+  <summary>
+    <span class="num muted" style="font-size: 13px">{study.citation.short}</span>
+    <h3>{study.population.n} {POP_WORD[study.population.type]} dogs, {durationText(study.design.duration_days)}</h3>
+    <span class="row" style="--gap: 6px 8px">
+      {results.map((r) => <span class={`arm-result ${r === 'negative' ? 'arm-result--negative' : ''}`}>{RESULT[r]}</span>)}
+      {unused && <span class="arm-result arm-result--quiet">Not used for the grade</span>}
+    </span>
+    <span class="muted" style="font-size: 15px">{FUNDING_WORDS[study.funding.flag]}</span>
+    <span class="study-toggle" aria-hidden="true">
+      <span class="when-closed">Show the details</span>
+      <span class="when-open">Hide the details</span>
+    </span>
+  </summary>
+  <div class="stack study-body" style="--gap: 14px">
+    <p class="muted" style="font-size: 15px">{study.population.condition}.</p>
+    {
+      arms.map((arm) => (
+        <div class="note stack" style="--gap: 6px">
+          <div class="row" style="--gap: 8px">
+            <strong>{arm.label}</strong>
+            <span class={`arm-result ${arm.result === 'negative' ? 'arm-result--negative' : ''}`}>{RESULT[arm.result]}</span>
+          </div>
+          <p>{arm.summary}</p>
+          {rows
+            .filter((r) => r.armId === arm.id)
+            .map((r) => (
+              <p style="font-size: 14px">
+                {r.counts ? (
+                  <>
+                    <strong>Used for the grade:</strong> {r.claim.title}, {contextPhrase(r.claim)}.
+                  </>
+                ) : (
+                  <>
+                    <strong>Not used for the grade</strong> for {r.claim.title}, {contextPhrase(r.claim)}. {r.whyNot}
+                  </>
+                )}
+              </p>
+            ))}
         </div>
-        <p>{arm.summary}</p>
-        {rows
-          .filter((r) => r.armId === arm.id)
-          .map((r) => (
-            <p style="font-size: 14px">
-              {r.counts ? (
-                <>
-                  <strong>Counts</strong> toward {r.claim.title} ({r.claim.context_label.toLowerCase()}).
-                </>
-              ) : (
-                <>
-                  <strong>Not counted</strong> for {r.claim.title}. {r.whyNot}
-                </>
-              )}
-            </p>
-          ))}
-      </div>
-    ))
-  }
-  <dl class="dl">
-    <dt>Design</dt>
-    <dd>{DESIGN[study.design.type]}{blinding}. Measured by {study.design.measures === 'tasks' ? 'thinking tasks' : study.design.measures === 'questionnaire' ? 'owner or vet questionnaires' : 'tasks and questionnaires'}.</dd>
-    <dt>Dose</dt>
-    <dd class="num" style="font-size: 14px">{arms.flatMap((a) => a.doses).length ? arms.flatMap((a) => a.doses).map((d) => <span style="display: block">{doseText(d)}</span>) : 'Not reported'}</dd>
-    <dt>Quality</dt>
-    <dd class="row" style="--gap: 10px">
-      <span class="num" style="font-weight: 600">{study.quality?.score ?? 'n/a'}</span>
-      <span class="qbands" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span class={i === q.index ? 'on' : ''} />)}</span>
-      <span>{q.word}</span>
-    </dd>
-    <dt>Paid for by</dt>
-    <dd>{funding}</dd>
-    <dt>We read</dt>
-    <dd>{readText}{study.status === 'draft' ? '. Not yet checked by a person.' : `. Checked by ${study.verified?.by} on ${study.verified?.on}.`}</dd>
-  </dl>
-  {study.provenance.note && <p class="muted" style="font-size: 14px">{study.provenance.note}</p>}
-  <p style="font-size: 14px">
-    <span class="muted">Paper:</span> {study.citation.title}.{' '}
-    {link ? <a class="num" href={link.href} rel="noopener">{link.text}</a> : <span class="muted">Not indexed online.</span>}
-  </p>
-</article>
+      ))
+    }
+    <dl class="dl">
+      <dt>How it was done</dt>
+      <dd>{DESIGN[study.design.type]}.{BLINDING[study.design.blinding]} Measured with {MEASURES[study.design.measures]}.</dd>
+      <dt>Amount given</dt>
+      <dd class="num" style="font-size: 14px">{doses.length ? doses.map((d) => <span style="display: block">{doseText(d)}</span>) : 'Not reported'}</dd>
+      <dt>How well it was run</dt>
+      <dd class="row" style="--gap: 10px">
+        <span class="qbands" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span class={i === q.index ? 'on' : ''} />)}</span>
+        <span>{q.word}{study.quality ? <>, score <span class="num" style="font-weight: 600">{study.quality.score}</span></> : ''}</span>
+      </dd>
+      <dt>Paid for by</dt>
+      <dd>{funder}</dd>
+      <dt>We read</dt>
+      <dd>{readText}{study.status === 'draft' ? '. Not yet checked by a person.' : `. Checked by ${study.verified?.by} on ${study.verified?.on}.`}</dd>
+    </dl>
+    {study.provenance.note && <p class="muted" style="font-size: 14px">{study.provenance.note}</p>}
+    <p style="font-size: 14px">
+      <span class="muted">Paper:</span> {study.citation.title}. <span class="muted">{study.citation.journal}.</span>{' '}
+      {link ? <a class="num" href={link.href} rel="noopener">{link.text}</a> : <span class="muted">Not indexed online.</span>}
+    </p>
+  </div>
+</details>

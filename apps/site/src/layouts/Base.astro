@@ -5,7 +5,7 @@ import '@fontsource/atkinson-hyperlegible/700.css';
 import '@fontsource/atkinson-hyperlegible/400-italic.css';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import { anyDraft } from '../lib/data';
+import { anyDraft, checkedCount, ds } from '../lib/data';
 
 interface Props {
   title: string;
@@ -15,6 +15,7 @@ interface Props {
   banner?: boolean;
 }
 const { title, description, current = '', banner = true } = Astro.props;
+const unchecked = ds.claims.length - checkedCount;
 const nav = [
   { href: '/senior-brain/', label: 'Senior brain', key: 'senior-brain' },
   { href: '/how-we-grade/', label: 'How we grade', key: 'how-we-grade' },
@@ -48,10 +49,10 @@ const nav = [
       anyDraft && banner && (
         <div class="banner">
           <div class="wrap">
-            <span class="tag">Preview</span>
-            <span>
-              Grades are drafts. <a href="/how-we-grade/#drafts">What that means</a>
-            </span>
+            {/* One line on a small phone, so the verdict stays on the first screen. The whole line is the link. */}
+            <a href="/how-we-grade/#checked">
+              Preview: {checkedCount === 0 ? 'grades' : `${unchecked} of ${ds.claims.length} grades`} not yet checked by a person
+            </a>
           </div>
         </div>
       )
@@ -93,6 +94,7 @@ const nav = [
           <a href="/senior-brain/">Senior brain</a>
           <a href="/danger-list/">Danger list</a>
           <a href="/how-we-grade/">How we grade</a>
+          <a href="/how-we-grade/#who">Who's behind this</a>
           <a href="/changelog/">Changelog</a>
         </nav>
       </div>
