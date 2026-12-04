@@ -1,0 +1,25 @@
+id: turmeric
+name: Turmeric (curcumin)
+kind: single
+page: true
+what: The yellow kitchen spice, or an extract of it.
+aliases:
+  - curcumin
+  - curcuminoids
+  - Curcuma longa
+  - turmeric extract
+# Code name of the turmeric extract in the 2003 trial, from its title.
+search_names: [P54FP]
+safety:
+  - Not with other medicines, or for dogs with liver disease, unless a vet says so.
+  - Not for dogs with stomach ulcers.
+  - Stop if the dog's eyes or gums turn yellow.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral, topical]
+  effective: "2026-08-31"
+  note: >-
+    Listed for 16 kinds of animal, cats and dogs among them. The entry carries four label
+    warnings; the safety notes above give them in plain words.
+  checked_on: "2026-12-03"

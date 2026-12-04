@@ -8,7 +8,7 @@ citation:
   journal: Int J Appl Res Vet Med
 research_group: cancog-toronto
 population: { type: lab, n: 14, ages: 9.2 to 12.8, condition: "Aged lab dogs, two groups of 7" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 55, measures: tasks }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 55, measures: [tasks] }
 quality: { score: 16, scored_by: Blanchard et al. 2025 }
 funding: { flag: unknown }
 arms:

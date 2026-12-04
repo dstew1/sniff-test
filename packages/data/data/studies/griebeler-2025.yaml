@@ -1,0 +1,33 @@
+id: griebeler-2025
+species: dog
+citation:
+  short: Griebeler et al. 2025
+  first_author: Griebeler
+  year: 2025
+  title: "Cannabis-based extract for managing pain in dogs with osteoarthritis: efficacy and safety assessment."
+  journal: Front Pharmacol
+  pmid: "41368581"
+  doi: "10.3389/fphar.2025.1539704"
+research_group: unila-griebeler
+population: { type: pet, n: 14, n_enrolled: 17, condition: "Dogs with osteoarthritis. 9 were given the extract and 8 placebo; 14 finished" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 90, measures: [owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: independent, who: No outside funding }
+arms:
+  - id: cannabis-extract
+    label: Full-spectrum cannabis extract (CBD with a little THC)
+    ingredients: [cbd]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { owner-questionnaire: no-effect }
+    doses:
+      - { ingredient: cbd, lo: 7.8, unit: mg, basis: per-kg-bw-day, as_given: "7.8 mg CBD and 0.30 mg THC per kg a day", source: Griebeler 2025 full text }
+    summary: No difference from placebo on the owners' pain index after 90 days (p = 0.981).
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    Read the abstract and parts of the full paper. The abstract doesn't say the dogs were pets;
+    they had arthritis that arose on its own, so they are recorded as pet dogs.
+status: draft
+verified: null

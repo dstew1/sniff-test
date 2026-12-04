@@ -2,9 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadData } from '../src/load';
 import { checkIntegrity } from '../src/integrity';
-import { claimDoseRanges } from '../src/derive';
-import { dogWeightText, forDog, fmtAmount, parseWeight, perKgText } from '../src/dose';
-import { GRADE_ORDER, GRADE_WORDS } from '../src/grade';
+import { claimDoseRanges, measureLine, measureTallies } from '../src/derive';
+import { dogWeightText, doseText, forDog, fmtAmount, parseWeight, perDogText, perKgText } from '../src/dose';
+import { evidenceRows, GRADE_ORDER, GRADE_WORDS } from '../src/grade';
+import type { Dataset } from '../src/load';
 
 const ds = loadData(undefined, { fresh: true });
 const claim = (id: string) => {
@@ -35,6 +36,62 @@ test('studied dose ranges come from the counted trials that found a benefit', ()
     claimDoseRanges(claim('lipoic-acid.senior-cognition.alone'), ds).map((r) => [r.lo, r.hi, r.basis]),
     [[2.7, 11, 'counted']],
   );
+});
+
+test('every study says how it measured the result', () => {
+  for (const s of ds.studies) assert.ok(s.design.measures.length > 0, `${s.id} has no measures`);
+  // The 22 Senior brain studies were converted by rule: tasks, owner questionnaires, or both. Two were then
+  // checked against their sources and corrected (2026-12-04): vets did the scoring. See the comments in their files.
+  const handChecked: Record<string, string[]> = { 'reichling-2006': ['vet-exam'], 'reme-2008': ['vet-exam', 'owner-questionnaire'] };
+  const brain = ds.studies.filter((s) => s.quality !== null);
+  assert.equal(brain.length, 22);
+  for (const s of brain) {
+    if (handChecked[s.id]) assert.deepEqual(s.design.measures, handChecked[s.id], s.id);
+    else assert.ok(s.design.measures.every((m) => m === 'tasks' || m === 'owner-questionnaire'), s.id);
+  }
+});
+
+test('a joint result must name one of the study measures and agree with them', () => {
+  const study = ds.studies.find((s) => s.id === 'imhoff-2011')!;
+  const bad = (arm: Partial<(typeof study.arms)[number]>): Dataset => ({
+    ...ds,
+    studies: ds.studies.map((s) => (s.id === study.id ? { ...s, arms: [{ ...s.arms[0], ...arm }] } : s)),
+  });
+  assert.deepEqual(checkIntegrity(ds), []);
+  assert.match(checkIntegrity(bad({ domains: { 'activity-monitor': 'no-effect' } })).join('\n'), /activity-monitor is not one of its measures/);
+  assert.match(checkIntegrity(bad({ result: 'positive' })).join('\n'), /result positive, but its per-measure results say no-effect/);
+  // A trial compared only with a pain drug has no dogs that went without it, so it can't be controlled.
+  const alves = ds.studies.find((s) => s.id === 'alves-2017')!;
+  const controlled: Dataset = { ...ds, studies: ds.studies.map((s) => (s.id === alves.id ? { ...s, arms: s.arms.map((a) => ({ ...a, design: 'controlled' as const })) } : s)) };
+  assert.match(checkIntegrity(controlled).join('\n'), /compared with drug-only, so it can't be controlled/);
+});
+
+test('a per-dog amount is never scaled by weight', () => {
+  // Undenatured type II collagen was only ever given per dog (10 or 40 mg, whatever the dog's size).
+  const uc = claimDoseRanges(claim('collagen-type-ii.joint-mobility.alone'), ds);
+  assert.equal(uc.length, 1);
+  assert.equal(uc[0].per, 'dog');
+  assert.equal(perDogText(10, 10, 'mg'), '10 mg per dog');
+  assert.equal(perDogText(1, 10, 'mg'), '1 to 10 mg per dog');
+  for (const kg of [null, 5, 30, 60]) assert.equal(doseText('dog', 40, 40, 'mg', kg), '40 mg per dog');
+  // A per-kg amount still scales once a weight is typed, and stays per kg until then.
+  assert.equal(doseText('kg', 18, 20, 'mg', null), '18 to 20 mg per kg');
+  assert.equal(doseText('kg', 18, 20, 'mg', 20), '360 to 400 mg');
+  // Senior brain amounts are all per kg, as before.
+  for (const c of ds.claims.filter((x) => x.outcome === 'senior-cognition')) for (const r of claimDoseRanges(c, ds)) assert.equal(r.per, 'kg', c.id);
+});
+
+test('the per-measure line counts only trials with a comparison group, and only main measures', () => {
+  const rows = evidenceRows(claim('glucosamine.joint-mobility.combo'), ds);
+  const fp = measureTallies(rows).find((t) => t.measure === 'force-plate')!;
+  // Kampa 2023, Moreau 2003 and Gupta 2012 used a force plate; none found a difference.
+  assert.deepEqual([fp.trials, fp.better], [3, 0]);
+  assert.match(measureLine(rows), /^Force plate: no difference in any of 3 trials\./);
+  // Hielm-Björkman 2012's secondary owner question doesn't count as an owner result.
+  const fish = measureTallies(evidenceRows(claim('omega-3.joint-mobility.alone'), ds)).find((t) => t.measure === 'owner-questionnaire')!;
+  assert.equal(fish.better, 0);
+  // Senior brain domains aren't measures, so its rows get no line.
+  assert.equal(measureLine(evidenceRows(claim('mct-oil.senior-cognition.alone'), ds)), '');
 });
 
 test('dose for a dog', () => {

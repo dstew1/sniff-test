@@ -1,0 +1,95 @@
+---
+// How much the studies used, for one grade. Per kg amounts are worked out for a dog once a weight is typed;
+// per-dog amounts (every study dog got the same) never are.
+import DoseLine from './DoseLine.astro';
+import Receipt from './Receipt.astro';
+import { fmtPerKg, perDogText, unitLabel, type DoseRange } from '@sniff/data';
+import { contextPhrase, type ClaimView } from '../lib/data';
+
+interface Props {
+  v: ClaimView;
+  showTitle: boolean;
+}
+const { v, showTitle } = Astro.props;
+const failed = v.grade.grade === 'F';
+const notGraded = v.grade.grade === 'not-graded';
+const amount = (r: DoseRange) =>
+  r.per === 'dog'
+    ? `${perDogText(r.lo, r.hi, r.unit)}, whatever its size, per day`
+    : `${r.lo === r.hi ? fmtPerKg(r.lo) : `${fmtPerKg(r.lo)} to ${fmtPerKg(r.hi)}`} ${unitLabel(r.unit)} per kg of body weight per day`;
+const scales = v.ranges.some((r) => r.per === 'kg');
+const used = v.rows.filter((r) =>
+  v.ranges[0]?.basis === 'positive-counted' ? r.counts && r.result === 'positive' : v.ranges[0]?.basis === 'counted' ? r.counts : true,
+);
+const shorts = [...new Set(used.map((r) => r.study.citation.short))];
+const assumed = used.some((r) => r.study.arms.find((a) => a.id === r.armId)?.doses.some((d) => d.assumed_bw_kg));
+---
+<div class="card stack" style="--gap: 10px">
+  {showTitle && <p style="font-weight: 700">{v.claim.title}, {contextPhrase(v.claim)}</p>}
+  {
+    failed || notGraded ? (
+      <>
+        <p class="label">{failed ? "Didn't help at this amount, per day" : 'Only ever tested in a mix, per day'}</p>
+        {v.ranges.map((r) => (
+          <p class="num" style="font-size: 20px; font-weight: 600">
+            {r.label ? `${r.label}: ` : ''}
+            {amount(r)}
+          </p>
+        ))}
+      </>
+    ) : (
+      <>
+        <p class="label">
+          {scales ? (
+            <>
+              <span data-when="no-weight">What the study dogs got, per day</span>
+              <span data-when="weight">
+                Scaled to a <span data-dog-label /> dog, per day
+              </span>
+            </>
+          ) : (
+            'What the study dogs got, per day'
+          )}
+        </p>
+        <span class="stack" style="--gap: 2px">
+          {v.ranges.map((r) => (
+            <span class="num highlight dose-big">
+              {r.label ? <span style="font-size: 0.5em">{r.label} </span> : null}
+              <DoseLine lo={r.lo} hi={r.hi} unit={r.unit} per={r.per} />
+            </span>
+          ))}
+        </span>
+        {scales && (
+          <p class="num muted" style="font-size: 14px" data-when="weight">
+            Studied: {v.ranges.map((r) => `${r.label ? `${r.label} ` : ''}${amount(r)}`).join('; ')}
+          </p>
+        )}
+        {scales ? (
+          <p class="muted" style="font-size: 15px" data-when="no-weight">
+            "Per kg" means for each kilogram the dog weighs.
+          </p>
+        ) : (
+          <p class="muted" style="font-size: 15px">The studies gave every dog this amount, whatever its size.</p>
+        )}
+      </>
+    )
+  }
+  {v.claim.dose_note && <p>{v.claim.dose_note}</p>}
+  <p class="boundary">
+    <strong>This is what researchers gave. It is not a dose for your dog.</strong> Ask your vet.
+  </p>
+  {
+    !failed && !notGraded && (
+      <Receipt label="Where this number comes from">
+        <span>From: {shorts.join('; ')}.</span>
+        <span>{v.ranges.map((r) => `${r.label ? `${r.label} ` : ''}${amount(r)}`).join('; ')}.</span>
+        {assumed && (
+          <span>
+            The dogs got this in their food. A 2025 review (Blanchard and others) turned it into an amount per kg by assuming a 10 kg dog. Bigger dogs eat
+            less per kg, so treat this as approximate.
+          </span>
+        )}
+      </Receipt>
+    )
+  }
+</div>

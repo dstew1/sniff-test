@@ -1,0 +1,32 @@
+id: roush-2010b
+species: dog
+citation:
+  short: Roush et al. 2010b
+  first_author: Roush
+  year: 2010
+  title: Multicenter veterinary practice assessment of the effects of omega-3 fatty acids on osteoarthritis in dogs.
+  journal: J Am Vet Med Assoc
+  pmid: "20043800"
+  doi: "10.2460/javma.236.1.59"
+research_group: hills-fish-oil
+population: { type: pet, n: 127, condition: Pet dogs with osteoarthritis at 18 vet clinics }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 168, measures: [owner-questionnaire, vet-exam], compared_with: control-food }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: fish-oil-food
+    label: Food with fish oil omega-3
+    ingredients: [omega-3]
+    context: diet
+    design: controlled
+    result: positive
+    domains: { owner-questionnaire: positive }
+    summary: >-
+      Owners said dogs on the fish oil food got up and played better at 6 weeks, and walked better
+      at 12 and 24 weeks, than dogs on the ordinary food. The food had 31 times the omega-3 of the
+      ordinary food. The abstract gives no vet exam result between the groups.
+provenance:
+  read: [abstract]
+  note: Group sizes and funding aren't in the abstract.
+status: draft
+verified: null

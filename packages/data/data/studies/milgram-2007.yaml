@@ -10,7 +10,7 @@ citation:
   doi: "10.1096/fj.07-8531com"
 research_group: cancog-toronto
 population: { type: lab, n: 12, ages: 7.6 to 8.8, condition: "Aged lab beagles, two groups of 6" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 76, measures: tasks }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 76, measures: [tasks] }
 quality: { score: 14, scored_by: Blanchard et al. 2025 }
 funding: { flag: unknown }
 arms:

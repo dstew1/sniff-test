@@ -1,0 +1,37 @@
+id: roush-2010a
+species: dog
+citation:
+  short: Roush et al. 2010a
+  first_author: Roush
+  year: 2010
+  title: Evaluation of the effects of dietary supplementation with fish oil omega-3 fatty acids on weight bearing in dogs with osteoarthritis.
+  journal: J Am Vet Med Assoc
+  pmid: "20043801"
+  doi: "10.2460/javma.236.1.67"
+# Seven of its authors (Fritsch, Allen, Jewell and others) also wrote both Hill's papers (Fritsch 2010). PubMed author lists, read 2026-12-03.
+research_group: hills-fish-oil
+population: { type: pet, n: 38, n_smallest_group: 16, condition: "Pet dogs with osteoarthritis, seen at 2 university clinics. 22 got the fish oil food and 16 an ordinary food" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 90, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: control-food }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: fish-oil-food
+    label: Food with fish oil omega-3
+    ingredients: [omega-3]
+    context: diet
+    design: controlled
+    result: no-effect
+    doses:
+      - { ingredient: omega-3, lo: 3.5, unit: g, basis: pct-diet, as_given: "3.5% fish oil omega-3 fatty acids in the food", source: Roush 2010a abstract }
+    summary: >-
+      On the force plate, dogs on the fish oil food improved 5.6% over 90 days and dogs on the
+      ordinary food 0.4%, and 82% against 38% of dogs improved. The abstract gives no test
+      between the two groups, so this counts as no difference until the full paper shows one.
+provenance:
+  read: [abstract]
+  note: >-
+    Recorded as no effect by the test every joint trial gets: did the study dogs do better than the
+    dogs that didn't get it? The abstract compares each group with itself, not with each other.
+    Funding isn't stated in the abstract.
+status: draft
+verified: null

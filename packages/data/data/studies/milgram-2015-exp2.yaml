@@ -9,7 +9,7 @@ citation:
   doi: "10.1016/j.jveb.2015.02.003"
 research_group: cancog-toronto
 population: { type: lab, n: 24, ages: 10.2 to 15.9, condition: "Aged lab beagles, three groups of 8" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 32, measures: tasks }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 32, measures: [tasks] }
 quality: { score: 16, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: "Quincy Animal Health (listed funder; sells Neutricks, an apoaequorin supplement)" }
 arms:

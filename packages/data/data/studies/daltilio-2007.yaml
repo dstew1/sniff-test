@@ -1,0 +1,52 @@
+id: daltilio-2007
+species: dog
+citation:
+  short: D'Altilio et al. 2007
+  first_author: D'Altilio
+  year: 2007
+  title: Therapeutic Efficacy and Safety of Undenatured Type II Collagen Singly or in Combination with Glucosamine and Chondroitin in Arthritic Dogs.
+  journal: Toxicol Mech Methods
+  pmid: "20020968"
+  doi: "10.1080/15376510600910469"
+research_group: murray-state-gupta
+population: { type: pet, n: 20, n_smallest_group: 5, condition: Dogs with arthritis, in four groups of 5 }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 120, measures: [vet-exam], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: collagen-ii
+    label: Undenatured type II collagen
+    ingredients: [collagen-type-ii]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { vet-exam: no-effect }
+    doses:
+      - { ingredient: collagen-type-ii, lo: 10, unit: mg, basis: per-dog-day, source: "D'Altilio 2007 abstract" }
+    summary: >-
+      Pain and lameness scores fell over 120 days, and the placebo dogs didn't change. The abstract
+      gives no test against placebo, so this counts as no difference until the full paper shows one.
+  - id: gluc-chond
+    label: Glucosamine and chondroitin
+    ingredients: [glucosamine, chondroitin]
+    context: combo
+    design: controlled
+    result: no-effect
+    domains: { vet-exam: no-effect }
+    doses:
+      - { ingredient: glucosamine, lo: 2000, unit: mg, basis: per-dog-day, source: "D'Altilio 2007 abstract" }
+      - { ingredient: chondroitin, lo: 1600, unit: mg, basis: per-dog-day, source: "D'Altilio 2007 abstract" }
+    summary: >-
+      The abstract gives no result against placebo for this group, so it counts as no difference
+      until the full paper shows one.
+provenance:
+  read: [abstract]
+  note: >-
+    Read from the abstract only. Both arms are recorded as no effect by the test every joint trial
+    gets: did the study dogs do better than the dogs that didn't get it? (Daniel's call for the
+    glucosamine arm, 2026-12-03; switch to mixed only if the full paper shows a pain score difference
+    against placebo.) The abstract doesn't say who scored pain and lameness; recorded as a vet exam.
+    It doesn't say the dogs were pets; they had arthritis that arose on its own, so they are
+    recorded as pet dogs.
+status: draft
+verified: null

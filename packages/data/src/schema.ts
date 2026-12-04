@@ -11,6 +11,21 @@ export const DomainResult = z.enum(['positive', 'no-effect', 'negative', 'not-te
 export const Grade = z.enum(['A', 'B', 'C', 'D', 'F', 'not-graded']);
 /** How an ingredient was given: on its own, as a named pair, inside a blend, as a whole diet, or as a behaviour (training). */
 export const Context = z.enum(['alone', 'combo', 'blend', 'diet', 'behaviour']);
+/**
+ * How a result was measured. Pressure walkways and pressure plates count as force-plate.
+ * Joint trials record a result for each of these in `arms[].domains`.
+ */
+export const Measure = z.enum(['tasks', 'force-plate', 'activity-monitor', 'vet-exam', 'owner-questionnaire']);
+export const MEASURES = Measure.options;
+/** Objective measures outrank ratings when a trial names no main measure (grading rules v1). */
+export const OBJECTIVE_MEASURES: readonly z.infer<typeof Measure>[] = ['force-plate', 'activity-monitor'];
+/** A domains key ending in this is a secondary question: shown on the study, never used for the result. */
+export const SECONDARY_SUFFIX = '-secondary';
+/** What the other dogs got. drug-only, other-supplement, dose-comparison and none mean no dogs went without it. */
+export const ComparedWith = z.enum(['placebo', 'control-food', 'untreated', 'drug-only', 'other-supplement', 'dose-comparison', 'none']);
+export const UNCONTROLLED_COMPARISONS: readonly z.infer<typeof ComparedWith>[] = ['drug-only', 'other-supplement', 'dose-comparison', 'none'];
+/** The reviews a study can be read through. Blanchard 2025 is the Senior brain review and the default. */
+export const Review = z.enum(['blanchard-2025', 'barbeau-gregoire-2022', 'patikorn-2023']);
 
 export const Dose = z
   .object({
@@ -60,6 +75,11 @@ export const Study = z.object({
     type: z.enum(['lab', 'pet', 'kennel']),
     n: z.number().int().positive(),
     n_enrolled: z.number().int().positive().optional(),
+    /**
+     * The smallest group analysed, among the groups this record covers and the group they were compared with.
+     * For a trial where each dog got both, the number that finished both. Unset = not reported in what was read.
+     */
+    n_smallest_group: z.number().int().positive().optional(),
     ages: z.string().optional(),
     condition: z.string().min(1),
   }),
@@ -67,8 +87,12 @@ export const Study = z.object({
     type: z.enum(['parallel', 'crossover', 'open-label', 'observational']),
     randomized: z.enum(['yes', 'no', 'unknown']),
     blinding: z.enum(['double', 'single', 'none', 'unknown']),
-    duration_days: z.number().int().positive(),
-    measures: z.enum(['tasks', 'questionnaire', 'both']),
+    /** For a trial where each dog got both, the length of one turn. Unset = not reported in what was read. */
+    duration_days: z.number().int().positive().optional(),
+    measures: z.array(Measure).min(1),
+    /** The measure the trial named as its main one, if it named one. */
+    main_measure: Measure.optional(),
+    compared_with: ComparedWith.optional(),
   }),
   /** Score on the modified CAMARADES checklist from Blanchard et al. 2025. null when not scored. */
   quality: z.object({ score: z.number().min(0).max(30), scored_by: z.string().min(1) }).nullable(),
@@ -76,6 +100,8 @@ export const Study = z.object({
   arms: z.array(Arm).min(1),
   provenance: z.object({
     read: z.array(z.enum(['abstract', 'full-text', 'via-review'])).min(1),
+    /** Which review `via-review` and `from_review` mean. */
+    review: Review.default('blanchard-2025'),
     from_review: z.array(z.string()).default([]),
     note: z.string().optional(),
   }),
@@ -100,8 +126,17 @@ export const Ingredient = z.object({
   kind: z.enum(['single', 'blend', 'diet', 'behaviour', 'component']),
   /** Names it appears under on labels. Label Check matches on these. */
   aliases: z.array(z.string()).default([]),
+  /**
+   * Code names that are also one maker's trademark (PCSO-524, NEM). The find box matches them, so a
+   * bottle can be matched to its page, but no page prints them beside a grade (Daniel, 2026-12-03).
+   */
+  search_names: z.array(z.string()).default([]),
   /** true = gets its own page. */
   page: z.boolean().default(false),
+  /** What it is, in a sentence or two, for a reader who has never heard of it. */
+  what: z.string().optional(),
+  /** One line at the top of the page, above the grade. For a legal line a reader must see first (CBD). */
+  page_note: z.string().optional(),
   why: z.string().optional(),
   people_vs_dogs: z.string().optional(),
   safety: z.array(z.string()).default([]),
@@ -166,16 +201,49 @@ export const Hazard = z.object({
   ca_list_c_note: z.string().optional(),
 });
 
-export const Outcome = z.object({ id: Id, name: z.string(), description: z.string() });
+export const Outcome = z.object({
+  id: Id,
+  name: z.string(),
+  description: z.string(),
+  /** true = studies for this outcome record a result per measure in `domains`, keyed by `design.measures`. */
+  results_by_measure: z.boolean().default(false),
+});
+
+/** A published paper named on a page without its own study record (a mix on a goal page). Checked by `npm run verify`. */
+export const Source = z.object({
+  pmid: z.string().regex(/^\d+$/),
+  first_author: z.string(),
+  year: z.number().int(),
+  title: z.string(),
+  journal: z.string(),
+});
 
 export const Goal = z.object({
   id: Id,
   name: z.string(),
   outcome: Id,
   intro: z.string(),
+  /** One line for the home page card: what the goal page covers. */
+  blurb: z.string().optional(),
+  /** Steps under the title: how to use the page. */
+  steps: z.array(z.string()).default([]),
+  /** The last sentence of the short answer card. */
+  short_note: z.string().optional(),
+  /** Placeholder for the find box: names a reader might type. */
+  find_hint: z.string().optional(),
+  /** true = each row says what to look for on a label, from the ingredients' aliases. */
+  label_names: z.boolean().default(false),
   based_on: z.string(),
+  /** When the searches behind this page were last run. */
+  searched_on: IsoDate.optional(),
   free_option: z.string().optional(),
   findings: z.array(z.object({ title: z.string(), text: z.string(), source: z.string(), studies: z.array(Id).default([]) })),
+  /** Trials of mixes. A trial of a mix can't say which part did the work, so none of these count toward a grade. */
+  mixes: z
+    .array(z.object({ what: z.string(), dogs: z.string(), found: z.string(), source: Source }))
+    .default([]),
+  /** The one warning at the foot of the page. */
+  warning: z.object({ title: z.string(), text: z.string(), hazard: Id.optional() }).optional(),
 });
 
 export type StudyT = z.infer<typeof Study>;
@@ -188,3 +256,6 @@ export type OutcomeT = z.infer<typeof Outcome>;
 export type GoalT = z.infer<typeof Goal>;
 export type GradeT = z.infer<typeof Grade>;
 export type ResultT = z.infer<typeof Result>;
+export type MeasureT = z.infer<typeof Measure>;
+export type DomainResultT = z.infer<typeof DomainResult>;
+export type ComparedWithT = z.infer<typeof ComparedWith>;

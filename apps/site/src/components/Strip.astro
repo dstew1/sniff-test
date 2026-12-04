@@ -1,8 +1,10 @@
 ---
 // Evidence strip: every study on the quality axis. Large on ingredient pages (sized by dogs, linked,
 // fits the screen at any width), small in lists on wide screens.
+// Scored trials (Senior brain) sit by score. Unscored trials (Joints) sit in three columns by how they
+// were run: no comparison group, fair, well run.
 import type { EvidenceRow } from '@sniff/data';
-import { BANDS, LEGEND, pctFit, placeDots, stripSummary } from '../lib/strip';
+import { BANDS, LEGEND, pctFit, placeDots, STRENGTH_BANDS, stripAxis, stripSummary } from '../lib/strip';
 
 interface Props {
   rows: EvidenceRow[];
@@ -10,10 +12,18 @@ interface Props {
 }
 const { rows, size = 'sm' } = Astro.props;
 const lg = size === 'lg';
+const axis = stripAxis(rows);
 const { dots, height, kinds } = placeDots(rows, { fit: lg, base: lg ? 8 : 6 });
 const summary = stripSummary(rows);
-const legend = LEGEND.filter((l) => kinds.has(l.kind));
-const cols = BANDS.map((b) => `${(pctFit(b.to) - pctFit(b.from)).toFixed(2)}fr`).join(' ');
+// On a strength strip a mark can be left out for more than being in a mix (a food, a trial of amounts).
+const legend = LEGEND.filter((l) => kinds.has(l.kind)).map((l) =>
+  axis === 'strength' && l.kind === 'not-counted' ? { ...l, text: 'Striped: not counted for this grade' } : l,
+);
+const bands = axis === 'score' ? BANDS.map((b) => ({ label: b.label, width: pctFit(b.to) - pctFit(b.from) })) : STRENGTH_BANDS.map((b) => ({ label: b.label, width: 100 / STRENGTH_BANDS.length }));
+const cols = bands.map((b) => `${b.width.toFixed(2)}fr`).join(' ');
+const axisText = axis === 'score' ? 'How well each study was run' : 'How each study was run';
+// The tinted zone: very high quality on a score strip, "well run" on a strength strip.
+const smallBand = axis === 'score' ? undefined : `left: ${((STRENGTH_BANDS.length - 1) / STRENGTH_BANDS.length) * 100}%`;
 ---
 {
   lg ? (
@@ -21,8 +31,8 @@ const cols = BANDS.map((b) => `${(pctFit(b.to) - pctFit(b.from)).toFixed(2)}fr`)
       <div class="card strip-card">
         <div class="strip-track" style={`height: ${height + 8}px`}>
           <div class="strip-bands" style={`grid-template-columns: ${cols}`} aria-hidden="true">
-            {BANDS.map((b, i) => (
-              <div class={i === BANDS.length - 1 ? 'strip-top-band' : ''} />
+            {bands.map((_, i) => (
+              <div class={i === bands.length - 1 ? 'strip-top-band' : ''} />
             ))}
           </div>
           {dots.map((d) => (
@@ -30,14 +40,17 @@ const cols = BANDS.map((b) => `${(pctFit(b.to) - pctFit(b.from)).toFixed(2)}fr`)
           ))}
         </div>
         <div class="strip-band-labels" style={`grid-template-columns: ${cols}`} aria-hidden="true">
-          {BANDS.map((b) => (
+          {bands.map((b) => (
             <span>{b.label}</span>
           ))}
         </div>
-        <p class="muted" style="font-size: 14px; text-align: center">How well each study was run</p>
+        <p class="muted" style="font-size: 14px; text-align: center">{axisText}</p>
       </div>
       <figcaption class="stack" style="--gap: 10px">
-        <p class="muted">{summary}. Further right means a better-run study. Tap a mark to jump to the study.</p>
+        <p class="muted">
+          {summary}. {axis === 'score' ? 'Further right means a better-run study.' : 'Further right means a better-run study; inside a column, more dogs.'} Tap a mark to
+          jump to the study.
+        </p>
         <ul class="legend">
           {legend.map((l) => (
             <li>
@@ -51,7 +64,7 @@ const cols = BANDS.map((b) => `${(pctFit(b.to) - pctFit(b.from)).toFixed(2)}fr`)
     </figure>
   ) : (
     <div class="strip-track" role="img" aria-label={summary} style={`height: ${Math.max(height, 48)}px`}>
-      <div class="strip-band" />
+      <div class="strip-band" style={smallBand} />
       {dots.map((d) => (
         <span class={d.classes} style={`left: ${d.left}; bottom: ${d.bottom}px; width: ${d.size}px; height: ${d.size}px`} />
       ))}

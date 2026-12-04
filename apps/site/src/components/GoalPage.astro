@@ -1,0 +1,298 @@
+---
+// A goal page: every supplement graded for one goal, best evidence first. One template for every goal
+// (Senior brain, Joints); what differs between goals lives in the goal's YAML.
+import Base from '../layouts/Base.astro';
+import GradeStamp from './GradeStamp.astro';
+import Strip from './Strip.astro';
+import DoseLine from './DoseLine.astro';
+import WeightBox from './WeightBox.astro';
+import Byline from './Byline.astro';
+import { fmtPerKg, GRADE_ORDER, GRADE_WORDS, measureLine, perDogText, unitLabel, type DoseRange, type GradeT } from '@sniff/data';
+import { claimLabelNames, claimNames, claimsForOutcome, contextTag, ds, hrefFromGoal } from '../lib/data';
+import { searchKey } from '../lib/find';
+import { stripAxis } from '../lib/strip';
+
+interface Props {
+  id: string;
+}
+const goal = ds.goals.find((g) => g.id === Astro.props.id)!;
+const all = claimsForOutcome(goal.outcome);
+const free = all.find((v) => v.claim.id === goal.free_option);
+const list = all.filter((v) => v.claim.id !== goal.free_option);
+const petCount = list.filter((v) => v.petEvidence).length;
+const canadaCount = list.filter((v) => v.canada.listed).length;
+const amount = (r: DoseRange) =>
+  `${r.label ? `${r.label} ` : ''}${r.per === 'dog' ? perDogText(r.lo, r.hi, r.unit) : `${r.lo === r.hi ? fmtPerKg(r.lo) : `${fmtPerKg(r.lo)} to ${fmtPerKg(r.hi)}`} ${unitLabel(r.unit)} per kg`}`;
+// Only per-kg amounts change with a weight. A row whose amounts are all per dog says "per day" and nothing more.
+const scales = (rs: DoseRange[]) => rs.some((r) => r.per === 'kg');
+// Score axis (Senior brain) or the three columns of the facts path (Joints).
+const axis = stripAxis(list.flatMap((v) => v.rows));
+
+// The short answer, counted from the grades themselves so it can never drift from the list below.
+const count = (g: GradeT) => list.filter((v) => v.grade.grade === g).length;
+const has = (n: number) => (n === 1 ? 'has' : 'have');
+const PHRASE: Record<GradeT, (n: number) => string> = {
+  A: (n) => `${n} ${has(n)} strong evidence`,
+  B: (n) => `${n} ${has(n)} good evidence`,
+  C: (n) => `${n} ${has(n)} some evidence that isn't settled`,
+  D: (n) => `${n} ${n === 1 ? 'is' : 'are'} unproven in dogs`,
+  F: (n) => `${n} ${n === 1 ? 'was' : 'were'} tested and didn't help`,
+  'not-graded': (n) => `${n} couldn't be graded`,
+};
+const parts = GRADE_ORDER.filter((g) => count(g) > 0).map((g) => PHRASE[g](count(g)));
+const tally = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : (parts[0] ?? '');
+const strong = count('A');
+const headline = strong > 0 ? `${strong} of ${list.length} ${has(strong)} strong evidence.` : 'Nothing here has strong evidence yet.';
+const warnHref = goal.warning?.hazard ? `/danger-list/#${goal.warning.hazard}` : '/danger-list/';
+---
+<Base title={`${goal.name}: Sniff Test`} description={goal.intro} current={goal.id}>
+  <section aria-labelledby="goal-name" class="stack" style="--gap: 14px">
+    <h1 id="goal-name" class="display display--sm">{goal.name}</h1>
+    <p class="lede">{goal.intro}</p>
+    {
+      goal.steps.length > 0 && (
+        <ol class="steps" aria-label="How to use this page">
+          {goal.steps.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ol>
+      )
+    }
+    <div class="card card--strong stack" style="--gap: 8px; max-width: 760px">
+      <p class="label">The short answer</p>
+      <p class="verdict-words">{headline}</p>
+      <p>Of the {list.length} we looked at, {tally}.{goal.short_note ? ` ${goal.short_note}` : ''}</p>
+    </div>
+    <Byline page={goal.name} />
+  </section>
+
+  <section id="claims" aria-labelledby="list-h" class="section" style="gap: 16px">
+    <div class="section-head">
+      <h2 id="list-h">Every supplement, best evidence first</h2>
+      <p class="num muted" style="font-size: 14px" role="status">Showing <span data-shown-count>{list.length}</span> of {list.length}</p>
+    </div>
+    <div class="find js-only">
+      <label for="find">Find a supplement</label>
+      <input id="find" class="find-input" type="search" autocomplete="off" spellcheck="false" placeholder={goal.find_hint ?? ''} data-find />
+    </div>
+    <div role="group" aria-label="Filter the list" class="row" style="--gap: 8px">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter" data-filter="pet" aria-pressed="false">Tested in pet dogs ({petCount})</button>
+      <button type="button" class="filter" data-filter="canada" aria-pressed="false">Allowed in Canada ({canadaCount})</button>
+    </div>
+    <div class="wide-only row" style="--gap: 16px 32px; align-items: flex-start">
+      <ul class="legend card" style="padding: 12px 16px; flex: 3 1 420px" aria-label="How to read the study strips">
+        {
+          axis === 'score' ? (
+            <li>Each mark is a study. Further right means better run; the tinted zone is very high quality.</li>
+          ) : (
+            <li>Each mark is a study, in one of three columns: no comparison group, fair, or well run (the tinted zone).</li>
+          )
+        }
+        <li><span class="dot dot--square" aria-hidden="true"></span>Lab dogs</li>
+        <li><span class="dot dot--circle" aria-hidden="true"></span>Pet dogs</li>
+        <li><span class="dot dot--circle dot--hollow" aria-hidden="true"></span>No effect</li>
+        <li><span class="dot dot--circle dot--half" aria-hidden="true"></span>Mixed results</li>
+        <li><span class="dot dot--circle dot--red" aria-hidden="true"></span>Made things worse</li>
+        <li><span class="dot dot--circle dot--faded" aria-hidden="true"></span>No comparison group</li>
+        <li><span class="dot dot--circle dot--striped" aria-hidden="true"></span>{axis === 'score' ? 'Given in a mix, not counted' : 'Not counted for this grade'}</li>
+      </ul>
+      <div style="flex: 1 1 280px">
+        <WeightBox id="w-list" />
+      </div>
+    </div>
+    {
+      axis === 'strength' && (
+        <p class="muted" style="font-size: 15px; max-width: 70ch">
+          A force plate is a pad that measures how much weight a dog puts on each leg. Under each supplement: what each kind of measure found, in the trials
+          that compared dogs that got it with dogs that didn't.
+        </p>
+      )
+    }
+
+    <ul class="claim-list">
+      {
+        list.map((v) => {
+          const g = v.grade.grade;
+          const graded = g !== 'F' && g !== 'not-graded';
+          const line = measureLine(v.rows);
+          const look = goal.label_names ? claimLabelNames(v.claim) : [];
+          return (
+            <li class="claim-row" data-claim-row data-pet={String(v.petEvidence)} data-canada={String(v.canada.listed)} data-names={claimNames(v.claim).map(searchKey).join('|')}>
+              <GradeStamp grade={g} size="sm" />
+              <div class="claim-main">
+                <h3>
+                  <a class="claim-name" href={hrefFromGoal(v.claim.page, goal.id)}>{v.claim.title}</a>
+                </h3>
+                <p>
+                  <span class="grade-words">{GRADE_WORDS[g]}</span>
+                  <span class="muted"> · {contextTag(v.claim)}{v.labOnly ? ' · only in lab dogs' : ''}</span>
+                </p>
+                <p class="muted" style="max-width: 62ch">{v.claim.summary}</p>
+                {line && <p class="measure-line">{line}</p>}
+                {look.length > 0 && (
+                  <p class="look-for">
+                    <span class="muted">On the label, look for:</span> {look.join(', ')}
+                  </p>
+                )}
+              </div>
+              <div class="claim-strip wide-only">
+                <Strip rows={v.rows} />
+              </div>
+              <div class="claim-dose wide-only">
+                {graded && v.ranges.length ? (
+                  <>
+                    <p class="label">
+                      {scales(v.ranges) ? (
+                        <>
+                          <span data-when="no-weight">Study dogs got, per day</span>
+                          <span data-when="weight">
+                            Scaled to a <span data-dog-label /> dog, per day
+                          </span>
+                        </>
+                      ) : (
+                        'Study dogs got, per day'
+                      )}
+                    </p>
+                    <p class="num" style="font-size: 17px; font-weight: 600; line-height: 1.35">
+                      {v.ranges.map((r) => (
+                        <span style="display: block">
+                          {r.label ? `${r.label} ` : ''}
+                          <DoseLine lo={r.lo} hi={r.hi} unit={r.unit} per={r.per} />
+                        </span>
+                      ))}
+                    </p>
+                    {scales(v.ranges) && (
+                      <p class="muted" style="font-size: 14px" data-when="weight">
+                        Tested at {v.ranges.map(amount).join(', ')}.
+                      </p>
+                    )}
+                  </>
+                ) : v.ranges.length ? (
+                  <>
+                    <p class="label">{g === 'F' ? "Didn't help at" : 'Tested at'}</p>
+                    <p class="num" style="font-size: 17px; font-weight: 600">{v.ranges.map(amount).join(', ')}</p>
+                    {v.claim.dose_note && <p class="muted" style="font-size: 14px">{v.claim.dose_note}</p>}
+                  </>
+                ) : (
+                  <>
+                    <p class="label">Amount</p>
+                    <p class="num" style="font-size: 17px; font-weight: 600">{v.rows.length ? 'Not reported' : 'No dog studies'}</p>
+                  </>
+                )}
+                <p class={v.canada.tone === 'neg' ? 'canada-no' : 'muted'} style="font-size: 14px">{v.canada.text}</p>
+                {/* At most two tags a row: who checked the grade, and who paid for the studies. */}
+                <div class="row" style="--gap: 6px; margin-top: 6px">
+                  <span class="chip chip--ink">{v.status}</span>
+                  <span class="chip">{v.funding}</span>
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+    <p data-find-empty hidden>
+      Nothing on this list matches. We only list what we've read the dog studies on. <a href="/danger-list/">Dog ate something? See the danger list</a>
+    </p>
+    <p class="muted" style="font-size: 15px">
+      Amounts are what researchers gave the study dogs. They are not doses for your dog. <a href="/how-we-grade/">What the grades mean</a>
+    </p>
+    {
+      goal.searched_on && (
+        <p class="muted" style="font-size: 14px; max-width: 70ch">
+          Evidence last searched: <span class="num">{goal.searched_on}</span>. {goal.based_on}
+        </p>
+      )
+    }
+  </section>
+
+  {
+    goal.mixes.length > 0 && (
+      <section id="mixes" aria-labelledby="mixes-h" class="section">
+        <h2 id="mixes-h">Mixes</h2>
+        <p style="max-width: 70ch">
+          Most joint chews mix several of these. A trial of a mix can't say which part did the work, so none of these count toward a grade above.
+        </p>
+        <details class="more">
+          <summary>The {goal.mixes.length} mixes we found trials of</summary>
+          <ul class="mix-list">
+            {goal.mixes.map((m) => (
+              <li>
+                <p style="font-weight: 700">{m.what}</p>
+                <p>
+                  {m.dogs}. {m.found}{' '}
+                  <a class="num" style="font-size: 14px" href={`https://pubmed.ncbi.nlm.nih.gov/${m.source.pmid}/`} rel="noopener">
+                    {m.source.first_author} {m.source.year}
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="findings-h" class="section">
+    <h2 id="findings-h">Good to know</h2>
+    <div class="grid-auto" style="--min: 250px">
+      {
+        goal.findings.map((f) => (
+          <div class="card stack" style="--gap: 10px">
+            <h3 style="font-size: 22px">{f.title}</h3>
+            <p>{f.text}</p>
+            <p class="num muted" style="font-size: 13px; margin-top: auto">{f.source}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    free && (
+      <section aria-labelledby="free-h" class="card card--strong row" style="--gap: 24px 40px; padding: 24px">
+        <div class="stack" style="flex: 999 1 460px; --gap: 10px">
+          <p class="label">Before you buy anything · Free</p>
+          <h2 id="free-h" style="font-size: 28px">
+            <a href={free.href} class="claim-name">{free.claim.title}</a>
+          </h2>
+          <p style="max-width: 64ch">{free.claim.summary}</p>
+          <p>
+            <span class="grade-words">
+              {free.grade.grade === 'not-graded' ? '' : `${free.grade.grade}: `}
+              {GRADE_WORDS[free.grade.grade]}
+            </span>
+          </p>
+        </div>
+        <div class="stack wide-only" style="flex: 1 1 260px; --gap: 8px">
+          <Strip rows={free.rows} />
+          <p class="num muted" style="font-size: 13px">Lab beagles: helped. Pet dogs: no difference.</p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    goal.warning && (
+      <aside aria-label={goal.warning.title} class="callout-danger">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l9.5 17h-19z" />
+          <path d="M12 10v4" />
+          <path d="M12 17.5v.5" />
+        </svg>
+        <div class="stack" style="flex: 1 1 320px; --gap: 6px">
+          <h2 style="font-size: 22px">{goal.warning.title}</h2>
+          <p style="max-width: 70ch">{goal.warning.text}</p>
+          <a href={warnHref} style="font-weight: 700; display: inline-flex; align-items: center; min-height: 44px">
+            See the danger list
+          </a>
+        </div>
+      </aside>
+    )
+  }
+</Base>
+
+<script>
+  import '../scripts/list.ts';
+</script>

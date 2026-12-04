@@ -10,7 +10,7 @@ citation:
   doi: "10.3389/fpsyg.2018.02217"
 research_group: vienna
 population: { type: pet, n: 79, n_enrolled: 115, ages: 7.1 to 14.4, condition: "Pet dogs over 6 years old, 30 breeds" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 365, measures: tasks }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 365, measures: [tasks] }
 quality: { score: 17, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: "Royal Canin (a co-author works at its research centre)" }
 arms:

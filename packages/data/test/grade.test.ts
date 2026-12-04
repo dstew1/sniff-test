@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadData } from '../src/load';
-import { strengthOf, suggestForClaim, suggestGrade, type EvidenceRow } from '../src/grade';
+import { allowedResults, evidenceRows, RULES_VERSION, STRONG_MIN_GROUP, strengthOf, suggestForClaim, suggestGrade, type EvidenceRow, type TrialFacts } from '../src/grade';
 import type { StudyT } from '../src/schema';
 
 // The grades the rules must suggest for every launch claim (architecture doc, section 4).
@@ -24,6 +24,20 @@ const EXPECTED: Record<string, string> = {
   'grape-blueberry-extract.senior-cognition.alone': 'C',
   'tryptophan.senior-cognition.alone': 'not-graded',
   'melatonin.senior-cognition.alone': 'not-graded',
+  // Joints (rules v1, 2026-12-03). The scenarios in the joints research doc, part 3.
+  'omega-3.joint-mobility.diet': 'C',
+  'omega-3.joint-mobility.alone': 'C',
+  'green-lipped-mussel.joint-mobility.alone': 'C',
+  'green-lipped-mussel.joint-mobility.combo': 'C',
+  'glucosamine.joint-mobility.combo': 'F',
+  'glucosamine.joint-mobility.alone': 'not-graded',
+  'collagen-type-ii.joint-mobility.alone': 'C',
+  'collagen-peptides.joint-mobility.alone': 'C',
+  'eggshell-membrane.joint-mobility.alone': 'C',
+  'cbd.joint-mobility.alone': 'C',
+  'turmeric.joint-mobility.alone': 'C',
+  'msm.joint-mobility.alone': 'not-graded',
+  'same.joint-mobility.alone': 'F',
 };
 
 test('every launch claim gets the expected suggested grade', () => {
@@ -42,6 +56,52 @@ test('study strength thresholds', () => {
   assert.equal(strengthOf('controlled', null), 'fair');
   assert.equal(strengthOf('uncontrolled', 24), 'weak');
   assert.equal(strengthOf('observational', 24), 'observational');
+});
+
+test('facts path: strong needs randomized, double-blinded and 10 or more dogs in the smallest group', () => {
+  assert.equal(RULES_VERSION, 'v1');
+  const ok: TrialFacts = { randomized: 'yes', blinding: 'double', nSmallest: STRONG_MIN_GROUP };
+  assert.equal(strengthOf('controlled', null, ok), 'strong');
+  // Each condition failing alone gives fair.
+  assert.equal(strengthOf('controlled', null, { ...ok, randomized: 'no' }), 'fair');
+  assert.equal(strengthOf('controlled', null, { ...ok, randomized: 'unknown' }), 'fair');
+  assert.equal(strengthOf('controlled', null, { ...ok, blinding: 'single' }), 'fair');
+  assert.equal(strengthOf('controlled', null, { ...ok, blinding: 'unknown' }), 'fair');
+  assert.equal(strengthOf('controlled', null, { ...ok, nSmallest: STRONG_MIN_GROUP - 1 }), 'fair');
+  // Unknown counts as not met: a group size the paper we read doesn't give is never assumed.
+  assert.equal(strengthOf('controlled', null, { ...ok, nSmallest: undefined }), 'fair');
+  // No comparison group is weak whatever the facts.
+  assert.equal(strengthOf('uncontrolled', null, ok), 'weak');
+  assert.equal(strengthOf('observational', null, ok), 'observational');
+  // A quality score always wins: the facts path never touches a scored (Senior brain) trial.
+  assert.equal(strengthOf('controlled', 14, ok), 'fair');
+  assert.equal(strengthOf('controlled', 13, ok), 'weak');
+});
+
+test('no Senior brain trial reaches the facts path', () => {
+  const ds = loadData(undefined, { fresh: true });
+  for (const c of ds.claims.filter((x) => x.outcome === 'senior-cognition'))
+    for (const r of evidenceRows(c, ds))
+      if (r.qs === null) assert.equal(r.study.population.n_smallest_group, undefined, `${r.study.id} would go down the facts path`);
+});
+
+test('rule P1: an arm result follows its per-measure results', () => {
+  assert.equal(allowedResults(undefined), null);
+  assert.equal(allowedResults({}), null);
+  assert.deepEqual(allowedResults({ 'force-plate': 'no-effect', 'owner-questionnaire': 'no-effect' }), ['no-effect']);
+  assert.deepEqual(allowedResults({ 'force-plate': 'positive', 'vet-exam': 'positive' }), ['positive']);
+  // An objective measure outranks a rating when no main measure is named.
+  assert.deepEqual(allowedResults({ 'force-plate': 'positive', 'vet-exam': 'no-effect' }), ['positive']);
+  // A benefit seen only by owners or vets, with no change on the force plate, is mixed.
+  assert.deepEqual(allowedResults({ 'force-plate': 'no-effect', 'vet-exam': 'positive' }), ['mixed']);
+  assert.deepEqual(allowedResults({ 'owner-questionnaire': 'positive', 'vet-exam': 'no-effect' }), ['mixed']);
+  // The named main measure decides.
+  assert.deepEqual(allowedResults({ 'owner-questionnaire': 'no-effect', 'vet-exam': 'positive' }, 'owner-questionnaire'), ['mixed']);
+  assert.deepEqual(allowedResults({ 'force-plate': 'positive', 'activity-monitor': 'no-effect' }, 'force-plate'), ['positive']);
+  assert.deepEqual(allowedResults({ 'force-plate': 'no-effect', 'owner-questionnaire': 'positive' }, 'owner-questionnaire'), ['mixed']);
+  // A secondary question never moves the result (Hielm-Björkman 2012).
+  assert.deepEqual(allowedResults({ 'force-plate': 'no-effect', 'owner-questionnaire-secondary': 'positive' }), ['no-effect']);
+  assert.deepEqual(allowedResults({ 'force-plate': 'negative', 'vet-exam': 'positive' }), ['negative', 'mixed']);
 });
 
 // Synthetic rows for rules the launch data doesn't reach yet.

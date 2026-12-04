@@ -1,0 +1,42 @@
+id: soontornvipart-2024
+species: dog
+citation:
+  short: Soontornvipart et al. 2024
+  first_author: Soontornvipart
+  year: 2024
+  title: "Cannabidiol plus krill oil supplementation improves chronic stifle osteoarthritis in dogs: A double-blind randomized controlled trial."
+  journal: Vet J
+  pmid: "39179145"
+  doi: "10.1016/j.tvjl.2024.106227"
+research_group: chulalongkorn-soontornvipart
+population: { type: pet, n: 30, condition: "Dogs with knee arthritis, in three groups. Three placebo dogs left the trial as they got worse" }
+design: { type: parallel, randomized: "yes", blinding: double, measures: [owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: industry, who: The CBD supplier (an author founded it) }
+arms:
+  - id: krill-oil
+    label: Krill oil biscuit
+    ingredients: [omega-3]
+    context: alone
+    design: controlled
+    result: no-effect
+    summary: >-
+      Owners' pain scores improved over time on krill oil. The abstract gives no krill oil against
+      placebo result, so this counts as no difference until the full paper shows one.
+  - id: cbd-krill
+    label: CBD and krill oil biscuit
+    ingredients: [cbd, omega-3]
+    context: blend
+    design: controlled
+    result: positive
+    domains: { owner-questionnaire: positive }
+    summary: >-
+      Owners' pain scores were better than on placebo, but no different from krill oil alone.
+provenance:
+  read: [abstract]
+  note: >-
+    The krill oil arm is recorded as no effect by the test every joint trial gets: did the study
+    dogs do better than the dogs that didn't get it? The abstract doesn't give the trial's length,
+    the amounts, or how many dogs were in each group.
+status: draft
+verified: null

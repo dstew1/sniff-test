@@ -10,7 +10,8 @@ citation:
   doi: "10.3389/fnut.2018.00127"
 research_group: purina
 population: { type: pet, n: 87, ages: 9 to 16, condition: "Pet dogs with signs of cognitive dysfunction, three groups of 29" }
-design: { type: parallel, randomized: yes, blinding: double, duration_days: 90, measures: questionnaire }
+# measures: "The pet owner was required to complete a Senior Canine Behavior Questionnaire" (full text, PMC6299068, Methods).
+design: { type: parallel, randomized: yes, blinding: double, duration_days: 90, measures: [owner-questionnaire] }
 quality: { score: 23, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: Nestlé Purina (author affiliation) }
 arms:

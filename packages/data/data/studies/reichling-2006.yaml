@@ -10,7 +10,9 @@ citation:
   doi: "10.1024/0036-7281.148.5.257"
 research_group: heidelberg
 population: { type: pet, n: 37, n_enrolled: 42, ages: mean 11.4, condition: Elderly pet dogs with age-related behaviour problems }
-design: { type: open-label, randomized: no, blinding: none, duration_days: 56, measures: questionnaire }
+# measures: run in 10 vet practices, efficacy "judged by the investigator" (PubMed abstract). The abstract doesn't say
+# whether owners' reports fed the clinical sign scores.
+design: { type: open-label, randomized: no, blinding: none, duration_days: 56, measures: [vet-exam] }
 quality: { score: 10, scored_by: Blanchard et al. 2025 }
 funding: { flag: unknown }
 arms:

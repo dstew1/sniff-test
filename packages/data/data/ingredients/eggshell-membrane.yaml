@@ -1,0 +1,20 @@
+id: eggshell-membrane
+name: Eggshell membrane
+kind: single
+page: true
+what: The thin skin inside an eggshell, dried and ground.
+aliases:
+  - ESM
+  - hydrolysed eggshell membrane
+  - eggshell membrane powder
+# One maker's brand name for its eggshell membrane, from the trial title.
+search_names: [NEM]
+safety:
+  - In a 6-week trial, vomiting and loose stool were about as common on placebo (8 times in 5 dogs) as on eggshell membrane (7 times in 4 dogs).
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements: []
+  effective: "2017-11-13"
+  checked_on: "2026-12-03"

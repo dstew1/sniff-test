@@ -1,0 +1,24 @@
+id: glucosamine.joint-mobility.alone
+page: glucosamine
+outcome: joint-mobility
+context: alone
+title: Glucosamine
+context_label: On its own
+summary: Never tested on its own in dogs, as far as we found. Every trial gave it with chondroitin.
+dose_parts:
+  - label: ""
+    ingredients: [glucosamine]
+dose_note: Only ever tested with chondroitin.
+evidence:
+  - { study: kampa-2023, arm: joint-chew, counts: false, why_not: "Given with chondroitin, MSM and avocado and soy extract." }
+  - { study: scott-2017, arm: gluc-chond-plus, counts: false, why_not: Given with chondroitin and one more ingredient. }
+  - { study: moreau-2003, arm: gluc-chond, counts: false, why_not: Given with chondroitin. }
+  - { study: gupta-2012, arm: gluc-chond, counts: false, why_not: Given with chondroitin. }
+  - { study: daltilio-2007, arm: gluc-chond, counts: false, why_not: Given with chondroitin. }
+  - { study: mccarthy-2007, arm: gluc-chond, counts: false, why_not: Given with chondroitin. }
+  - { study: alves-2017, arm: joint-supplement, counts: false, why_not: Given with chondroitin and hyaluronic acid. }
+would_change:
+  up: A trial that tests glucosamine on its own, against a placebo, and finds a benefit.
+  down: A trial that tests it on its own and finds no difference.
+grade: { final: null, override_reason: null, history: [] }
+status: draft

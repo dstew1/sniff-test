@@ -8,7 +8,7 @@ citation:
   journal: Vet Med
 research_group: hills
 population: { type: pet, n: 125, ages: 7 to 20, condition: Older pet dogs with age-related behaviour changes }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 60, measures: questionnaire }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 60, measures: [owner-questionnaire] }
 quality: { score: 18, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: "Hill's (tested its own b/d food)" }
 arms:

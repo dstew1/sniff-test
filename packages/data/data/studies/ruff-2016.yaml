@@ -1,0 +1,36 @@
+id: ruff-2016
+species: dog
+citation:
+  short: Ruff et al. 2016
+  first_author: Ruff
+  year: 2016
+  title: "Effectiveness of NEM(®) brand eggshell membrane in the treatment of suboptimal joint function in dogs: a multicenter, randomized, double-blind, placebo-controlled study."
+  journal: Vet Med (Auckl)
+  pmid: "30050844"
+  doi: "10.2147/VMRR.S101842"
+research_group: esm-ruff
+population: { type: pet, n: 45, n_enrolled: 51, n_smallest_group: 21, condition: "Pet dogs with stiff or sore joints, at 8 vet clinics. One clinic's dogs were left out of the analysis" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 42, measures: [owner-questionnaire, vet-exam], main_measure: owner-questionnaire, compared_with: placebo }
+quality: null
+funding: { flag: industry, who: "The maker (two authors work for it, one consults for it)" }
+arms:
+  - id: eggshell-membrane
+    label: Eggshell membrane
+    ingredients: [eggshell-membrane]
+    context: alone
+    design: controlled
+    result: mixed
+    domains: { owner-questionnaire: no-effect, vet-exam: positive }
+    doses:
+      - { ingredient: eggshell-membrane, lo: 13.5, unit: mg, basis: per-kg-bw-day, as_given: "about 13.5 mg per kg (6 mg per lb), once a day", source: Ruff 2016 full text }
+    summary: >-
+      Owners' joint function score, the main measure, was better than on placebo at 1 week (P =
+      0.028) but not at 6 weeks (P = 0.155). The vets' pain score was better than on placebo at 6
+      weeks (P = 0.012).
+provenance:
+  read: [full-text]
+  note: >-
+    The abstract gives a 22.5% improvement at 6 weeks; the paper's results give 21.1%. The
+    paper's figures are used.
+status: draft
+verified: null

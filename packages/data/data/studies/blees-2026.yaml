@@ -1,0 +1,34 @@
+id: blees-2026
+species: dog
+citation:
+  short: Blees et al. 2026
+  first_author: Blees
+  year: 2026
+  title: Placebo-controlled randomized clinical study using a collagen hydrolysate-enriched diet in dogs with osteoarthritis.
+  journal: Vet J
+  pmid: "42926012"
+  doi: "10.1016/j.tvjl.2026.106946"
+research_group: utrecht-blees
+population: { type: pet, n: 36, n_enrolled: 45, n_smallest_group: 17, condition: "Dogs with arthritis seen on X-ray and mild signs. 17 on the collagen food and 19 on the same food without it finished" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 84, measures: [owner-questionnaire, force-plate], main_measure: owner-questionnaire, compared_with: control-food }
+quality: null
+funding: { flag: industry, who: Darling Ingredients (the maker) }
+arms:
+  - id: collagen-food
+    label: Food with collagen peptides
+    ingredients: [collagen-peptides]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { owner-questionnaire: no-effect, force-plate: no-effect }
+    summary: >-
+      No difference from the same food without collagen on owners' scores (the main measure) or on
+      the force plate. Both groups improved, so owners saw improvement on the plain food too.
+provenance:
+  read: [abstract]
+  note: >-
+    Counted as collagen peptides tested alone (Daniel's call, 2026-12-03): the control food was the
+    same food without the collagen. The amount isn't in the abstract. The abstract doesn't say the
+    dogs were pets; they had arthritis that arose on its own, so they are recorded as pet dogs.
+status: draft
+verified: null

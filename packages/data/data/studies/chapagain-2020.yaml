@@ -10,7 +10,7 @@ citation:
   doi: "10.1371/journal.pone.0238517"
 research_group: vienna
 population: { type: pet, n: 94, n_enrolled: 119, ages: 6.1 to 14, condition: Pet dogs over 6 years old }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 365, measures: tasks }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 365, measures: [tasks] }
 quality: { score: 24, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: Royal Canin (fully funded the study) }
 arms:

@@ -1,0 +1,38 @@
+id: deparle-2005
+species: dog
+citation:
+  short: Deparle et al. 2005
+  first_author: Deparle
+  year: 2005
+  title: Efficacy and safety of glycosylated undenatured type-II collagen (UC-II) in therapy of arthritic dogs.
+  journal: J Vet Pharmacol Ther
+  pmid: "16050819"
+  doi: "10.1111/j.1365-2885.2005.00668.x"
+research_group: murray-state-gupta
+population: { type: pet, n: 15, n_smallest_group: 5, condition: Overweight dogs with arthritis, in three groups of 5 }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 90, measures: [vet-exam], compared_with: untreated }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: collagen-ii
+    label: Undenatured type II collagen, 1 or 10 mg
+    ingredients: [collagen-type-ii]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { vet-exam: no-effect }
+    doses:
+      - { ingredient: collagen-type-ii, lo: 1, hi: 10, unit: mg, basis: per-dog-day, source: Deparle 2005 abstract }
+    summary: >-
+      Pain and lameness scores fell over 90 days on both amounts, more on 10 mg, and came back when
+      it stopped. The abstract gives no test against the dogs that got none, so this counts as no
+      difference until the full paper shows one.
+provenance:
+  read: [abstract]
+  note: >-
+    Recorded as no effect by the test every joint trial gets: did the study dogs do better than the
+    dogs that didn't get it? The abstract doesn't say who scored pain; recorded as a vet exam. It
+    doesn't say the dogs were pets; they had arthritis that arose on its own, so they are recorded as
+    pet dogs. Funding isn't in the abstract.
+status: draft
+verified: null

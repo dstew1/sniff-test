@@ -1,0 +1,21 @@
+id: chondroitin
+name: Chondroitin
+kind: single
+page: true
+what: >-
+  A building block of cartilage, usually made from animal cartilage. Nearly always sold with
+  glucosamine. One trial, from 2002, tested chondroitin alone. We haven't been able to read it
+  yet, so chondroitin alone has no grade here.
+aliases:
+  - chondroitin sulphate
+  - chondroitin sulfate
+safety:
+  - Dogs that ate a whole bag or bottle of joint tablets (about 100 to 200 in two reports) have had liver failure and damage to other organs. Some joint tablets also contain manganese. See the danger list.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses]
+  routes: [oral]
+  label_statements: []
+  effective: "2026-02-09"
+  note: Shown here is the entry for chondroitin sulphate.
+  checked_on: "2026-12-03"

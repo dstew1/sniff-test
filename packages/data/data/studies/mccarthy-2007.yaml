@@ -1,0 +1,32 @@
+id: mccarthy-2007
+species: dog
+citation:
+  short: McCarthy et al. 2007
+  first_author: McCarthy
+  year: 2007
+  title: Randomised double-blind, positive-controlled trial to assess the efficacy of glucosamine/chondroitin sulfate for the treatment of dogs with osteoarthritis.
+  journal: Vet J
+  pmid: "16647870"
+  doi: "10.1016/j.tvjl.2006.02.015"
+research_group: mccarthy-dublin
+population: { type: pet, n: 35, condition: Dogs with hip or elbow arthritis confirmed by a vet }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 70, measures: [vet-exam], compared_with: drug-only }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: gluc-chond
+    label: Glucosamine and chondroitin
+    ingredients: [glucosamine, chondroitin]
+    context: combo
+    design: uncontrolled
+    result: positive
+    summary: >-
+      Compared with a pain drug (carprofen), not with a placebo. Vets scored pain, weight bearing and
+      severity better by day 70 than at the start. The pain drug worked faster.
+provenance:
+  read: [abstract]
+  note: >-
+    The abstract doesn't say the dogs were pets; they had arthritis that arose on its own, so they
+    are recorded as pet dogs. The amount and funding aren't in the abstract.
+status: draft
+verified: null

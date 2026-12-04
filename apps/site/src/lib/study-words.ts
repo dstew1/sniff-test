@@ -27,17 +27,73 @@ export const BLINDING_WORDS: Record<StudyT['design']['blinding'], string> = {
   unknown: '',
 };
 
-export const MEASURE_WORDS: Record<StudyT['design']['measures'], string> = {
+type MeasureT = StudyT['design']['measures'][number];
+
+/** One measure, as it sits in a sentence: "Measured with a force plate and owners' questionnaires." */
+export const MEASURE_WORDS: Record<MeasureT, string> = {
   tasks: 'thinking tasks',
-  questionnaire: 'owner or vet questionnaires',
-  both: 'thinking tasks and questionnaires',
+  'force-plate': 'a force plate (how much weight a dog puts on each leg)',
+  'activity-monitor': 'an activity collar',
+  'vet-exam': 'a vet exam',
+  'owner-questionnaire': "owners' questionnaires",
 };
 
-export const READ_WORDS: Record<StudyT['provenance']['read'][number], string> = {
+/** "thinking tasks", "a force plate and a vet exam", "a, b and c". */
+export function measuresText(measures: readonly MeasureT[]): string {
+  const w = measures.map((m) => MEASURE_WORDS[m]);
+  return w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w.at(-1)}` : (w[0] ?? '');
+}
+
+/** What each measure found, as a short label on a study card. */
+export const MEASURE_LABELS: Record<MeasureT, string> = {
+  tasks: 'Thinking tasks',
+  'force-plate': 'Force plate',
+  'activity-monitor': 'Activity collar',
+  'vet-exam': 'Vet exam',
+  'owner-questionnaire': 'Owners',
+};
+
+/** What the other dogs in a trial got, as a sentence after "how it was done". */
+export const COMPARED_WORDS: Record<NonNullable<StudyT['design']['compared_with']>, string> = {
+  placebo: 'The other dogs got a dummy treatment (a placebo).',
+  'control-food': 'The other dogs ate a food without it.',
+  untreated: 'The other dogs got nothing.',
+  'drug-only': 'The other dogs got a pain drug. There was no placebo.',
+  'other-supplement': 'The other dogs got another supplement. There was no placebo.',
+  'dose-comparison': 'Every dog got some. The groups got different amounts.',
+  none: 'The same dogs were followed over time.',
+};
+
+/** "How it was done", in full: the design, what the other dogs got, and who knew. */
+export function howItWasDone(d: StudyT['design']): string {
+  // A trial where every dog got some didn't compare with dogs that didn't get it, whatever its layout.
+  const design = d.compared_with === 'dose-comparison' ? 'Dogs were split into groups' : DESIGN_WORDS[d.type];
+  return [`${design}.`, d.compared_with ? COMPARED_WORDS[d.compared_with] : '', BLINDING_WORDS[d.blinding]].filter(Boolean).join(' ');
+}
+
+/** The reviews a study can be read through, as the page names them. */
+export const REVIEW_WORDS: Record<StudyT['provenance']['review'], string> = {
+  'blanchard-2025': "the 2025 review's tables",
+  'barbeau-gregoire-2022': 'the 2022 joint review',
+  'patikorn-2023': 'the 2023 CBD review',
+};
+
+export const READ_WORDS: Record<Exclude<StudyT['provenance']['read'][number], 'via-review'>, string> = {
   abstract: 'the abstract',
   'full-text': 'the full paper',
-  'via-review': "the 2025 review's tables",
 };
+
+/** "the abstract, the full paper", "the 2023 CBD review". What we read, in the page's words. */
+export const readText = (p: StudyT['provenance']) => p.read.map((r) => (r === 'via-review' ? REVIEW_WORDS[p.review] : READ_WORDS[r])).join(', ');
+
+/** "28 days", or "length not reported" when the paper we read doesn't say. */
+export const lengthText = (days: number | undefined) => (days === undefined ? 'length not reported' : durationText(days));
+
+/** How an amount reads on a study card: "5 mg per kg a day", "10 mg per dog a day", "3.5% of the food". */
+export function doseBasisText(amount: string, unit: string, basis: StudyT['arms'][number]['doses'][number]['basis']): string {
+  if (basis === 'pct-diet') return `${amount}% of the food`;
+  return `${amount} ${unit}${basis === 'per-kg-bw-day' ? ' per kg a day' : ' per dog a day'}`;
+}
 
 /** Who paid for one study, as a sentence. The names are on the study's own card. */
 export const FUNDING_WORDS: Record<FundingFlag, string> = {

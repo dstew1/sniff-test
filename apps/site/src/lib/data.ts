@@ -3,6 +3,7 @@ import {
   byId,
   checkIntegrity,
   claimDoseRanges,
+  claimsForPage,
   evidenceRows,
   gradeRank,
   loadData,
@@ -10,6 +11,7 @@ import {
   type ClaimT,
   type DoseRange,
   type EvidenceRow,
+  type GoalT,
   type GradeT,
   type IngredientT,
   type StudyT,
@@ -158,15 +160,37 @@ export function claimsForOutcome(outcome: string): ClaimView[] {
     .sort(byGradeThenProof);
 }
 
-/** Every name a reader might type to find a claim: its title, its ingredients and what labels call them. */
+/**
+ * Every name a reader might type to find a claim: its title, its ingredients and what labels call them.
+ * Includes code names that are one maker's trademark (search_names): the find box matches them, the page never prints them.
+ */
 export function claimNames(claim: ClaimT): string[] {
   const names = [claim.title];
   for (const id of [claim.page, ...claim.also_on]) {
     const ing = ingredientsById.get(id);
-    if (ing) names.push(ing.name, ...ing.aliases);
+    if (ing) names.push(ing.name, ...ing.aliases, ...ing.search_names);
   }
   return [...new Set(names)];
 }
+
+/** "On the label, look for": the first few label names of each ingredient in a claim. Never a code name or a brand. */
+export function claimLabelNames(claim: ClaimT, perIngredient = 3): string[] {
+  const names: string[] = [];
+  for (const id of [claim.page, ...claim.also_on]) names.push(...(ingredientsById.get(id)?.aliases.slice(0, perIngredient) ?? []));
+  return [...new Set(names)];
+}
+
+/** The goals an ingredient page has grades for, in the order the page shows them: newest goal first (Joints above Senior brain). */
+export function goalsForPage(pageId: string): GoalT[] {
+  const outcomes = new Set(claimsForPage(pageId, ds).map((c) => c.outcome));
+  return ds.goals.filter((g) => outcomes.has(g.outcome)).sort((a, b) => GOAL_ORDER.indexOf(a.id) - GOAL_ORDER.indexOf(b.id));
+}
+/** Goal order wherever two goals share a page (decision 4, 2026-12-03: the Joints grades sit above the Senior brain grades). */
+export const GOAL_ORDER = ['joints', 'senior-brain'];
+
+/** A goal page's link to an ingredient page. Pages with grades for two goals open on the goal the reader came from. */
+export const hrefFromGoal = (pageId: string, goalId: string) =>
+  goalsForPage(pageId).length > 1 ? `/ingredients/${pageId}/?from=${goalId}` : `/ingredients/${pageId}/`;
 
 /**
  * List order. Best grade first. Inside one grade (ten of the first fifteen claims are a C), the

@@ -1,0 +1,25 @@
+id: cbd.joint-mobility.alone
+page: cbd
+outcome: joint-mobility
+context: alone
+title: CBD (cannabidiol)
+context_label: On its own
+summary: >-
+  Mixed. The two placebo trials that used a walkway or an activity collar found no difference on
+  them. Vets or owners saw less pain in some trials and not in others.
+dose_parts:
+  - label: ""
+    ingredients: [cbd]
+dose_note: Many hemp products also hold a little THC, which can poison dogs.
+evidence:
+  - { study: talsma-2024, arm: cbd, counts: true }
+  - { study: mejia-2021, arm: cbd, counts: true }
+  - { study: gamble-2018, arm: cbd-oil, counts: true }
+  - { study: griebeler-2025, arm: cannabis-extract, counts: true }
+  - { study: benjamin-2026, arm: cannabis-oil, counts: true }
+  - { study: verrico-2020, arm: cbd, counts: true }
+  - { study: brioschi-2020, arm: cbd-oil, counts: true }
+  - { study: kogan-2020, arm: cbd-oil, counts: true }
+  - { study: soontornvipart-2024, arm: cbd-krill, counts: false, why_not: Given with krill oil. }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

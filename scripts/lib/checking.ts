@@ -15,7 +15,8 @@ import {
   type StudyT,
   type Suggestion,
 } from '../../packages/data/src/index';
-import { BLINDING_WORDS, DESIGN_WORDS, durationText, FUNDER_KIND, MEASURE_WORDS, POP_WORD, qualityBand, RESULT_WORDS } from '../../apps/site/src/lib/study-words';
+import { BLINDING_WORDS, COMPARED_WORDS, DESIGN_WORDS, FUNDER_KIND, lengthText, measuresText, POP_WORD, qualityBand, RESULT_WORDS } from '../../apps/site/src/lib/study-words';
+import { strengthWord } from '../../apps/site/src/lib/strip';
 
 /** The review most study records were first drawn from. Read on PubMed 2026-12-03: PMID, PMC id, DOI and title all match. */
 export const REVIEW = {
@@ -64,7 +65,7 @@ const ARM_CONTEXT: Record<StudyT['arms'][number]['context'], string> = {
 const BASIS: Record<StudyT['arms'][number]['doses'][number]['basis'], string> = {
   'per-kg-bw-day': ' per kg of body weight a day',
   'per-dog-day': ' per dog a day',
-  'pct-diet': '% of the diet',
+  'pct-diet': '% of the food (the number is a percentage)',
 };
 
 /** Arms of a study that some grade points at. Those are the ones a page shows. */
@@ -108,7 +109,10 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
     key: 'design.duration_days',
     group: about,
     label: 'How long',
-    value: `${study.design.duration_days} days (the page says "${durationText(study.design.duration_days)}")`,
+    value:
+      study.design.duration_days === undefined
+        ? 'Not reported in what we read (the page says "length not reported")'
+        : `${study.design.duration_days} days (the page says "${lengthText(study.design.duration_days)}")`,
     where: where('design.duration_days'),
     grade: false,
   });
@@ -121,9 +125,26 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
       BLINDING_WORDS[study.design.blinding] ||
       (study.design.blinding === 'none' ? 'Nobody was kept from knowing. The page says nothing about it.' : "Not reported in what we read. The page says nothing about it."),
     where: where('design.blinding'),
-    grade: false,
+    // For a joint trial, blinding is one of the facts that decides how much it counts.
+    grade: !study.quality,
   });
-  items.push({ key: 'design.measures', group: about, label: 'How the result was measured', value: `With ${MEASURE_WORDS[study.design.measures]}`, where: where('design.measures'), grade: false });
+  items.push({ key: 'design.measures', group: about, label: 'How the result was measured', value: `With ${measuresText(study.design.measures)}`, where: where('design.measures'), grade: false });
+  if (study.design.compared_with)
+    items.push({ key: 'design.compared_with', group: about, label: 'What the other dogs got', value: COMPARED_WORDS[study.design.compared_with], where: where('design'), hint: 'A pain drug, another supplement or more of the same means no dogs went without it.', grade: true });
+  // Joint trials have no quality score: strength comes from these facts (grading rules v1), so each can move a grade.
+  if (!study.quality) {
+    items.push({ key: 'design.randomized', group: about, label: 'Did chance decide which dogs got it?', value: { yes: 'Yes', no: 'No', unknown: "Not reported in what we read" }[study.design.randomized], where: where('design.randomized'), grade: true });
+    items.push({
+      key: 'population.n_smallest_group',
+      group: about,
+      label: 'Dogs in the smallest group analysed',
+      value: study.population.n_smallest_group === undefined ? 'Not reported in what we read' : String(study.population.n_smallest_group),
+      where: where('population.n_smallest_group'),
+      hint: 'Ten or more, with chance deciding and owners and vets not told, makes a joint trial "well run".',
+      grade: true,
+    });
+    if (study.design.main_measure) items.push({ key: 'design.main_measure', group: about, label: 'The main measure the paper names', value: study.design.main_measure, where: 'paper', grade: true });
+  }
   items.push({
     key: 'funding',
     group: about,
@@ -151,6 +172,17 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
     items.push({ key: `arm:${arm.id}:design`, group, label: 'Comparison', value: ARM_DESIGN[arm.design], where: where('design'), grade: true });
     items.push({ key: `arm:${arm.id}:result`, group, label: 'Result', value: RESULT_WORDS[arm.result], where: where('result'), grade: true });
     items.push({ key: `arm:${arm.id}:summary`, group, label: 'What the page says it found', value: arm.summary, where: where('result'), grade: false });
+    const measures = Object.entries(arm.domains ?? {}).filter(([k]) => !study.quality && k !== '');
+    if (measures.length)
+      items.push({
+        key: `arm:${arm.id}:measures`,
+        group,
+        label: 'What each measure found, against the other dogs',
+        value: measures.map(([k, v]) => `${k}: ${v}`).join('; '),
+        where: where('result'),
+        hint: 'Only differences between the groups count. Improving over time does not.',
+        grade: true,
+      });
     arm.doses.forEach((d, i) => {
       const amount = d.hi ? `${fmtPerKg(d.lo)} to ${fmtPerKg(d.hi)}` : fmtPerKg(d.lo);
       const worked = d.assumed_bw_kg ? ` Worked out by assuming a ${d.assumed_bw_kg} kg dog.` : '';
@@ -168,15 +200,28 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
   }
 
   const q = qualityBand(study.quality?.score);
-  items.push({
-    key: 'quality',
-    group: 'From the 2025 review',
-    label: 'How well it was run',
-    value: study.quality ? `Score ${study.quality.score} (${q.word})` : 'Not scored',
-    where: 'review',
-    hint: study.quality ? `Scored by ${study.quality.scored_by}.` : undefined,
-    grade: true,
-  });
+  const facts = study.quality ? null : strengthWord(study);
+  items.push(
+    facts
+      ? {
+          key: 'quality',
+          group: about,
+          label: 'How well it was run',
+          value: `${facts.word}. ${facts.why}`,
+          where: 'paper',
+          hint: 'Not scored by a review. Worked out from the lines above: comparison, chance, who knew, and the smallest group.',
+          grade: true,
+        }
+      : {
+          key: 'quality',
+          group: 'From the 2025 review',
+          label: 'How well it was run',
+          value: study.quality ? `Score ${study.quality.score} (${q.word})` : 'Not scored',
+          where: 'review',
+          hint: study.quality ? `Scored by ${study.quality.scored_by}.` : undefined,
+          grade: true,
+        },
+  );
   return items;
 }
 

@@ -1,0 +1,18 @@
+id: msm.joint-mobility.alone
+page: msm
+outcome: joint-mobility
+context: alone
+title: MSM
+context_label: On its own
+summary: Never tested on its own in dogs, as far as we found. The one joint chew it was in did no better than placebo.
+dose_parts:
+  - label: ""
+    ingredients: [msm]
+dose_note: Only ever tested in a mix.
+evidence:
+  - { study: kampa-2023, arm: joint-chew, counts: false, why_not: "In a chew with glucosamine, chondroitin and avocado and soy extract." }
+would_change:
+  up: A trial that tests MSM on its own, against a placebo, and finds a benefit.
+  down: A trial that tests it on its own and finds no difference.
+grade: { final: null, override_reason: null, history: [] }
+status: draft

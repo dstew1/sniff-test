@@ -10,7 +10,7 @@ citation:
   doi: "10.1017/jns.2017.33"
 research_group: cancog-toronto
 population: { type: lab, n: 35, ages: 8 to 14.5, condition: "Aged lab beagles, a control group and two dose groups" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 75, measures: tasks }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 75, measures: [tasks] }
 quality: { score: 18, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: "Diana Pet Food (first author's employer)" }
 arms:

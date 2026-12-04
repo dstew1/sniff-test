@@ -1,5 +1,7 @@
 // Places each study on the quality axis for the evidence strip.
-import type { EvidenceRow } from '@sniff/data';
+// Two axes: Senior brain trials sit by their quality score; Joints trials have no score, so they sit
+// in one of three columns by how they were run (grading rules v1, the facts path).
+import { strengthOf, STRONG_MIN_GROUP, trialFacts, type EvidenceRow, type StudyT } from '@sniff/data';
 
 export const QS_MIN = 6;
 export const QS_MAX = 26;
@@ -31,6 +33,40 @@ export const BANDS = [
   { from: 16, to: 18, label: 'Good' },
   { from: 18, to: QS_MAX, label: 'Very high' },
 ];
+
+/** The three columns of a strip for trials with no quality score. Equal widths. */
+export const STRENGTH_BANDS = [
+  { strength: 'weak', label: 'No comparison' },
+  { strength: 'fair', label: 'Fair' },
+  { strength: 'strong', label: 'Well run' },
+] as const;
+
+/** Which axis a strip uses: every row scored puts it on the score axis; any unscored row, on the strength axis. */
+export const stripAxis = (rows: EvidenceRow[]): 'score' | 'strength' => (rows.some((r) => r.qs === null) ? 'strength' : 'score');
+
+/** How an unscored trial came out on the facts path, in words, for its study card. */
+export function strengthWord(study: Pick<StudyT, 'design' | 'population' | 'arms'>): { word: string; why: string } {
+  const controlled = study.arms.some((a) => a.design === 'controlled');
+  if (!controlled) return { word: 'No comparison group', why: 'There were no dogs that went without it, so this trial counts as weak evidence.' };
+  const f = trialFacts(study as StudyT);
+  const s = strengthOf('controlled', null, f);
+  const missing: string[] = [];
+  if (f.randomized !== 'yes') missing.push(f.randomized === 'no' ? "dogs weren't picked for each group by chance" : "it doesn't say dogs were picked for each group by chance");
+  if (f.blinding !== 'double') missing.push(f.blinding === 'unknown' ? "it doesn't say owners and vets weren't told which dogs got it" : 'owners and vets knew which dogs got it');
+  if ((f.nSmallest ?? 0) < STRONG_MIN_GROUP)
+    missing.push(f.nSmallest ? `its smallest group had ${f.nSmallest} dogs, under ${STRONG_MIN_GROUP}` : "it doesn't say how many dogs were in each group");
+  if (s === 'strong') return { word: 'Well run', why: `Dogs picked for each group by chance, owners and vets not told which dogs got it, and at least ${STRONG_MIN_GROUP} dogs in each group.` };
+  const why = missing.join('; ');
+  return { word: 'Fair', why: `${why.charAt(0).toUpperCase()}${why.slice(1)}.` };
+}
+
+const STRENGTH_COL: Record<string, number> = { weak: 0, observational: 0, fair: 1, strong: 2 };
+/** Where an unscored trial sits: its column, and further right inside it the more dogs it had. */
+export const pctStrength = (r: EvidenceRow) => {
+  const col = STRENGTH_COL[r.strength] ?? 0;
+  const within = 0.2 + 0.6 * Math.min(1, Math.sqrt(r.study.population.n) / Math.sqrt(200));
+  return ((col + within) / STRENGTH_BANDS.length) * 100;
+};
 
 export type MarkKind = 'lab' | 'pet' | 'no-effect' | 'mixed' | 'worse' | 'no-control' | 'observational' | 'not-counted';
 
@@ -74,18 +110,20 @@ export function placeDots(
 ): { dots: Dot[]; height: number; kinds: Set<MarkKind> } {
   const base = opts.base ?? 8;
   const trackPx = opts.trackPx ?? (opts.fit ? 240 : 220);
+  const axis = stripAxis(rows);
   const scale = opts.fit ? pctFit : pct;
+  const at = (r: EvidenceRow) => (axis === 'strength' ? pctStrength(r) : scale(r.qs ?? 0));
   const placed: { x: number; size: number; bottom: number }[] = [];
   const seen = new Set<string>();
   const dots: Dot[] = [];
   const kinds = new Set<MarkKind>();
-  const ordered = [...rows].sort((a, b) => (a.qs ?? 0) - (b.qs ?? 0));
+  const ordered = [...rows].sort((a, b) => at(a) - at(b));
   for (const r of ordered) {
     const key = `${r.study.id}/${r.armId}`;
-    if (seen.has(key) || r.qs === null) continue;
+    if (seen.has(key) || (axis === 'score' && r.qs === null)) continue;
     seen.add(key);
     const size = opts.fit ? Math.round(Math.min(44, Math.max(MIN_TAP, 10 + Math.sqrt(r.study.population.n) * 3.2))) : 14;
-    const x = (scale(r.qs) / 100) * trackPx;
+    const x = (at(r) / 100) * trackPx;
     let bottom = base;
     for (let moved = true; moved; ) {
       moved = false;
@@ -122,14 +160,17 @@ export function placeDots(
     if (faded) kinds.add('no-control');
 
     const pop = r.population === 'pet' ? 'pet dogs' : r.population === 'kennel' ? 'kennel dogs' : 'lab dogs';
-    const extra = !r.counts ? ', given in a mix, not counted for this grade' : r.design === 'uncontrolled' ? ', no comparison group' : r.design === 'observational' ? ', only watched, not tested' : '';
+    // Score strips only ever leave out mixes. Strength strips also leave out a food or a trial of amounts, so they say why.
+    const notCounted = axis === 'score' ? ', given in a mix, not counted for this grade' : `, not counted for this grade${r.whyNot ? ` (${r.whyNot.replace(/\.$/, '').toLowerCase()})` : ''}`;
+    const extra = !r.counts ? notCounted : r.design === 'uncontrolled' ? ', no comparison group' : r.design === 'observational' ? ', only watched, not tested' : '';
+    const run = axis === 'score' ? `Scored ${r.qs} for how well it was run` : `Rated ${STRENGTH_BANDS[STRENGTH_COL[r.strength] ?? 0].label.toLowerCase()} for how it was run`;
     dots.push({
       key,
-      left: `${scale(r.qs).toFixed(2)}%`,
+      left: `${at(r).toFixed(2)}%`,
       bottom,
       size,
       classes: ['dot', shape, fill, faded].filter(Boolean).join(' '),
-      label: `${r.study.citation.short}: ${r.study.population.n} ${pop}, ${RESULT_WORDS[r.result]}${extra}. Scored ${r.qs} for how well it was run`,
+      label: `${r.study.citation.short}: ${r.study.population.n} ${pop}, ${RESULT_WORDS[r.result]}${extra}. ${run}`,
       href: `#study-${r.study.id}`,
     });
   }
@@ -151,6 +192,6 @@ export function stripSummary(rows: EvidenceRow[]): string {
   if (none) bits.push(`${none} found no effect`);
   if (worse) bits.push(`${worse} made things worse`);
   const notCounted = rows.length - counted.length;
-  if (notCounted) bits.push(`${notCounted} given in a mix, not counted`);
+  if (notCounted) bits.push(stripAxis(rows) === 'score' ? `${notCounted} given in a mix, not counted` : `${notCounted} not counted`);
   return `${rows.length} ${rows.length === 1 ? 'study' : 'studies'}: ${bits.join(', ')}`;
 }

@@ -304,3 +304,17 @@ section[id], [id^='grade-'], #call { scroll-margin-top: 12px; }
 .rules li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 24px; padding: 14px 16px; border-top: 1px solid var(--rule); }
 .rules li:first-child { border-top: 0; }
 @media (min-width: 700px) { .rules li { grid-template-columns: 280px minmax(0, 1fr); align-items: center; } }
+
+/* Joints (2026-12-03): goal steps, the per-measure line, label names, mixes, and pages with two goals */
+.steps { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 4px; max-width: 64ch; font-size: 17px; }
+.steps li::marker { font-weight: 700; }
+.measure-line { font-size: 15px; max-width: 62ch; }
+.look-for { font-size: 15px; max-width: 62ch; overflow-wrap: anywhere; }
+.measures { margin: 0; padding-left: 20px; font-size: 15px; }
+.mix-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.mix-list li { padding-top: 12px; border-top: 1px solid var(--rule); }
+.page-note { max-width: 70ch; padding: 10px 14px; border-left: 4px solid var(--neg); background: var(--card); font-weight: 700; }
+.goal-groups { display: flex; flex-direction: column; gap: 28px; }
+.verdict-goal { display: flex; flex-direction: column; gap: 20px; }
+.verdict-goal + .verdict-goal { border-top: 2px solid var(--ink); padding-top: 24px; }
+.goal-head { font-size: 22px; }

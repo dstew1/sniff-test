@@ -1,0 +1,52 @@
+id: gupta-2012
+species: dog
+citation:
+  short: Gupta et al. 2012
+  first_author: Gupta
+  year: 2012
+  title: "Comparative therapeutic efficacy and safety of type-II collagen (UC-II), glucosamine and chondroitin in arthritic dogs: pain evaluation by ground force plate."
+  journal: J Anim Physiol Anim Nutr (Berl)
+  pmid: "21623931"
+  doi: "10.1111/j.1439-0396.2011.01166.x"
+research_group: murray-state-gupta
+population: { type: pet, n: 28, n_smallest_group: 7, condition: "Pet dogs with moderate arthritis, in four groups of 7 to 10" }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 150, measures: [force-plate, vet-exam], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: collagen-ii
+    label: Undenatured type II collagen
+    ingredients: [collagen-type-ii]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { force-plate: no-effect, vet-exam: no-effect }
+    doses:
+      - { ingredient: collagen-type-ii, lo: 10, unit: mg, basis: per-dog-day, source: Gupta 2012 abstract }
+    summary: >-
+      Pain scores fell, and force plate scores rose in this group only. The abstract gives no test
+      against placebo, so this counts as no difference until the full paper shows one.
+  - id: gluc-chond
+    label: Glucosamine and chondroitin
+    ingredients: [glucosamine, chondroitin]
+    context: combo
+    design: controlled
+    result: no-effect
+    domains: { force-plate: no-effect, vet-exam: no-effect }
+    doses:
+      - { ingredient: glucosamine, lo: 2000, unit: mg, basis: per-dog-day, source: Gupta 2012 abstract }
+      - { ingredient: chondroitin, lo: 1600, unit: mg, basis: per-dog-day, source: Gupta 2012 abstract }
+    summary: >-
+      Pain scores fell over 150 days. The force plate showed no change. The abstract gives no test
+      against placebo, so this counts as no difference until the full paper shows one.
+provenance:
+  read: [abstract]
+  note: >-
+    Read from the abstract only. Both arms are recorded as no effect by the test every joint trial
+    gets: did the study dogs do better than the dogs that didn't get it? (Daniel's call for the
+    glucosamine arm, 2026-12-03; switch to mixed only if the full paper shows a pain score difference
+    against placebo.) The abstract gives four groups of 7 to 10 dogs and no total, so the count
+    shown (28) is the lowest it could be. Pain scores are recorded as a vet exam. Randomizing and
+    blinding aren't in the abstract.
+status: draft
+verified: null

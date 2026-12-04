@@ -1,0 +1,119 @@
+id: joints
+name: Joints and mobility
+outcome: joint-mobility
+intro: Supplements sold for stiff or sore joints, graded on dog studies only.
+blurb: Supplements sold for stiff or sore joints.
+steps:
+  - Find what's on your bottle. Type a name from the label.
+  - See what dog studies found, and how much the study dogs got.
+  - Take it to your vet. Nothing here is a dose for your dog.
+short_note: Almost every trial was in pet dogs. Most were paid for by a company that sells the product, or don't say who paid.
+find_hint: fish oil, glucosamine, CBD
+label_names: true
+based_on: >-
+  Based on the 54 dog papers in a 2022 systematic review (Barbeau-Grégoire and others) and 28
+  published since, plus the papers themselves where we could read them.
+searched_on: "2026-12-03"
+findings:
+  - title: Owners saw improvement on placebo too
+    text: >-
+      In two trials, owners' scores improved on the placebo about as much as on the real thing: a
+      glucosamine and chondroitin chew over 90 days (60 dogs) and a collagen food over 12 weeks (36 dogs).
+    source: Scott et al. 2017. Blees et al. 2026.
+    studies: [scott-2017, blees-2026]
+  - title: The biggest trial found nothing in 4 weeks
+    text: >-
+      203 pet dogs got mussel oil, mussel and krill oil, a pain drug or a placebo. On the force
+      plate, the main measure, none of them clearly beat the placebo. Not even the pain drug.
+    source: Kashemsant et al. 2026.
+    studies: [kashemsant-2026]
+  - title: Force plates and people often disagree
+    text: >-
+      A force plate measures how much weight a dog puts on each leg. In three trials, vets or owners
+      scored the dogs better while the force plate or walkway showed no difference.
+    source: Hielm-Björkman et al. 2009. Innes et al. 2003. Talsma et al. 2024.
+    studies: [hielm-bjorkman-2009, innes-2003, talsma-2024]
+  - title: Most of the money comes from makers
+    text: >-
+      18 of the 41 trials here were paid for, in full or in part, by a company that sells the
+      product. Only 3 were clearly paid for independently, and 20 don't say.
+    source: Funding statements and author affiliations, read 2026-12-03.
+mixes:
+  - what: Herbs, omega-3, glucosamine, chondroitin, MSM and more
+    dogs: 32 pet dogs
+    found: Force plate better than the dogs that didn't get it, at week 8.
+    source: { pmid: "25311158", first_author: Moreau, year: 2014, journal: Res Vet Sci, title: "A medicinal herb-based natural health product improves the condition of a canine natural osteoarthritis model: a randomized placebo-controlled trial." }
+  - what: A food with curcumin, hydrolysed collagen and green tea extract
+    dogs: 42 pet dogs
+    found: Force plate no different from placebo. Pain on handling was better.
+    source: { pmid: "29262825", first_author: Comblain, year: 2017, journal: BMC Vet Res, title: "A randomized, double-blind, prospective, placebo-controlled study of the efficacy of a diet supplemented with curcuminoids extract, hydrolyzed collagen and green tea extract in owner's dogs with osteoarthritis." }
+  - what: A liquid herb mix
+    dogs: 20 dogs
+    found: Vets' joint score better than the comparison group.
+    source: { pmid: "31313893", first_author: Musco, year: 2019, journal: Vet Med Sci, title: Effects of a nutritional supplement in dogs affected by osteoarthritis. }
+  - what: Glucosamine, chondroitin, fish oil and vitamins, with or without curcumin and Boswellia
+    dogs: 20 dogs
+    found: Both groups improved. There was no placebo.
+    source: { pmid: "34048452", first_author: Caterino, year: 2021, journal: PLoS One, title: "Clinical efficacy of Curcuvet and Boswellic acid combined with conventional nutraceutical product: An aid to canine osteoarthritis." }
+  - what: Boswellia, green tea, glucosamine, chondroitin, hyaluronic acid and type II collagen
+    dogs: 40 dogs
+    found: Vets' and owners' scores better than placebo.
+    source: { pmid: "35171954", first_author: Martello, year: 2022, journal: PLoS One, title: "Efficacy of a dietary supplement in dogs with osteoarthritis: A randomized placebo-controlled, double-blind clinical trial." }
+  - what: Green-lipped mussel, curcumin and blackcurrant leaf
+    dogs: 32 dogs, each took a turn on both
+    found: No difference from placebo on owners' scores or the force plate.
+    source: { pmid: "35274496", first_author: Corbee, year: 2022, journal: Vet Med Sci, title: "The efficacy of a nutritional supplement containing green-lipped mussel, curcumin and blackcurrant leaf extract in dogs and cats with osteoarthritis." }
+  - what: A herbal blend
+    dogs: 24 dogs
+    found: No benefit over placebo.
+    source: { pmid: "34975168", first_author: Cardeccia, year: 2022, journal: Can Vet J, title: A pilot study examining a proprietary herbal blend for the treatment of canine osteoarthritis pain. }
+  - what: Cannabis oil, Boswellia and ginger
+    dogs: Not stated in the abstract
+    found: Pain and blood markers better than placebo.
+    source: { pmid: "36067506", first_author: Gabriele, year: 2023, journal: Nat Prod Res, title: "Long-term effects of a diet supplement containing Cannabis sativa oil and Boswellia serrata in dogs with osteoarthritis following physiotherapy treatments: a randomised, placebo-controlled and double-blind clinical trial." }
+  - what: Palmitoyl-glucosamine with curcumin
+    dogs: 58 dogs, no comparison group
+    found: Pain stayed down as a pain drug was tapered off.
+    source: { pmid: "36747264", first_author: Della Rocca, year: 2023, journal: BMC Vet Res, title: Palmitoyl-glucosamine co-micronized with curcumin for maintenance of meloxicam-induced pain relief in dogs with osteoarthritis pain. }
+  - what: Undenatured type II collagen, Boswellia, omega-3 and vitamin E
+    dogs: 17 dogs, each took a turn on both
+    found: Owners' scores improved over time.
+    source: { pmid: "39475935", first_author: Stabile, year: 2024, journal: PLoS One, title: "Effects of a feed supplement, containing undenatured type II collagen (UC II®) and Boswellia Serrata, in the management of mild/moderate mobility disorders in dogs: A randomized, double-blind, placebo controlled, cross-over study." }
+  - what: CBD with krill oil
+    dogs: 30 dogs in 3 groups
+    found: Better than placebo, but no different from krill oil alone.
+    source: { pmid: "39179145", first_author: Soontornvipart, year: 2024, journal: Vet J, title: "Cannabidiol plus krill oil supplementation improves chronic stifle osteoarthritis in dogs: A double-blind randomized controlled trial." }
+  - what: Eggshell membrane, krill oil, astaxanthin, hyaluronic acid and Boswellia
+    dogs: 46 dogs finished
+    found: One of five owner and vet measures better than placebo.
+    source: { pmid: "40530040", first_author: Ragetly, year: 2025, journal: Front Vet Sci, title: "Efficacy of a joint supplement containing eggshell membrane among other ingredients to improve the mobility of dogs with osteoarthritis: a multicenter double-blind randomized placebo-controlled study." }
+  - what: A mix of cannabis plant extracts
+    dogs: 21 dogs
+    found: Owners' pain scores fell.
+    source: { pmid: "39795044", first_author: Amato, year: 2025, journal: Animals (Basel), title: Effects of a Cannabinoid-Based Phytocomplex (Pain Relief(TM)) on Chronic Pain in Osteoarthritic Dogs. }
+  - what: Chondroitin, type II collagen, omega-3 and more
+    dogs: 30 dogs, no comparison group
+    found: Scores improved over time.
+    source: { pmid: "40646726", first_author: Kim, year: 2025, journal: Animals (Basel), title: Efficacy and Safety Assessment of a Dietary Supplement in a Rat Model of Osteoarthritis and Dogs with Arthritic Signs. }
+  - what: Curcumin, glucosamine and chondroitin
+    dogs: 12 retired police dogs
+    found: Blood markers and a pain rating fell.
+    source: { pmid: "40431555", first_author: Zheng, year: 2025, journal: Vet Sci, title: "A Nutritional Supplement Containing Curcumin C3 Complex, Glucosamine, and Chondroitin Alleviates Osteoarthritis in Mice and Canines." }
+  - what: Fish oil, avocado and soy extract, turmeric and five more
+    dogs: 20 dogs, against a pain drug
+    found: About the same as the pain drug. There was no placebo.
+    source: { pmid: "41737916", first_author: Palumbo Piccionello, year: 2025, journal: Front Vet Sci, title: "A randomized, double-blind, controlled study on the efficacy of an oral dietary supplement containing fish oil, ASU and phytotherapeutic extracts in canine osteoarthritis." }
+  - what: A chew with undenatured type II collagen
+    dogs: 110 dogs, no comparison group
+    found: Scores improved over time.
+    source: { pmid: "35342740", first_author: Cabezas, year: 2022, journal: Open Vet J, title: "Long-term supplementation with an undenatured type-II collagen (UC-II(®)) formulation in dogs with degenerative joint disease: Exploratory study." }
+  - what: An enzyme powder
+    dogs: 23 dogs finished
+    found: Vets' scores better than placebo over 30 days.
+    source: { pmid: "42290785", first_author: Wangikar, year: 2026, journal: Front Vet Sci, title: "Efficacy and safety of supplementation of Exclzyme Pet for the management of arthritis and inflammatory symptoms in dogs: a randomized, double-blind, placebo-controlled pilot trial." }
+warning:
+  title: Dog ate a bag of joint chews? Call your vet or a poison line now.
+  text: >-
+    In case reports, dogs that ate about 100 to 200 joint tablets had liver failure and damage to
+    other organs. Some joint tablets contain manganese.
+  hazard: joint-chews

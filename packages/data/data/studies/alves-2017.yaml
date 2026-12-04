@@ -1,0 +1,30 @@
+id: alves-2017
+species: dog
+citation:
+  short: Alves et al. 2017
+  first_author: Alves
+  year: 2017
+  title: Effect of an Oral Joint Supplement When Compared to Carprofen in the Management of Hip Osteoarthritis in Working Dogs.
+  journal: Top Companion Anim Med
+  pmid: "29525231"
+  doi: "10.1053/j.tcam.2017.10.003"
+research_group: alves-lisbon
+population: { type: kennel, n: 15, n_smallest_group: 5, condition: "Police working dogs with hip arthritis. 10 got the supplement and 5 a pain drug" }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 40, measures: [owner-questionnaire], compared_with: drug-only }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: joint-supplement
+    label: Glucosamine, chondroitin and hyaluronic acid
+    ingredients: [glucosamine, chondroitin, hyaluronic-acid]
+    context: blend
+    design: uncontrolled
+    result: no-effect
+    summary: >-
+      Compared with a pain drug (carprofen), not with a placebo. Pain scores didn't change overall
+      in either group, though some single dogs improved.
+provenance:
+  read: [abstract]
+  note: The supplement had hyaluronic acid as well. The amount and funding aren't in the abstract.
+status: draft
+verified: null

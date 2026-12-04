@@ -1,0 +1,25 @@
+id: joint-chews
+name: A bag or bottle of joint chews
+aliases: [glucosamine chews, joint tablets, manganese]
+what_happens: >-
+  Dogs that ate a whole bag or bottle of joint tablets have had liver failure, kidney injury and
+  bleeding problems. Some joint tablets contain manganese, which built up in the liver. In four
+  case reports, 2 of 5 dogs died and 3 recovered after hospital care.
+found_in:
+  - Dog joint chews and tablets
+  - Human joint supplements
+threshold_note: >-
+  The reports give tablet counts, not an amount for each kg of body weight, so we show no harmful
+  amount. If your dog ate joint chews or tablets from the bag or bottle, call your vet or a poison
+  line.
+facts:
+  - { text: "A pug that ate about 100 joint tablets had liver failure. Tests found very high manganese in its liver and kidneys. It was put to sleep 6 days later.", source: Borchers et al. 2014 }
+  - { text: "A Bernese mountain dog that ate about 200 joint tablets had bleeding problems, inflamed organs and kidney injury, and was put to sleep.", source: Nobles et al. 2015 }
+  - { text: "A dachshund that ate a large amount of joint supplements had very high blood sodium, brain signs and damage to several organs. It survived after several days in hospital.", source: Weatherson et al. 2021 }
+  - { text: "Two Shetland sheepdogs that ate a human joint supplement had liver injury from manganese. Both recovered with hospital treatment.", source: Wolf et al. 2023 }
+related: [glucosamine, chondroitin]
+sources:
+  - { pmid: "25080444", first_author: Borchers, year: 2014, journal: J Vet Diagn Invest, title: Acute enteral manganese intoxication with hepatic failure due to ingestion of a joint supplement overdose. }
+  - { pmid: "25829554", first_author: Nobles, year: 2015, journal: Can Vet J, title: Multiorgan dysfunction syndrome secondary to joint supplement overdosage in a dog. }
+  - { pmid: "33751791", first_author: Weatherson, year: 2021, journal: J Vet Emerg Crit Care (San Antonio), title: "The successful treatment of multiple organ dysfunction syndrome and severe hypernatremia, secondary to joint supplement toxicity in a dog." }
+  - { pmid: "37167249", first_author: Wolf, year: 2023, journal: J Am Anim Hosp Assoc, title: Successful Management of Severe Manganese Toxicosis in Two Dogs. }

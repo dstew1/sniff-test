@@ -40,6 +40,20 @@ export function perKgText(loPerKg: number, hiPerKg: number, unit: Unit): string 
   return `${rangeText(loPerKg, hiPerKg, unitLabel(unit), fmtPerKg)} per kg`;
 }
 
+/** "10 mg per dog", "1 to 10 mg per dog". An amount every study dog got, whatever its size. */
+export function perDogText(lo: number, hi: number, unit: Unit): string {
+  return `${rangeText(lo, hi, unitLabel(unit), fmtAmount)} per dog`;
+}
+
+/**
+ * The text an amount shows. Per-kg amounts are worked out for the reader's dog once a weight is
+ * typed. Per-dog amounts never are: the studies gave every dog the same, so scaling would invent a dose.
+ */
+export function doseText(per: 'kg' | 'dog', lo: number, hi: number, unit: Unit, kg: number | null): string {
+  if (per === 'dog') return perDogText(lo, hi, unit);
+  return kg === null ? perKgText(lo, hi, unit) : forDog(lo, hi, unit, kg);
+}
+
 /** Weights the site will work with. Outside this range the input is almost certainly a typo. */
 export const WEIGHT_LIMITS = { kg: { min: 1, max: 120 }, lb: { min: 2, max: 265 } } as const;
 

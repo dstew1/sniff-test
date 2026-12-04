@@ -1,0 +1,37 @@
+id: hielm-bjorkman-2012
+species: dog
+citation:
+  short: Hielm-Björkman et al. 2012
+  first_author: Hielm-Björkman
+  year: 2012
+  title: An un-commissioned randomized, placebo-controlled double-blind study to test the effect of deep sea fish oil as a pain reliever for dogs suffering from canine OA.
+  journal: BMC Vet Res
+  pmid: "22950577"
+  doi: "10.1186/1746-6148-8-157"
+research_group: helsinki
+population: { type: pet, n: 71, n_enrolled: 77, n_smallest_group: 35, condition: "Pet dogs with osteoarthritis. 35 on fish oil and 36 on corn oil finished" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 112, measures: [force-plate, owner-questionnaire, vet-exam], compared_with: placebo }
+quality: null
+funding: { flag: mixed, who: "A foundation, and the fish oil maker, which paid for X-rays, blood tests, food and the product" }
+arms:
+  - id: fish-oil
+    label: Fish oil on the food
+    ingredients: [omega-3]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { force-plate: no-effect, owner-questionnaire: no-effect, vet-exam: no-effect, owner-questionnaire-secondary: positive }
+    doses:
+      - { ingredient: epa, lo: 90, unit: mg, basis: per-kg-bw-day, as_given: "1 ml of fish oil per 5 kg of body weight", source: Hielm-Björkman 2012 full text }
+      - { ingredient: dha, lo: 20, unit: mg, basis: per-kg-bw-day, source: Hielm-Björkman 2012 full text }
+    summary: >-
+      No difference from corn oil on any of the four main measures: force plate, the owners' pain
+      score, use of extra pain drugs, and the vet exam. Dogs on fish oil improved over time. On a
+      secondary question, owners of fish oil dogs were happier with the treatment (P = 0.029).
+provenance:
+  read: [full-text]
+  note: >-
+    Recorded as no effect (Daniel's call, 2026-12-03). The owners' happiness with the treatment is
+    a secondary question and can't outweigh the four main measures.
+status: draft
+verified: null

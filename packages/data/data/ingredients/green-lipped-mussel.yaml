@@ -1,0 +1,26 @@
+id: green-lipped-mussel
+name: Green-lipped mussel
+kind: single
+page: true
+what: A New Zealand shellfish, dried to a powder or pressed for its oil.
+aliases:
+  - Perna canaliculus
+  - green shell mussel
+  - GLM
+  - green-lipped mussel extract
+  - green-lipped mussel oil
+  - mussel lipid extract
+# Code names of one maker's mussel oil (PCSO-524) and mussel-plus-krill oil (EAB-277), from the trial titles.
+search_names: [PCSO-524, EAB-277]
+safety:
+  - Not for dogs with liver or lung disease unless a vet says so. Not for pregnant or nursing dogs.
+  - No dog left the largest trial (203 dogs, 4 weeks) because of the mussel products.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses not for food]
+  routes: [oral]
+  label_statements:
+    - Do not use in animals with liver or lung disease, unless directed by a veterinarian
+    - Do not use in pregnant or lactating animals
+  effective: "2017-11-13"
+  checked_on: "2026-12-03"

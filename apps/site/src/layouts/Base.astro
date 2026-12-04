@@ -17,6 +17,7 @@ interface Props {
 const { title, description, current = '', banner = true } = Astro.props;
 const unchecked = ds.claims.length - checkedCount;
 const nav = [
+  { href: '/joints/', label: 'Joints', key: 'joints' },
   { href: '/senior-brain/', label: 'Senior brain', key: 'senior-brain' },
   { href: '/how-we-grade/', label: 'How we grade', key: 'how-we-grade' },
 ];
@@ -91,6 +92,7 @@ const nav = [
           </p>
         </div>
         <nav aria-label="Footer" style="flex: 1 1 200px">
+          <a href="/joints/">Joints and mobility</a>
           <a href="/senior-brain/">Senior brain</a>
           <a href="/danger-list/">Danger list</a>
           <a href="/how-we-grade/">How we grade</a>

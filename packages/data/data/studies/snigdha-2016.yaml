@@ -10,7 +10,7 @@ citation:
   doi: "10.1016/j.neurobiolaging.2015.09.015"
 research_group: cancog-toronto
 population: { type: lab, n: 37, ages: 6.8 to 8, condition: "Aged beagles, the same 9 control dogs compared with four treated groups" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 1095, measures: tasks }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 1095, measures: [tasks] }
 quality: { score: 15, scored_by: Blanchard et al. 2025 }
 funding: { flag: independent, who: "NIH grant (NIA)" }
 arms:

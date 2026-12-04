@@ -1,0 +1,31 @@
+id: stabile-2022
+species: dog
+citation:
+  short: Stabile et al. 2022
+  first_author: Stabile
+  year: 2022
+  title: Evaluation of clinical efficacy of undenatured type II collagen supplementation compared to cimicoxib and their association in dogs affected by natural occurring osteoarthritis.
+  journal: Res Vet Sci
+  pmid: "35853328"
+  doi: "10.1016/j.rvsc.2022.06.030"
+research_group: bari-stabile
+population: { type: pet, n: 76, condition: "Pet dogs with arthritis, in four groups: collagen, a pain drug, both, and no treatment" }
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 30, measures: [owner-questionnaire, vet-exam], compared_with: untreated }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: collagen-ii
+    label: Undenatured type II collagen, 1 tablet a day
+    ingredients: [collagen-type-ii]
+    context: alone
+    design: controlled
+    result: mixed
+    domains: { owner-questionnaire: positive, vet-exam: no-effect }
+    summary: >-
+      Owners' mobility scores were lower than in dogs that got nothing (P = 0.001). The vets'
+      clinical score was better than in untreated dogs only when collagen was given with the pain drug.
+provenance:
+  read: [abstract]
+  note: Blinding, group sizes, the amount in a tablet and funding aren't in the abstract.
+status: draft
+verified: null

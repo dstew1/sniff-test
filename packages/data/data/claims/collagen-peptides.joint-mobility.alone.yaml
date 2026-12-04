@@ -1,0 +1,17 @@
+id: collagen-peptides.joint-mobility.alone
+page: collagen-peptides
+outcome: joint-mobility
+context: alone
+title: Collagen peptides (hydrolysed)
+context_label: On its own
+summary: >-
+  Two trials disagree. One found better gait on a force plate than on placebo. The other, which
+  added collagen to a food, found no difference on anything. Both were paid for by makers.
+dose_parts:
+  - label: ""
+    ingredients: [collagen-peptides]
+evidence:
+  - { study: blees-2026, arm: collagen-food, counts: true }
+  - { study: dobenecker-2024, arm: collagen-peptides, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

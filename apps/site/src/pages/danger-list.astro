@@ -9,7 +9,7 @@ import { POISON_LINES, POISON_LINES_CHECKED_ON } from '../lib/poison-lines';
 
 // The order on the page: the things most often behind an emergency call first. Anything new that
 // isn't named here still shows, after these, in A to Z order.
-const ORDER = ['xylitol', '5-htp', 'grapes-raisins', 'guarana-ma-huang', 'vitamin-d', 'iron', 'lipoic-acid-high-dose', 'tea-tree-oil', 'garlic-onion'];
+const ORDER = ['xylitol', '5-htp', 'grapes-raisins', 'guarana-ma-huang', 'vitamin-d', 'iron', 'joint-chews', 'lipoic-acid-high-dose', 'tea-tree-oil', 'garlic-onion'];
 const rank = (id: string) => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.length);
 const hazards = [...ds.hazards].sort((a, b) => rank(a.id) - rank(b.id) || a.name.localeCompare(b.name));
 
@@ -22,6 +22,7 @@ const PICK: Record<string, { label: string; sub?: string }> = {
   'guarana-ma-huang': { label: 'Weight-loss or energy pills', sub: 'Guarana, ma huang, caffeine' },
   'vitamin-d': { label: 'Vitamin D', sub: 'Human vitamin D pills, some rat and mouse poisons' },
   iron: { label: 'Iron pills or oxygen-absorber packets' },
+  'joint-chews': { label: 'A bag or bottle of joint chews', sub: 'Glucosamine and chondroitin chews or tablets. Some contain manganese.' },
   'lipoic-acid-high-dose': { label: 'Lipoic acid capsules' },
   'tea-tree-oil': { label: 'Tea tree oil' },
   'garlic-onion': { label: 'Garlic or onion' },

@@ -1,0 +1,15 @@
+id: msm
+name: MSM
+kind: single
+page: true
+what: A sulphur compound added to many joint chews.
+aliases:
+  - methylsulfonylmethane
+  - methylsulphonylmethane
+safety:
+  - We found no dog trial of MSM on its own, so there is no safety data on it from dog trials.
+ca_list_c:
+  status: not-checked
+  note: >-
+    A search of Health Canada's list on 2026-12-03 found no entry under MSM or
+    methylsulfonylmethane. A person still needs to confirm that before we say either way.

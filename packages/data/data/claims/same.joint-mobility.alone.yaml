@@ -1,0 +1,15 @@
+id: same.joint-mobility.alone
+page: same
+outcome: joint-mobility
+context: alone
+title: SAMe
+context_label: On its own
+summary: One placebo trial in 33 dogs found no difference on anything over 6 weeks.
+dose_parts:
+  - label: ""
+    ingredients: [same]
+dose_note: The amount isn't in the trial's abstract.
+evidence:
+  - { study: imhoff-2011, arm: same, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

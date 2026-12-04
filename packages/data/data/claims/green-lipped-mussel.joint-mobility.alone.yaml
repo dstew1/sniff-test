@@ -1,0 +1,24 @@
+id: green-lipped-mussel.joint-mobility.alone
+page: green-lipped-mussel
+outcome: joint-mobility
+context: alone
+title: Green-lipped mussel
+context_label: On its own
+summary: >-
+  Results split. The largest trial (203 dogs, 4 weeks) found no difference from placebo. Most
+  smaller trials found some benefit.
+dose_parts:
+  - label: ""
+    ingredients: [green-lipped-mussel]
+dose_note: The amount is of mussel oil extract.
+evidence:
+  - { study: kampa-2023, arm: mussel-oil, counts: true }
+  - { study: soontornvipart-2026, arm: mussel-oil, counts: true }
+  - { study: kashemsant-2026, arm: mussel-oil, counts: true }
+  - { study: hielm-bjorkman-2009, arm: mussel, counts: true }
+  - { study: pollard-2006, arm: mussel-extract, counts: true }
+  - { study: cave-2024, arm: mussel-extract, counts: true }
+  - { study: vijarnsorn-2019, arm: mussel-oil, counts: true }
+  - { study: rialland-2013, arm: mussel-food, counts: false, why_not: Mixed into a food, so other things in the food may have helped. }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

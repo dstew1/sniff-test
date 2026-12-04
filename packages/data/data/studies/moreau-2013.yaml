@@ -1,0 +1,35 @@
+id: moreau-2013
+species: dog
+citation:
+  short: Moreau et al. 2013
+  first_author: Moreau
+  year: 2013
+  title: Effects of feeding a high omega-3 fatty acids diet in dogs with naturally occurring osteoarthritis.
+  journal: J Anim Physiol Anim Nutr (Berl)
+  pmid: "22805303"
+  doi: "10.1111/j.1439-0396.2012.01325.x"
+research_group: montreal-grepaq
+population: { type: pet, n: 30, n_smallest_group: 15, condition: Pet dogs with hip or knee arthritis and a limp }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 91, measures: [force-plate, owner-questionnaire], main_measure: force-plate, compared_with: control-food }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: omega-3-vet-food
+    label: Vet food high in fish oil omega-3
+    ingredients: [omega-3]
+    context: diet
+    design: controlled
+    result: no-effect
+    domains: { force-plate: no-effect }
+    summary: >-
+      On the force plate, the main measure, dogs on the vet food gained 3.5% of body weight against
+      0.5% on the ordinary food, not a clear difference (p = 0.211). Dogs on the vet food improved
+      over time and the others didn't, but that compares each group with itself.
+provenance:
+  read: [abstract]
+  note: >-
+    Recorded as no effect (Daniel's call, 2026-12-03). Re-check if the full paper shows a difference
+    between the groups on the owner score. That would make it mixed. The amount of omega-3 and the
+    funding aren't in the abstract.
+status: draft
+verified: null

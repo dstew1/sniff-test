@@ -1,0 +1,22 @@
+id: collagen-type-ii.joint-mobility.alone
+page: collagen-type-ii
+outcome: joint-mobility
+context: alone
+title: Collagen, undenatured type II
+context_label: On its own
+summary: >-
+  Only small or loosely run trials. Two found some benefit against dogs that didn't get it, one of
+  them in healthy kennel dogs, not dogs with arthritis.
+dose_parts:
+  - label: ""
+    ingredients: [collagen-type-ii]
+dose_note: Most trials gave 10 mg a dog. The 40 mg trial counted the whole product, of which 10 mg was collagen.
+evidence:
+  - { study: stabile-2022, arm: collagen-ii, counts: true }
+  - { study: varney-2022, arm: collagen-ii, counts: true }
+  - { study: gupta-2012, arm: collagen-ii, counts: true }
+  - { study: daltilio-2007, arm: collagen-ii, counts: true }
+  - { study: deparle-2005, arm: collagen-ii, counts: true }
+  - { study: stabile-2019, arm: collagen-ii, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

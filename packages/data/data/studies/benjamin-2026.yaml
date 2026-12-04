@@ -1,0 +1,35 @@
+id: benjamin-2026
+species: dog
+citation:
+  short: Benjamin et al. 2026
+  first_author: Benjamin
+  year: 2026
+  title: Randomized and Blind Evaluation of the Efficacy of a Full-Spectrum Oral Cannabis sativa Oil Extract, Standardized Based on CBD-A, CBD and THC-A, THC in Canines with Chronic Osteoarthritis.
+  journal: Animals (Basel)
+  pmid: "41897881"
+  doi: "10.3390/ani16060900"
+research_group: mayor-benjamin
+population: { type: pet, n: 27, condition: "Dogs with long-term arthritis, all on pain drugs, in three groups: cannabis oil, placebo, and pain drugs alone" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 42, measures: [owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: cannabis-oil
+    label: Full-spectrum cannabis oil (CBD, CBDA, THC and THCA)
+    ingredients: [cbd]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { owner-questionnaire: no-effect }
+    summary: >-
+      The amount was raised step by step to 2 mg of mixed cannabinoids per kg every 12 hours. Owners'
+      pain scores were no different from placebo (p = 0.255).
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    Read the abstract and parts of the full paper. The paper says the authors have no conflicts;
+    who paid isn't stated in what we read. No amount is shown because it is of mixed cannabinoids,
+    not CBD alone. The abstract doesn't say the dogs were pets; they had arthritis that arose on its
+    own, so they are recorded as pet dogs.
+status: draft
+verified: null

@@ -10,7 +10,7 @@ citation:
   doi: "10.3389/fvets.2022.646451"
 research_group: cancog-toronto
 population: { type: lab, n: 24, ages: 6.5 to 13.9, condition: "Aged lab beagles, two groups of 12" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 168, measures: tasks }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 168, measures: [tasks] }
 quality: { score: 20, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: "Bioiberica (funded it and made the test product)" }
 arms:

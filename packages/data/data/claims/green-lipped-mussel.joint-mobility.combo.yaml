@@ -1,0 +1,22 @@
+id: green-lipped-mussel.joint-mobility.combo
+page: green-lipped-mussel
+outcome: joint-mobility
+context: combo
+title: Green-lipped mussel + krill oil
+context_label: Together
+summary: >-
+  Two 6-week trials found a force plate benefit over placebo. A bigger 4-week trial found none.
+  All three were paid for by the maker.
+dose_parts:
+  - label: ""
+    ingredients: [green-lipped-mussel]
+dose_note: The amount is of the mussel and krill oil extract together.
+evidence:
+  - { study: kampa-2024, arm: mussel-krill, counts: true }
+  - { study: kampa-2023, arm: mussel-krill, counts: true }
+  - { study: kashemsant-2026, arm: mussel-krill, counts: true }
+would_change:
+  up: A well-run trial in pet dogs, not paid for by the maker, that finds a benefit.
+  down: Another well-run trial that finds no difference from placebo.
+grade: { final: null, override_reason: null, history: [] }
+status: draft

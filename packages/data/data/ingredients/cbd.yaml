@@ -1,0 +1,25 @@
+id: cbd
+name: CBD (cannabidiol)
+kind: single
+page: true
+what: >-
+  An extract of the hemp plant that doesn't cause a high. Many products also carry a little THC,
+  which does. Hemp seed oil is a different product with almost no CBD.
+page_note: >-
+  Health Canada has not approved any CBD product for animals, and pet health products sold in
+  Canada may not contain it.
+aliases:
+  - cannabidiol
+  - hemp extract
+  - full-spectrum hemp oil
+safety:
+  - A liver blood value (ALP) went up in dogs on CBD in most trials that checked, in 9 of 16 dogs in one trial and 14 of 23 in another. Healthy dogs given CBD for 6 to 9 months showed the same rise.
+  - The rise was bigger when CBD was given with anti-inflammatory pain drugs.
+  - Some hemp products contain THC, which poisons dogs. In 223 dogs treated for THC poisoning, the most common signs were wobbliness, jumpiness and leaking urine.
+ca_list_c:
+  status: not-listed
+  note: >-
+    Health Canada's list allows hemp seed products for pets, and says they may not contain an
+    isolated or concentrated cannabinoid such as CBD.
+  effective: "2022-07-04"
+  checked_on: "2026-12-03"

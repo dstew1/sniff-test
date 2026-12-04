@@ -1,0 +1,33 @@
+id: kogan-2020
+species: dog
+citation:
+  short: Kogan et al. 2020
+  first_author: Kogan
+  year: 2020
+  title: "The use of cannabidiol-rich hemp oil extract to treat canine osteoarthritis-related pain: a pilot study"
+  journal: J Am Holist Vet Med Assoc
+research_group: kogan-2020
+population: { type: pet, n: 37, condition: Pet dogs with osteoarthritis. Some other pain treatments were allowed }
+design: { type: open-label, randomized: "no", blinding: none, duration_days: 84, measures: [owner-questionnaire], compared_with: none }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: cbd-oil
+    label: Full-spectrum CBD oil
+    ingredients: [cbd]
+    context: alone
+    design: uncontrolled
+    result: positive
+    summary: >-
+      No comparison group. Owners' pain severity scores fell by about 2 points from the start. The
+      amount was raised from 0.25 mg per kg once a day to 0.5 to 0.75 mg per kg every 12 hours.
+provenance:
+  read: [via-review]
+  review: patikorn-2023
+  note: >-
+    Known only through the 2023 CBD review (Patikorn and others, table 1 and text). We have no
+    PubMed ID or DOI for it, so the automatic citation check can't cover it: a person needs to check
+    the citation and numbers against the paper itself. Citation from the review's reference 24,
+    volume 58, pages 35 to 45.
+status: draft
+verified: null

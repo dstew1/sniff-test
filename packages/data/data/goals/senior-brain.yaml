@@ -2,6 +2,14 @@ id: senior-brain
 name: Senior brain
 outcome: senior-cognition
 intro: Supplements sold for older dogs' thinking and memory, graded on dog studies only.
+blurb: Supplements sold for older dogs' thinking and memory.
+short_note: Most of the studies used lab beagles, not pet dogs.
+find_hint: MCT oil, omega-3, SAMe
+warning:
+  title: Never give your dog human mood or sleep supplements
+  text: >-
+    5-HTP made 19 of 21 dogs sick in one poison-centre review, and 3 died. Xylitol, a sweetener in
+    gummies and fast-dissolve tablets, can crash a dog's blood sugar and damage the liver.
 based_on: Based on the 27 dog trials in a 2025 systematic review (Blanchard et al.), plus the papers themselves where we could read them.
 free_option: enrichment.senior-cognition.behaviour
 findings:

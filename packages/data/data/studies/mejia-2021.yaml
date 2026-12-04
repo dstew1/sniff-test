@@ -1,0 +1,36 @@
+id: mejia-2021
+species: dog
+citation:
+  short: Mejia et al. 2021
+  first_author: Mejia
+  year: 2021
+  title: "Evaluation of the Effect of Cannabidiol on Naturally Occurring Osteoarthritis-Associated Pain: A Pilot Study in Dogs."
+  journal: J Am Anim Hosp Assoc
+  pmid: "33450016"
+  doi: "10.5326/JAAHA-MS-7119"
+# Shares authors (Duerr, McGrath) with Talsma 2024.
+research_group: colorado-duerr
+population: { type: pet, n: 23, n_smallest_group: 23, condition: Pet dogs with osteoarthritis }
+design: { type: crossover, randomized: "yes", blinding: double, duration_days: 42, measures: [force-plate, activity-monitor, owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: cbd
+    label: CBD
+    ingredients: [cbd]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { force-plate: no-effect, activity-monitor: no-effect, owner-questionnaire: no-effect }
+    doses:
+      - { ingredient: cbd, lo: 5, unit: mg, basis: per-kg-bw-day, as_given: "2.5 mg per kg every 12 hours", source: "Patikorn et al. 2023, table 1" }
+    summary: >-
+      Each dog took a turn on CBD and on placebo, 6 weeks each. No difference on gait analysis, an
+      activity collar or owners' questionnaires. Liver enzymes rose in 14 dogs on CBD.
+provenance:
+  read: [abstract]
+  review: patikorn-2023
+  from_review: [doses]
+  note: The amount comes from the 2023 CBD review (Patikorn and others), not the paper. Funding isn't in the abstract.
+status: draft
+verified: null

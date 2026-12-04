@@ -1,0 +1,34 @@
+id: imhoff-2011
+species: dog
+citation:
+  short: Imhoff et al. 2011
+  first_author: Imhoff
+  year: 2011
+  title: Evaluation of S-adenosyl l-methionine in a double-blinded, randomized, placebo-controlled, clinical trial for treatment of presumptive osteoarthritis in the dog.
+  journal: Vet Surg
+  pmid: "21244443"
+  doi: "10.1111/j.1532-950X.2010.00788.x"
+research_group: illinois-imhoff
+population: { type: pet, n: 33, n_smallest_group: 15, condition: "Dogs with signs of osteoarthritis. 18 on SAMe and 15 on placebo" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 42, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: same
+    label: SAMe
+    ingredients: [same]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { force-plate: no-effect, vet-exam: no-effect, owner-questionnaire: no-effect }
+    summary: >-
+      No difference from placebo on a pressure plate, the vet exam or owners' pain scores over 6
+      weeks.
+provenance:
+  read: [abstract]
+  note: >-
+    The pressure plate is recorded as a force plate. The amount and funding aren't in the abstract.
+    The abstract doesn't say the dogs were pets; they had arthritis that arose on its own, so they
+    are recorded as pet dogs.
+status: draft
+verified: null

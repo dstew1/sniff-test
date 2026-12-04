@@ -1,0 +1,59 @@
+id: kampa-2023
+species: dog
+citation:
+  short: Kampa et al. 2023
+  first_author: Kampa
+  year: 2023
+  title: "Study of the effectiveness of glucosamine and chondroitin sulfate, marine based fatty acid compounds (PCSO-524 and EAB-277), and carprofen for the treatment of dogs with hip osteoarthritis: A prospective, block-randomized, double-blinded, placebo-controlled clinical trial."
+  journal: Front Vet Sci
+  pmid: "36816197"
+  doi: "10.3389/fvets.2023.1033188"
+research_group: pharmalink-thai
+population: { type: pet, n: 75, n_enrolled: 85, n_smallest_group: 14, condition: "Pet dogs with hip arthritis. Analysed: 14 on mussel oil, 15 on mussel and krill oil, 16 on the joint chew, 15 on placebo" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 42, measures: [force-plate, vet-exam], compared_with: placebo }
+quality: null
+funding: { flag: industry, who: "Pharmalink, which makes the mussel products in this trial" }
+arms:
+  - id: mussel-oil
+    label: Green-lipped mussel oil
+    ingredients: [green-lipped-mussel]
+    context: alone
+    design: controlled
+    result: positive
+    domains: { force-plate: positive, vet-exam: no-effect }
+    doses:
+      - { ingredient: green-lipped-mussel, lo: 5, unit: mg, basis: per-kg-bw-day, as_given: "1 capsule per 10 kg, 50 mg of mussel oil a capsule", source: Kampa 2023 full text }
+    summary: >-
+      Force plate scores rose more than on placebo at weeks 4 and 6 (+4.14 against -0.33 at week
+      6). Vet exam scores didn't change in any group.
+  - id: mussel-krill
+    label: Green-lipped mussel and krill oil
+    ingredients: [green-lipped-mussel, omega-3]
+    context: combo
+    design: controlled
+    result: positive
+    domains: { force-plate: positive, vet-exam: no-effect }
+    doses:
+      - { ingredient: green-lipped-mussel, lo: 5, unit: mg, basis: per-kg-bw-day, as_given: "mussel and krill oil extract together, 50 mg a capsule", source: Kampa 2023 full text }
+    summary: >-
+      Force plate scores rose more than on placebo at weeks 4 and 6 (+4.45 against -0.33 at week
+      6). Vet exam scores didn't change in any group.
+  - id: joint-chew
+    label: "Joint chew: glucosamine, chondroitin, MSM, avocado and soy extract"
+    ingredients: [glucosamine, chondroitin, msm, avocado-soy]
+    context: blend
+    design: controlled
+    result: no-effect
+    domains: { force-plate: no-effect, vet-exam: no-effect }
+    doses:
+      - { ingredient: glucosamine, lo: 30, unit: mg, basis: per-kg-bw-day, as_given: "each chew: 900 mg glucosamine, 350 mg chondroitin, 800 mg MSM, 90 mg avocado and soy extract", source: Kampa 2023 full text }
+    summary: >-
+      Force plate scores were no different from placebo (+1.08 against -0.33 at week 6). Vet exam
+      scores didn't change in any group.
+provenance:
+  read: [full-text]
+  note: >-
+    The conflict statement says there are no competing interests, beside a funding line naming the
+    maker of the mussel products. The joint chew is a rival maker's product.
+status: draft
+verified: null

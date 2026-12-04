@@ -1,0 +1,36 @@
+id: varney-2022
+species: dog
+citation:
+  short: Varney et al. 2022
+  first_author: Varney
+  year: 2022
+  title: Impact of supplemented undenatured type II collagen on pain and mobility in healthy Labrador Retrievers during an exercise regimen.
+  journal: Transl Anim Sci
+  pmid: "36172458"
+  doi: "10.1093/tas/txac123"
+research_group: four-rivers-kennel
+population: { type: kennel, n: 40, n_smallest_group: 20, condition: "Healthy kennel Labradors on a running program, not dogs with arthritis. 20 a group" }
+design: { type: parallel, randomized: "no", blinding: unknown, duration_days: 91, measures: [force-plate, owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: industry, who: Lonza (the maker) }
+arms:
+  - id: collagen-ii
+    label: Undenatured type II collagen
+    ingredients: [collagen-type-ii]
+    context: alone
+    design: controlled
+    result: positive
+    domains: { force-plate: positive, owner-questionnaire: positive }
+    doses:
+      - { ingredient: collagen-type-ii, lo: 40, unit: mg, basis: per-dog-day, as_given: "40 mg of the product, 10 mg of it collagen", source: Varney 2022 full text }
+    summary: >-
+      Better than placebo on a few pain and mobility questions and on an in-house gait score, at a
+      few of the time points around long runs. These were healthy dogs, not dogs with arthritis.
+provenance:
+  read: [full-text]
+  note: >-
+    Dogs were sorted into groups by age, sex, weight and parentage, not picked by chance. The paper
+    doesn't mention blinding. The questionnaires were filled in by kennel staff, recorded here as
+    the owners' questionnaire. The gait score came from gait analysis, recorded as a force plate.
+status: draft
+verified: null

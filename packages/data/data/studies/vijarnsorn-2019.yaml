@@ -1,0 +1,31 @@
+id: vijarnsorn-2019
+species: dog
+citation:
+  short: Vijarnsorn et al. 2019
+  first_author: Vijarnsorn
+  year: 2019
+  title: The effectiveness of marine based fatty acid compound (PCSO-524) and firocoxib in the treatment of canine osteoarthritis.
+  journal: BMC Vet Res
+  pmid: "31623621"
+  doi: "10.1186/s12917-019-2110-7"
+# The four Thai trials paid for by the same maker share a funder and a co-author, so they count as one group.
+research_group: pharmalink-thai
+population: { type: pet, n: 79, condition: Pet dogs with hip or knee arthritis }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 28, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: drug-only }
+quality: null
+funding: { flag: industry, who: Pharmalink (the maker) }
+arms:
+  - id: mussel-oil
+    label: Green-lipped mussel oil
+    ingredients: [green-lipped-mussel]
+    context: alone
+    design: uncontrolled
+    result: positive
+    summary: >-
+      Compared with a pain drug (firocoxib), and the two together, not with a placebo. Force plate
+      scores rose over 4 weeks in every group. The vet exam didn't change in any group.
+provenance:
+  read: [full-text]
+  note: Dogs of 20 kg or more got 4 capsules a day. The amount in a capsule isn't in what we read.
+status: draft
+verified: null

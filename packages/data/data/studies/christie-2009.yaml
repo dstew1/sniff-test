@@ -10,7 +10,7 @@ citation:
   doi: "10.1016/j.exger.2009.08.012"
 research_group: cancog-toronto
 population: { type: lab, n: 30, ages: 7.8 to 11.2, condition: "Aged lab beagles, three groups of 10, later two groups" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 208, measures: tasks }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 208, measures: [tasks] }
 quality: { score: 16, scored_by: Blanchard et al. 2025 }
 funding: { flag: independent, who: "NIH grants (NIA)" }
 arms:

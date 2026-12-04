@@ -1,9 +1,21 @@
-// Grading rules v0: the rules suggest a grade, a person decides.
-// Changing a rule can regrade pages, so test/grade.test.ts pins the expected result for every launch claim.
-import type { ClaimT, GradeT, ResultT, StudyT } from './schema';
+// Grading rules v1: the rules suggest a grade, a person decides.
+// Changing a rule can regrade pages, so test/grade.test.ts pins the expected result for every claim.
+// v1 (2026-12-03) adds the facts path for trials with no quality score (joint trials). Nothing else changed:
+// every Senior brain claim has the same suggested grade as under v0.
+import { OBJECTIVE_MEASURES, SECONDARY_SUFFIX, type ClaimT, type DomainResultT, type GradeT, type MeasureT, type ResultT, type StudyT } from './schema';
 import { byId, type Dataset } from './load';
 
-export const RULES_VERSION = 'v0';
+export const RULES_VERSION = 'v1';
+
+/** Facts path: a trial with no quality score is strong only with at least this many dogs in its smallest group. */
+export const STRONG_MIN_GROUP = 10;
+
+/** The study facts the facts path reads. Each is a field a person can check in the paper. */
+export interface TrialFacts {
+  randomized: StudyT['design']['randomized'];
+  blinding: StudyT['design']['blinding'];
+  nSmallest?: number;
+}
 
 export type Strength = 'strong' | 'fair' | 'weak' | 'observational';
 export type Population = 'lab' | 'pet' | 'kennel';
@@ -28,15 +40,58 @@ export interface Suggestion {
   reason: string;
 }
 
-/** Strong = controlled and quality 16+. Fair = controlled and 14 to 15 (or controlled but unscored). Weak = no control group, or quality under 14. */
-export function strengthOf(design: EvidenceRow['design'], qs: number | null): Strength {
+/**
+ * Scored trials (Senior brain): strong = controlled and quality 16+, fair = 14 to 15, weak = under 14.
+ * Unscored trials (the facts path, Joints): strong = controlled, randomized, double-blinded and 10 or more
+ * dogs in the smallest group; fair = controlled but short of one of those. Unknown counts as not met.
+ * Either way, no comparison group is weak.
+ */
+export function strengthOf(design: EvidenceRow['design'], qs: number | null, facts?: TrialFacts): Strength {
   if (design === 'observational') return 'observational';
   if (design === 'uncontrolled') return 'weak';
-  if (qs === null) return 'fair';
-  if (qs >= 16) return 'strong';
-  if (qs >= 14) return 'fair';
-  return 'weak';
+  if (qs !== null) {
+    if (qs >= 16) return 'strong';
+    if (qs >= 14) return 'fair';
+    return 'weak';
+  }
+  if (!facts) return 'fair';
+  return facts.randomized === 'yes' && facts.blinding === 'double' && (facts.nSmallest ?? 0) >= STRONG_MIN_GROUP ? 'strong' : 'fair';
 }
+
+/**
+ * Rule P1 (grading rules v1): the results an arm may carry, given its result for each measure.
+ * - Every measure found no difference: no-effect. Every measure found a benefit: positive.
+ * - Any measure found harm: negative or mixed.
+ * - Some did and some didn't: the trial's named main measure decides; with none named, an objective
+ *   measure (force plate, activity monitor) outranks a rating. A benefit owners or vets saw with no
+ *   change on an objective measure is mixed.
+ * Returns null when there is nothing to check (no per-measure results). Secondary questions don't count.
+ */
+export function allowedResults(domains: Record<string, DomainResultT> | undefined, main?: MeasureT): ResultT[] | null {
+  const entries = Object.entries(domains ?? {}).filter(([k, v]) => !k.endsWith(SECONDARY_SUFFIX) && v !== 'not-tested');
+  if (!entries.length) return null;
+  const vals = entries.map(([, v]) => v);
+  if (vals.includes('negative')) return ['negative', 'mixed'];
+  if (vals.every((v) => v === 'positive')) return ['positive'];
+  if (vals.every((v) => v === 'no-effect')) return ['no-effect'];
+  const get = (m: string) => (domains ?? {})[m];
+  const isObjective = (m: string) => (OBJECTIVE_MEASURES as string[]).includes(m);
+  const objective = entries.filter(([k]) => isObjective(k));
+  const objectiveNull = objective.some(([, v]) => v === 'no-effect');
+  if (main && get(main) && get(main) !== 'not-tested') {
+    if (get(main) !== 'positive') return ['mixed'];
+    return !isObjective(main) && objectiveNull ? ['mixed'] : ['positive'];
+  }
+  if (objective.length && objective.every(([, v]) => v === 'positive')) return ['positive'];
+  return ['mixed'];
+}
+
+/** The facts a study gives the facts path. */
+export const trialFacts = (study: StudyT): TrialFacts => ({
+  randomized: study.design.randomized,
+  blinding: study.design.blinding,
+  nSmallest: study.population.n_smallest_group,
+});
 
 export function evidenceRows(claim: ClaimT, ds: Pick<Dataset, 'studies'>): EvidenceRow[] {
   const studies = byId(ds.studies);
@@ -57,7 +112,7 @@ export function evidenceRows(claim: ClaimT, ds: Pick<Dataset, 'studies'>): Evide
       result: arm.result,
       funding: study.funding.flag,
       group: study.research_group,
-      strength: strengthOf(arm.design, qs),
+      strength: strengthOf(arm.design, qs, trialFacts(study)),
     };
   });
 }

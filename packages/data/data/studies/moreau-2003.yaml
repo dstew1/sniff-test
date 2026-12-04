@@ -1,0 +1,36 @@
+id: moreau-2003
+species: dog
+citation:
+  short: Moreau et al. 2003
+  first_author: Moreau
+  year: 2003
+  title: Clinical evaluation of a nutraceutical, carprofen and meloxicam for the treatment of dogs with osteoarthritis.
+  journal: Vet Rec
+  pmid: "12665145"
+  doi: "10.1136/vr.152.11.323"
+research_group: montreal-grepaq
+population: { type: pet, n: 71, condition: Pet dogs with osteoarthritis, in four groups }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 60, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: gluc-chond
+    label: Glucosamine and chondroitin supplement
+    ingredients: [glucosamine, chondroitin]
+    context: combo
+    design: controlled
+    result: no-effect
+    domains: { force-plate: no-effect, vet-exam: no-effect, owner-questionnaire: no-effect }
+    summary: >-
+      Force plate scores improved with two pain drugs but not with the supplement. Neither owners
+      nor vets saw an improvement with it.
+provenance:
+  read: [abstract]
+  note: >-
+    The abstract calls the supplement "a nutraceutical". It is recorded as glucosamine and
+    chondroitin because the 2022 review files this trial under that heading. The amount and
+    funding aren't in the abstract.
+  review: barbeau-gregoire-2022
+  from_review: [arms]
+status: draft
+verified: null

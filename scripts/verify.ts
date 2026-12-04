@@ -28,6 +28,7 @@ const ds = loadData();
 const cites: Cite[] = [
   ...ds.studies.map((s) => ({ who: `study ${s.id}`, ...s.citation })),
   ...ds.hazards.flatMap((h) => h.sources.map((src) => ({ who: `hazard ${h.id}`, ...src }))),
+  ...ds.goals.flatMap((g) => g.mixes.map((m) => ({ who: `goal ${g.id} mix`, ...m.source }))),
 ];
 
 async function pubmed(pmids: string[]) {

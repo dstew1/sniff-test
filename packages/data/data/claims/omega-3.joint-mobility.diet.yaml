@@ -1,0 +1,24 @@
+id: omega-3.joint-mobility.diet
+page: omega-3
+outcome: joint-mobility
+context: diet
+title: Omega-3 (fish oil) in a vet food
+context_label: In a vet food
+summary: >-
+  Two of four trials found dogs did better on a vet food with extra fish oil than on an ordinary
+  food. The two that used a force plate showed no clear difference.
+dose_parts:
+  - label: ""
+    ingredients: [omega-3]
+dose_note: The trials that found a benefit don't give the amount of fish oil in their abstracts.
+evidence:
+  - { study: roush-2010b, arm: fish-oil-food, counts: true }
+  - { study: fritsch-2010-carprofen, arm: fish-oil-food, counts: true }
+  - { study: roush-2010a, arm: fish-oil-food, counts: true }
+  - { study: moreau-2013, arm: omega-3-vet-food, counts: true }
+  - { study: fritsch-2010-dose, arm: dose-groups, counts: false, why_not: "Every dog got fish oil. It compared amounts, not fish oil against none." }
+would_change:
+  up: A full paper showing that the force plate trials found a difference between the groups, or a new well-run trial that finds one.
+  down: Full papers showing the two positive trials didn't really compare the groups.
+grade: { final: null, override_reason: null, history: [] }
+status: draft

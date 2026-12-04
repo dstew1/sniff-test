@@ -1,0 +1,16 @@
+id: eggshell-membrane.joint-mobility.alone
+page: eggshell-membrane
+outcome: joint-mobility
+context: alone
+title: Eggshell membrane
+context_label: On its own
+summary: >-
+  One trial. Owners' main score was better than on placebo at 1 week but not at 6 weeks. Vets
+  scored pain better at 6 weeks.
+dose_parts:
+  - label: ""
+    ingredients: [eggshell-membrane]
+evidence:
+  - { study: ruff-2016, arm: eggshell-membrane, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

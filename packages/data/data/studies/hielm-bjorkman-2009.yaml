@@ -1,0 +1,34 @@
+id: hielm-bjorkman-2009
+species: dog
+citation:
+  short: Hielm-Björkman et al. 2009
+  first_author: Hielm-Björkman
+  year: 2009
+  title: "Evaluating Complementary Therapies for Canine Osteoarthritis Part I: Green-lipped Mussel (Perna canaliculus)."
+  journal: Evid Based Complement Alternat Med
+  pmid: "18955269"
+  doi: "10.1093/ecam/nem136"
+research_group: helsinki
+population: { type: pet, n: 45, n_enrolled: 51, n_smallest_group: 15, condition: "Pet dogs with long-term pain and arthritis seen on X-ray. 15 finished in each group" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 56, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: mixed, who: "Two foundations. The maker gave the product free" }
+arms:
+  - id: mussel
+    label: Green-lipped mussel
+    ingredients: [green-lipped-mussel]
+    context: alone
+    design: controlled
+    result: mixed
+    domains: { force-plate: no-effect, vet-exam: positive, owner-questionnaire: positive }
+    summary: >-
+      Vets' mobility scores (P = 0.012) and owners' pain scale (P = 0.004) were better than on
+      placebo. The force plate showed no difference. A pain drug group did better than the mussel.
+provenance:
+  read: [full-text]
+  note: >-
+    The paper gives the amount as 20 to 49 mg per kg a day at the start, but the capsule counts
+    (4 or 6 capsules of 500 mg a day for 10 days, then 2 or 3) don't match that for dogs of 18 to
+    56 kg. So no amount is shown.
+status: draft
+verified: null

@@ -1,0 +1,9 @@
+# Ingredients that only appear inside joint mixes. No pages of their own.
+- id: avocado-soy
+  name: Avocado and soy extract
+  kind: component
+  aliases: [avocado/soybean unsaponifiables, ASU]
+- id: hyaluronic-acid
+  name: Hyaluronic acid
+  kind: component
+  aliases: [sodium hyaluronate, hyaluronan]

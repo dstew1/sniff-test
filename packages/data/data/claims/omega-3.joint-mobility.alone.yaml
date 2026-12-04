@@ -1,0 +1,20 @@
+id: omega-3.joint-mobility.alone
+page: omega-3
+outcome: joint-mobility
+context: alone
+title: Omega-3 (fish oil) as a supplement
+context_label: As a supplement
+summary: >-
+  Two placebo trials of about 75 dogs each disagree. In one, vets scored the fish oil dogs better.
+  The other found no difference on any of its four main measures.
+dose_parts:
+  - label: EPA + DHA
+    ingredients: [omega-3, epa, dha]
+dose_note: Fish oil or krill oil, given on top of the food.
+evidence:
+  - { study: mehler-2016, arm: fish-oil, counts: true }
+  - { study: hielm-bjorkman-2012, arm: fish-oil, counts: true }
+  - { study: soontornvipart-2024, arm: krill-oil, counts: true }
+  - { study: dobenecker-2024, arm: omega-3-vitamin-e, counts: false, why_not: Given with vitamin E. }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

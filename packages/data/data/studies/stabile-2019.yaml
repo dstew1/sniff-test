@@ -1,0 +1,30 @@
+id: stabile-2019
+species: dog
+citation:
+  short: Stabile et al. 2019
+  first_author: Stabile
+  year: 2019
+  title: Evaluation of the Effects of Undenatured Type II Collagen (UC-II) as Compared to Robenacoxib on the Mobility Impairment Induced by Osteoarthritis in Dogs.
+  journal: Vet Sci
+  pmid: "31487772"
+  doi: "10.3390/vetsci6030072"
+research_group: bari-stabile
+population: { type: pet, n: 60, n_smallest_group: 30, condition: "Pet dogs with arthritis. 30 got collagen and 30 a pain drug" }
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 30, measures: [owner-questionnaire, vet-exam], compared_with: drug-only }
+quality: null
+funding: { flag: independent, who: No outside funding }
+arms:
+  - id: collagen-ii
+    label: Undenatured type II collagen, 1 tablet a day
+    ingredients: [collagen-type-ii]
+    context: alone
+    design: uncontrolled
+    result: positive
+    summary: >-
+      Compared with a pain drug (robenacoxib), not with a placebo. Owners' mobility scores fell
+      32.7% over 30 days, about the same as on the pain drug.
+provenance:
+  read: [abstract, full-text]
+  note: Read the abstract and parts of the full paper. The amount in a tablet isn't in what we read.
+status: draft
+verified: null

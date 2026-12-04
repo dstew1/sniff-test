@@ -1,5 +1,7 @@
 // Offline checks that run on every build. Anything here fails the build.
 import { byId, type Dataset } from './load';
+import { allowedResults } from './grade';
+import { SECONDARY_SUFFIX, UNCONTROLLED_COMPARISONS } from './schema';
 
 export function checkIntegrity(ds: Dataset): string[] {
   const problems: string[] = [...ds.errors];
@@ -29,6 +31,31 @@ export function checkIntegrity(ds: Dataset): string[] {
     if (s.status === 'verified' && !s.verified) problems.push(`study ${s.id}: status verified but no verified.by/on`);
     if (!s.citation.pmid && !s.citation.doi && !s.provenance.note)
       problems.push(`study ${s.id}: no PMID or DOI, so add a provenance.note saying how it was checked`);
+    // A trial where every dog got something (a drug, another supplement, more of the same) has no dogs that went without it.
+    if (s.design.compared_with && UNCONTROLLED_COMPARISONS.includes(s.design.compared_with))
+      for (const arm of s.arms)
+        if (arm.design === 'controlled') problems.push(`study ${s.id} arm ${arm.id}: compared with ${s.design.compared_with}, so it can't be controlled`);
+    if (s.design.main_measure && !s.design.measures.includes(s.design.main_measure))
+      problems.push(`study ${s.id}: main measure ${s.design.main_measure} is not in its measures`);
+  }
+
+  // Outcomes graded per measure (Joints): every result names one of the study's measures, and each arm's
+  // overall result follows its per-measure results (rule P1 in grade.ts).
+  const byMeasure = new Set(ds.outcomes.filter((o) => o.results_by_measure).map((o) => o.id));
+  const perMeasureStudies = new Set(ds.claims.filter((c) => byMeasure.has(c.outcome)).flatMap((c) => c.evidence.map((e) => e.study)));
+  for (const id of perMeasureStudies) {
+    const s = studies.get(id);
+    if (!s) continue;
+    for (const arm of s.arms) {
+      for (const key of Object.keys(arm.domains ?? {})) {
+        const measure = key.endsWith(SECONDARY_SUFFIX) ? key.slice(0, -SECONDARY_SUFFIX.length) : key;
+        if (!s.design.measures.includes(measure as never))
+          problems.push(`study ${s.id} arm ${arm.id}: result for ${key}, but ${measure} is not one of its measures`);
+      }
+      const allowed = allowedResults(arm.domains, s.design.main_measure);
+      if (arm.design === 'controlled' && allowed && !allowed.includes(arm.result))
+        problems.push(`study ${s.id} arm ${arm.id}: result ${arm.result}, but its per-measure results say ${allowed.join(' or ')}`);
+    }
   }
 
   for (const c of ds.claims) {
@@ -80,9 +107,14 @@ export function checkIntegrity(ds: Dataset): string[] {
       else if (!ing.page) problems.push(`hazard ${h.id}: related ingredient ${r} has no page`);
     }
 
+  const hazards = byId(ds.hazards);
+  const claimIds = new Set(ds.claims.map((c) => c.id));
   for (const g of ds.goals) {
     if (!outcomes.has(g.outcome)) problems.push(`goal ${g.id}: unknown outcome ${g.outcome}`);
     for (const f of g.findings) for (const sid of f.studies) if (!studies.has(sid)) problems.push(`goal ${g.id}: unknown study ${sid}`);
+    if (g.free_option && !claimIds.has(g.free_option)) problems.push(`goal ${g.id}: unknown free option ${g.free_option}`);
+    if (g.warning?.hazard && !hazards.has(g.warning.hazard)) problems.push(`goal ${g.id}: warning links to unknown hazard ${g.warning.hazard}`);
   }
+  dupes('goal', ds.goals.map((x) => x.id));
   return problems;
 }

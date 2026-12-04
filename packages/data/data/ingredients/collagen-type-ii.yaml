@@ -1,0 +1,24 @@
+id: collagen-type-ii
+name: Collagen, undenatured type II
+kind: single
+page: true
+what: >-
+  Collagen from chicken cartilage that hasn't been broken down, given in a tiny amount: milligrams a
+  day. A different thing from collagen peptides.
+aliases:
+  - undenatured type II collagen
+  - native type II collagen
+  - chicken cartilage collagen
+  - unhydrolyzed collagen type II
+# One maker's trademark for this ingredient, and the name most labels use (Daniel, 2026-12-03: searchable only).
+search_names: [UC-II]
+safety:
+  - The small trials (5 to 10 dogs a group) reported no change in liver or kidney blood tests.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses not for food]
+  routes: [oral]
+  label_statements: []
+  effective: "2025-01-31"
+  note: Listed as unhydrolyzed collagen type II from chicken cartilage.
+  checked_on: "2026-12-03"

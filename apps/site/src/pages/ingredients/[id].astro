@@ -1,15 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
-import GradeStamp from '../../components/GradeStamp.astro';
-import Indicator from '../../components/Indicator.astro';
-import Receipt from '../../components/Receipt.astro';
 import Strip from '../../components/Strip.astro';
 import StudyCard from '../../components/StudyCard.astro';
-import DoseLine from '../../components/DoseLine.astro';
 import WeightBox from '../../components/WeightBox.astro';
 import Byline from '../../components/Byline.astro';
-import { claimsForPage, dogsSummary, fmtPerKg, GRADE_WORDS, studiesForClaims, unitLabel, type ClaimT, type EvidenceRow } from '@sniff/data';
-import { canadaStatus, claimView, contextPhrase, ds, fundingTally, gradeArticle, gradeLabel, ingredientsById, whyUnchecked, worseCount } from '../../lib/data';
+import VerdictClaim from '../../components/VerdictClaim.astro';
+import DoseCard from '../../components/DoseCard.astro';
+import GradeChanges from '../../components/GradeChanges.astro';
+import { claimsForPage, dogsSummary, studiesForClaims, type ClaimT, type EvidenceRow, type GoalT } from '@sniff/data';
+import { canadaStatus, claimView, ds, fundingTally, goalsForPage, ingredientsById, type ClaimView } from '../../lib/data';
 
 export function getStaticPaths() {
   return ds.ingredients
@@ -19,107 +18,104 @@ export function getStaticPaths() {
 
 const { id } = Astro.params as { id: string };
 const ing = ingredientsById.get(id)!;
-const views = claimsForPage(id, ds)
-  .map(claimView)
-  .sort((a, b) => Number(b.claim.page === id) - Number(a.claim.page === id));
+// Grades are grouped by goal: Joints above Senior brain (decision 4, 2026-12-03). A reader who came from a
+// goal page sees that goal first (the small script after each group, below). Inside a goal, this page's own
+// grades come before the ones it shares with another page.
+const goals = goalsForPage(id);
+const multi = goals.length > 1;
+const allViews = claimsForPage(id, ds).map(claimView);
+const ownFirst = (a: ClaimView, b: ClaimView) => Number(b.claim.page === id) - Number(a.claim.page === id);
+const groups: { goal: GoalT | undefined; views: ClaimView[] }[] = goals.length
+  ? goals.map((goal) => ({ goal, views: allViews.filter((v) => v.claim.outcome === goal.outcome).sort(ownFirst) }))
+  : [{ goal: undefined, views: [...allViews].sort(ownFirst) }];
+const views = groups.flatMap((g) => g.views);
 const primary = views[0];
+const showTitle = views.length > 1;
 const studies = studiesForClaims(views.map((v) => v.claim), ds);
 const canada = canadaStatus(ing);
-const outcome = ds.outcomes.find((o) => o.id === primary.claim.outcome);
-const goal = ds.goals.find((g) => g.outcome === primary.claim.outcome);
+const outcomeName = (v: ClaimView) => ds.outcomes.find((o) => o.id === v.claim.outcome)?.name ?? '';
 
-// One row per study arm on this page. An arm counts if it counts for any claim here.
-const pageRows: EvidenceRow[] = [];
-for (const v of views)
-  for (const r of v.rows) {
-    const i = pageRows.findIndex((x) => x.study.id === r.study.id && x.armId === r.armId);
-    if (i === -1) pageRows.push(r);
-    else if (r.counts && !pageRows[i].counts) pageRows[i] = r;
-  }
+// One row per study arm. An arm counts if it counts for any claim it is shown for.
+const rowsFor = (vs: ClaimView[]) => {
+  const out: EvidenceRow[] = [];
+  for (const v of vs)
+    for (const r of v.rows) {
+      const i = out.findIndex((x) => x.study.id === r.study.id && x.armId === r.armId);
+      if (i === -1) out.push(r);
+      else if (r.counts && !out[i].counts) out[i] = r;
+    }
+  return out;
+};
 const rowsByStudy = (studyId: string) =>
   views.flatMap((v) => v.rows.filter((r) => r.study.id === studyId).map((r) => ({ ...r, claim: v.claim as ClaimT })));
 
-const perKg = (lo: number, hi: number, unit: Parameters<typeof unitLabel>[0]) =>
-  `${lo === hi ? fmtPerKg(lo) : `${fmtPerKg(lo)} to ${fmtPerKg(hi)}`} ${unitLabel(unit)} per kg of body weight per day`;
-const doseSources = (v: (typeof views)[number]) => {
-  const used = v.rows.filter((r) =>
-    v.ranges[0]?.basis === 'positive-counted' ? r.counts && r.result === 'positive' : v.ranges[0]?.basis === 'counted' ? r.counts : true,
-  );
-  const shorts = [...new Set(used.map((r) => r.study.citation.short))];
-  const assumed = used.some((r) => r.study.arms.find((a) => a.id === r.armId)?.doses.some((d) => d.assumed_bw_kg));
-  return { shorts, assumed };
-};
-const withDose = views.filter((v) => v.ranges.length > 0);
-/** Claims whose amounts get worked out for a weight: the graded ones that found something. */
-const scalable = (v: (typeof views)[number]) => v.grade.grade !== 'F' && v.grade.grade !== 'not-graded';
+const withDose = (vs: ClaimView[]) => vs.filter((v) => v.ranges.length > 0);
+/** Claims whose amounts get worked out for a weight: graded ones that found something, with an amount per kg. */
+const scalable = (v: ClaimView) => v.grade.grade !== 'F' && v.grade.grade !== 'not-graded' && v.ranges.some((r) => r.per === 'kg');
 // Training and new experiences aren't something a dog swallows, so that page has no safety section unless notes exist.
 const showSafety = ing.kind !== 'behaviour' || ing.safety.length > 0;
 const description = `${ing.name} for dogs: ${primary.claim.summary}`.slice(0, 300);
 // "by mouth or on the skin", "cats, dogs and horses not for food": Health Canada's list, in plain words.
 const ROUTE: Record<string, string> = { oral: 'by mouth', topical: 'on the skin' };
 const listWords = (items: string[], last: string) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} ${last} ${items.at(-1)}` : (items[0] ?? ''));
+const lc = ing.ca_list_c;
+const canadaLine =
+  lc?.status === 'listed'
+    ? `On Health Canada's list of ingredients allowed in pet health products (List C), for ${listWords(lc.species, 'and')}, given ${listWords(lc.routes.map((r) => ROUTE[r] ?? r), 'or')}.`
+    : lc?.status === 'not-listed'
+      ? lc.note
+        ? "Doesn't fit Health Canada's list of allowed ingredients (List C) for dogs as written."
+        : "Not on Health Canada's list of ingredients allowed in pet health products (List C), so it can't be sold in Canada as one."
+      : lc?.status === 'not-applicable'
+        ? "Not sold as a pet health product, so Health Canada's list of allowed ingredients doesn't cover it."
+        : lc?.note
+          ? null
+          : "We haven't checked Health Canada's list of allowed ingredients for this yet.";
+// Moves the goal named in ?from= to the top of each group of goals, before the page is drawn.
+const REORDER = `(function(){var f=new URLSearchParams(location.search).get('from');document.querySelectorAll('[data-goal-group]:not([data-sorted])').forEach(function(g){g.setAttribute('data-sorted','');if(!f)return;for(var i=0;i<g.children.length;i++){var c=g.children[i];if(c.getAttribute('data-goal')===f&&i>0){g.insertBefore(c,g.firstElementChild);return;}}});})();`;
 ---
 <Base title={`${ing.name}: Sniff Test`} description={description}>
   <section aria-labelledby="ingredient-name" class="stack" style="--gap: 14px">
     <nav aria-label="Breadcrumb" class="label">
-      {goal ? <a href="/senior-brain/" style="color: var(--muted); display: inline-block; padding-block: 6px">{goal.name}</a> : outcome?.name}
+      {
+        goals.length
+          ? goals.map((g, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <a href={`/${g.id}/`} style="color: var(--muted); display: inline-block; padding-block: 6px">
+                  {g.name}
+                </a>
+              </>
+            ))
+          : outcomeName(primary)
+      }
     </nav>
     <h1 id="ingredient-name" class="display display--sm">{ing.name}</h1>
+    {ing.page_note && <p class="page-note">{ing.page_note}</p>}
 
     {/* The verdict comes first: grade, its words, and what the studies found, before anything else. */}
     <div class="verdict card card--strong">
       {
-        views.map((v, i) => {
-          const g = v.grade.grade;
-          const worse = worseCount(v.rows);
-          return (
-            <div class="verdict-claim stack" style="--gap: 12px">
-              {/* Top-aligned, so a longer line of words beside the stamp never pushes the stamp down the screen. */}
-              <div class="row" style="--gap: 12px 16px; flex-wrap: nowrap; align-items: flex-start">
-                <GradeStamp grade={g} size={i === 0 ? 'lg' : 'sm'} />
-                <div class="stack" style="--gap: 2px">
-                  {views.length > 1 && <p style="font-weight: 700">{v.claim.title}</p>}
-                  <p class={`verdict-words ${i === 0 ? '' : 'verdict-words--sm'}`}>{GRADE_WORDS[g]}</p>
-                  <p class="muted" style="font-size: 15px">
-                    For {outcome?.name.toLowerCase()}, {contextPhrase(v.claim)}
-                  </p>
-                  <p style="font-size: 15px">
-                    <a href={`/how-we-grade/#grade-${g}`} style="font-weight: 700">
-                      {g === 'not-graded' ? "Why some things aren't graded" : `What ${gradeArticle(g)} ${g} means`}
-                    </a>
-                  </p>
-                </div>
+        multi ? (
+          <div class="goal-groups" data-goal-group>
+            {groups.map((grp) => (
+              <div class="verdict-goal" data-goal={grp.goal!.id}>
+                <h2 class="goal-head">{grp.goal!.name}</h2>
+                {grp.views.map((v, i) => (
+                  <VerdictClaim v={v} lead={i === 0} showTitle={showTitle} outcomeName={outcomeName(v)} />
+                ))}
               </div>
-              {i === 0 && <Indicator grade={g} />}
-              <p class="verdict-summary">{v.claim.summary}</p>
-              {worse > 0 && (
-                <p class="flag-worse">
-                  <span class="dot dot--circle dot--red" aria-hidden="true" />
-                  Made things worse in {worse === 1 ? 'one trial' : `${worse} trials`}.
-                </p>
-              )}
-              <div class="row" style="--gap: 8px">
-                <span class="chip chip--ink">{v.funding}</span>
-                {v.labOnly && <span class="chip chip--ink">Only tested in lab dogs</span>}
-              </div>
-              {/* One status per grade, in words. Who set the grade and why is in the grade history, lower down. */}
-              <p class="status">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" stroke-dasharray={v.checked ? undefined : '3 3.4'}></circle>
-                  {v.checked && <path d="M8 12.5l3 3 5-6"></path>}
-                </svg>
-                <span>
-                  <strong>{v.status}.</strong> <a href="/how-we-grade/#checked">What that means</a>
-                </span>
-              </p>
-            </div>
-          );
-        })
+            ))}
+          </div>
+        ) : (
+          views.map((v, i) => <VerdictClaim v={v} lead={i === 0} showTitle={showTitle} outcomeName={outcomeName(v)} />)
+        )
       }
     </div>
+    {multi && <script is:inline set:html={REORDER} />}
 
     <nav aria-label="On this page" class="jump">
-      {withDose.length > 0 && <a href="#dose">How much</a>}
+      {withDose(views).length > 0 && <a href="#dose">How much</a>}
       {showSafety && <a href="#safety">Is it safe?</a>}
       {studies.length > 0 && <a href="#studies">The studies</a>}
     </nav>
@@ -128,102 +124,81 @@ const listWords = (items: string[], last: string) => (items.length > 1 ? `${item
   </section>
 
   {
-    withDose.length > 0 && (
+    withDose(views).length > 0 && (
       <section id="dose" aria-labelledby="dose-h" class="section">
         <h2 id="dose-h">How much the studies used</h2>
-        {withDose.some(scalable) && <WeightBox id="w-dose" />}
-        <div class="grid-auto" style="--min: 340px">
-          {withDose.map((v) => {
-            const failed = v.grade.grade === 'F';
-            const notGraded = v.grade.grade === 'not-graded';
-            const src = doseSources(v);
-            return (
-              <div class="card stack" style="--gap: 10px">
-                {views.length > 1 && <p style="font-weight: 700">{v.claim.title}, {contextPhrase(v.claim)}</p>}
-                {failed || notGraded ? (
-                  <>
-                    <p class="label">{failed ? "Didn't help at this amount, per day" : 'Only ever tested in a mix, per day'}</p>
-                    {v.ranges.map((r) => (
-                      <p class="num" style="font-size: 20px; font-weight: 600">
-                        {r.label ? `${r.label}: ` : ''}
-                        {perKg(r.lo, r.hi, r.unit)}
-                      </p>
-                    ))}
-                  </>
-                ) : (
-                  <>
-                    <p class="label">
-                      <span data-when="no-weight">What the study dogs got, per day</span>
-                      <span data-when="weight">
-                        Scaled to a <span data-dog-label /> dog, per day
-                      </span>
-                    </p>
-                    <span class="stack" style="--gap: 2px">
-                      {v.ranges.map((r) => (
-                        <span class="num highlight dose-big">
-                          {r.label ? <span style="font-size: 0.5em">{r.label} </span> : null}
-                          <DoseLine lo={r.lo} hi={r.hi} unit={r.unit} />
-                        </span>
+        {withDose(views).some(scalable) && <WeightBox id="w-dose" />}
+        {multi ? (
+          <>
+            <div class="stack" style="--gap: 24px" data-goal-group>
+              {groups
+                .filter((grp) => withDose(grp.views).length > 0)
+                .map((grp) => (
+                  <div class="stack" style="--gap: 12px" data-goal={grp.goal!.id}>
+                    <h3 style="font-size: 20px">{grp.goal!.name}</h3>
+                    <div class="grid-auto" style="--min: 340px">
+                      {withDose(grp.views).map((v) => (
+                        <DoseCard v={v} showTitle={showTitle} />
                       ))}
-                    </span>
-                    <p class="num muted" style="font-size: 14px" data-when="weight">
-                      Studied: {v.ranges.map((r) => `${r.label ? `${r.label} ` : ''}${perKg(r.lo, r.hi, r.unit)}`).join('; ')}
-                    </p>
-                    <p class="muted" style="font-size: 15px" data-when="no-weight">
-                      "Per kg" means for each kilogram the dog weighs.
-                    </p>
-                  </>
-                )}
-                {v.claim.dose_note && <p>{v.claim.dose_note}</p>}
-                <p class="boundary">
-                  <strong>This is what researchers gave. It is not a dose for your dog.</strong> Ask your vet.
-                </p>
-                {!failed && !notGraded && (
-                  <Receipt label="Where this number comes from">
-                    <span>From: {src.shorts.join('; ')}.</span>
-                    <span>{v.ranges.map((r) => `${r.label ? `${r.label} ` : ''}${perKg(r.lo, r.hi, r.unit)}`).join('; ')}.</span>
-                    {src.assumed && (
-                      <span>
-                        The dogs got this in their food. A 2025 review (Blanchard and others) turned it into an amount per kg by assuming a 10 kg
-                        dog. Bigger dogs eat less per kg, so treat this as approximate.
-                      </span>
-                    )}
-                  </Receipt>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                    </div>
+                  </div>
+                ))}
+            </div>
+            <script is:inline set:html={REORDER} />
+          </>
+        ) : (
+          <div class="grid-auto" style="--min: 340px">
+            {withDose(views).map((v) => (
+              <DoseCard v={v} showTitle={showTitle} />
+            ))}
+          </div>
+        )}
       </section>
     )
   }
 
   {
     showSafety && (
-  <section id="safety" aria-labelledby="safety-h" class="section">
-    <h2 id="safety-h">Is it safe?</h2>
-    {
-      ing.safety.length > 0 ? (
-        <ul style="margin: 0; padding-left: 20px; max-width: 70ch" class="stack">
-          {ing.safety.map((s) => (
-            <li>{s}</li>
-          ))}
-        </ul>
-      ) : (
-        <p style="max-width: 70ch">
-          We haven't written safety notes for {ing.name} yet. Ask your vet before {ing.kind === 'diet' ? 'switching to it' : 'adding it'}, especially if your dog has a health
-          condition or takes medicine.
-        </p>
-      )
-    }
-    <p class="muted" style="max-width: 70ch">A grade is about whether it helps. It says nothing about safety.</p>
-  </section>
+      <section id="safety" aria-labelledby="safety-h" class="section">
+        <h2 id="safety-h">Is it safe?</h2>
+        {ing.safety.length > 0 ? (
+          <ul style="margin: 0; padding-left: 20px; max-width: 70ch" class="stack">
+            {ing.safety.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ul>
+        ) : (
+          <p style="max-width: 70ch">
+            We haven't written safety notes for {ing.name} yet. Ask your vet before {ing.kind === 'diet' ? 'switching to it' : 'adding it'}, especially if your dog has a health
+            condition or takes medicine.
+          </p>
+        )}
+        <p class="muted" style="max-width: 70ch">A grade is about whether it helps. It says nothing about safety.</p>
+      </section>
     )
   }
 
   <section id="studies" aria-labelledby="evidence-h" class="section">
     <h2 id="evidence-h">Every study, at a glance</h2>
-    {pageRows.length ? <Strip rows={pageRows} size="lg" /> : <p class="card">We found no dog studies on this yet.</p>}
+    {
+      !views.some((v) => v.rows.length) ? (
+        <p class="card">We found no dog studies on this yet.</p>
+      ) : multi ? (
+        <>
+          <div class="stack" style="--gap: 20px" data-goal-group>
+            {groups.map((grp) => (
+              <div class="stack" style="--gap: 10px" data-goal={grp.goal!.id}>
+                <h3 style="font-size: 20px">{grp.goal!.name}</h3>
+                <Strip rows={rowsFor(grp.views)} size="lg" />
+              </div>
+            ))}
+          </div>
+          <script is:inline set:html={REORDER} />
+        </>
+      ) : (
+        <Strip rows={rowsFor(views)} size="lg" />
+      )
+    }
     {
       studies.length > 0 && (
         <dl class="grid-auto facts" style="--min: 160px">
@@ -252,6 +227,14 @@ const listWords = (items: string[], last: string) => (items.length > 1 ? `${item
   <section aria-label="Background" class="section">
     <div class="grid-auto" style="--min: 280px; gap: 32px">
       {
+        ing.what && (
+          <div class="stack" style="--gap: 10px">
+            <h2 style="font-size: 24px">What it is</h2>
+            <p>{ing.what}</p>
+          </div>
+        )
+      }
+      {
         ing.why && (
           <div class="stack" style="--gap: 10px">
             <h2 style="font-size: 24px">Why it might work</h2>
@@ -270,32 +253,20 @@ const listWords = (items: string[], last: string) => (items.length > 1 ? `${item
       <div class="stack" style="--gap: 10px">
         <h2 style="font-size: 24px">Rules in Canada</h2>
         <p style="font-weight: 700">{canada.text}</p>
-        <p>
-          {
-            ing.ca_list_c?.status === 'listed'
-              ? `On Health Canada's list of ingredients allowed in pet health products (List C), for ${listWords(ing.ca_list_c.species, 'and')}, given ${listWords(ing.ca_list_c.routes.map((r) => ROUTE[r] ?? r), 'or')}.`
-              : ing.ca_list_c?.status === 'not-listed'
-                ? ing.ca_list_c.note
-                  ? "Doesn't fit Health Canada's list of allowed ingredients (List C) for dogs as written."
-                  : "Not on Health Canada's list of ingredients allowed in pet health products (List C), so it can't be sold in Canada as one."
-                : ing.ca_list_c?.status === 'not-applicable'
-                  ? "Not sold as a pet health product, so Health Canada's list of allowed ingredients doesn't cover it."
-                  : "We haven't checked Health Canada's list of allowed ingredients for this yet."
-          }
-        </p>
+        {canadaLine && <p>{canadaLine}</p>}
         {
-          ing.ca_list_c?.label_statements &&
-            (ing.ca_list_c.label_statements.length ? (
-              <p>Required label warnings: {ing.ca_list_c.label_statements.map((s) => `"${s}"`).join('; ')}.</p>
+          lc?.label_statements &&
+            (lc.label_statements.length ? (
+              <p>Required label warnings: {lc.label_statements.map((s) => `"${s}"`).join('; ')}.</p>
             ) : (
-              ing.ca_list_c.status === 'listed' && <p>No label warnings required.</p>
+              lc.status === 'listed' && <p>No label warnings required.</p>
             ))
         }
-        {ing.ca_list_c?.note && <p>{ing.ca_list_c.note}</p>}
+        {lc?.note && <p>{lc.note}</p>}
         {
-          ing.ca_list_c?.checked_on && (
+          lc?.checked_on && (
             <p class="num muted" style="font-size: 13px">
-              {ing.ca_list_c.effective ? `Entry effective ${ing.ca_list_c.effective}. ` : ''}Checked {ing.ca_list_c.checked_on}.
+              {lc.effective ? `Entry effective ${lc.effective}. ` : ''}Checked {lc.checked_on}.
             </p>
           )
         }
@@ -311,53 +282,28 @@ const listWords = (items: string[], last: string) => (items.length > 1 ? `${item
     </div>
   </section>
 
-  <section aria-label="Grade changes" class="grid-auto" style="--min: 340px">
-    {
-      views.map((v) => (
-        <div class="card stack" style="--gap: 12px">
-          <h2 style="font-size: 24px">
-            What would change {views.length > 1 ? `the grade for ${v.claim.title}, ${contextPhrase(v.claim)}` : 'this grade'}
-          </h2>
-          <p>
-            <strong>Up:</strong> {v.claim.would_change?.up ?? 'A well-run trial in pet dogs, not paid for by a company that sells it, that tests it alone and finds a benefit.'}
-          </p>
-          <p>
-            <strong>Down:</strong> {v.claim.would_change?.down ?? 'A well-run trial that finds no effect, or signs of harm.'}
-          </p>
-          <h3 style="font-size: 18px; margin-top: 8px">Grade history</h3>
-          {v.claim.grade.history.length ? (
-            <ol style="list-style: none; margin: 0; padding: 0" class="stack">
-              {v.claim.grade.history.map((h) => (
-                <li class="row" style="--gap: 4px 16px">
-                  <span class="num muted" style="font-size: 14px">{h.date}</span>
-                  <span style="flex: 1 1 220px">
-                    {h.from ? `${gradeLabel(h.from)} to ${gradeLabel(h.to)}` : `First grade: ${gradeLabel(h.to)}`}. {h.reason} ({h.by})
-                  </span>
-                </li>
+  {
+    multi ? (
+      <>
+        <div class="stack" style="--gap: 24px" data-goal-group>
+          {groups.map((grp) => (
+            <section aria-label={`Grade changes, ${grp.goal!.name}`} class="grid-auto" style="--min: 340px" data-goal={grp.goal!.id}>
+              {grp.views.map((v) => (
+                <GradeChanges v={v} showTitle={showTitle} />
               ))}
-            </ol>
-          ) : (
-            <p>
-              Nobody has set this grade yet. Our grading rules suggest {v.grade.suggestion.grade === 'not-graded' ? 'not grading it' : v.grade.suggestion.grade}: {v.grade.suggestion.reason}
-            </p>
-          )}
-          {v.claim.grade.final !== null &&
-            (v.claim.grade.override_reason ? (
-              <p>
-                Our grading rules suggested {gradeLabel(v.grade.suggestion.grade)}. Why this grade is different: {v.claim.grade.override_reason}
-              </p>
-            ) : (
-              <p class="muted">Our grading rules suggest the same grade: {v.grade.suggestion.reason}</p>
-            ))}
-          {!v.checked && (
-            <p class="muted">
-              <strong>{v.status}.</strong> {whyUnchecked(v)}
-            </p>
-          )}
+            </section>
+          ))}
         </div>
-      ))
-    }
-  </section>
+        <script is:inline set:html={REORDER} />
+      </>
+    ) : (
+      <section aria-label="Grade changes" class="grid-auto" style="--min: 340px">
+        {views.map((v) => (
+          <GradeChanges v={v} showTitle={showTitle} />
+        ))}
+      </section>
+    )
+  }
 </Base>
 
 <script>

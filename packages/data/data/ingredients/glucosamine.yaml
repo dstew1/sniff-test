@@ -1,0 +1,22 @@
+id: glucosamine
+name: Glucosamine
+kind: single
+page: true
+what: A building block of cartilage, usually made from shellfish shells. Nearly always sold with chondroitin.
+aliases:
+  - glucosamine HCl
+  - glucosamine hydrochloride
+  - glucosamine sulphate
+  - glucosamine sulfate
+safety:
+  - Not for pregnant or nursing dogs.
+  - Dogs that ate a whole bag or bottle of joint tablets (about 100 to 200 in two reports) have had liver failure and damage to other organs. Some joint tablets also contain manganese. See the danger list.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses]
+  routes: [oral]
+  label_statements:
+    - Do not use in pregnant or lactating animals
+  effective: "2026-02-09"
+  note: Shown here is the entry for glucosamine hydrochloride.
+  checked_on: "2026-12-03"

@@ -1,0 +1,31 @@
+id: fritsch-2010-dose
+species: dog
+citation:
+  short: Fritsch et al. 2010 (dose)
+  first_author: Fritsch
+  year: 2010
+  title: Dose-titration effects of fish oil in osteoarthritic dogs.
+  journal: J Vet Intern Med
+  pmid: "20707845"
+  doi: "10.1111/j.1939-1676.2010.0572.x"
+research_group: hills-fish-oil
+population: { type: pet, n: 177, condition: Pet dogs with long-term arthritis of the hip or knee }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 90, measures: [vet-exam], compared_with: dose-comparison }
+quality: null
+funding: { flag: industry, who: "Hill's Pet Nutrition (author affiliation)" }
+arms:
+  - id: dose-groups
+    label: Three foods with more and more fish oil
+    ingredients: [omega-3]
+    context: diet
+    design: uncontrolled
+    result: mixed
+    doses:
+      - { ingredient: omega-3, lo: 0.8, unit: g, basis: pct-diet, as_given: "0.8% EPA and DHA in the lowest of the three foods. The others had about 2 and 3 times as much", source: Fritsch 2010 (dose) abstract }
+    summary: >-
+      Every dog got fish oil. Vets scored lameness and weight bearing better on the highest amount
+      than on the lowest. The middle amount was no better than the lowest.
+provenance:
+  read: [abstract]
+status: draft
+verified: null

@@ -1,0 +1,34 @@
+id: soontornvipart-2026
+species: dog
+citation:
+  short: Soontornvipart et al. 2026
+  first_author: Soontornvipart
+  year: 2026
+  title: Chondroprotective Effect of PCSO-524 (Green-Lipped Mussel Extraction) Application Evaluated by Ultrasonography in Pomeranian and Chihuahua With Medial Patellar Luxation Grade II.
+  journal: Vet Med Sci
+  pmid: "42945325"
+  doi: "10.1002/vms3.71304"
+research_group: chulalongkorn-soontornvipart
+population: { type: pet, n: 21, n_smallest_group: 10, condition: "Small dogs (Pomeranians and Chihuahuas) with a slipping kneecap. 11 on mussel oil, 10 on placebo" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 112, measures: [vet-exam, owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: mussel-oil
+    label: Green-lipped mussel oil
+    ingredients: [green-lipped-mussel]
+    context: alone
+    design: controlled
+    result: positive
+    domains: { vet-exam: positive }
+    doses:
+      - { ingredient: green-lipped-mussel, lo: 50, unit: mg, basis: per-dog-day, source: Soontornvipart 2026 abstract }
+    summary: Lameness scores were lower than on placebo after 12 weeks. Ultrasound and X-ray scores also improved.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    Read: the abstract and parts of the full paper. The paper says the authors have no company
+    ties, and thanks Pharmalink (the maker) in its acknowledgements; what Pharmalink did isn't
+    stated in what we read. Group sizes are as assigned; no dogs leaving were reported in what we read.
+status: draft
+verified: null

@@ -1,14 +1,22 @@
 ---
 // An amount from the studies. Rendered per kg, as reported. If the reader has entered a weight,
 // the weight script rewrites it for that weight in the browser. No weight is ever assumed.
-import { perKgText, type Unit } from '@sniff/data';
+// A per-dog amount (every study dog got the same, whatever its size) is never rewritten.
+import { perDogText, perKgText, type Unit } from '@sniff/data';
 
 interface Props {
   lo: number;
   hi: number;
   unit: Unit;
+  per?: 'kg' | 'dog';
   class?: string;
 }
-const { lo, hi, unit, class: cls = '' } = Astro.props;
+const { lo, hi, unit, per = 'kg', class: cls = '' } = Astro.props;
 ---
-<span class={cls} data-dose data-lo={lo} data-hi={hi} data-unit={unit}>{perKgText(lo, hi, unit)}</span>
+{
+  per === 'dog' ? (
+    <span class={cls}>{perDogText(lo, hi, unit)}</span>
+  ) : (
+    <span class={cls} data-dose data-lo={lo} data-hi={hi} data-unit={unit}>{perKgText(lo, hi, unit)}</span>
+  )
+}

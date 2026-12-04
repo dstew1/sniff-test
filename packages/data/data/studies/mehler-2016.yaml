@@ -1,0 +1,31 @@
+id: mehler-2016
+species: dog
+citation:
+  short: Mehler et al. 2016
+  first_author: Mehler
+  year: 2016
+  title: A prospective, randomized, double blind, placebo-controlled evaluation of the effects of eicosapentaenoic acid and docosahexaenoic acid on the clinical signs and erythrocyte membrane polyunsaturated fatty acid concentrations in dogs with osteoarthritis.
+  journal: Prostaglandins Leukot Essent Fatty Acids
+  pmid: "27269707"
+  doi: "10.1016/j.plefa.2016.03.015"
+research_group: mehler-vrs
+population: { type: pet, n: 74, n_enrolled: 78, condition: Pet dogs with hip or knee arthritis }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 84, measures: [vet-exam], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: fish-oil
+    label: Fish oil (EPA and DHA)
+    ingredients: [omega-3]
+    context: alone
+    design: controlled
+    result: positive
+    domains: { vet-exam: positive }
+    doses:
+      - { ingredient: omega-3, lo: 69, unit: mg, basis: per-kg-bw-day, as_given: "EPA and DHA together, on average", source: Mehler 2016 abstract }
+    summary: Vets scored discomfort, lameness and joint signs better than on placebo oil at day 84.
+provenance:
+  read: [abstract]
+  note: Funding isn't stated in the abstract. Some authors work at a supplement company and a fatty-acid testing lab. Group sizes aren't in the abstract.
+status: draft
+verified: null

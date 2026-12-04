@@ -1,0 +1,45 @@
+id: kashemsant-2026
+species: dog
+citation:
+  short: Kashemsant et al. 2026
+  first_author: Kashemsant
+  year: 2026
+  title: "Short-Term Effects of Meloxicam and Marine-Based Fatty Acid Compounds on Objective Limb Loading and Owner-Reported Outcomes in Dogs with Hip Osteoarthritis: A Randomized, Double-Blind, Placebo-Controlled Trial."
+  journal: Animals (Basel)
+  pmid: "43027165"
+  doi: "10.3390/ani16213435"
+research_group: pharmalink-thai
+population: { type: pet, n: 203, n_smallest_group: 40, condition: "Pet dogs with hip arthritis. 41 on mussel oil, 40 on mussel and krill oil, 40 on placebo" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 28, measures: [force-plate, owner-questionnaire, vet-exam], main_measure: force-plate, compared_with: placebo }
+quality: null
+funding: { flag: industry, who: Pharmalink (the maker) }
+arms:
+  - id: mussel-oil
+    label: Green-lipped mussel oil
+    ingredients: [green-lipped-mussel]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { force-plate: no-effect, owner-questionnaire: no-effect, vet-exam: no-effect }
+    doses:
+      - { ingredient: green-lipped-mussel, lo: 5, hi: 5.8, unit: mg, basis: per-kg-bw-day, as_given: "of the whole capsule, not the pure extract", source: Kashemsant 2026 full text }
+    summary: >-
+      No difference from placebo on the force plate, the main measure. Owners' scores improved
+      over time but were no better than on placebo. The vet exam didn't change. The pain drug in
+      the trial didn't clearly beat placebo on the main measure either.
+  - id: mussel-krill
+    label: Green-lipped mussel and krill oil
+    ingredients: [green-lipped-mussel, omega-3]
+    context: combo
+    design: controlled
+    result: no-effect
+    domains: { force-plate: no-effect, owner-questionnaire: no-effect, vet-exam: no-effect }
+    doses:
+      - { ingredient: green-lipped-mussel, lo: 5, hi: 5.43, unit: mg, basis: per-kg-bw-day, as_given: "of the whole capsule, not the pure extract", source: Kashemsant 2026 full text }
+    summary: >-
+      No difference from placebo on the force plate, the main measure, or on owners' scores. The
+      vet exam didn't change.
+provenance:
+  read: [full-text]
+status: draft
+verified: null

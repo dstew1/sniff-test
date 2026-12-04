@@ -1,0 +1,57 @@
+---
+// What would move one grade, and its history: who set it, when and why.
+import { contextPhrase, gradeLabel, whyUnchecked, type ClaimView } from '../lib/data';
+
+interface Props {
+  v: ClaimView;
+  showTitle: boolean;
+}
+const { v, showTitle } = Astro.props;
+---
+<div class="card stack" style="--gap: 12px">
+  <h2 style="font-size: 24px">
+    What would change {showTitle ? `the grade for ${v.claim.title}, ${contextPhrase(v.claim)}` : 'this grade'}
+  </h2>
+  <p>
+    <strong>Up:</strong> {v.claim.would_change?.up ?? 'A well-run trial in pet dogs, not paid for by a company that sells it, that tests it alone and finds a benefit.'}
+  </p>
+  <p>
+    <strong>Down:</strong> {v.claim.would_change?.down ?? 'A well-run trial that finds no effect, or signs of harm.'}
+  </p>
+  <h3 style="font-size: 18px; margin-top: 8px">Grade history</h3>
+  {
+    v.claim.grade.history.length ? (
+      <ol style="list-style: none; margin: 0; padding: 0" class="stack">
+        {v.claim.grade.history.map((h) => (
+          <li class="row" style="--gap: 4px 16px">
+            <span class="num muted" style="font-size: 14px">{h.date}</span>
+            <span style="flex: 1 1 220px">
+              {h.from ? `${gradeLabel(h.from)} to ${gradeLabel(h.to)}` : `First grade: ${gradeLabel(h.to)}`}. {h.reason} ({h.by})
+            </span>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p>
+        Nobody has set this grade yet. Our grading rules suggest {v.grade.suggestion.grade === 'not-graded' ? 'not grading it' : v.grade.suggestion.grade}: {v.grade.suggestion.reason}
+      </p>
+    )
+  }
+  {
+    v.claim.grade.final !== null &&
+      (v.claim.grade.override_reason ? (
+        <p>
+          Our grading rules suggested {gradeLabel(v.grade.suggestion.grade)}. Why this grade is different: {v.claim.grade.override_reason}
+        </p>
+      ) : (
+        <p class="muted">Our grading rules suggest the same grade: {v.grade.suggestion.reason}</p>
+      ))
+  }
+  {
+    !v.checked && (
+      <p class="muted">
+        <strong>{v.status}.</strong> {whyUnchecked(v)}
+      </p>
+    )
+  }
+</div>

@@ -1,0 +1,30 @@
+id: fritsch-2010-carprofen
+species: dog
+citation:
+  short: Fritsch et al. 2010 (pain drug)
+  first_author: Fritsch
+  year: 2010
+  title: A multicenter study of the effect of dietary supplementation with fish oil omega-3 fatty acids on carprofen dosage in dogs with osteoarthritis.
+  journal: J Am Vet Med Assoc
+  pmid: "20187817"
+  doi: "10.2460/javma.236.5.535"
+research_group: hills-fish-oil
+population: { type: pet, n: 131, condition: "Pet dogs with long-term arthritis, on a pain drug (carprofen), at 33 vet clinics" }
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 84, measures: [vet-exam, owner-questionnaire], compared_with: control-food }
+quality: null
+funding: { flag: industry, who: "Hill's Pet Nutrition (author affiliation)" }
+arms:
+  - id: fish-oil-food
+    label: Food with fish oil omega-3
+    ingredients: [omega-3]
+    context: diet
+    design: controlled
+    result: positive
+    summary: >-
+      Vets lowered the pain drug faster in dogs on the fish oil food than in dogs on a food low in
+      omega-3. Vets decided from their own exam and the owners' answers.
+provenance:
+  read: [abstract]
+  note: Blinding, group sizes and the amount of fish oil aren't in the abstract. The result is about the pain drug dose, so no per-measure result is recorded.
+status: draft
+verified: null

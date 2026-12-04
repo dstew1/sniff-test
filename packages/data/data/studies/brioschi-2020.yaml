@@ -1,0 +1,32 @@
+id: brioschi-2020
+species: dog
+citation:
+  short: Brioschi et al. 2020
+  first_author: Brioschi
+  year: 2020
+  title: "Oral Transmucosal Cannabidiol Oil Formulation as Part of a Multimodal Analgesic Regimen: Effects on Pain Relief and Quality of Life Improvement in Dogs Affected by Spontaneous Osteoarthritis."
+  journal: Animals (Basel)
+  pmid: "32858828"
+  doi: "10.3390/ani10091505"
+research_group: milan-brioschi
+population: { type: pet, n: 21, n_smallest_group: 9, condition: "Pet dogs with arthritis, all on pain drugs. 9 also got CBD and 12 didn't" }
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 84, measures: [owner-questionnaire], compared_with: drug-only }
+quality: null
+funding: { flag: independent, who: No outside funding }
+arms:
+  - id: cbd-oil
+    label: CBD oil on the gums, with pain drugs
+    ingredients: [cbd]
+    context: alone
+    design: uncontrolled
+    result: positive
+    doses:
+      - { ingredient: cbd, lo: 4, unit: mg, basis: per-kg-bw-day, as_given: "2 mg per kg every 12 hours, on the gums", source: Brioschi 2020 abstract }
+    summary: >-
+      Compared with dogs on pain drugs alone, with no placebo. Owners' pain scores were lower in the
+      CBD dogs at weeks 1, 2 and 4.
+provenance:
+  read: [abstract, full-text]
+  note: Read the abstract and parts of the full paper.
+status: draft
+verified: null

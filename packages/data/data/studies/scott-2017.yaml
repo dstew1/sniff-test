@@ -1,0 +1,33 @@
+id: scott-2017
+species: dog
+citation:
+  short: Scott et al. 2017
+  first_author: Scott
+  year: 2017
+  title: Efficacy of an oral nutraceutical for the treatment of canine osteoarthritis. A double-blind, randomized, placebo-controlled prospective clinical trial.
+  journal: Vet Comp Orthop Traumatol
+  pmid: "28763523"
+  doi: "10.3415/VCOT-17-02-0020"
+research_group: scott-minnesota
+population: { type: pet, n: 60, condition: "Pet dogs with arthritis signs in one or more joints. 30 got the supplement and 30 placebo" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 90, measures: [activity-monitor, owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: gluc-chond-plus
+    label: Glucosamine and chondroitin, plus one more ingredient
+    ingredients: [glucosamine, chondroitin]
+    context: combo
+    design: controlled
+    result: no-effect
+    domains: { activity-monitor: no-effect, owner-questionnaire: no-effect }
+    summary: >-
+      No difference from placebo on an activity collar or on owners' pain scores. Owners' scores
+      improved over 90 days in both groups, so owners saw improvement on placebo too.
+provenance:
+  read: [abstract]
+  note: >-
+    The abstract names the product "Glu/CS+", the + being one more ingredient it doesn't name. The
+    amount, how many dogs finished and funding aren't in the abstract.
+status: draft
+verified: null

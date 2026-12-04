@@ -1,0 +1,27 @@
+id: glucosamine.joint-mobility.combo
+page: glucosamine
+also_on: [chondroitin]
+outcome: joint-mobility
+context: combo
+title: Glucosamine + chondroitin
+context_label: Together
+summary: >-
+  Five trials compared it with a placebo, and none found a benefit. Only a trial with no placebo
+  found dogs improved.
+dose_parts:
+  - label: glucosamine
+    ingredients: [glucosamine]
+dose_note: Two small trials gave 2,000 mg glucosamine and 1,600 mg chondroitin a dog a day.
+evidence:
+  - { study: kampa-2023, arm: joint-chew, counts: true }
+  - { study: scott-2017, arm: gluc-chond-plus, counts: true }
+  - { study: moreau-2003, arm: gluc-chond, counts: true }
+  - { study: gupta-2012, arm: gluc-chond, counts: true }
+  - { study: daltilio-2007, arm: gluc-chond, counts: true }
+  - { study: mccarthy-2007, arm: gluc-chond, counts: true }
+  - { study: alves-2017, arm: joint-supplement, counts: true }
+would_change:
+  up: A well-run trial in pet dogs, not paid for by a company that sells it, that finds a benefit over placebo.
+  down: Nothing lower. This is already the lowest grade.
+grade: { final: null, override_reason: null, history: [] }
+status: draft

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import GradeStamp from '../components/GradeStamp.astro';
-import { GRADE_ORDER, GRADE_WORDS, RULES, RULES_VERSION } from '@sniff/data';
+import { GRADE_ORDER, GRADE_WORDS, RULES, RULES_VERSION, STRONG_MIN_GROUP } from '@sniff/data';
 import { checkedCount, ds, GRADE_MEANINGS, STATUS_WORDS } from '../lib/data';
 import { reportHref, RUN_BY } from '../lib/site';
 
@@ -91,12 +91,33 @@ const total = ds.claims.length;
   <section aria-labelledby="strength-h" class="section">
     <h2 id="strength-h">How we weigh a study</h2>
     <div class="grid-auto" style="--min: 260px">
-      <div class="card stack"><h3 style="font-size: 20px">Strong</h3><p>Compared with dogs that didn't get it, and scored 16 or more for how well it was run.</p></div>
+      <div class="card stack"><h3 style="font-size: 20px">Strong</h3><p>Compared with dogs that didn't get it, and scored 16 or more for how well it was run. For joint trials, see below.</p></div>
       <div class="card stack"><h3 style="font-size: 20px">Fair</h3><p>Compared with dogs that didn't get it, and scored 14 or 15.</p></div>
       <div class="card stack"><h3 style="font-size: 20px">Weak</h3><p>No comparison group, or scored under 14.</p></div>
       <div class="card stack"><h3 style="font-size: 20px">Only watched</h3><p>Looked for patterns without testing anything. Can't show cause. The rules call this "observational".</p></div>
     </div>
     <p style="max-width: 70ch">In the rules above, a "controlled" study is one that compared dogs that got it with dogs that didn't.</p>
+    <div class="card stack" style="--gap: 10px; max-width: 760px">
+      <h3 style="font-size: 20px">Joint trials: weighed on how they were run</h3>
+      <p>
+        No review has scored every joint trial, so for joints we weigh each trial on facts a person can check in the paper. A trial counts as strong
+        (well run) when:
+      </p>
+      <ul style="margin: 0; padding-left: 20px" class="stack">
+        <li>it compared dogs that got it with dogs that didn't,</li>
+        <li>chance decided which dogs went in which group,</li>
+        <li>owners and vets weren't told which dogs got it, and</li>
+        <li>its smallest group had at least {STRONG_MIN_GROUP} dogs.</li>
+      </ul>
+      <p>
+        Short of any one of those, it is fair. If the part of the paper we read doesn't say, we count that as not met. No comparison group is weak. The
+        {STRONG_MIN_GROUP}-dog line comes from the 2022 joint review's own checklist, which gives no points for fewer than {STRONG_MIN_GROUP} dogs a group.
+      </p>
+      <p>
+        A trial's result is whether the dogs did better than the dogs that didn't get it. Dogs improving over time doesn't count, because owners and vets see
+        improvement on a placebo too. When owners or vets saw a benefit but a force plate didn't, the result is "mixed".
+      </p>
+    </div>
     <p style="max-width: 70ch">
       The scores for how well a study was run come from a 19-item checklist. A 2025 review of every dog thinking trial (Blanchard and others)
       used it to score each one. It asks things like: was it left to chance which dogs got the supplement, did the people testing the dogs know

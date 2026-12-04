@@ -1,9 +1,10 @@
 ---
 // One study. Closed, it is a short summary: who, how long, what it found, who paid. Open, it is the full card.
 // Works without JavaScript (it is a <details>). The strip's marks open the card they point at.
-import { fmtPerKg, unitLabel, type ClaimT, type EvidenceRow, type StudyT } from '@sniff/data';
-import { contextPhrase, durationText, FUNDER_KIND, FUNDING_WORDS, ingredientsById, POP_WORD, qualityBand } from '../lib/data';
-import { BLINDING_WORDS, DESIGN_WORDS, MEASURE_WORDS, READ_WORDS, RESULT_WORDS } from '../lib/study-words';
+import { fmtPerKg, MEASURES, SECONDARY_SUFFIX, unitLabel, type ClaimT, type EvidenceRow, type StudyT } from '@sniff/data';
+import { contextPhrase, FUNDER_KIND, FUNDING_WORDS, ingredientsById, POP_WORD, qualityBand } from '../lib/data';
+import { doseBasisText, howItWasDone, lengthText, MEASURE_LABELS, measuresText, readText as readWords, RESULT_WORDS } from '../lib/study-words';
+import { strengthWord } from '../lib/strip';
 
 interface Props {
   study: StudyT;
@@ -17,14 +18,28 @@ const results = [...new Set(arms.map((a) => a.result))];
 // A study can find a benefit and still not count: it gave the thing in a mix. Say so on the closed card,
 // so nobody reads "found a benefit" as proof for a grade it wasn't used for.
 const unused = rows.length > 0 && rows.every((r) => !r.counts);
-const readText = study.provenance.read.map((r) => READ_WORDS[r]).join(', ');
+const readText = readWords(study.provenance);
 const funder = study.funding.flag === 'unknown' ? FUNDER_KIND.unknown : `${FUNDER_KIND[study.funding.flag]}${study.funding.who ? `: ${study.funding.who}` : ''}`;
 const doseText = (d: StudyT['arms'][number]['doses'][number]) => {
   const name = ingredientsById.get(d.ingredient)?.name ?? d.ingredient;
   const amt = d.hi ? `${fmtPerKg(d.lo)} to ${fmtPerKg(d.hi)}` : fmtPerKg(d.lo);
-  const per = d.basis === 'per-kg-bw-day' ? ' per kg a day' : d.basis === 'per-dog-day' ? ' per dog a day' : '% of the diet';
-  return `${name}: ${amt} ${unitLabel(d.unit)}${per}${d.as_given ? ` (${d.as_given})` : ''}`;
+  return `${name}: ${doseBasisText(amt, unitLabel(d.unit), d.basis)}${d.as_given ? ` (${d.as_given})` : ''}`;
 };
+// Joint trials record what each measure found. Shown in the trial's measure order, main questions only.
+const perMeasure = (arm: StudyT['arms'][number]) =>
+  MEASURES.filter((m) => arm.domains?.[m] && arm.domains[m] !== 'not-tested' && study.design.measures.includes(m)).map((m) => ({
+    label: MEASURE_LABELS[m],
+    result: arm.domains![m],
+    main: study.design.main_measure === m,
+  }));
+const secondary = (arm: StudyT['arms'][number]) =>
+  Object.entries(arm.domains ?? {}).filter(([k, v]) => k.endsWith(SECONDARY_SUFFIX) && v !== 'not-tested').map(([k, v]) => ({
+    label: MEASURE_LABELS[k.slice(0, -SECONDARY_SUFFIX.length) as keyof typeof MEASURE_LABELS],
+    result: v,
+  }));
+const DOMAIN_WORDS = { positive: 'better than the other dogs', 'no-effect': 'no difference', negative: 'worse than the other dogs', 'not-tested': '' } as const;
+// Unscored trials (Joints) are weighed on their facts. Say which way each one came out, in words.
+const facts = !study.quality ? strengthWord(study) : null;
 const doses = arms.flatMap((a) => a.doses);
 const link = study.citation.pmid
   ? { href: `https://pubmed.ncbi.nlm.nih.gov/${study.citation.pmid}/`, text: `PubMed ${study.citation.pmid}` }
@@ -35,7 +50,7 @@ const link = study.citation.pmid
 <details id={`study-${study.id}`} class="study card">
   <summary>
     <span class="num muted" style="font-size: 13px">{study.citation.short}</span>
-    <h3>{study.population.n} {POP_WORD[study.population.type]} dogs, {durationText(study.design.duration_days)}</h3>
+    <h3>{study.population.n} {POP_WORD[study.population.type]} dogs, {lengthText(study.design.duration_days)}</h3>
     <span class="row" style="--gap: 6px 8px">
       {results.map((r) => <span class={`arm-result ${r === 'negative' ? 'arm-result--negative' : ''}`}>{RESULT_WORDS[r]}</span>)}
       {unused && <span class="arm-result arm-result--quiet">Not used for the grade</span>}
@@ -56,6 +71,20 @@ const link = study.citation.pmid
             <span class={`arm-result ${arm.result === 'negative' ? 'arm-result--negative' : ''}`}>{RESULT_WORDS[arm.result]}</span>
           </div>
           <p>{arm.summary}</p>
+          {perMeasure(arm).length > 0 && (
+            <ul class="measures" aria-label="What each measure found">
+              {perMeasure(arm).map((m) => (
+                <li>
+                  <strong>{m.label}{m.main ? ' (main measure)' : ''}:</strong> {DOMAIN_WORDS[m.result]}
+                </li>
+              ))}
+              {secondary(arm).map((m) => (
+                <li>
+                  <strong>{m.label} (a secondary question):</strong> {DOMAIN_WORDS[m.result]}
+                </li>
+              ))}
+            </ul>
+          )}
           {rows
             .filter((r) => r.armId === arm.id)
             .map((r) => (
@@ -76,14 +105,22 @@ const link = study.citation.pmid
     }
     <dl class="dl">
       <dt>How it was done</dt>
-      <dd>{DESIGN_WORDS[study.design.type]}. {BLINDING_WORDS[study.design.blinding]} Measured with {MEASURE_WORDS[study.design.measures]}.</dd>
+      <dd>{howItWasDone(study.design)} Measured with {measuresText(study.design.measures)}.</dd>
       <dt>Amount given</dt>
       <dd class="num" style="font-size: 14px">{doses.length ? doses.map((d) => <span style="display: block">{doseText(d)}</span>) : 'Not reported'}</dd>
       <dt>How well it was run</dt>
-      <dd class="row" style="--gap: 10px">
-        <span class="qbands" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span class={i === q.index ? 'on' : ''} />)}</span>
-        <span>{q.word}{study.quality ? <>, score <span class="num" style="font-weight: 600">{study.quality.score}</span></> : ''}</span>
-      </dd>
+      {
+        facts ? (
+          <dd>
+            <strong>{facts.word}.</strong> {facts.why}
+          </dd>
+        ) : (
+          <dd class="row" style="--gap: 10px">
+            <span class="qbands" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span class={i === q.index ? 'on' : ''} />)}</span>
+            <span>{q.word}{study.quality ? <>, score <span class="num" style="font-weight: 600">{study.quality.score}</span></> : ''}</span>
+          </dd>
+        )
+      }
       <dt>Paid for by</dt>
       <dd>{funder}</dd>
       <dt>We read</dt>

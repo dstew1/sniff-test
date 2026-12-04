@@ -1,0 +1,36 @@
+id: verrico-2020
+species: dog
+citation:
+  short: Verrico et al. 2020
+  first_author: Verrico
+  year: 2020
+  title: A randomized, double-blind, placebo-controlled study of daily cannabidiol for the treatment of canine osteoarthritis pain.
+  journal: Pain
+  pmid: "32345916"
+  doi: "10.1097/j.pain.0000000000001896"
+research_group: baylor-verrico
+population: { type: pet, n: 20, n_smallest_group: 5, condition: Pet dogs with osteoarthritis, in four groups of 5 }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 28, measures: [owner-questionnaire, vet-exam], compared_with: placebo }
+quality: null
+funding: { flag: mixed, who: Partly Medterra (the maker) }
+arms:
+  - id: cbd
+    label: CBD, 20 or 50 mg a day
+    ingredients: [cbd]
+    context: alone
+    design: controlled
+    result: no-effect
+    doses:
+      - { ingredient: cbd, lo: 20, hi: 50, unit: mg, basis: per-dog-day, as_given: "the paper also gives these as 0.5 and 1.2 mg per kg", source: Verrico 2020 full text }
+    summary: >-
+      Dogs on 50 mg a day improved and dogs on 20 mg didn't. What we read doesn't make clear
+      whether the dogs were tested against placebo, so this counts as no difference until that is
+      checked.
+provenance:
+  read: [full-text]
+  note: >-
+    Recorded as no effect by the test every joint trial gets: did the study dogs do better than the
+    dogs that didn't get it? A person reading the paper's results should check this one first. The
+    trial also tested a liposomal CBD; that group isn't recorded here.
+status: draft
+verified: null

@@ -1,0 +1,35 @@
+id: pollard-2006
+species: dog
+citation:
+  short: Pollard et al. 2006
+  first_author: Pollard
+  year: 2006
+  title: Clinical efficacy and tolerance of an extract of green-lipped mussel (Perna canaliculus) in dogs presumptively diagnosed with degenerative joint disease.
+  journal: N Z Vet J
+  pmid: "16751841"
+  doi: "10.1080/00480169.2006.36622"
+research_group: massey-pollard
+population: { type: pet, n: 81, condition: Dogs thought to have joint disease (mild to moderate) }
+design: { type: parallel, randomized: unknown, blinding: double, duration_days: 56, measures: [owner-questionnaire, vet-exam], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: mussel-extract
+    label: Green-lipped mussel extract
+    ingredients: [green-lipped-mussel]
+    context: alone
+    design: controlled
+    result: mixed
+    domains: { owner-questionnaire: positive, vet-exam: no-effect }
+    summary: >-
+      No difference at day 28. At day 56, more dogs on the mussel extract had improved by their
+      owners' scores (p = 0.018). One vet's exam scores were only slightly better (p = 0.053). After
+      that, every dog got the extract.
+provenance:
+  read: [abstract]
+  note: >-
+    "Randomized" appears only in PubMed's label for the paper, not in the abstract. The abstract
+    doesn't say the dogs were pets; they had joint disease that arose on its own, so they are
+    recorded as pet dogs. The amount and funding aren't in the abstract.
+status: draft
+verified: null

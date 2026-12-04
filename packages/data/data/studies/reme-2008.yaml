@@ -9,7 +9,11 @@ citation:
   pmid: "18597245"
 research_group: virbac
 population: { type: pet, n: 36, ages: 8 to 17, condition: Pet dogs over 8 with signs of cognitive dysfunction for at least a month }
-design: { type: parallel, randomized: yes, blinding: double, duration_days: 60, measures: questionnaire }
+# measures: the 2008 abstract doesn't say who filled in the questionnaire. The authors' 2006 WSAVA abstract of the same
+# trial (36 dogs, 17 vs 19, 18 mg/kg, 2 months; https://www.vin.com/doc/?id=3859224) says vets scored a behaviour grid at
+# examinations on days 0, 30 and 60, and owners separately scored 4 daily activities every 2 weeks. Its activity (57.1%)
+# and awareness (59.5%) figures match the 2008 abstract, so the 2008 headline results come from the vets' grid.
+design: { type: parallel, randomized: yes, blinding: double, duration_days: 60, measures: [vet-exam, owner-questionnaire] }
 quality: { score: 15, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: Virbac (author affiliation) }
 arms:

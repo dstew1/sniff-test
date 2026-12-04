@@ -1,0 +1,29 @@
+id: rialland-2013
+species: dog
+citation:
+  short: Rialland et al. 2013
+  first_author: Rialland
+  year: 2013
+  title: Effect of a diet enriched with green-lipped mussel on pain behavior and functioning in dogs with clinical osteoarthritis.
+  journal: Can J Vet Res
+  pmid: "23814358"
+research_group: montreal-grepaq
+population: { type: pet, n: 23, condition: Pet dogs with osteoarthritis }
+design: { type: open-label, randomized: "no", blinding: unknown, duration_days: 90, measures: [force-plate, owner-questionnaire, activity-monitor], compared_with: none }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: mussel-food
+    label: Food with green-lipped mussel
+    ingredients: [green-lipped-mussel]
+    context: diet
+    design: uncontrolled
+    result: positive
+    summary: >-
+      The same dogs ate a control food for 30 days, then a food with green-lipped mussel for 60
+      days. Force plate scores improved on the mussel food (P = 0.003) and hadn't on the control food.
+provenance:
+  read: [abstract]
+  note: There was no separate group of dogs that didn't get it. The amount and funding aren't in the abstract.
+status: draft
+verified: null

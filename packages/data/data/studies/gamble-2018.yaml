@@ -1,0 +1,37 @@
+id: gamble-2018
+species: dog
+citation:
+  short: Gamble et al. 2018
+  first_author: Gamble
+  year: 2018
+  title: Pharmacokinetics, Safety, and Clinical Efficacy of Cannabidiol Treatment in Osteoarthritic Dogs.
+  journal: Front Vet Sci
+  pmid: "30083539"
+  doi: "10.3389/fvets.2018.00165"
+research_group: cornell-gamble
+population: { type: pet, n: 16, n_enrolled: 22, n_smallest_group: 16, condition: Pet dogs with osteoarthritis. Other pain drugs were allowed }
+design: { type: crossover, randomized: "yes", blinding: double, duration_days: 28, measures: [owner-questionnaire, vet-exam], compared_with: placebo }
+quality: null
+funding: { flag: industry, who: ElleVet (the maker) }
+arms:
+  - id: cbd-oil
+    label: CBD oil
+    ingredients: [cbd]
+    context: alone
+    design: controlled
+    result: positive
+    domains: { vet-exam: positive }
+    doses:
+      - { ingredient: cbd, lo: 4, unit: mg, basis: per-kg-bw-day, as_given: "2 mg per kg every 12 hours. The oil also held CBDA and a little THC", source: Gamble 2018 full text }
+    summary: >-
+      Each dog took a turn on CBD oil and on placebo oil, 4 weeks each. Vets scored pain lower on CBD
+      than on placebo at week 4 (p = 0.02). Lameness and weight bearing didn't change. Owners' scores
+      improved during the CBD weeks compared with the start, not compared with placebo.
+provenance:
+  read: [full-text]
+  note: >-
+    The owners' result is CBD weeks against the starting point, so no owner result against placebo
+    is recorded. The conflict statement says there are no competing interests, beside a line saying
+    the maker paid.
+status: draft
+verified: null

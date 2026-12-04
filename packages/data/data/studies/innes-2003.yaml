@@ -1,0 +1,33 @@
+id: innes-2003
+species: dog
+citation:
+  short: Innes et al. 2003
+  first_author: Innes
+  year: 2003
+  title: Randomised, double-blind, placebo-controlled parallel group study of P54FP for the treatment of dogs with osteoarthritis.
+  journal: Vet Rec
+  pmid: "12723628"
+  doi: "10.1136/vr.152.15.457"
+research_group: liverpool-innes
+population: { type: pet, n: 54, n_enrolled: 61, n_smallest_group: 25, condition: "Pet dogs with elbow or hip arthritis. 25 on turmeric extract and 29 on placebo were analysed" }
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 56, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: industry, who: Phytopharm (the maker) }
+arms:
+  - id: turmeric-extract
+    label: Turmeric extract
+    ingredients: [turmeric]
+    context: alone
+    design: controlled
+    result: mixed
+    domains: { force-plate: no-effect, vet-exam: positive, owner-questionnaire: no-effect }
+    summary: >-
+      The force plate showed no difference from placebo. The vets' overall rating favoured the
+      turmeric extract (P = 0.012). The owners' rating didn't (P = 0.063).
+provenance:
+  read: [abstract]
+  note: >-
+    The extract was of two kinds of turmeric, given twice a day; the amount isn't in the abstract.
+    Funding is from the grant line on PubMed.
+status: draft
+verified: null

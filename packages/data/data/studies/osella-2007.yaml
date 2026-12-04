@@ -9,7 +9,7 @@ citation:
   doi: "10.1016/j.applanim.2006.11.007"
 research_group: turin
 population: { type: pet, n: 8, ages: over 7, condition: Pet dogs with signs of cognitive dysfunction }
-design: { type: open-label, randomized: no, blinding: none, duration_days: 90, measures: questionnaire }
+design: { type: open-label, randomized: no, blinding: none, duration_days: 90, measures: [owner-questionnaire] }
 quality: { score: 7, scored_by: Blanchard et al. 2025 }
 funding: { flag: unknown }
 arms:

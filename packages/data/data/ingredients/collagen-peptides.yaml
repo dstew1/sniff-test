@@ -1,0 +1,24 @@
+id: collagen-peptides
+name: Collagen peptides (hydrolysed)
+kind: single
+page: true
+what: >-
+  Collagen broken into small pieces. A different thing from undenatured type II collagen, and given
+  in much bigger amounts.
+aliases:
+  - hydrolysed collagen
+  - hydrolyzed collagen
+  - collagen hydrolysate
+  - gelatine
+# Short for one maker's "Bioactive Collagen Peptides", from the trial title.
+search_names: [BCP]
+safety:
+  - Collagen made from fish skin carries an allergy warning on Health Canada's list.
+ca_list_c:
+  status: listed
+  species: [cats, dogs, horses not for food]
+  routes: [oral]
+  label_statements: []
+  effective: "2017-11-13"
+  note: Listed as collagen hydrolysate.
+  checked_on: "2026-12-03"

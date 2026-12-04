@@ -9,7 +9,7 @@ citation:
   doi: "10.1016/j.jveb.2019.07.003"
 research_group: camerino
 population: { type: kennel, n: 23, ages: 10 to 16, condition: Aged kennel dogs }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 731, measures: tasks }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 731, measures: [tasks] }
 quality: { score: 14, scored_by: Blanchard et al. 2025 }
 funding: { flag: unknown }
 arms:

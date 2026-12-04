@@ -1,0 +1,18 @@
+id: turmeric.joint-mobility.alone
+page: turmeric
+outcome: joint-mobility
+context: alone
+title: Turmeric (curcumin)
+context_label: On its own
+summary: >-
+  One placebo trial: the force plate and owners saw no difference, and vets rated the dogs better.
+  A second trial had no placebo.
+dose_parts:
+  - label: ""
+    ingredients: [turmeric]
+dose_note: The amount comes from the trial with no placebo. The placebo trial's amount isn't in its abstract.
+evidence:
+  - { study: innes-2003, arm: turmeric-extract, counts: true }
+  - { study: tripathi-2026, arm: turmeric-extract, counts: true }
+grade: { final: null, override_reason: null, history: [] }
+status: draft

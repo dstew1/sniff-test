@@ -1,0 +1,42 @@
+id: dobenecker-2024
+species: dog
+citation:
+  short: Dobenecker et al. 2024
+  first_author: Dobenecker
+  year: 2024
+  title: The oral intake of specific Bioactive Collagen Peptides (BCP) improves gait and quality of life in canine osteoarthritis patients-A translational large animal model for a nutritional therapy option.
+  journal: PLoS One
+  pmid: "39298537"
+  doi: "10.1371/journal.pone.0308378"
+research_group: munich-dobenecker
+population: { type: pet, n: 31, n_enrolled: 41, n_smallest_group: 9, condition: "Pet dogs with arthritis. 11 on collagen peptides and 9 on placebo finished" }
+design: { type: parallel, randomized: unknown, blinding: double, duration_days: 84, measures: [force-plate, owner-questionnaire, activity-monitor], compared_with: placebo }
+quality: null
+funding: { flag: industry, who: GELITA (the maker) }
+arms:
+  - id: collagen-peptides
+    label: Collagen peptides
+    ingredients: [collagen-peptides]
+    context: alone
+    design: controlled
+    result: mixed
+    domains: { force-plate: positive, owner-questionnaire: no-effect, activity-monitor: no-effect }
+    doses:
+      - { ingredient: collagen-peptides, lo: 240, unit: mg, basis: per-kg-bw-day, as_given: "240 ± 95 mg per kg a day (average and spread)", source: Dobenecker 2024 full text }
+    summary: >-
+      Force plates on a treadmill showed better gait than on placebo (p = 0.012). Owners' quality of
+      life scores and an activity collar showed no difference from placebo.
+  - id: omega-3-vitamin-e
+    label: Omega-3 with vitamin E
+    ingredients: [omega-3, vitamin-e]
+    context: blend
+    design: controlled
+    result: no-effect
+    summary: The comparison product, omega-3 with vitamin E, didn't improve gait.
+provenance:
+  read: [full-text]
+  note: >-
+    The paper says both that dogs were "randomly assigned" and that they were assigned "in order of
+    entry", so randomizing is recorded as unknown.
+status: draft
+verified: null

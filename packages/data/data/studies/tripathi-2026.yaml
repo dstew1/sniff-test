@@ -1,0 +1,34 @@
+id: tripathi-2026
+species: dog
+citation:
+  short: Tripathi et al. 2026
+  first_author: Tripathi
+  year: 2026
+  title: Protective effects of turmerosaccharides rich extract of Curcuma longa L. in osteoarthritic dogs.
+  journal: Front Vet Sci
+  pmid: "41929275"
+  doi: "10.3389/fvets.2026.1536366"
+research_group: tripathi-mumbai
+population: { type: pet, n: 20, n_smallest_group: 10, condition: "Dogs with osteoarthritis. 10 got turmeric extract and 10 glucosamine with chondroitin" }
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 42, measures: [vet-exam, owner-questionnaire], compared_with: other-supplement }
+quality: null
+funding: { flag: industry, who: "The maker (its staff are authors)" }
+arms:
+  - id: turmeric-extract
+    label: Turmeric extract
+    ingredients: [turmeric]
+    context: alone
+    design: uncontrolled
+    result: positive
+    doses:
+      - { ingredient: turmeric, lo: 15, unit: mg, basis: per-kg-bw-day, as_given: "300 mg per 20 kg of body weight, once a day", source: Tripathi 2026 abstract }
+    summary: >-
+      Compared with glucosamine and chondroitin, not with a placebo. Vets and owners saw less pain
+      and fewer signs over 42 days.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    Read the abstract and parts of the full paper. The abstract doesn't say the dogs were pets;
+    they had arthritis that arose on its own, so they are recorded as pet dogs.
+status: draft
+verified: null

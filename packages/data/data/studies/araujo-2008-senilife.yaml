@@ -9,7 +9,7 @@ citation:
   pmid: "18481547"
 research_group: cancog-toronto
 population: { type: lab, n: 9, ages: 7 to 12.7, condition: Aged lab beagles }
-design: { type: crossover, randomized: unknown, blinding: unknown, duration_days: 140, measures: tasks }
+design: { type: crossover, randomized: unknown, blinding: unknown, duration_days: 140, measures: [tasks] }
 quality: { score: 14.5, scored_by: Blanchard et al. 2025 }
 funding: { flag: unknown }
 arms:

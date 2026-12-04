@@ -10,7 +10,7 @@ citation:
   doi: "10.1017/S0007114517003464"
 research_group: purina
 population: { type: lab, n: 24, ages: 9.1 to 11.5, condition: "Old lab beagles, two groups of 12" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 191, measures: tasks }
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 191, measures: [tasks] }
 quality: { score: 18, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: Nestlé Purina (author affiliation) }
 arms:

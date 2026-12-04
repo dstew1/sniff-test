@@ -1,0 +1,34 @@
+id: talsma-2024
+species: dog
+citation:
+  short: Talsma et al. 2024
+  first_author: Talsma
+  year: 2024
+  title: "Evaluation of the effect of cannabidiol administration with and without nonsteroidal anti-inflammatory drugs in dogs with mobility disorders: a prospective, double-blind, crossover, placebo-controlled study."
+  journal: Front Vet Sci
+  pmid: "39386246"
+  doi: "10.3389/fvets.2024.1449343"
+research_group: colorado-duerr
+population: { type: pet, n: 38, n_enrolled: 42, n_smallest_group: 38, condition: "Pet dogs with mobility problems, not all from arthritis. Some were on pain drugs" }
+design: { type: crossover, randomized: "yes", blinding: double, duration_days: 45, measures: [force-plate, activity-monitor, vet-exam, owner-questionnaire], compared_with: placebo }
+quality: null
+funding: { flag: industry, who: cbdMD (the maker) }
+arms:
+  - id: cbd
+    label: CBD oil
+    ingredients: [cbd]
+    context: alone
+    design: controlled
+    result: mixed
+    domains: { force-plate: no-effect, activity-monitor: no-effect, vet-exam: positive, owner-questionnaire: positive }
+    doses:
+      - { ingredient: cbd, lo: 10, unit: mg, basis: per-kg-bw-day, as_given: "5 mg per kg every 12 hours", source: Talsma 2024 full text }
+    summary: >-
+      Each dog took a turn on CBD and on placebo, 45 days each. Vets' scores (p = 0.046) and owners'
+      pain severity (p = 0.017) were better than on placebo. A pressure walkway and an activity
+      collar showed no difference.
+provenance:
+  read: [full-text]
+  note: The pressure walkway is recorded as a force plate. The conflict statement says there are no competing interests, beside a line saying the maker paid.
+status: draft
+verified: null
