@@ -10,7 +10,9 @@ citation:
   doi: "10.1186/s12917-019-2110-7"
 # The four Thai trials paid for by the same maker share a funder and a co-author, so they count as one group.
 research_group: pharmalink-thai
-population: { type: pet, n: 79, condition: Pet dogs with hip or knee arthritis }
+# Corrected 2026-12-04 at Daniel's request (full text, PMC6798752): "79 dogs were used in the statistical
+# analyses: 24 dogs in firocoxib group, 27 dogs in PCSO-524 group and 28 dogs in combination group."
+population: { type: pet, n: 79, n_smallest_group: 24, condition: "Pet dogs with hip or knee arthritis, 20 kg or more. 27 got mussel oil, 24 a pain drug and 28 both" }
 design: { type: parallel, randomized: "yes", blinding: double, duration_days: 28, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: drug-only }
 quality: null
 funding: { flag: industry, who: Pharmalink (the maker) }
@@ -20,12 +22,20 @@ arms:
     ingredients: [green-lipped-mussel]
     context: alone
     design: uncontrolled
+    # Kept positive: an arm with no comparison group is coded from change over time and counts only as weak.
     result: positive
+    # Methods: "Each PCSO-524 capsule contained PCSO-524 50 mg, olive oil 100 mg and d-Alpha-tocopherol
+    # 0.225 mg", 4 capsules a day. PCSO-524 is "extracted from the New Zealand green-lipped mussel".
+    doses:
+      - { ingredient: green-lipped-mussel, lo: 200, unit: mg, basis: per-dog-day, as_given: "4 capsules a day, 50 mg of mussel oil extract in each", source: Vijarnsorn 2019 full text }
+    # Discussion: "Although significant differences between groups were not detected in this study".
     summary: >-
       Compared with a pain drug (firocoxib), and the two together, not with a placebo. Force plate
-      scores rose over 4 weeks in every group. The vet exam didn't change in any group.
+      scores rose over 4 weeks in every group, with no difference between the groups. The vet exam
+      didn't change in any group.
 provenance:
   read: [full-text]
-  note: Dogs of 20 kg or more got 4 capsules a day. The amount in a capsule isn't in what we read.
+  note: >-
+    Every dog weighed 20 kg or more and got 4 capsules a day, real or dummy.
 status: draft
 verified: null

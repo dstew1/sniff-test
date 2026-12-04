@@ -10,7 +10,9 @@ summary: >-
 dose_parts:
   - label: ""
     ingredients: [collagen-type-ii]
-dose_note: Most trials gave 10 mg a dog. The 40 mg trial counted the whole product, of which 10 mg was collagen.
+dose_note: >-
+  Most trials gave 10 mg a dog. Two gave a 40 mg tablet: in one, 10 mg of it was collagen; the other
+  doesn't say.
 evidence:
   - { study: stabile-2022, arm: collagen-ii, counts: true }
   - { study: varney-2022, arm: collagen-ii, counts: true }

@@ -9,8 +9,12 @@ citation:
   pmid: "31487772"
   doi: "10.3390/vetsci6030072"
 research_group: bari-stabile
-population: { type: pet, n: 60, n_smallest_group: 30, condition: "Pet dogs with arthritis. 30 got collagen and 30 a pain drug" }
-design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 30, measures: [owner-questionnaire, vet-exam], compared_with: drug-only }
+# Corrected 2026-12-04 at Daniel's request (full text, PMC6789547):
+# - "A total of 46 dogs completed the study: 24 belonging to the R group and 22 to UC-II group."
+# - "The clinician that performed the clinical examination and assigned the specific scores was unaware of
+#   the treatment plan" and "the owners were not blinded to the treatment".
+population: { type: pet, n: 46, n_enrolled: 60, n_smallest_group: 22, condition: "Pet dogs with arthritis. 30 got collagen and 30 a pain drug; 22 and 24 finished" }
+design: { type: parallel, randomized: "yes", blinding: single, duration_days: 30, measures: [owner-questionnaire, vet-exam], compared_with: drug-only }
 quality: null
 funding: { flag: independent, who: No outside funding }
 arms:
@@ -19,12 +23,20 @@ arms:
     ingredients: [collagen-type-ii]
     context: alone
     design: uncontrolled
+    # Kept positive: an arm with no comparison group is coded from change over time and counts only as weak.
     result: positive
+    doses:
+      - { ingredient: collagen-type-ii, lo: 40, unit: mg, basis: per-dog-day, as_given: "1 tablet (40 mg) a day. The paper doesn't say how much of it was collagen", source: Stabile 2019 full text }
+    # Results: on the vet's score, the share of dogs "with a high score and stayed at the same score ... was
+    # higher in the UC-II group as compared to the R group" (p = 0.039).
     summary: >-
       Compared with a pain drug (robenacoxib), not with a placebo. Owners' mobility scores fell
-      32.7% over 30 days, about the same as on the pain drug.
+      32.7% over 30 days, about the same as on the pain drug. On the vet exam, more dogs with the
+      worst scores stayed that way on collagen than on the pain drug (p = 0.039).
 provenance:
   read: [abstract, full-text]
-  note: Read the abstract and parts of the full paper. The amount in a tablet isn't in what we read.
+  note: >-
+    Read the abstract and the full paper. The vet who scored the dogs didn't know which treatment
+    they got; the owners did. 8 of the 30 collagen dogs and 6 of the 30 pain drug dogs didn't finish.
 status: draft
 verified: null
