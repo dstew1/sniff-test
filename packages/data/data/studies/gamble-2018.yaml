@@ -22,11 +22,17 @@ arms:
     result: positive
     domains: { vet-exam: positive }
     doses:
-      - { ingredient: cbd, lo: 4, unit: mg, basis: per-kg-bw-day, as_given: "2 mg per kg every 12 hours. The oil also held CBDA and a little THC", source: Gamble 2018 full text }
+      # Methods: "~10 mg/mL of CBD as an equal mix of CBD and carboxylic acid of CBD (CBDa), 0.24 mg/mL
+      # tetrahydrocannabinol (THC)". So the paper's "2 mg/kg of CBD" is CBD and CBDA together.
+      - { ingredient: cbd, lo: 4, unit: mg, basis: per-kg-bw-day, as_given: "2 mg per kg every 12 hours. The paper's \"CBD\" was half CBD and half CBDA, plus a little THC", source: Gamble 2018 full text }
+    # Corrected 2026-12-04 at Daniel's request. Results: "week 2 CBD oil treatment was lower than
+    # baseline placebo treatment (p = 0.02) and week 4 placebo treatment (p = 0.02). No other veterinary
+    # pain comparisons were statistically significant."
     summary: >-
-      Each dog took a turn on CBD oil and on placebo oil, 4 weeks each. Vets scored pain lower on CBD
-      than on placebo at week 4 (p = 0.02). Lameness and weight bearing didn't change. Owners' scores
-      improved during the CBD weeks compared with the start, not compared with placebo.
+      Each dog took a turn on CBD oil and on placebo oil, 4 weeks each. Vets scored pain lower after 2
+      weeks on CBD than at the start or the end of the placebo weeks (p = 0.02 each). No other vet pain
+      score differed. Lameness and weight bearing didn't change. Owners' scores improved during the CBD
+      weeks compared with the start, not compared with placebo.
 provenance:
   read: [full-text]
   note: >-

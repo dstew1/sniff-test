@@ -13,14 +13,18 @@ population: { type: pet, n: 87, ages: 9 to 16, condition: "Pet dogs with signs o
 # measures: "The pet owner was required to complete a Senior Canine Behavior Questionnaire" (full text, PMC6299068, Methods).
 design: { type: parallel, randomized: yes, blinding: double, duration_days: 90, measures: [owner-questionnaire] }
 quality: { score: 23, scored_by: Blanchard et al. 2025 }
-funding: { flag: industry, who: Nestlé Purina (author affiliation) }
+# "Funding. The study was entirely funded by Nestlé Purina Research." (full text, PMC6299068, read 2026-12-04)
+funding: { flag: industry, who: Nestlé Purina Research (paid for the whole study) }
 arms:
   - id: mct-6-5
     label: 6.5% MCT diet with Brain Protection Blend
     ingredients: [mct-oil, dha, epa, arginine, b-vitamins, vitamin-e, vitamin-c]
     context: blend
     design: controlled
-    result: positive
+    # Was positive (Blanchard 2025, table S2: "Imp"). The full text, Statistical analysis: "none of the
+    # analyses revealed statistically significant age by treatment interaction". Every improvement it
+    # reports is against the dogs' own start. Corrected 2026-12-04 at Daniel's request.
+    result: no-effect
     doses:
       - { ingredient: mct-oil, lo: 1.1, unit: g, basis: per-kg-bw-day, as_given: 6.5% of the diet, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
       - { ingredient: dha, lo: 40, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
@@ -28,20 +32,29 @@ arms:
       - { ingredient: vitamin-e, lo: 6.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
       - { ingredient: vitamin-c, lo: 2.7, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
       - { ingredient: arginine, lo: 315, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
-    summary: All six symptom areas improved. The control group also improved in four of six.
+    summary: >-
+      No difference from the dogs on the control food. Owners saw all six symptom areas improve over
+      90 days, but the control dogs also improved in four of six.
   - id: mct-9
     label: 9% MCT diet with Brain Protection Blend
     ingredients: [mct-oil, dha, epa, arginine, b-vitamins, vitamin-e, vitamin-c]
     context: blend
     design: controlled
-    result: mixed
+    # Was mixed. The same "no age by treatment interaction" covers this arm. The paper's gains here are
+    # within one subgroup (owners who would keep feeding the food), against their own start.
+    result: no-effect
     doses:
       - { ingredient: mct-oil, lo: 1.5, unit: g, basis: per-kg-bw-day, as_given: 9% of the diet, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
       - { ingredient: dha, lo: 37, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
       - { ingredient: epa, lo: 49, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
-    summary: Improved only in the dogs that would eat the food.
+    summary: >-
+      No difference from the dogs on the control food. More dogs dropped out of this group. Only dogs whose owners
+      would keep feeding the food improved, and only against their own start.
 provenance:
-  read: [abstract, via-review]
+  read: [abstract, full-text, via-review]
   from_review: [population.ages, quality, doses]
+  note: >-
+    The review codes the 6.5% arm as an improvement. The paper's own statistics found no difference
+    between the diet groups, so both arms are recorded as no effect.
 status: draft
 verified: null
