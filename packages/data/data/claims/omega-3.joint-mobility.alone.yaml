@@ -16,5 +16,13 @@ evidence:
   - { study: hielm-bjorkman-2012, arm: fish-oil, counts: true }
   - { study: soontornvipart-2024, arm: krill-oil, counts: true }
   - { study: dobenecker-2024, arm: omega-3-vitamin-e, counts: false, why_not: Given with vitamin E. }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One smaller trial found a benefit. The best-run trial found none. Recommended by Claude (AI)."
 status: draft

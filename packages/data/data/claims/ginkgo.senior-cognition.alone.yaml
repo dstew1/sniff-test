@@ -11,5 +11,13 @@ dose_parts:
 dose_note: "Label warning: not for dogs with bleeding disorders."
 evidence:
   - { study: reichling-2006, arm: ginkgo, counts: true }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One pet-dog study found improvement, but it had no comparison group. Recommended by Claude (AI)."
 status: draft

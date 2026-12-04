@@ -11,5 +11,13 @@ dose_parts:
 dose_note: The amount isn't in the trial's abstract.
 evidence:
   - { study: imhoff-2011, arm: same, counts: true }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: F
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: F
+      by: Daniel
+      reason: "Agrees with the rules. The one trial that tested it found no benefit. Recommended by Claude (AI)."
 status: draft

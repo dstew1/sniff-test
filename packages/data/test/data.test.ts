@@ -84,9 +84,11 @@ test('a per-dog amount is never scaled by weight', () => {
 test('the per-measure line counts only trials with a comparison group, and only main measures', () => {
   const rows = evidenceRows(claim('glucosamine.joint-mobility.combo'), ds);
   const fp = measureTallies(rows).find((t) => t.measure === 'force-plate')!;
-  // Kampa 2023, Moreau 2003 and Gupta 2012 used a force plate; none found a difference.
-  assert.deepEqual([fp.trials, fp.better], [3, 0]);
-  assert.match(measureLine(rows), /^Force plate: no difference in any of 3 trials\./);
+  // Moreau 2003 and Gupta 2012 used a force plate; neither found a difference. Kampa 2023's chew used one
+  // too, but it had MSM and an avocado and soy extract in it, so it doesn't count toward the pair
+  // (Daniel, 2026-12-04) and stays off this line.
+  assert.deepEqual([fp.trials, fp.better], [2, 0]);
+  assert.match(measureLine(rows), /^Force plate: no difference in either trial\./);
   // Hielm-Björkman 2012's secondary owner question doesn't count as an owner result.
   const fish = measureTallies(evidenceRows(claim('omega-3.joint-mobility.alone'), ds)).find((t) => t.measure === 'owner-questionnaire')!;
   assert.equal(fish.better, 0);

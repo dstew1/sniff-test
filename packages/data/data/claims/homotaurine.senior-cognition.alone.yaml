@@ -11,5 +11,13 @@ dose_parts:
 dose_note: Kennel dogs, not pets.
 evidence:
   - { study: benedetti-2019, arm: homotaurine, counts: true }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One trial in 23 kennel dogs found a benefit. Recommended by Claude (AI)."
 status: draft

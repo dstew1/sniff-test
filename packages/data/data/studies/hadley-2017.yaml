@@ -12,10 +12,12 @@ research_group: cancog-toronto
 population: { type: lab, n: 24, ages: 8.6 to 11.1, condition: "Aged lab beagles, two groups of 12" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 175, measures: [tasks] }
 quality: { score: 19, scored_by: Blanchard et al. 2025 }
-funding: { flag: industry, who: "DSM Nutritional Products (first author's employer; supplies algal DHA)" }
+funding: { flag: industry, who: "DSM Nutritional Products (first author's employer)" }
 arms:
   - id: algal-dha
-    label: DHA from algae
+    # Daniel, 2026-12-04 (sign-off): counts as DHA alone. The abstract: "Whole cell Schizochytrium sp.", so the
+    # dogs ate the whole algae, which has other nutrients besides DHA.
+    label: DHA from whole algae cells
     ingredients: [dha]
     context: alone
     design: controlled

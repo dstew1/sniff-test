@@ -13,7 +13,11 @@ research_group: pharmalink-thai
 # Corrected 2026-12-04 at Daniel's request (full text, PMC6798752): "79 dogs were used in the statistical
 # analyses: 24 dogs in firocoxib group, 27 dogs in PCSO-524 group and 28 dogs in combination group."
 population: { type: pet, n: 79, n_smallest_group: 24, condition: "Pet dogs with hip or knee arthritis, 20 kg or more. 27 got mussel oil, 24 a pain drug and 28 both" }
-design: { type: parallel, randomized: "yes", blinding: double, duration_days: 28, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: drug-only }
+# Daniel, 2026-12-04 (sign-off): a double-dummy trial. Group 1 got firocoxib "and a PCSO-524 placebo (4
+# capsules/day)", Group 2 PCSO-524 "and firocoxib placebo", Group 3 both. So the trial used dummy pills, and
+# Group 3 vs Group 1 is a placebo test of mussel oil added to the pain drug. Group 2 vs Group 1 has no dogs
+# that went without treatment, so that arm stays uncontrolled.
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 28, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: placebo }
 quality: null
 funding: { flag: industry, who: Pharmalink (the maker) }
 arms:
@@ -30,9 +34,25 @@ arms:
       - { ingredient: green-lipped-mussel, lo: 200, unit: mg, basis: per-dog-day, as_given: "4 capsules a day, 50 mg of mussel oil extract in each", source: Vijarnsorn 2019 full text }
     # Discussion: "Although significant differences between groups were not detected in this study".
     summary: >-
-      Compared with a pain drug (firocoxib), and the two together, not with a placebo. Force plate
-      scores rose over 4 weeks in every group, with no difference between the groups. The vet exam
-      didn't change in any group.
+      Mussel oil was compared with a pain drug (firocoxib), not with a placebo, so no dogs in this
+      comparison went without treatment. Force plate scores rose over 4 weeks in every group, with no
+      difference between the groups. The vet exam didn't change in any group.
+  # Daniel, 2026-12-04 (sign-off): added. Group 3 (firocoxib + PCSO-524) vs Group 1 (firocoxib + dummy
+  # capsule). Results: "no significant differences were found between the groups" (CBPI); Discussion:
+  # "significant differences between groups were not detected" (force plate); "The OAS showed non-significant
+  # change in all treatment groups." 28 and 24 dogs analysed.
+  - id: mussel-added
+    label: Green-lipped mussel oil added to a pain drug
+    ingredients: [green-lipped-mussel]
+    context: alone
+    design: controlled
+    result: no-effect
+    domains: { force-plate: no-effect, vet-exam: no-effect, owner-questionnaire: no-effect }
+    doses:
+      - { ingredient: green-lipped-mussel, lo: 200, unit: mg, basis: per-dog-day, as_given: "4 capsules a day, 50 mg of mussel oil extract in each", source: Vijarnsorn 2019 full text }
+    summary: >-
+      Every dog in this comparison got the pain drug. Dogs that also got mussel oil did no better than
+      dogs that got a dummy capsule, on the force plate, the vet exam or owners' pain scores.
 provenance:
   read: [full-text]
   note: >-

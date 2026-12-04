@@ -8,7 +8,7 @@ summary: >-
   One placebo trial: the force plate and owners saw no difference, and vets rated the dogs better.
   A second trial had no placebo.
 dose_parts:
-  - label: ""
+  - label: Turmeric water extract
     ingredients: [turmeric]
 # Daniel, 2026-12-04: Tripathi 2026 keeps counting; say that its extract had almost no curcumin.
 dose_note: >-
@@ -17,5 +17,13 @@ dose_note: >-
 evidence:
   - { study: innes-2003, arm: turmeric-extract, counts: true }
   - { study: tripathi-2026, arm: turmeric-extract, counts: true }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One placebo trial with mixed results, and one trial with no placebo. Recommended by Claude (AI)."
 status: draft

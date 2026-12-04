@@ -27,6 +27,11 @@ arms:
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, result]
-  note: Not in PubMed and no DOI. Check against the paper itself before marking verified.
+  # 2026-12-04: Blanchard 2025 table S2 marks this food with an X under mitochondrial cofactors and gives no
+  # amount or name. L-carnitine and lipoic acid above are not confirmed by what we read.
+  note: >-
+    Not in PubMed and no DOI. Check against the paper itself before marking verified. The review
+    says the food had mitochondrial cofactors but doesn't name them, so the L-carnitine and lipoic
+    acid listed here need checking.
 status: draft
 verified: null

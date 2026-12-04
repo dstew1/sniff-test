@@ -15,7 +15,7 @@ quality: null
 funding: { flag: unknown }
 arms:
   - id: gluc-chond
-    label: Glucosamine and chondroitin supplement
+    label: Glucosamine, chondroitin and manganese supplement
     ingredients: [glucosamine, chondroitin]
     context: combo
     design: controlled

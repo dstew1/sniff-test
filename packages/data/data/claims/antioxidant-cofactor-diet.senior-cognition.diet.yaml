@@ -16,5 +16,13 @@ evidence:
   - { study: milgram-2005, arm: fortified-diet, counts: true }
   - { study: dodd-2003, arm: fortified-food, counts: true }
   - { study: snigdha-2016, arm: antioxidants-cofactors, counts: true }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: C
+  override_reason: "The only pet-dog trial was run by the company that makes the food. It isn't in PubMed, and we have only read it through a review's table. The lab trials all come from one lab. That isn't good evidence yet."
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Set one step below the B the rules suggest, for the reason below. Recommended by Claude (AI)."
 status: draft

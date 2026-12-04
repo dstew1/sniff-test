@@ -29,8 +29,11 @@ arms:
     # had "Total polyphenols (μg/g) | 142·7" that the control dogs also ate. The review's 38.4 and 50.4
     # have the same ratio as base food plus extract, so they may include the base food and may be per dog,
     # not per kg. The paper gives no food intake, so this can't be checked.
-    doses:
-      - { ingredient: grape-blueberry-extract, lo: 38.4, hi: 50.4, unit: mg, basis: per-kg-bw-day, as_given: total polyphenols, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+    # Daniel, 2026-12-04 (sign-off): amount removed. Blanchard 2025 table S1 gives "38.4 total polyphenols"
+    # and "50.4 total polyphenols (from PEGB)" mg/kg, but these look like polyphenols in the whole diet
+    # (control dogs ate the base food too), maybe per dog rather than per kg, and the paper gives no food
+    # intake. Better to show no amount than one we think is wrong.
+    doses: []
     summary: >-
       Average memory scores didn't improve (P > 0.1). In a second analysis, more treated
       dogs beat their own baseline than control dogs: 16 of 24 vs 3 of 11 (P = 0.03).

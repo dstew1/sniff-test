@@ -5,8 +5,8 @@ context: alone
 title: Green-lipped mussel
 context_label: On its own
 summary: >-
-  Results split. The largest trial (203 dogs, 4 weeks) found no difference from placebo. Most
-  smaller trials found some benefit.
+  Results split. The largest trial (203 dogs, 4 weeks) found no difference from placebo, and adding
+  it to a pain drug did no better than a dummy capsule. Most smaller trials found some benefit.
 dose_parts:
   - label: ""
     ingredients: [green-lipped-mussel]
@@ -19,6 +19,16 @@ evidence:
   - { study: pollard-2006, arm: mussel-extract, counts: true }
   - { study: cave-2024, arm: mussel-extract, counts: true }
   - { study: vijarnsorn-2019, arm: mussel-oil, counts: true }
+  # Daniel, 2026-12-04 (sign-off): a real placebo test of mussel oil added to a pain drug.
+  - { study: vijarnsorn-2019, arm: mussel-added, counts: true }
   - { study: rialland-2013, arm: mussel-food, counts: false, why_not: Mixed into a food, so other things in the food may have helped. }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. Two well-run trials found a benefit and two found none. Several were paid for by the company that sells it. Recommended by Claude (AI)."
 status: draft

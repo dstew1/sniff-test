@@ -13,5 +13,13 @@ dose_parts:
 evidence:
   - { study: blees-2026, arm: collagen-food, counts: true }
   - { study: dobenecker-2024, arm: collagen-peptides, counts: true }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. The best trial found no difference. A smaller one had mixed results. Both were paid for by companies that sell it. Recommended by Claude (AI)."
 status: draft

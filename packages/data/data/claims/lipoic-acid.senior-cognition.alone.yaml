@@ -12,5 +12,13 @@ dose_note: Also toxic to cats.
 evidence:
   - { study: christie-2009, arm: la, counts: true }
   - { study: snigdha-2016, arm: la-alone, counts: true }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: F
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: F
+      by: Daniel
+      reason: "Agrees with the rules. Two lab trials. One found no benefit. In the other, learning got worse after 3 years. Recommended by Claude (AI)."
 status: draft

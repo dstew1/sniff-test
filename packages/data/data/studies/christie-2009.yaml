@@ -17,7 +17,10 @@ research_group: cancog-toronto
 #   individuals conducting cognitive testing were blind to the treatment status of the animals." Carers are
 #   not mentioned.
 population: { type: lab, n: 30, ages: 7.8 to 11.2, condition: "Aged lab beagles, three groups of 10. In the second phase, both supplement groups got both supplements" }
-design: { type: parallel, randomized: unknown, blinding: single, duration_days: 208, measures: [tasks] }
+# Daniel, 2026-12-04 (sign-off): randomized within matched blocks. Methods: "Dogs with the three lowest scores
+# were randomly and evenly allocated to the three treatment groups. The animals with the next three lowest
+# scores were then randomly allocated, and so forth".
+design: { type: parallel, randomized: "yes", blinding: single, duration_days: 208, measures: [tasks] }
 quality: { score: 16, scored_by: Blanchard et al. 2025 }
 funding: { flag: independent, who: "NIH grants (NIA)" }
 arms:
@@ -41,7 +44,11 @@ arms:
     domains: { learning: no-effect }
     doses:
       - { ingredient: alcar, lo: 27.5, unit: mg, basis: per-kg-bw-day, source: Christie 2009 full text }
-    summary: Learning tended to get worse, though not significantly.
+    # Daniel, 2026-12-04 (sign-off): a finding, not a safety note. Results: "the ALCAR group had higher plasma
+    # protein carbonyl levels compared to both the control group and the LA group".
+    summary: >-
+      Learning tended to get worse, though not significantly. These dogs also had more of a blood
+      marker of oxidative damage than the other dogs.
   - id: la-alcar
     label: Lipoic acid + acetyl-L-carnitine
     ingredients: [lipoic-acid, alcar]

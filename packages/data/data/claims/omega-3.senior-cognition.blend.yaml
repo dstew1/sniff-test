@@ -5,7 +5,7 @@ context: blend
 title: Omega-3 (DHA + EPA)
 context_label: In blends
 summary: >-
-  Three trials found a benefit, two of them in lab dogs. Three trials in pet dogs found
+  Three trials found a benefit, two of them in lab dogs. Two trials in pet dogs found
   none, including the best-run trial in the field.
 dose_parts:
   - label: EPA + DHA
@@ -17,7 +17,8 @@ evidence:
   - { study: dodd-2003, arm: fortified-food, counts: true }
   - { study: pan-2018-cds-diet, arm: mct-6-5, counts: true }
   - { study: chapagain-2020, arm: enriched-diet, counts: true }
-  - { study: chapagain-2018, arm: enriched-diet, counts: true }
+  # Daniel, 2026-12-04 (sign-off): counted once with Chapagain 2020.
+  - { study: chapagain-2018, arm: enriched-diet, counts: false, why_not: "Probably the same dogs as Chapagain 2020: same company project, lab, diets and one-year design. Counted once." }
 grade:
   final: C
   override_reason: null
@@ -29,4 +30,12 @@ grade:
       reason: >-
         Agrees with the rules. Four trials found a benefit, but the two biggest pet-dog
         trials found none, including the best-run trial in the field.
+    - date: "2026-12-04"
+      from: C
+      to: C
+      by: Daniel
+      reason: >-
+        Grade unchanged. Corrects the reason above: three trials found a benefit, not four. A
+        closer read of Pan 2018 (pet dogs) found no difference between the groups. Recommended by
+        Claude (AI).
 status: draft

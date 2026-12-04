@@ -14,7 +14,10 @@ population: { type: lab, n: 24, ages: 6.5 to 13.9, condition: "Aged lab beagles,
 # cognitive and observational data were blinded to treatment assignments." Supplement and placebo came in
 # "identical gelatin capsules to ensure blinding during oral administration". The paper doesn't call
 # itself double-blind, so this is set to single.
-design: { type: parallel, randomized: unknown, blinding: single, duration_days: 168, measures: [tasks] }
+# Daniel, 2026-12-04 (sign-off): not randomized. Methods: "Suitable subjects were ranked in descending order on
+# each of the baseline cognitive tests ... The sum of ranks was then calculated and used to allocate subjects
+# into equivalent treatment groups".
+design: { type: parallel, randomized: "no", blinding: single, duration_days: 168, measures: [tasks] }
 quality: { score: 20, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: "Bioiberica (funded it and made the test product)" }
 arms:

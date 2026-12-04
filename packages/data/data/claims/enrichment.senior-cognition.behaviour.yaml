@@ -6,11 +6,20 @@ title: Enrichment and training
 context_label: Free
 summary: >-
   In a two-year lab study, training and new experiences helped old beagles learn as
-  much as a fortified diet, and both together worked best. In pet dogs, two year-long
-  studies found that a dog's training history made no difference.
+  much as a fortified diet, and both together worked best. In pet dogs, a year-long study
+  found that a dog's training history made no difference.
 evidence:
   - { study: milgram-2005, arm: enrichment, counts: true }
   - { study: chapagain-2020, arm: lifelong-training, counts: true }
-  - { study: chapagain-2018, arm: lifelong-training, counts: true }
-grade: { final: null, override_reason: null, history: [] }
+  # Daniel, 2026-12-04 (sign-off): counted once with Chapagain 2020.
+  - { study: chapagain-2018, arm: lifelong-training, counts: false, why_not: "Probably the same dogs as Chapagain 2020: same company project, lab, diets and one-year design. Counted once." }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. A well-run lab trial found a benefit. A pet-dog study that tracked lifelong training found no link. Recommended by Claude (AI)."
 status: draft

@@ -55,7 +55,8 @@ provenance:
   # Corrected 2026-12-04 at Daniel's request (full text, Conflict of interest): "BL has been a paid
   # consultant for VetzPetz Asia Company but did not receive any payment in connection with the present
   # research study. The remaining authors declare ..." no conflicts. Funding: "This work was funded by
-  # Pharmalink International Ltd."
+  # Pharmalink International Ltd." The journal's correction (Front Vet Sci 2023;10:1252778, 2 Aug 2023)
+  # changed the funder from VetzPetz Asia Company to Pharmalink; the copy we read already has the fix.
   note: >-
     Paid for by Pharmalink, which makes the mussel products. One author has been a paid adviser to
     another company but says he wasn't paid for this study; the other authors declare no conflicts.

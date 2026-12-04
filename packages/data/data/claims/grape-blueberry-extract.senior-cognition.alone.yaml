@@ -10,10 +10,20 @@ summary: >-
 dose_parts:
   - label: ""
     ingredients: [grape-blueberry-extract]
-dose_note: Total polyphenols.
+dose_note: >-
+  No amount shown. The review's figures seem to be for the whole diet, not the extract, and the paper
+  doesn't say how much the dogs ate.
 evidence:
   - { study: fragua-2017, arm: grape-blueberry, counts: true }
   - { study: chapagain-2020, arm: enriched-diet, counts: false, why_not: Green tea extract inside a blend with DHA and other nutrients. }
   - { study: chapagain-2018, arm: enriched-diet, counts: false, why_not: Plant extracts inside a blend with DHA and other nutrients. }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One well-run lab trial with mixed results. Recommended by Claude (AI)."
 status: draft

@@ -20,5 +20,13 @@ evidence:
 would_change:
   up: A full paper showing that the force plate trials found a difference between the groups, or a new well-run trial that finds one.
   down: Full papers showing the two positive trials didn't really compare the groups.
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-04"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. Two trials found a benefit and two well-run ones found none. Recommended by Claude (AI)."
 status: draft

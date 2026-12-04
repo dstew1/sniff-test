@@ -20,7 +20,8 @@ arms:
     context: alone
     design: controlled
     result: no-effect
-    domains: { force-plate: no-effect, owner-questionnaire: no-effect, vet-exam: no-effect, owner-questionnaire-secondary: positive }
+    # Daniel, 2026-12-04 (sign-off): the paper lists the veterinary assessment score as secondary.
+    domains: { force-plate: no-effect, owner-questionnaire: no-effect, vet-exam-secondary: no-effect, owner-questionnaire-secondary: positive }
     doses:
       - { ingredient: epa, lo: 90, unit: mg, basis: per-kg-bw-day, as_given: "1 ml of fish oil per 5 kg of body weight", source: Hielm-Björkman 2012 full text }
       - { ingredient: dha, lo: 20, unit: mg, basis: per-kg-bw-day, source: Hielm-Björkman 2012 full text }
