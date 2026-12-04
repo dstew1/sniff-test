@@ -1,7 +1,7 @@
 // The words the site uses for one study: how it was done, what it found, who paid, how well it was run.
 // Kept apart from data.ts (which loads the dataset) so the checklist in scripts/ can use the same
 // words. A person checking a study then reads exactly what the page says.
-import type { ResultT, StudyT } from '@sniff/data';
+import { UNCONTROLLED_COMPARISONS, type ResultT, type StudyT } from '@sniff/data';
 
 export type FundingFlag = StudyT['funding']['flag'];
 
@@ -64,11 +64,19 @@ export const COMPARED_WORDS: Record<NonNullable<StudyT['design']['compared_with'
   none: 'The same dogs were followed over time.',
 };
 
+/**
+ * The first words of "how it was done". A parallel trial where every dog got something (a pain drug,
+ * another supplement, a different amount) didn't compare with dogs that didn't get it, so it says
+ * only that the dogs were split into groups. The next sentence says what the other dogs got.
+ */
+export function designWords(d: StudyT['design']): string {
+  const noneWentWithout = d.compared_with !== undefined && d.compared_with !== null && UNCONTROLLED_COMPARISONS.includes(d.compared_with);
+  return d.type === 'parallel' && noneWentWithout ? 'Dogs were split into groups' : DESIGN_WORDS[d.type];
+}
+
 /** "How it was done", in full: the design, what the other dogs got, and who knew. */
 export function howItWasDone(d: StudyT['design']): string {
-  // A trial where every dog got some didn't compare with dogs that didn't get it, whatever its layout.
-  const design = d.compared_with === 'dose-comparison' ? 'Dogs were split into groups' : DESIGN_WORDS[d.type];
-  return [`${design}.`, d.compared_with ? COMPARED_WORDS[d.compared_with] : '', BLINDING_WORDS[d.blinding]].filter(Boolean).join(' ');
+  return [`${designWords(d)}.`, d.compared_with ? COMPARED_WORDS[d.compared_with] : '', BLINDING_WORDS[d.blinding]].filter(Boolean).join(' ');
 }
 
 /** The reviews a study can be read through, as the page names them. */

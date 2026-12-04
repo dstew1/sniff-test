@@ -15,7 +15,7 @@ import {
   type StudyT,
   type Suggestion,
 } from '../../packages/data/src/index';
-import { BLINDING_WORDS, COMPARED_WORDS, DESIGN_WORDS, FUNDER_KIND, lengthText, measuresText, POP_WORD, qualityBand, RESULT_WORDS } from '../../apps/site/src/lib/study-words';
+import { BLINDING_WORDS, COMPARED_WORDS, designWords, FUNDER_KIND, lengthText, measuresText, POP_WORD, qualityBand, RESULT_WORDS } from '../../apps/site/src/lib/study-words';
 import { strengthWord } from '../../apps/site/src/lib/strip';
 
 type ReviewId = StudyT['provenance']['review'];
@@ -163,7 +163,7 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
     where: where('design.duration_days'),
     grade: false,
   });
-  items.push({ key: 'design.type', group: about, label: 'How it was done', value: DESIGN_WORDS[study.design.type], where: where('design.type'), grade: false });
+  items.push({ key: 'design.type', group: about, label: 'How it was done', value: designWords(study.design), where: where('design.type'), grade: false });
   items.push({
     key: 'design.blinding',
     group: about,

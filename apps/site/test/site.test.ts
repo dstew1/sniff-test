@@ -24,8 +24,30 @@ import {
 import { matchesNames, searchKey } from '../src/lib/find';
 import { POISON_LINES, POISON_LINES_CHECKED_ON } from '../src/lib/poison-lines';
 import { CORRECTIONS_EMAIL, reportHref } from '../src/lib/site';
+import { designWords, howItWasDone } from '../src/lib/study-words';
+import { UNCONTROLLED_COMPARISONS } from '@sniff/data';
+import { studyChecks } from '../../../scripts/lib/checking';
 
 const ds = loadData(undefined, { fresh: true });
+
+test('"compared with dogs that didn\'t get it" is only said when some dogs went without it', () => {
+  const NONE_WITHOUT = "Compared with dogs that didn't get it";
+  for (const s of ds.studies) {
+    const noneWent = Boolean(s.design.compared_with && UNCONTROLLED_COMPARISONS.includes(s.design.compared_with));
+    const page = howItWasDone(s.design);
+    const checklist = studyChecks(s, ds).find((i) => i.key === 'design.type')!.value;
+    // The checklist shows the person exactly what the page says.
+    assert.equal(checklist, designWords(s.design), `${s.id}: checklist and page disagree`);
+    assert.ok(page.startsWith(`${checklist}.`), `${s.id}: page doesn't open with the design words`);
+    if (noneWent) assert.ok(!page.includes(NONE_WITHOUT), `${s.id}: says some dogs went without it, but every dog got something`);
+  }
+  // McCarthy 2007: glucosamine and chondroitin against a pain drug.
+  const mccarthy = ds.studies.find((s) => s.id === 'mccarthy-2007')!;
+  assert.equal(howItWasDone(mccarthy.design).split('.')[0], 'Dogs were split into groups');
+  // A placebo trial keeps its words.
+  const placebo = ds.studies.find((s) => s.design.type === 'parallel' && s.design.compared_with === 'placebo')!;
+  assert.match(howItWasDone(placebo.design), new RegExp(`^${NONE_WITHOUT}\\.`));
+});
 
 test('the site only goes live after every citation is re-checked, as the footer and How we grade promise', () => {
   const pkg = JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'));
