@@ -14,5 +14,15 @@ dose_note: "Label warning: not for dogs with diabetes, liver or kidney disease w
 evidence:
   - { study: reme-2008, arm: same, counts: true }
   - { study: araujo-2012-same, arm: same, counts: true }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-03"
+      from: null
+      to: C
+      by: Daniel
+      reason: >-
+        Agrees with the rules. The pet-dog trial scored 15 on quality, just under the 16
+        needed to count as strong, and the lab trial had only 14 dogs.
 status: draft

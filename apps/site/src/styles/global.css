@@ -47,7 +47,10 @@ body {
   font-family: var(--f-body);
   font-size: 17px;
   line-height: 1.55;
+  /* Long words like "phosphatidylserine" break only when they can't fit, so narrow phones never scroll sideways. */
+  overflow-wrap: break-word;
 }
+h1, h2, h3 { hyphens: auto; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
 h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.12; }
@@ -110,7 +113,7 @@ main.wrap { padding-block: 40px 64px; display: flex; flex-direction: column; gap
 .toggle button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 
 /* Big type */
-.display { font-size: clamp(56px, 9vw, 116px); line-height: 0.92; font-weight: 800; letter-spacing: -0.035em; }
+.display { font-size: clamp(42px, 10vw, 116px); line-height: 0.92; font-weight: 800; letter-spacing: -0.035em; }
 .lede { font-size: 24px; line-height: 1.4; max-width: 40ch; }
 .highlight { background: linear-gradient(transparent 58%, var(--hi) 58%); padding: 0 4px; }
 

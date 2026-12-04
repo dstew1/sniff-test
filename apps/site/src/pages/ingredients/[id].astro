@@ -18,7 +18,7 @@ import {
   type ClaimT,
   type EvidenceRow,
 } from '@sniff/data';
-import { canadaStatus, claimView, DEFAULT_KG, ds, ingredientsById } from '../../lib/data';
+import { canadaStatus, claimView, DEFAULT_KG, ds, gradeLabel, ingredientsById } from '../../lib/data';
 
 export function getStaticPaths() {
   return ds.ingredients
@@ -100,8 +100,15 @@ const description = `${ing.name} for dogs: ${primary.claim.summary}`.slice(0, 30
               {v.grade.isDraft
                 ? `Draft, suggested by our grading rules (${RULES_VERSION}): ${v.grade.suggestion.reason}`
                 : v.claim.grade.override_reason
-                  ? `Set by a person. The rules suggested ${v.grade.suggestion.grade}: ${v.claim.grade.override_reason}`
-                  : `Checked by a person, matching our rules: ${v.grade.suggestion.reason}`}
+                  ? `Grade set by ${v.setBy?.by} on ${v.setBy?.date}, overruling our rules (${RULES_VERSION}), which suggested ${v.grade.suggestion.grade}. Why: ${v.claim.grade.override_reason}`
+                  : `Grade set by ${v.setBy?.by} on ${v.setBy?.date}, matching our rules (${RULES_VERSION}): ${v.grade.suggestion.reason}`}
+              {!v.grade.isDraft && v.uncheckedStudies > 0 && (
+                <>
+                  {' '}
+                  {v.uncheckedStudies === 1 ? 'The study behind it hasn\'t' : `${v.uncheckedStudies} of the studies behind it haven't`} been checked against the
+                  paper yet.
+                </>
+              )}
             </p>
             <div class="row" style="--gap: 8px">
               <span class="chip chip--ink">{v.funding}</span>
@@ -284,7 +291,7 @@ const description = `${ing.name} for dogs: ${primary.claim.summary}`.slice(0, 30
                 <li class="row" style="--gap: 4px 16px">
                   <span class="num muted" style="font-size: 14px">{h.date}</span>
                   <span style="flex: 1 1 220px">
-                    {h.from ? `${h.from} to ${h.to}` : `First grade: ${h.to}`}. {h.reason} ({h.by})
+                    {h.from ? `${gradeLabel(h.from)} to ${gradeLabel(h.to)}` : `First grade: ${gradeLabel(h.to)}`}. {h.reason} ({h.by})
                   </span>
                 </li>
               ))}

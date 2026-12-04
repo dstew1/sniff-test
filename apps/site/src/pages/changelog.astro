@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import GradeStamp from '../components/GradeStamp.astro';
 import { RULES_VERSION } from '@sniff/data';
-import { BUILD_DATE, claimView, ds } from '../lib/data';
+import { BUILD_DATE, claimView, ds, gradeLabel } from '../lib/data';
 
 const entries = ds.claims
   .flatMap((c) => c.grade.history.map((h) => ({ claim: c, ...h })))
@@ -25,7 +25,7 @@ const drafts = ds.claims.filter((c) => c.grade.final === null).map(claimView);
             <li class="card row" style="--gap: 8px 20px">
               <span class="num muted">{e.date}</span>
               <a href={`/ingredients/${e.claim.page}/`}>{e.claim.title}</a>
-              <span>{e.from ? `${e.from} to ${e.to}` : `First grade: ${e.to}`}</span>
+              <span>{e.from ? `${gradeLabel(e.from)} to ${gradeLabel(e.to)}` : `First grade: ${gradeLabel(e.to)}`}</span>
               <span class="muted">{e.reason} ({e.by})</span>
             </li>
           ))}

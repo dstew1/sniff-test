@@ -18,5 +18,15 @@ evidence:
   - { study: pan-2018-cds-diet, arm: mct-6-5, counts: true }
   - { study: chapagain-2020, arm: enriched-diet, counts: true }
   - { study: chapagain-2018, arm: enriched-diet, counts: true }
-grade: { final: null, override_reason: null, history: [] }
+grade:
+  final: C
+  override_reason: null
+  history:
+    - date: "2026-12-03"
+      from: null
+      to: C
+      by: Daniel
+      reason: >-
+        Agrees with the rules. Four trials found a benefit, but the two biggest pet-dog
+        trials found none, including the best-run trial in the field.
 status: draft

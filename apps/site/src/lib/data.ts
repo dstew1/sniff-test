@@ -22,7 +22,9 @@ export const ingredientsById = byId(ds.ingredients);
 export const studiesById = byId(ds.studies);
 export const DEFAULT_KG = 20;
 export const BUILD_DATE = new Date().toISOString().slice(0, 10);
-export const anyDraft = ds.claims.some((c) => c.grade.final === null);
+/** Early preview until every claim is verified: final grade set AND its counted studies checked by a person. */
+export const anyDraft = ds.claims.some((c) => c.status !== 'verified');
+export const settledCount = ds.claims.filter((c) => c.grade.final !== null).length;
 
 export function canadaStatus(ing: IngredientT | undefined): { text: string; listed: boolean; tone: 'ok' | 'neg' | 'muted' } {
   const s = ing?.ca_list_c?.status ?? 'not-checked';
@@ -53,6 +55,10 @@ export interface ClaimView {
   canada: ReturnType<typeof canadaStatus>;
   funding: string;
   href: string;
+  /** Counted studies a person hasn't checked against the paper yet. */
+  uncheckedStudies: number;
+  /** Who set the final grade and when, if anyone has. */
+  setBy: { by: string; date: string } | null;
 }
 
 export function claimView(claim: ClaimT): ClaimView {
@@ -70,6 +76,8 @@ export function claimView(claim: ClaimT): ClaimView {
     canada: canadaStatus(page),
     funding: fundingChip(rows),
     href: `/ingredients/${claim.page}/`,
+    uncheckedStudies: new Set(counted.filter((r) => r.study.status !== 'verified').map((r) => r.study.id)).size,
+    setBy: claim.grade.final !== null && claim.grade.history.length ? { by: claim.grade.history.at(-1)!.by, date: claim.grade.history.at(-1)!.date } : null,
   };
 }
 
@@ -79,6 +87,9 @@ export function claimsForOutcome(outcome: string): ClaimView[] {
     .map(claimView)
     .sort((a, b) => gradeRank(a.grade.grade) - gradeRank(b.grade.grade) || a.claim.title.localeCompare(b.claim.title));
 }
+
+/** A grade as words go in a sentence: "C", or "not graded". */
+export const gradeLabel = (g: string) => (g === 'not-graded' ? 'not graded' : g);
 
 export const POP_WORD: Record<StudyT['population']['type'], string> = { lab: 'lab', pet: 'pet', kennel: 'kennel' };
 

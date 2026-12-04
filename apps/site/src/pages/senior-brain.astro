@@ -139,6 +139,7 @@ const perKg = (r: (typeof list)[number]['ranges'][number]) =>
                   </>
                 )}
                 <div class="row" style="--gap: 6px; margin-top: 6px">
+                  {v.grade.isDraft ? <span class="chip chip--ink">Draft grade</span> : <span class="chip chip--ink">Grade set {v.setBy?.date}</span>}
                   <span class="chip">{v.funding}</span>
                   <span class={`chip ${v.canada.tone === 'neg' ? 'chip--neg' : ''}`}>{v.canada.text}</span>
                 </div>
