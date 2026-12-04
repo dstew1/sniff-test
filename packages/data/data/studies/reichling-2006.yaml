@@ -28,5 +28,10 @@ arms:
 provenance:
   read: [abstract, via-review]
   from_review: [population.n, quality]
+  # Corrected 2026-12-04 at Daniel's request. Abstract: the extract "was administered as a dietary supplement
+  # to 42 elderly dogs". Blanchard 2025 Table 5 row [61] gives 37 pet dogs.
+  note: >-
+    The abstract says 42 dogs got the extract. The review counts 37. The abstract doesn't say how
+    many dogs finished.
 status: draft
 verified: null

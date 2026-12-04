@@ -34,9 +34,14 @@ arms:
       Owners' pain scores were better than on placebo, but no different from krill oil alone.
 provenance:
   read: [abstract]
+  # Corrected 2026-12-04 at Daniel's request (abstract): the title says "double-blind randomized
+  # controlled trial" but the abstract doesn't say who was blinded. It says "30 dogs with stifle OA were
+  # randomized" and doesn't say they were pets.
   note: >-
     The krill oil arm is recorded as no effect by the test every joint trial gets: did the study
     dogs do better than the dogs that didn't get it? The abstract doesn't give the trial's length,
-    the amounts, or how many dogs were in each group.
+    the amounts, or how many dogs were in each group. The title says double-blind, but the abstract
+    doesn't say who didn't know which dogs got it. It doesn't say the dogs were pets. They are
+    recorded as pets because owners filled in the pain questionnaire.
 status: draft
 verified: null

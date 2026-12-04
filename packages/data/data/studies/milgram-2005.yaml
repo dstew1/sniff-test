@@ -9,7 +9,9 @@ citation:
   pmid: "15585348"
   doi: "10.1016/j.neurobiolaging.2004.02.014"
 research_group: cancog-toronto
-population: { type: lab, n: 24, ages: 8.1 to 12.0, condition: Healthy aged beagles }
+# Corrected 2026-12-04 at Daniel's request. The abstract says "a longitudinal study of cognitive aging in
+# beagle dogs" and doesn't say the dogs were healthy; Blanchard 2025 Table 4 lists them as "lab. beagle".
+population: { type: lab, n: 24, ages: 8.1 to 12.0, condition: Aged lab beagles }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 730, measures: [tasks] }
 quality: { score: 16, scored_by: Blanchard et al. 2025 }
 funding: { flag: mixed, who: "NIH grant (NIA); co-author S. Zicker is a Hill's scientist" }

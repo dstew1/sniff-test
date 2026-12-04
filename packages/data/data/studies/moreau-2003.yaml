@@ -26,10 +26,12 @@ arms:
       nor vets saw an improvement with it.
 provenance:
   read: [abstract]
+  # Corrected 2026-12-04 at Daniel's request (2022 review, table of nutraceuticals, ref 47):
+  # "Glucosamine hydrochloride, chondroitin sulphate and manganese".
   note: >-
-    The abstract calls the supplement "a nutraceutical". It is recorded as glucosamine and
-    chondroitin because the 2022 review files this trial under that heading. The amount and
-    funding aren't in the abstract.
+    The abstract calls the supplement "a nutraceutical". The 2022 review lists it as glucosamine,
+    chondroitin and manganese, and files this trial under glucosamine and chondroitin. It is recorded
+    as glucosamine and chondroitin. The amount and funding aren't in the abstract.
   review: barbeau-gregoire-2022
   from_review: [arms]
 status: draft

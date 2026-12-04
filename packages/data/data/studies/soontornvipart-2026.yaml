@@ -23,12 +23,20 @@ arms:
     domains: { vet-exam: positive }
     doses:
       - { ingredient: green-lipped-mussel, lo: 50, unit: mg, basis: per-dog-day, source: Soontornvipart 2026 abstract }
-    summary: Lameness scores were lower than on placebo after 12 weeks. Ultrasound and X-ray scores also improved.
+    # Corrected 2026-12-04 at Daniel's request (full text). Results 3.3: "a significant difference was
+    # observed between two groups of treatment after 4 weeks post-treatment". Results 3.4: "Radiographic
+    # scoring was not significantly different between groups and time points."
+    summary: >-
+      Lameness scores were lower than on placebo after 12 weeks. Ultrasound scores were better than on
+      placebo from week 4. X-ray scores didn't differ between the groups.
 provenance:
   read: [abstract, full-text]
+  # Corrected 2026-12-04 at Daniel's request (full text). Funding: "The authors have nothing to report."
+  # Acknowledgements: thanks to Pharmalink "for their generous financial support covering the Article
+  # Processing Charges (APCs) for this publication." Who supplied the product here isn't stated.
   note: >-
-    Read: the abstract and parts of the full paper. The paper says the authors have no company
-    ties, and thanks Pharmalink (the maker) in its acknowledgements; what Pharmalink did isn't
-    stated in what we read. Group sizes are as assigned; no dogs leaving were reported in what we read.
+    Read: the abstract and parts of the full paper. The paper's funding section says there is
+    nothing to report. Pharmalink paid the fee to publish the paper. Group sizes are as assigned;
+    no dogs leaving were reported in what we read.
 status: draft
 verified: null

@@ -9,7 +9,10 @@ citation:
   pmid: "36172458"
   doi: "10.1093/tas/txac123"
 research_group: four-rivers-kennel
-population: { type: kennel, n: 40, n_smallest_group: 20, condition: "Healthy kennel Labradors on a running program, not dogs with arthritis. 20 a group" }
+# Corrected 2026-12-04 at Daniel's request (full text, Methods): "Each dog was sorted to one of two
+# equalized treatment groups based on age, sex, bodyweight, and parentage." The paper gives no count per
+# group, so the smallest group is left unset (was 20, worked out as 40 / 2).
+population: { type: kennel, n: 40, condition: "Healthy kennel Labradors on a running program, not dogs with arthritis. Two groups" }
 design: { type: parallel, randomized: "no", blinding: unknown, duration_days: 91, measures: [force-plate, owner-questionnaire], compared_with: placebo }
 quality: null
 funding: { flag: industry, who: Lonza (the maker) }
@@ -21,8 +24,10 @@ arms:
     design: controlled
     result: positive
     domains: { force-plate: positive, owner-questionnaire: positive }
+    # Corrected 2026-12-04 at Daniel's request (full text, Methods): "40 mg UC-II product (10mg total
+    # collagen providing ≥3% undenatured type II collagen)". The amount (40 mg) is the product, not the collagen.
     doses:
-      - { ingredient: collagen-type-ii, lo: 40, unit: mg, basis: per-dog-day, as_given: "40 mg of the product, 10 mg of it collagen", source: Varney 2022 full text }
+      - { ingredient: collagen-type-ii, lo: 40, unit: mg, basis: per-dog-day, as_given: "40 mg of the product. Only 10 mg of it was collagen, and the paper says at least 3% was undenatured type II collagen", source: Varney 2022 full text }
     summary: >-
       Better than placebo on a few pain and mobility questions and on an in-house gait score, at a
       few of the time points around long runs. These were healthy dogs, not dogs with arthritis.

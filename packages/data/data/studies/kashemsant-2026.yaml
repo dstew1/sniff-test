@@ -9,10 +9,17 @@ citation:
   pmid: "43027165"
   doi: "10.3390/ani16213435"
 research_group: pharmalink-thai
-population: { type: pet, n: 203, n_smallest_group: 40, condition: "Pet dogs with hip arthritis. 41 on mussel oil, 40 on mussel and krill oil, 40 on placebo" }
+# Corrected 2026-12-04 at Daniel's request (full text):
+# - Results 3.5: "At Week 4, outcome data were unavailable for ... one dog in the placebo group." Week 4
+#   responders (Results 3.2.2): "3/39 dogs (7.7%) in the placebo group, 6/41 dogs (14.6%) in the PCSO-524 group, and 8/40
+#   dogs (20.0%) in the EAB-277 group". So 39 placebo dogs were counted at week 4.
+# - Methods 2.6.1: PCSO-524 is made by "Alpha Laboratories (NZ) Ltd." and EAB-277 by "New Zealand Health
+#   Manufacturing Ltd."; "Study products were supplied by Pharmalink International Ltd." Conflicts of
+#   Interest: Pharmalink "supplied the study products and provided study-related financial support."
+population: { type: pet, n: 203, n_smallest_group: 39, condition: "Pet dogs with hip arthritis. 41 on mussel oil, 40 on mussel and krill oil, 40 on placebo" }
 design: { type: parallel, randomized: "yes", blinding: double, duration_days: 28, measures: [force-plate, owner-questionnaire, vet-exam], main_measure: force-plate, compared_with: placebo }
 quality: null
-funding: { flag: industry, who: Pharmalink (the maker) }
+funding: { flag: industry, who: "Pharmalink (supplied the products and helped pay for the study)" }
 arms:
   - id: mussel-oil
     label: Green-lipped mussel oil

@@ -10,7 +10,9 @@ citation:
   doi: "10.1371/journal.pone.0238517"
 research_group: vienna
 population: { type: pet, n: 94, n_enrolled: 119, ages: 6.1 to 14, condition: Pet dogs over 6 years old }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 365, measures: [tasks] }
+# Corrected 2026-12-04 at Daniel's request (full text, PMC7494100): "The study was conducted as a
+# randomised, double-blinded, controlled study."
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 365, measures: [tasks] }
 quality: { score: 24, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: Royal Canin (fully funded the study) }
 arms:
@@ -23,11 +25,13 @@ arms:
     domains: { learning: no-effect, memory: no-effect, executive: no-effect, visuospatial: no-effect }
     doses:
       - { ingredient: green-tea-extract, lo: 8, unit: mg, basis: per-kg-bw-day, as_given: green tea polyphenols, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
-      - { ingredient: vitamin-e, lo: 16, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      # Table 1 of the paper: vitamin E 839 ppm in the test food, 499 ppm in the control food; tryptophan
+      # 0.45% and 0.24%. The review's amounts are the totals in the test food, not the extra.
+      - { ingredient: vitamin-e, lo: 16, unit: mg, basis: per-kg-bw-day, as_given: "total in the test food (839 ppm); the control food also had 499 ppm", assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
       - { ingredient: vitamin-c, lo: 11, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
       - { ingredient: dha, lo: 32, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
       - { ingredient: phosphatidylserine, lo: 6.3, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
-      - { ingredient: tryptophan, lo: 86, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: tryptophan, lo: 86, unit: mg, basis: per-kg-bw-day, as_given: "total in the test food (0.45%); the control food also had 0.24%", assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
     summary: No effect on any of the thinking or behaviour measures after a full year.
   - id: lifelong-training
     label: Lifelong training (owner questionnaire)
@@ -37,7 +41,10 @@ arms:
     result: no-effect
     summary: How much training a dog had over its life, from an owner questionnaire, made no difference.
 provenance:
-  read: [abstract, via-review]
+  read: [abstract, full-text, via-review]
   from_review: [population.n, population.ages, quality, doses]
+  note: >-
+    Chapagain 2018 has the same funder project number, lab, diets and one-year design, so the two
+    papers may report the same dogs.
 status: draft
 verified: null

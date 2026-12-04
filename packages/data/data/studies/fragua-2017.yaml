@@ -10,9 +10,13 @@ citation:
   doi: "10.1017/jns.2017.33"
 research_group: cancog-toronto
 population: { type: lab, n: 35, ages: 8 to 14.5, condition: "Aged lab beagles, a control group and two dose groups" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 75, measures: [tasks] }
+# Corrected 2026-12-04 at Daniel's request (full text): "The study was a longitudinal matched
+# parallel-group blinded preclinical study." It doesn't say who was blinded, so recorded as single.
+design: { type: parallel, randomized: unknown, blinding: single, duration_days: 75, measures: [tasks] }
 quality: { score: 18, scored_by: Blanchard et al. 2025 }
-funding: { flag: industry, who: "Diana Pet Food (first author's employer)" }
+# Corrected 2026-12-04 (full text): "the present study was supported by Bpifrance and the Conseil
+# Régional des Pays-de-la-Loire" and "V. F., A. L. and C. B. are employed at Diana Pet Food."
+funding: { flag: mixed, who: "Public French grants (Bpifrance and the Pays de la Loire regional council). Three authors, including the first, work at Diana Pet Food" }
 arms:
   - id: grape-blueberry
     label: Grape and blueberry extract (two doses)
@@ -20,6 +24,11 @@ arms:
     context: alone
     design: controlled
     result: mixed
+    # Not changed, for Daniel (2026-12-04). Full text: the extract was in the kibble "at either 240 parts
+    # per million" or "480 parts per million", with "27 % dry extract of total polyphenols"; the basal diet
+    # had "Total polyphenols (μg/g) | 142·7" that the control dogs also ate. The review's 38.4 and 50.4
+    # have the same ratio as base food plus extract, so they may include the base food and may be per dog,
+    # not per kg. The paper gives no food intake, so this can't be checked.
     doses:
       - { ingredient: grape-blueberry-extract, lo: 38.4, hi: 50.4, unit: mg, basis: per-kg-bw-day, as_given: total polyphenols, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
     summary: >-

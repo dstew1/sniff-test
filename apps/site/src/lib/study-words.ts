@@ -56,7 +56,7 @@ export const MEASURE_LABELS: Record<MeasureT, string> = {
 /** What the other dogs in a trial got, as a sentence after "how it was done". */
 export const COMPARED_WORDS: Record<NonNullable<StudyT['design']['compared_with']>, string> = {
   placebo: 'The other dogs got a dummy treatment (a placebo).',
-  'control-food': 'The other dogs ate a food without it.',
+  'control-food': 'The other dogs ate a similar food with none of it, or much less of it.',
   untreated: 'The other dogs got nothing.',
   'usual-care': 'Every dog stayed on the same treatment. Only some also got it. There was no placebo.',
   'drug-only': 'The other dogs got a pain drug. There was no placebo.',
@@ -130,11 +130,19 @@ export function qualityBand(score: number | null | undefined): { word: string; i
   return { word: 'Low', index: 0 };
 }
 
+/**
+ * A study's length in words. Whole months when the length is close to one; weeks under 13 weeks when
+ * it isn't (76 days is "11 weeks", not "3 months"); "about" for longer odd lengths.
+ */
 export function durationText(days: number): string {
   if (days >= 330) {
     const y = Math.round((days / 365) * 2) / 2;
     return `${y} ${y === 1 ? 'year' : 'years'}`;
   }
-  if (days >= 56) return `${Math.round(days / 30.4)} months`;
-  return `${days} days`;
+  if (days < 56) return `${days} days`;
+  const months = days / 30.4;
+  const whole = Math.round(months);
+  if (Math.abs(months - whole) <= 0.2) return `${whole} months`;
+  if (days < 91) return `${Math.round(days / 7)} weeks`;
+  return `about ${whole} months`;
 }

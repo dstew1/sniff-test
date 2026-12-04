@@ -22,7 +22,12 @@ arms:
     domains: { learning: positive, executive: positive }
     doses:
       - { ingredient: apoaequorin, lo: 0.5, hi: 1, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
-    summary: Better learning and problem-solving.
+    # Corrected 2026-12-04 at Daniel's request (Blanchard 2025, Table 4 row: "Parallel positive CT
+    # (8 CT/8 low dose/8 high dose)"; Results: "a second trial (QS: 16) showed greater performance
+    # compared to selegiline").
+    summary: >-
+      Compared with dogs on a drug (selegiline), not with a placebo. Better learning and
+      problem-solving.
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, domains]

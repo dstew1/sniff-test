@@ -9,8 +9,15 @@ citation:
   pmid: "19735717"
   doi: "10.1016/j.exger.2009.08.012"
 research_group: cancog-toronto
-population: { type: lab, n: 30, ages: 7.8 to 11.2, condition: "Aged lab beagles, three groups of 10, later two groups" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 208, measures: [tasks] }
+# Corrected 2026-12-04 at Daniel's request (full text, PMC2787885):
+# - "dogs were divided equally into three experimental groups". In the second phase "group II continued to
+#   receive 11mg/kg LA and in addition was given 27.5mg/kg ALCAR while group III received 27.5mg/kg ALCAR plus
+#   11mg/kg LA". The paper kept and compared all three groups (Fig. 4).
+# - "Group I received an equivalent amount of methylcellulose using the same procedures. Throughout the study,
+#   individuals conducting cognitive testing were blind to the treatment status of the animals." Carers are
+#   not mentioned.
+population: { type: lab, n: 30, ages: 7.8 to 11.2, condition: "Aged lab beagles, three groups of 10. In the second phase, both supplement groups got both supplements" }
+design: { type: parallel, randomized: unknown, blinding: single, duration_days: 208, measures: [tasks] }
 quality: { score: 16, scored_by: Blanchard et al. 2025 }
 funding: { flag: independent, who: "NIH grants (NIA)" }
 arms:
@@ -20,8 +27,10 @@ arms:
     context: alone
     design: controlled
     result: no-effect
+    # Full text: "group II received 11mg/kg alpha-lipoic acid (LA) and group III received 27.5mg/kg
+    # acetyl-L-carnitine (ALCAR)". The paper gives the amounts per kg, so no body weight had to be assumed.
     doses:
-      - { ingredient: lipoic-acid, lo: 11, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: lipoic-acid, lo: 11, unit: mg, basis: per-kg-bw-day, source: Christie 2009 full text }
     summary: No effect on learning or other tasks over 129 days.
   - id: alcar
     label: Acetyl-L-carnitine on its own
@@ -31,7 +40,7 @@ arms:
     result: no-effect
     domains: { learning: no-effect }
     doses:
-      - { ingredient: alcar, lo: 27.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: alcar, lo: 27.5, unit: mg, basis: per-kg-bw-day, source: Christie 2009 full text }
     summary: Learning tended to get worse, though not significantly.
   - id: la-alcar
     label: Lipoic acid + acetyl-L-carnitine
@@ -40,12 +49,18 @@ arms:
     design: controlled
     result: no-effect
     doses:
-      - { ingredient: lipoic-acid, lo: 11, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
-      - { ingredient: alcar, lo: 27.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
+      - { ingredient: lipoic-acid, lo: 11, unit: mg, basis: per-kg-bw-day, source: Christie 2009 full text }
+      - { ingredient: alcar, lo: 27.5, unit: mg, basis: per-kg-bw-day, source: Christie 2009 full text }
     summary: No effect over a further 79 days.
 provenance:
-  read: [via-review]
-  from_review: [population, design, quality, doses, result]
-  note: Ran in two phases, 129 days and then 79 days with the lipoic acid and ALCAR groups combined. Duration here is the total.
+  read: [full-text, via-review]
+  from_review: [quality, result]
+  # Full text: "Twenty-nine dogs completed the study; one male was removed from the study because of cervical
+  # disc disease." Table 1 shows group III with 9 dogs only in the last, placebo-only phase.
+  note: >-
+    Read the full paper. Ran in two phases: 129 days on one supplement, then 79 days with both
+    supplement groups getting both. Duration here is the total. The people testing the dogs didn't
+    know which dogs got what; the control dogs got look-alike capsules. One dog left during a last
+    phase with no supplements, after the supplement phases ended.
 status: draft
 verified: null

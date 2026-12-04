@@ -7,7 +7,9 @@ citation:
   title: "The use of cannabidiol-rich hemp oil extract to treat canine osteoarthritis-related pain: a pilot study"
   journal: J Am Holist Vet Med Assoc
 research_group: kogan-2020
-population: { type: pet, n: 37, condition: Pet dogs with osteoarthritis. Some other pain treatments were allowed }
+# Corrected 2026-12-04 at Daniel's request (Patikorn 2023 review, table 1): "Single arm" and "(n = 37)",
+# so the one group is the smallest group.
+population: { type: pet, n: 37, n_smallest_group: 37, condition: Pet dogs with osteoarthritis. Some other pain treatments were allowed }
 design: { type: open-label, randomized: "no", blinding: none, duration_days: 84, measures: [owner-questionnaire], compared_with: none }
 quality: null
 funding: { flag: unknown }
@@ -18,9 +20,13 @@ arms:
     context: alone
     design: uncontrolled
     result: positive
+    # Patikorn 2023 review, text: Kogan "found that full-spectrum CBD oil significantly reduced pain severity
+    # scores by 2.23 units (SD 2.3) from baseline". Table 1: "0.25 mg/kg once daily for 3 days, then escalated
+    # to 0.50–0.75 mg/kg every 12 h until pain severity score (0–10) was 0–1". The review doesn't say who
+    # gave the pain scores.
     summary: >-
-      No comparison group. Owners' pain severity scores fell by about 2 points from the start. The
-      amount was raised from 0.25 mg per kg once a day to 0.5 to 0.75 mg per kg every 12 hours.
+      No comparison group. Pain severity scores (0 to 10) fell by about 2 points from the start. The
+      study dogs got 0.25 mg per kg once a day for 3 days, then 0.5 to 0.75 mg per kg every 12 hours.
 provenance:
   read: [via-review]
   review: patikorn-2023

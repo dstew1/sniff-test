@@ -41,12 +41,14 @@ arms:
       against placebo, so this counts as no difference until the full paper shows one.
 provenance:
   read: [abstract]
+  # Corrected 2026-12-04 at Daniel's request (abstract): "dogs were evaluated for observational pain ...
+  # using different numeric scales". It doesn't say whether a vet or an owner scored them.
   note: >-
     Read from the abstract only. Both arms are recorded as no effect by the test every joint trial
     gets: did the study dogs do better than the dogs that didn't get it? (Daniel's call for the
     glucosamine arm, 2026-12-03; switch to mixed only if the full paper shows a pain score difference
     against placebo.) The abstract gives four groups of 7 to 10 dogs and no total, so the count
-    shown (28) is the lowest it could be. Pain scores are recorded as a vet exam. Randomizing and
-    blinding aren't in the abstract.
+    shown (28) is the lowest it could be. Pain scores are recorded as a vet exam, but the abstract
+    doesn't say who scored them. Randomizing and blinding aren't in the abstract.
 status: draft
 verified: null

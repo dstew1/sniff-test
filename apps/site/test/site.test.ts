@@ -24,11 +24,36 @@ import {
 import { matchesNames, searchKey } from '../src/lib/find';
 import { POISON_LINES, POISON_LINES_CHECKED_ON } from '../src/lib/poison-lines';
 import { CORRECTIONS_EMAIL, reportHref } from '../src/lib/site';
-import { designWords, howItWasDone } from '../src/lib/study-words';
+import { COMPARED_WORDS, designWords, durationText, howItWasDone } from '../src/lib/study-words';
 import { UNCONTROLLED_COMPARISONS } from '@sniff/data';
 import { studyChecks } from '../../../scripts/lib/checking';
 
 const ds = loadData(undefined, { fresh: true });
+
+test('a study length never rounds a long way: 76 days is not "3 months"', () => {
+  // Milgram 2007: 76 days, which its abstract calls "approximately 2 months".
+  assert.equal(durationText(76), '11 weeks');
+  assert.equal(durationText(84), '12 weeks');
+  assert.equal(durationText(60), '2 months');
+  assert.equal(durationText(90), '3 months');
+  assert.equal(durationText(208), '7 months');
+  assert.equal(durationText(225), 'about 7 months');
+  assert.equal(durationText(42), '42 days');
+  assert.equal(durationText(365), '1 year');
+  // Every length on the site is within half a month of the real one.
+  for (const s of ds.studies) {
+    const d = s.design.duration_days;
+    if (d === undefined) continue;
+    const t = durationText(d);
+    const shown = /week/.test(t) ? parseFloat(t) * 7 : /month/.test(t) ? parseFloat(t.replace('about ', '')) * 30.4 : /year/.test(t) ? parseFloat(t) * 365 : d;
+    assert.ok(Math.abs(shown - d) <= 15.2 || /year/.test(t), `${s.id}: ${d} days shows as "${t}"`);
+  }
+});
+
+test('a control food is described as having none of it or much less of it', () => {
+  // Fritsch 2010 (carprofen): "a control food with low omega-3 fatty acid content".
+  assert.match(COMPARED_WORDS['control-food'], /much less of it/);
+});
 
 test('"compared with dogs that didn\'t get it" is only said when some dogs went without it', () => {
   const NONE_WITHOUT = "Compared with dogs that didn't get it";

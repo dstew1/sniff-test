@@ -24,7 +24,10 @@ arms:
     design: controlled
     result: positive
     doses:
-      - { ingredient: same, lo: 18, unit: mg, basis: per-kg-bw-day, as_given: 18 mg/kg SAMe tosylate, source: Rème et al. 2008 abstract }
+      # Corrected 2026-12-04 at Daniel's request: the abstract says "administered 18 mg/kg SAMe tosylate"
+      # but not how often. "A day" comes from the review (Blanchard et al. 2025, table S2: "18", with doses
+      # "expressed as amount per kg of body weight per day").
+      - { ingredient: same, lo: 18, unit: mg, basis: per-kg-bw-day, as_given: 18 mg/kg SAMe tosylate, source: "Rème et al. 2008 abstract; a day from Blanchard et al. 2025, table S2" }
     summary: More activity and awareness than placebo. The mental impairment score fell by more than half in 41% of treated dogs vs 16% on placebo.
 provenance:
   read: [abstract, via-review]

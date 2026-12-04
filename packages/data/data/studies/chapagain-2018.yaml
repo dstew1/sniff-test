@@ -10,9 +10,14 @@ citation:
   doi: "10.3389/fpsyg.2018.02217"
 research_group: vienna
 population: { type: pet, n: 79, n_enrolled: 115, ages: 7.1 to 14.4, condition: "Pet dogs over 6 years old, 30 breeds" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 365, measures: [tasks] }
+# Corrected 2026-12-04 at Daniel's request (full text, PMC6246696):
+# - "neither the experimenter nor the owner knew which were the control and the enriched diet until all
+#   analyses have been conducted." Groups were "matched for age, sex, lifelong training score, weight and
+#   breed"; the paper doesn't say chance decided them, so randomized stays unknown.
+# - "This research was fully funded by Royal Canin, Aimargues, France (Project Number: FA 3721 4007)."
+design: { type: parallel, randomized: unknown, blinding: double, duration_days: 365, measures: [tasks] }
 quality: { score: 17, scored_by: Blanchard et al. 2025 }
-funding: { flag: industry, who: "Royal Canin (a co-author works at its research centre)" }
+funding: { flag: industry, who: "Royal Canin (paid for the whole study; a co-author works at its research centre)" }
 arms:
   - id: enriched-diet
     label: Diet enriched with antioxidants, DHA, phosphatidylserine and tryptophan
@@ -30,8 +35,11 @@ arms:
     result: no-effect
     summary: How much training a dog had over its life made no difference to learning.
 provenance:
-  read: [abstract, via-review]
+  read: [abstract, full-text, via-review]
   from_review: [population.n, population.ages, quality]
-  note: The paper kept the exact diet recipe confidential, so there are no doses.
+  note: >-
+    The paper kept the exact diet recipe confidential, so there are no doses. Chapagain 2020 has
+    the same funder project number, lab, diets and one-year design, so the two papers may report
+    the same dogs.
 status: draft
 verified: null

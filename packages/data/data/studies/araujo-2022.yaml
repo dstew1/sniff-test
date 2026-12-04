@@ -10,7 +10,11 @@ citation:
   doi: "10.3389/fvets.2022.646451"
 research_group: cancog-toronto
 population: { type: lab, n: 24, ages: 6.5 to 13.9, condition: "Aged lab beagles, two groups of 12" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 168, measures: [tasks] }
+# Corrected 2026-12-04 at Daniel's request (full text, Materials and Methods): "Technical staff collecting
+# cognitive and observational data were blinded to treatment assignments." Supplement and placebo came in
+# "identical gelatin capsules to ensure blinding during oral administration". The paper doesn't call
+# itself double-blind, so this is set to single.
+design: { type: parallel, randomized: unknown, blinding: single, duration_days: 168, measures: [tasks] }
 quality: { score: 20, scored_by: Blanchard et al. 2025 }
 funding: { flag: industry, who: "Bioiberica (funded it and made the test product)" }
 arms:
@@ -25,9 +29,18 @@ arms:
       - { ingredient: dha, lo: 67.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
       - { ingredient: epa, lo: 27, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
       - { ingredient: sphingolipids, lo: 75, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
-    summary: Better learning and problem-solving. Memory held steady instead of declining.
+    # Corrected 2026-12-04 at Daniel's request (full text, Results). Spatial task: "significantly lower
+    # errors in the supplemented group compared to placebo during both learning (p = 0.01) and reversal
+    # (p = 0.01) of pattern 2". Discrimination and reversal: "No treatment group related effects were found."
+    # Memory task: placebo dogs declined (p = 0.02) but "No significant treatment group differences were
+    # noted at either time point or at either delay."
+    summary: >-
+      On the hardest pattern of one learning task, dogs on the supplement made fewer mistakes than
+      dogs on placebo. Other learning and attention tests showed no difference. On the memory test,
+      placebo dogs got worse over time and supplemented dogs didn't, but the two groups never
+      differed.
 provenance:
-  read: [abstract, via-review]
+  read: [abstract, full-text, via-review]
   from_review: [population, design, quality, doses, domains]
   note: Funding from the paper's conflict-of-interest statement on PubMed. Found by the blind read, 2026-12-03.
 status: draft

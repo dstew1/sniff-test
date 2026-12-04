@@ -24,14 +24,22 @@ arms:
     doses:
       - { ingredient: epa, lo: 90, unit: mg, basis: per-kg-bw-day, as_given: "1 ml of fish oil per 5 kg of body weight", source: Hielm-Björkman 2012 full text }
       - { ingredient: dha, lo: 20, unit: mg, basis: per-kg-bw-day, source: Hielm-Björkman 2012 full text }
+    # Corrected 2026-12-04 at Daniel's request (full text, Methods): "Our four main outcome variables were
+    # force platform variables PVF and impulse, the validated HCPI and the use of rescue NSAIDs. The six
+    # secondary outcome variables were ... the veterinary assessment score, final assessment of outcome and
+    # guessing of group." Table 2: vet index between groups P = 0.196; owner final P = 0.029.
     summary: >-
-      No difference from corn oil on any of the four main measures: force plate, the owners' pain
-      score, use of extra pain drugs, and the vet exam. Dogs on fish oil improved over time. On a
-      secondary question, owners of fish oil dogs were happier with the treatment (P = 0.029).
+      No difference from corn oil on any of the four main measures: two force plate measures, the
+      owners' pain score, and use of extra pain drugs. The vet exam, a secondary measure, showed no
+      difference either. Dogs on fish oil improved over time. On another secondary question, owners
+      of fish oil dogs were happier with the treatment (P = 0.029).
 provenance:
   read: [full-text]
+  # Abstract in the full text: owners of fish oil dogs "did significantly better at guessing what group their
+  # dogs had been in, compared to the placebo group."
   note: >-
     Recorded as no effect (Daniel's call, 2026-12-03). The owners' happiness with the treatment is
-    a secondary question and can't outweigh the four main measures.
+    a secondary question and can't outweigh the four main measures. Owners of fish oil dogs were
+    also better at guessing which group their dog was in.
 status: draft
 verified: null

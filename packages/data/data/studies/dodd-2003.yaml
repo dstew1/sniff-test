@@ -10,10 +10,11 @@ research_group: hills
 population: { type: pet, n: 125, ages: 7 to 20, condition: Older pet dogs with age-related behaviour changes }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 60, measures: [owner-questionnaire] }
 quality: { score: 18, scored_by: Blanchard et al. 2025 }
-funding: { flag: industry, who: "Hill's (tested its own b/d food)" }
+# 2026-12-04: product name taken out of the label and funding line (no brands beside a grade). The funder stays.
+funding: { flag: industry, who: "Hill's (tested its own food)" }
 arms:
   - id: fortified-food
-    label: Fortified food (Hill's b/d)
+    label: Fortified senior food
     ingredients: [vitamin-e, vitamin-c, omega-3, l-carnitine, lipoic-acid, fruit-veg]
     context: diet
     design: controlled

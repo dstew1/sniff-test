@@ -9,7 +9,10 @@ citation:
   pmid: "16050819"
   doi: "10.1111/j.1365-2885.2005.00668.x"
 research_group: murray-state-gupta
-population: { type: pet, n: 15, n_smallest_group: 5, condition: Overweight dogs with arthritis, in three groups of 5 }
+# Corrected 2026-12-04 at Daniel's request (abstract): "Fifteen dogs in three groups received either no
+# UC-II (Group I) or UC-II with 1 mg/day (Group II) or 10 mg/day (Group III)". The abstract gives no
+# group sizes, so the smallest group is left unset (was 5, worked out as 15 / 3).
+population: { type: pet, n: 15, condition: "Overweight dogs with arthritis, in three groups" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 90, measures: [vet-exam], compared_with: untreated }
 quality: null
 funding: { flag: unknown }
@@ -33,6 +36,7 @@ provenance:
     Recorded as no effect by the test every joint trial gets: did the study dogs do better than the
     dogs that didn't get it? The abstract doesn't say who scored pain; recorded as a vet exam. It
     doesn't say the dogs were pets; they had arthritis that arose on its own, so they are recorded as
-    pet dogs. Funding isn't in the abstract.
+    pet dogs. Funding isn't in the abstract. It doesn't say how many dogs were in each group, or
+    whether the dogs that got none had a dummy treatment.
 status: draft
 verified: null

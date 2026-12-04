@@ -21,9 +21,13 @@ arms:
     design: controlled
     result: mixed
     domains: { owner-questionnaire: positive, vet-exam: no-effect }
+    # Corrected 2026-12-04 at Daniel's request (abstract): "LOAD score was lower in C(P = 0.04), F(P = 0.001)
+    # and C + F(P = 0.009) group at T30 than CTR group." "MOBILITY score was lower than CTR in C(P = 0.02)
+    # and F(P = 0.01); CLINICAL score was lower in C + F(P = 0.016)." On these scores, lower is better.
     summary: >-
-      Owners' mobility scores were lower than in dogs that got nothing (P = 0.001). The vets'
-      clinical score was better than in untreated dogs only when collagen was given with the pain drug.
+      On the owners' survey, dogs on collagen scored better than dogs that got nothing, both
+      overall (P = 0.001) and for moving about (P = 0.01). The vets' clinical score was better than
+      in untreated dogs only when collagen was given with the pain drug.
 provenance:
   read: [abstract]
   note: Blinding, group sizes, the amount in a tablet and funding aren't in the abstract.

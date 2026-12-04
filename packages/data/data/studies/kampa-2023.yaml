@@ -52,8 +52,13 @@ arms:
       scores didn't change in any group.
 provenance:
   read: [full-text]
+  # Corrected 2026-12-04 at Daniel's request (full text, Conflict of interest): "BL has been a paid
+  # consultant for VetzPetz Asia Company but did not receive any payment in connection with the present
+  # research study. The remaining authors declare ..." no conflicts. Funding: "This work was funded by
+  # Pharmalink International Ltd."
   note: >-
-    The conflict statement says there are no competing interests, beside a funding line naming the
-    maker of the mussel products. The joint chew is a rival maker's product.
+    Paid for by Pharmalink, which makes the mussel products. One author has been a paid adviser to
+    another company but says he wasn't paid for this study; the other authors declare no conflicts.
+    The joint chew is a rival maker's product.
 status: draft
 verified: null

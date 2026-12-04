@@ -27,9 +27,12 @@ arms:
       that, every dog got the extract.
 provenance:
   read: [abstract]
+  # Corrected 2026-12-04 at Daniel's request (abstract): the placebo group at day 56 is given as "(15/37;
+  # 41%)". The mussel group's size isn't given, so the smallest group is left unset.
   note: >-
     "Randomized" appears only in PubMed's label for the paper, not in the abstract. The abstract
     doesn't say the dogs were pets; they had joint disease that arose on its own, so they are
-    recorded as pet dogs. The amount and funding aren't in the abstract.
+    recorded as pet dogs. The amount and funding aren't in the abstract. The abstract says 37 dogs
+    were in the placebo group at day 56, but not how many were in the mussel group.
 status: draft
 verified: null

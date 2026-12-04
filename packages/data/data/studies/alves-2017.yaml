@@ -25,6 +25,12 @@ arms:
       in either group, though some single dogs improved.
 provenance:
   read: [abstract]
-  note: The supplement had hyaluronic acid as well. The amount and funding aren't in the abstract.
+  # Corrected 2026-12-04 at Daniel's request (abstract): the supplement "was given for 40 days and a 70-day
+  # course of a placebo, to be administered as if it was carprofen. The CG received carprofen for 70 days,
+  # and a placebo to be administered as the joint supplement." Dogs were checked up to "5 (T6) months".
+  note: >-
+    The supplement had hyaluronic acid as well. The supplement was given for 40 days, and dogs were
+    checked for 5 months. Each group also got a fake version of the other group's treatment. The amount and
+    funding aren't in the abstract.
 status: draft
 verified: null

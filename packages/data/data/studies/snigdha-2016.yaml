@@ -58,8 +58,12 @@ arms:
       - { ingredient: lipoic-acid, lo: 2.7, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
     summary: Learning got worse after 3 years.
 provenance:
-  read: [via-review]
+  read: [abstract, via-review]
   from_review: [population, design, quality, doses, domains, result]
-  note: The review gives 37 dogs, but its own footnote implies 46 (9 controls and groups of 9, 9, 9 and 10). We use 37 until the paper is checked.
+  # Corrected 2026-12-04 at Daniel's request (abstract, author list): "de Rivera C(2), Milgram NW(2)"
+  # with "(2)CanCog Technologies Inc., Toronto, Ontario, Canada."
+  note: >-
+    The review gives 37 dogs, but its own footnote implies 46 (9 controls and groups of 9, 9, 9 and
+    10). We use 37 until the paper is checked. We haven't read the paper's own funding statement. Two of the four authors work at CanCog Technologies.
 status: draft
 verified: null

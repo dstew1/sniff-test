@@ -19,9 +19,14 @@ arms:
     context: diet
     design: uncontrolled
     result: positive
+    # Corrected 2026-12-04 at Daniel's request (abstract): "From D0 to D30, PVF did not significantly change
+    # (P = 0.06)" and "the balanced control diet could have contributed to reduced OA symptoms, an effect
+    # that was subsequently amplified by the GLM diet."
     summary: >-
       The same dogs ate a control food for 30 days, then a food with green-lipped mussel for 60
-      days. Force plate scores improved on the mussel food (P = 0.003) and hadn't on the control food.
+      days. Force plate scores improved on the mussel food (P = 0.003). On the control food the
+      change was just short of clear (P = 0.06), and the authors say the control food may have
+      helped too.
 provenance:
   read: [abstract]
   note: There was no separate group of dogs that didn't get it. The amount and funding aren't in the abstract.
