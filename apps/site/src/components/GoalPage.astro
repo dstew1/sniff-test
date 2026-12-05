@@ -101,7 +101,7 @@ const groupNames = (vs: ClaimView[]) => [...new Set(vs.flatMap((v) => claimNames
           axis === 'score' ? (
             <li>Each mark is a study. Further right means better run; the tinted zone is very high quality.</li>
           ) : (
-            <li>Each mark is a study, in one of three columns: no comparison group, fair, or well run (the tinted zone).</li>
+            <li>Each mark is a study, in one of three columns: no dogs went without it, fair, or well run (the tinted zone).</li>
           )
         }
         <li><span class="dot dot--square" aria-hidden="true"></span>Lab dogs</li>
@@ -109,7 +109,7 @@ const groupNames = (vs: ClaimView[]) => [...new Set(vs.flatMap((v) => claimNames
         <li><span class="dot dot--circle dot--hollow" aria-hidden="true"></span>No effect</li>
         <li><span class="dot dot--circle dot--half" aria-hidden="true"></span>Mixed results</li>
         <li><span class="dot dot--circle dot--red" aria-hidden="true"></span>Made things worse</li>
-        <li><span class="dot dot--circle dot--faded" aria-hidden="true"></span>No comparison group</li>
+        <li><span class="dot dot--circle dot--faded" aria-hidden="true"></span>No dogs went without it</li>
         <li><span class="dot dot--circle dot--striped" aria-hidden="true"></span>{axis === 'score' ? 'Given in a mix, not counted' : 'Not counted for this grade'}</li>
       </ul>
       <div style="flex: 1 1 280px">

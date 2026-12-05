@@ -14,7 +14,7 @@ research_group: zinpro
 population: { type: kennel, n: 43, n_enrolled: 46, n_smallest_group: 10, condition: "Healthy older dogs (Labradors, golden retrievers and Rottweilers) in a research kennel. 10 got minerals in the usual form, 17 and 16 got two bound forms" }
 # Methods: "randomly assigned to 1 of 3 dietary treatments"; "Animal technicians caring for the study animals were
 # blinded to the dietary treatment". Every group got zinc, so no dogs went without it.
-design: { type: parallel, randomized: "yes", blinding: single, duration_days: 90, measures: [coat-score, activity-monitor], compared_with: other-supplement }
+design: { type: parallel, randomized: "yes", blinding: single, duration_days: 90, measures: [lab-tests, activity-monitor], compared_with: other-supplement }
 quality: null
 funding: { flag: industry, who: "Zinpro, which makes the bound mineral forms tested. Four authors work there" }
 arms:
@@ -36,5 +36,5 @@ provenance:
     A test of mineral forms, not of zinc against none, so it can't say whether zinc helps. Hair
     length, growth and shed hair were measured with a ruler and a scale, not scored; they are
     recorded under coat. Activity was read off collar monitors.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

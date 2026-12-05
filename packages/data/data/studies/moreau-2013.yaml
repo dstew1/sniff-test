@@ -31,5 +31,5 @@ provenance:
     Recorded as no effect (Daniel's call, 2026-12-03). Re-check if the full paper shows a difference
     between the groups on the owner score. That would make it mixed. The amount of omega-3 and the
     funding aren't in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

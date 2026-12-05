@@ -185,8 +185,8 @@ test('poison line links dial the number that is printed', () => {
 });
 
 test('every grade carries exactly one of two statuses, and "checked" means the claim is verified', () => {
-  assert.equal(statusWords({ status: 'verified' }), 'Checked by a person');
-  assert.equal(statusWords({ status: 'draft' }), 'Not yet checked by a person');
+  assert.equal(statusWords({ status: 'verified' }), 'Verified');
+  assert.equal(statusWords({ status: 'draft' }), 'Not yet verified');
   for (const c of ds.claims) {
     const v = claimView(c);
     assert.ok(v.status === STATUS_WORDS.checked || v.status === STATUS_WORDS.unchecked);
@@ -203,8 +203,8 @@ test('an unchecked grade says why, without claiming a person set a grade nobody 
   const view = (final: string | null, uncheckedStudies: number) => ({ claim: { grade: { final } }, uncheckedStudies }) as unknown as Parameters<typeof whyUnchecked>[0];
   assert.match(whyUnchecked(view(null, 0)), /^Nobody has set this grade yet\.$/);
   assert.match(whyUnchecked(view(null, 2)), /^Nobody has set this grade yet, and 2 of the studies/);
-  assert.match(whyUnchecked(view('C', 1)), /^A person set this grade, but the study behind it hasn't been checked/);
-  assert.match(whyUnchecked(view('C', 0)), /^A person set this grade, but the last check/);
+  assert.match(whyUnchecked(view('C', 1)), /^This grade is set, but the study behind it hasn't been verified/);
+  assert.match(whyUnchecked(view('C', 0)), /^This grade is set, but the last check/);
 });
 
 test('"paid for by a company that sells it" is only said outright when it is true of every study', () => {

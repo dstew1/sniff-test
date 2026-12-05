@@ -12,7 +12,7 @@ research_group: cornell-gamble
 population: { type: pet, n: 16, n_enrolled: 22, n_smallest_group: 16, condition: Pet dogs with osteoarthritis. Other pain drugs were allowed }
 design: { type: crossover, randomized: "yes", blinding: double, duration_days: 28, measures: [owner-questionnaire, vet-exam], compared_with: placebo }
 quality: null
-funding: { flag: industry, who: ElleVet (the maker) }
+funding: { flag: industry, who: "ElleVet, which paid to study this product" }
 arms:
   - id: cbd-oil
     label: CBD oil
@@ -34,10 +34,10 @@ arms:
       score differed. Lameness and weight bearing didn't change. Owners' scores improved during the CBD
       weeks compared with the start, not compared with placebo.
 provenance:
-  read: [full-text]
+  read: [abstract, full-text]
   note: >-
     The owners' result is CBD weeks against the starting point, so no owner result against placebo
     is recorded. The conflict statement says there are no competing interests, beside a line saying
     the maker paid.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

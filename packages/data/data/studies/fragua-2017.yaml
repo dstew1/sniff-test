@@ -44,5 +44,5 @@ provenance:
     The review codes this trial as no effect. The paper's main analysis agrees, but a
     second analysis of how many dogs improved was positive, so we record it as mixed.
     Found by the blind read, 2026-12-03.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

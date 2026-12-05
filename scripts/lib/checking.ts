@@ -125,7 +125,8 @@ const ARM_DESIGN: Record<StudyT['arms'][number]['design'], string> = {
 };
 const ARM_CONTEXT: Record<StudyT['arms'][number]['context'], string> = {
   alone: 'given alone',
-  combo: 'given as a pair',
+  // Not "as a pair": Moreau 2003's product also had manganese (verification run, 2026-12-04).
+  combo: 'given together',
   blend: 'given in a mix',
   diet: 'a whole diet',
   behaviour: 'training and new experiences, not a supplement',
@@ -191,7 +192,9 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
     label: 'Who knew which dogs got it',
     value:
       BLINDING_WORDS[study.design.blinding] ||
-      (study.design.blinding === 'none' ? 'Nobody was kept from knowing. The page says nothing about it.' : "Not reported in what we read. The page says nothing about it."),
+      (study.design.blinding === 'none'
+        ? 'Nobody was kept from knowing. The page says nothing about it.'
+        : "Not clear in what we read who was kept from knowing which dogs got it. The page says nothing about it."),
     where: where('design.blinding'),
     // For a joint trial, blinding is one of the facts that decides how much it counts.
     grade: !study.quality,
@@ -217,7 +220,7 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
     key: 'funding',
     group: about,
     label: 'Who paid',
-    value: study.funding.flag === 'unknown' ? FUNDER_KIND.unknown : `${FUNDER_KIND[study.funding.flag]}${study.funding.who ? `: ${study.funding.who}` : ''}`,
+    value: `${FUNDER_KIND[study.funding.flag]}${study.funding.who ? `: ${study.funding.who}` : ''}`,
     where: 'paper',
     hint: 'Look at the funding statement and where the authors work. An A needs a study paid for independently.',
     grade: true,
@@ -239,8 +242,24 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
     items.push({ key: `arm:${arm.id}:what`, group, label: 'What the dogs got', value: `${names.join(', ')} (${ARM_CONTEXT[arm.context]})`,
       // `from_review: [arms]` means what the dogs got came from the review (Moreau 2003's abstract only says "a nutraceutical").
       where: fromReview('arms.ingredients') ? 'paper-or-review' : where('design'), hint: 'Only things given alone count toward a "tested alone" grade.', grade: true });
-    items.push({ key: `arm:${arm.id}:design`, group, label: 'Comparison', value: ARM_DESIGN[arm.design], where: where('design'), grade: true });
-    items.push({ key: `arm:${arm.id}:result`, group, label: 'Result', value: RESULT_WORDS[arm.result], where: where('result'), grade: true });
+    const armCompared = arm.compared_with ?? study.design.compared_with;
+    const armDesign =
+      arm.design === 'uncontrolled' && armCompared && ['drug-only', 'other-supplement', 'dose-comparison'].includes(armCompared)
+        ? `No dogs went without it (${COMPARED_WORDS[armCompared].replace(/^The other dogs got /, 'the other dogs got ').replace(/\.$/, '')})`
+        : arm.design === 'controlled' && arm.compared_with
+          ? `${ARM_DESIGN.controlled}. ${COMPARED_WORDS[arm.compared_with]}`
+          : ARM_DESIGN[arm.design];
+    items.push({ key: `arm:${arm.id}:design`, group, label: 'Comparison', value: armDesign, where: where('design'), grade: true });
+    items.push({
+      key: `arm:${arm.id}:result`,
+      group,
+      label: 'Result',
+      value: arm.no_between_group_test
+        ? `${RESULT_WORDS[arm.result]} (what we read gives no test between the groups, so it counts as no difference until the full paper shows one)`
+        : RESULT_WORDS[arm.result],
+      where: where('result'),
+      grade: true,
+    });
     items.push({ key: `arm:${arm.id}:summary`, group, label: 'What the page says it found', value: arm.summary, where: where('result'), grade: false });
     const measures = Object.entries(arm.domains ?? {}).filter(([k]) => !study.quality && k !== '');
     if (measures.length)
@@ -248,7 +267,7 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
         key: `arm:${arm.id}:measures`,
         group,
         label: 'What each measure found, against the other dogs',
-        value: measures.map(([k, v]) => `${k}: ${v}`).join('; '),
+        value: `${measures.map(([k, v]) => `${k}: ${v}`).join('; ')}${arm.no_between_group_test ? ' (no test between the groups in what we read, so each counts as no difference)' : ''}`,
         where: where('result'),
         hint: 'Only differences between the groups count. Improving over time does not.',
         grade: true,

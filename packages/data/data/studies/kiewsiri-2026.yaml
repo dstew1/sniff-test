@@ -34,5 +34,5 @@ provenance:
   note: >-
     Read only as an abstract. The amount isn't in it, nor what the placebo was or who paid. A blood
     marker linked to allergy (CCL17) fell during the L-137 turn; that is a lab result.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

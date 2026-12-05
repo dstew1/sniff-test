@@ -8,7 +8,7 @@ citation:
   journal: Vet Surg
   pmid: "21244443"
   doi: "10.1111/j.1532-950X.2010.00788.x"
-research_group: illinois-imhoff
+research_group: swanson-illinois
 population: { type: pet, n: 33, n_smallest_group: 15, condition: "Dogs with signs of osteoarthritis. 18 on SAMe and 15 on placebo" }
 design: { type: parallel, randomized: "yes", blinding: double, duration_days: 42, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: placebo }
 quality: null

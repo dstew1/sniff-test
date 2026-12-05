@@ -33,5 +33,5 @@ provenance:
   note: >-
     The abstract says 42 dogs got the extract. The review counts 37. The abstract doesn't say how
     many dogs finished.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

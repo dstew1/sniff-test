@@ -14,7 +14,6 @@ dose_note: One trial made flaxseed oil 8.2% of the food. The other doesn't give 
 evidence:
   - { study: rees-2001, arm: flax-seed, counts: true }
   - { study: richards-2023, arm: flax-oil, counts: true }
-  - { study: wyrostek-2023, arm: linseed-oil, counts: false, why_not: "It measured fats in the hair and blood, not the coat, and had no comparison group." }
 grade:
   final: D
   override_reason: null

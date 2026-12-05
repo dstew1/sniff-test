@@ -9,14 +9,17 @@ citation:
   pmid: "12665145"
   doi: "10.1136/vr.152.11.323"
 research_group: montreal-grepaq
-population: { type: pet, n: 71, condition: Pet dogs with osteoarthritis, in four groups }
+# Verification run, 2026-12-04: the condition is quoted. Unquoted, the comma cut it short in a flow map and ", in four
+# groups" was silently dropped.
+population: { type: pet, n: 71, condition: "Pet dogs with osteoarthritis, in four groups" }
 design: { type: parallel, randomized: "yes", blinding: double, duration_days: 60, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: placebo }
 quality: null
 funding: { flag: unknown }
 arms:
   - id: gluc-chond
     label: Glucosamine, chondroitin and manganese supplement
-    ingredients: [glucosamine, chondroitin]
+    # Verification run, 2026-12-04: the 2022 review lists "Glucosamine hydrochloride, chondroitin sulphate and manganese".
+    ingredients: [glucosamine, chondroitin, manganese]
     context: combo
     design: controlled
     result: no-effect
@@ -25,14 +28,14 @@ arms:
       Force plate scores improved with two pain drugs but not with the supplement. Neither owners
       nor vets saw an improvement with it.
 provenance:
-  read: [abstract]
+  read: [abstract, via-review]
   # Corrected 2026-12-04 at Daniel's request (2022 review, table of nutraceuticals, ref 47):
   # "Glucosamine hydrochloride, chondroitin sulphate and manganese".
   note: >-
     The abstract calls the supplement "a nutraceutical". The 2022 review lists it as glucosamine,
     chondroitin and manganese, and files this trial under glucosamine and chondroitin. It is recorded
-    as glucosamine and chondroitin. The amount and funding aren't in the abstract.
+    as all three, given together. The amount and funding aren't in the abstract.
   review: barbeau-gregoire-2022
   from_review: [arms]
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

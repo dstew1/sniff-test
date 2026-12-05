@@ -31,18 +31,27 @@ npm run verify    # citation check against PubMed / Crossref (needs internet; de
 npm run build     # check, then build the site into apps/site/dist
 npm run dev       # local dev server on http://localhost:4321
 npm run checklist # build checklist/index.html, the page for checking studies (local only, never deployed)
+npm run mark-verified -- --dry   # which studies an AI verification run would mark verified (drop --dry to mark them)
 ```
 
 ## Adding research
 
 1. Add or edit YAML under `packages/data/data/`. New studies start as `status: draft`.
 2. `npm run verify` until every citation matches. Studies with no PMID or DOI need a person to check the paper.
-3. A person checks every number a page shows, then sets `status: verified` and `verified: { by, on }`. See "Checking a study" below.
+3. Every number a page shows is verified against its source before the study says "Verified". See "Verifying a study" below.
 4. To sign off a grade, set `grade.final` and add a `grade.history` entry. If it differs from what the rules suggest, `override_reason` is required on the page. The build fails if a final grade has no matching history entry.
 
-## Checking a study
+## Verifying a study
 
-This is the step that turns "Not yet checked by a person" into "Checked by a person". A person does it. An AI never does.
+This is the step that turns "Not yet verified" into "Verified". Since 2026-12-04 an AI (Claude) does it, and How we grade says so.
+
+1. An AI reader goes through every checklist line of a study with the saved papers and writes, for each line, a verdict and the exact words from the source that back it (`match`), or `absent` for a line that says something wasn't reported. The results and the saved papers live outside the repo, because they quote copyrighted papers (by default `../Brainstorm/docs/sniff-test-verification-2026-12-04`, or the folder `SNIFF_VERIFY_DIR` names).
+2. `npm run mark-verified -- --dry` says which studies would pass. `npm run mark-verified` marks them. A study passes only if every line it shows today has a `match` whose quote a script finds in the named file, or an `absent`; anything else keeps it at "Not yet verified". Each mark puts the file back if the data would no longer pass `npm run check`. Then every grade with a final grade and all its studies verified is marked verified too.
+3. A record changed after it was verified needs its changed lines checked again before the study can be marked.
+
+## Checking a study by hand
+
+A person can still check a study with the checklist page and mark it with `npm run mark-checked`.
 
 1. `npm run checklist`, then open `checklist/index.html`. It lists every fact the site shows about each study, beside a link to the paper and to the 2025 review.
 2. Tick each line that matches its source. A fact about the study is checked in the paper; if the paper can't be read, the review's table counts. A quality score or a per-kg amount is the review's own work, so it is checked in the review.

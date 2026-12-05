@@ -13,10 +13,11 @@
     "preview": "npm run preview --workspace=@sniff/site",
     "check": "tsx scripts/check.ts",
     "verify": "tsx scripts/verify.ts",
-    "test": "tsx --test packages/data/test/grade.test.ts packages/data/test/data.test.ts apps/site/test/site.test.ts scripts/test/checking.test.ts",
+    "test": "tsx --test packages/data/test/grade.test.ts packages/data/test/data.test.ts apps/site/test/site.test.ts scripts/test/checking.test.ts scripts/test/ai-verify.test.ts",
     "checklist": "tsx scripts/checklist.ts",
     "mark-checked": "tsx scripts/mark-checked.ts",
-    "deploy": "npm run verify && npm run build && wrangler deploy"
+    "deploy": "npm run verify && npm run build && wrangler deploy",
+    "mark-verified": "tsx scripts/mark-verified.ts"
   },
   "devDependencies": {
     "tsx": "4.23.15",

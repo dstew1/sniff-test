@@ -18,7 +18,10 @@ funding: { flag: industry, who: Nestlé Purina Research (paid for the whole stud
 arms:
   - id: mct-6-5
     label: 6.5% MCT diet with Brain Protection Blend
-    ingredients: [mct-oil, dha, epa, arginine, b-vitamins, vitamin-e, vitamin-c]
+    # Verification run, 2026-12-04: arginine taken out. The full text: "Arginine level was increased over control diet
+    # only in the 9% MCT diet"; Table 1 gives 1.78% in the control food and 1.79% in this one. The review's table S2
+    # gives 315 mg/kg for this diet, but the control dogs got the same, so it isn't something this group got extra.
+    ingredients: [mct-oil, dha, epa, b-vitamins, vitamin-e, vitamin-c]
     context: blend
     design: controlled
     # Was positive (Blanchard 2025, table S2: "Imp"). The full text, Statistical analysis: "none of the
@@ -31,7 +34,6 @@ arms:
       - { ingredient: epa, lo: 53, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
       - { ingredient: vitamin-e, lo: 6.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
       - { ingredient: vitamin-c, lo: 2.7, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
-      - { ingredient: arginine, lo: 315, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
     summary: >-
       No difference from the dogs on the control food. Owners saw all six symptom areas improve over
       90 days, but the control dogs also improved in four of six.
@@ -56,5 +58,5 @@ provenance:
   note: >-
     The review codes the 6.5% arm as an improvement. The paper's own statistics found no difference
     between the diet groups, so both arms are recorded as no effect.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

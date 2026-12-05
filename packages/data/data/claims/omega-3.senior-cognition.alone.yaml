@@ -20,4 +20,9 @@ grade:
       to: C
       by: Daniel
       reason: "Agrees with the rules. One lab trial found a benefit, paid for by the company the first author works for. Recommended by Claude (AI)."
-status: draft
+    - date: "2026-12-04"
+      from: C
+      to: C
+      by: Daniel
+      reason: "Grade unchanged. Corrects the reason above: the authors work for DSM Nutritional Products, but what we read doesn't say who paid. Recommended by Claude (AI)."
+status: verified

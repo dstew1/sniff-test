@@ -18,7 +18,8 @@ funding: { flag: independent, who: No outside funding }
 arms:
   - id: cannabis-oil
     label: Full-spectrum cannabis oil (CBD, CBDA, THC and THCA)
-    ingredients: [cbd]
+    # Verification run, 2026-12-04: a cannabis oil with about as much THC as CBD, not a CBD oil.
+    ingredients: [cannabis-oil-thc]
     context: alone
     design: controlled
     result: no-effect

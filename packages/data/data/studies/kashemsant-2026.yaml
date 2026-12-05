@@ -47,6 +47,6 @@ arms:
       No difference from placebo on the force plate, the main measure, or on owners' scores. The
       vet exam didn't change.
 provenance:
-  read: [full-text]
-status: draft
-verified: null
+  read: [abstract, full-text]
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

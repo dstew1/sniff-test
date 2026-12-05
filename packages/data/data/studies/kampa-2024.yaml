@@ -30,5 +30,5 @@ provenance:
     Dogs got 1 capsule per 10 kg, twice a day. The paper doesn't say how much extract is in a
     capsule. The conflict statement says "no commercial relationships", beside a funding line
     naming the maker.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

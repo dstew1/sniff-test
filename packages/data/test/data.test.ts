@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadData } from '../src/load';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import { findDataDir, loadData } from '../src/load';
 import { checkIntegrity } from '../src/integrity';
 import { claimDoseRanges, measureLine, measureTallies } from '../src/derive';
 import { dogWeightText, doseText, forDog, fmtAmount, parseWeight, perDogText, perKgText } from '../src/dose';
@@ -16,6 +19,24 @@ const claim = (id: string) => {
 
 test('all data loads and passes the integrity checks', () => {
   assert.deepEqual(checkIntegrity(ds), []);
+});
+
+test('no text is cut short by an unquoted comma inside { } (the tail would turn into a key with no value)', () => {
+  // Found 2026-12-04: "condition: Pet dogs with osteoarthritis, in four groups" lost ", in four groups" silently,
+  // because the schema drops unknown keys. Scan the raw YAML, before the schema sees it.
+  const hits: string[] = [];
+  const walk = (v: unknown, at: string) => {
+    if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${at}[${i}]`));
+    else if (v && typeof v === 'object')
+      for (const [k, x] of Object.entries(v)) {
+        if (/\s/.test(k) && (x === null || x === undefined)) hits.push(`${at}: "${k}"`);
+        walk(x, `${at}.${k}`);
+      }
+  };
+  const root = findDataDir();
+  for (const dir of readdirSync(root))
+    for (const f of readdirSync(join(root, dir)).filter((x) => x.endsWith('.yaml'))) walk(parse(readFileSync(join(root, dir, f), 'utf8')), `${dir}/${f}`);
+  assert.deepEqual(hits, []);
 });
 
 test('studied dose ranges come from the counted trials that found a benefit', () => {

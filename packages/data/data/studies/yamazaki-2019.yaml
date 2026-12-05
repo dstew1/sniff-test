@@ -42,5 +42,5 @@ provenance:
     Group sizes and the 1 g amount come from a 2025 review (Pacheco), which the abstract doesn't
     give. The abstract says "blindly randomised" without saying who didn't know. The review says the
     placebo was a flavour powder. Funding isn't in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

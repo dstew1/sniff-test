@@ -60,7 +60,7 @@ const EXPECTED: Record<string, string> = {
   'omega-3.coat-skin.alone': 'F',
   'flaxseed.coat-skin.alone': 'D',
   'biotin.coat-skin.alone': 'C',
-  'brewers-yeast.coat-skin.alone': 'F',
+  'brewers-yeast.coat-skin.alone': 'not-graded',
 };
 
 test('every launch claim gets the expected suggested grade', () => {

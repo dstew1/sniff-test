@@ -29,10 +29,10 @@ arms:
       placebo. The force plate showed no difference. A pain drug group seemed to do better than the
       mussel, but the paper doesn't test one against the other.
 provenance:
-  read: [full-text]
+  read: [abstract, full-text]
   note: >-
     The paper gives the amount as 20 to 49 mg per kg a day at the start, but the capsule counts
     (4 or 6 capsules of 500 mg a day for 10 days, then 2 or 3) don't match that for dogs of 18 to
     56 kg. So no amount is shown.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

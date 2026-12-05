@@ -84,7 +84,7 @@ export const MEASURE_NAMES: Record<MeasureT, string> = {
   'drug-dose': 'Itch drug needed',
   'coat-score': 'Coat',
   'skin-water-loss': 'Skin water loss',
-  'lab-tests': 'Blood and hair tests',
+  'lab-tests': 'Hair measurements',
 };
 /** The order measures are listed in: objective ones first, then the skin measures a reader asks about first. */
 const LINE_ORDER: MeasureT[] = [

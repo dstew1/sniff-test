@@ -38,5 +38,5 @@ provenance:
   note: >-
     The amount comes from a review (Della Rocca 2022), not the trial's abstract. With no comparison
     group, the drop can't be split from time passing or the other care the dogs got.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

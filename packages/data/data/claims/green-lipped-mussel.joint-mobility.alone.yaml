@@ -21,7 +21,7 @@ evidence:
   - { study: vijarnsorn-2019, arm: mussel-oil, counts: true }
   # Daniel, 2026-12-04 (sign-off): a real placebo test of mussel oil added to a pain drug.
   - { study: vijarnsorn-2019, arm: mussel-added, counts: true }
-  - { study: rialland-2013, arm: mussel-food, counts: false, why_not: Mixed into a food, so other things in the food may have helped. }
+  - { study: rialland-2013, arm: mussel-food, counts: false, why_not: "Mixed into a food, so other things in the food may have helped." }
 grade:
   final: C
   override_reason: null

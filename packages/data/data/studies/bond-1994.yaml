@@ -12,7 +12,7 @@ citation:
 research_group: lloyd-rvc
 # Abstract: "Eleven perennially affected atopic dogs which had previously responded poorly to dietary
 # supplementation with a combination of evening primrose oil and fish oil".
-population: { type: pet, n: 11, condition: "Dogs with year-round atopic dermatitis that had done poorly on evening primrose oil and fish oil, all on prednisolone (a steroid)" }
+population: { type: pet, n: 11, n_smallest_group: 11, condition: "Dogs with year-round atopic dermatitis that had done poorly on evening primrose oil and fish oil, all on prednisolone (a steroid)" }
 design: { type: open-label, randomized: "no", blinding: unknown, duration_days: 84, measures: [drug-dose, vet-exam], compared_with: none }
 quality: null
 funding: { flag: unknown }
@@ -35,5 +35,5 @@ provenance:
     The supplement held GLA (the fat in evening primrose and borage oil) and EPA (a fish oil fat).
     The abstract doesn't give the amount or who paid. It doesn't say the dogs were pets; they had
     atopic dermatitis that arose on its own, so they are recorded as pet dogs.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

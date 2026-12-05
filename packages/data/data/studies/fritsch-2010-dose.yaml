@@ -27,5 +27,5 @@ arms:
       than on the lowest. The middle amount was no better than the lowest.
 provenance:
   read: [abstract]
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

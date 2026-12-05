@@ -28,5 +28,5 @@ provenance:
   note: >-
     The abstract doesn't say the dogs were pets; they had arthritis that arose on its own, so they
     are recorded as pet dogs. The amount and funding aren't in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

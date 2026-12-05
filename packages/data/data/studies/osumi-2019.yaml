@@ -39,5 +39,5 @@ provenance:
   note: >-
     Read only as an abstract. It names no main measure, so the split result is recorded as mixed.
     Group sizes, what the placebo was and funding aren't in the abstract. No side effects were seen.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

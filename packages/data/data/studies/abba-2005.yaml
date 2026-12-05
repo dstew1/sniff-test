@@ -38,5 +38,5 @@ provenance:
     GLA is the fat in evening primrose and borage oil; the abstract doesn't say which oil it came
     from. All dogs ate the same food. The abstract doesn't say who paid. It doesn't say the dogs were
     pets; they had atopic dermatitis that arose on its own, so they are recorded as pet dogs.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

@@ -20,6 +20,7 @@ arms:
     context: alone
     design: controlled
     result: no-effect
+    no_between_group_test: true
     summary: >-
       Owners' pain scores improved over time on krill oil. The abstract gives no krill oil against
       placebo result, so this counts as no difference until the full paper shows one.

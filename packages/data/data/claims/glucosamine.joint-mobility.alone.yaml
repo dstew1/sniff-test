@@ -11,7 +11,7 @@ dose_parts:
 dose_note: Only ever tested with chondroitin.
 evidence:
   - { study: kampa-2023, arm: joint-chew, counts: false, why_not: "Given with chondroitin, MSM and avocado and soy extract." }
-  - { study: scott-2017, arm: gluc-chond-plus, counts: false, why_not: Given with chondroitin and one more ingredient. }
+  - { study: scott-2017, arm: gluc-chond-plus, counts: false, why_not: "Given with chondroitin and avocado and soya extract." }
   - { study: moreau-2003, arm: gluc-chond, counts: false, why_not: Given with chondroitin. }
   - { study: gupta-2012, arm: gluc-chond, counts: false, why_not: Given with chondroitin. }
   - { study: daltilio-2007, arm: gluc-chond, counts: false, why_not: Given with chondroitin. }

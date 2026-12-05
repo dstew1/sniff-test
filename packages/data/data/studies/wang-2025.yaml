@@ -35,9 +35,10 @@ arms:
     # Methods: snacks "contained 0.5% KO"; dogs "received 15 g" of snack, two hours after the food (read as once a
     # day); "The content of DHA and EPA in KO is 15.26% and 26.05%". 15 g x 0.5% = 75 mg krill oil, about 20 mg EPA
     # and 11 mg DHA. Discussion: "our snacks provided 15 mg DHA and 18 mg EPA". The paper's own figures are used.
-    doses:
-      - { ingredient: epa, lo: 18, unit: mg, basis: per-dog-day, as_given: "15 g of a snack with 0.5% krill oil. The paper says 18 mg EPA and 15 mg DHA; its stated make-up gives about 20 mg EPA and 11 mg DHA", source: Wang 2025 full text (Discussion) }
-      - { ingredient: dha, lo: 15, unit: mg, basis: per-dog-day, source: Wang 2025 full text (Discussion) }
+    # Verification run, 2026-12-04: amounts removed. The paper gives 18 mg EPA and 15 mg DHA, but its stated make-up
+    # (0.06% EPA, 0.05% DHA) gives 9 mg and 7.5 mg in a 15 g snack, and it never says how often the snack was given.
+    # Better no amount than one we can't trust.
+    doses: []
     summary: >-
       A blinded coat score after 8 weeks didn't differ from dogs given the same snack without krill
       oil (p = 0.310). Under a microscope, the scales on new hairs were thinner in the krill oil dogs.

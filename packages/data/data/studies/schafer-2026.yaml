@@ -36,5 +36,5 @@ provenance:
     Read only as an abstract. It doesn't say how the dogs were split into groups or how many were in
     each, or what the placebo was. All dogs ate the same standard food for 2 weeks first. Funding
     isn't in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

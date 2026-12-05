@@ -36,5 +36,5 @@ provenance:
   note: >-
     Read only as an abstract. Both groups improved from the start. The amount of K71 and funding
     aren't in the abstract. A Japanese-language report on K71 (Akaguma 2013) was not read.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

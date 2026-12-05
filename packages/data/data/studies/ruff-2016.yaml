@@ -28,9 +28,9 @@ arms:
       0.028) but not at 6 weeks (P = 0.155). The vets' pain score was better than on placebo at 6
       weeks (P = 0.012).
 provenance:
-  read: [full-text]
+  read: [abstract, full-text]
   note: >-
     The abstract gives a 22.5% improvement at 6 weeks; the paper's results give 21.1%. The
     paper's figures are used.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

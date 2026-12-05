@@ -30,5 +30,5 @@ arms:
 provenance:
   read: [abstract]
   note: There was no separate group of dogs that didn't get it. The amount and funding aren't in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

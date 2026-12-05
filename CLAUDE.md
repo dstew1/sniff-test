@@ -26,10 +26,14 @@ Simplicity is gold. Before adding anything to a page, look for something to cut.
 - **Rules suggest, Daniel decides.** `grade.ts` computes the suggested grade. Only Daniel sets
   `grade.final`. A final grade needs a matching `grade.history` entry or the build fails. Keep it
   that way.
-- **A person checks numbers, not an AI.** Only Daniel (or a named human reviewer) sets
-  `status: verified` and `verified: { by, on }`. A blind AI read is a filter for where to look. It
-  is not verification. `npm run mark-checked` is the command a person runs to do this. Never run
-  it, and never write `status: verified` by any other route.
+- **An AI verifies the numbers (Daniel, 2026-12-04).** The site's label is "Verified" alone, and
+  How we grade says plainly that an AI (Claude) does the check. A study becomes verified only through
+  `npm run mark-verified`, which accepts it only if every checklist line has a "match" whose quoted
+  words a script finds in the saved source (`scripts/lib/ai-verify.ts`), or an "absent" for a line
+  that says something wasn't reported. Never write `status: verified` by hand or by any other route.
+  An error found while verifying that could move a grade goes to Daniel before it is fixed. The
+  results and saved papers live outside the repo (they quote copyrighted papers).
+  `npm run mark-checked` stays as the route for a person at a keyboard; an AI never runs it.
 - **Phone numbers and dose thresholds on the danger list** go in only after they are read on the
   service's or paper's own page that day. Record the date checked.
 - **Don't commit, push or deploy unless Daniel asks.** `npm run deploy` publishes the live site.

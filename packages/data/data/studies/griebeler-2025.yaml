@@ -32,5 +32,5 @@ provenance:
     arthritis that arose on its own, so they are recorded as pet dogs. The daily dose also held
     0.36 mg/kg CBC, 0.28 mg/kg CBGA and 0.18 mg/kg CBG, and was "primarily based on a THC dosage
     of 0.30 mg/kg" (Methods).
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

@@ -10,7 +10,7 @@ citation:
 research_group: frigg-1989
 # Abstract: "In total 119 cases could be treated which were reported to show symptoms such as dull coat, brittle hair,
 # loss of hair, scaly skin, pruritus or dermatitis."
-population: { type: pet, n: 119, condition: "Dogs with coat or skin problems (dull coat, brittle hair, hair loss, scaly skin, itch or inflamed skin), treated by vets in practice. Dogs that needed other treatment, such as steroids, were left out" }
+population: { type: pet, n: 119, n_smallest_group: 119, condition: "Dogs with coat or skin problems (dull coat, brittle hair, hair loss, scaly skin, itch or inflamed skin), treated by vets in practice. Dogs that needed other treatment, such as steroids, were left out" }
 # A case series from practices: every dog got biotin, for 3 to 5 weeks. Vets reported the outcome.
 design: { type: open-label, randomized: "no", blinding: none, measures: [vet-exam], compared_with: none }
 quality: null

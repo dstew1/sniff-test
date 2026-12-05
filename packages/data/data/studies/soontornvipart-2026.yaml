@@ -12,7 +12,7 @@ research_group: chulalongkorn-soontornvipart
 population: { type: pet, n: 21, n_smallest_group: 10, condition: "Small dogs (Pomeranians and Chihuahuas) with a slipping kneecap. 11 on mussel oil, 10 on placebo" }
 design: { type: parallel, randomized: "yes", blinding: double, duration_days: 112, measures: [vet-exam, owner-questionnaire], compared_with: placebo }
 quality: null
-funding: { flag: unknown }
+funding: { flag: unknown, who: "The funding section says there is nothing to report. Pharmalink, which sells the product, paid the fee to publish the paper" }
 arms:
   - id: mussel-oil
     label: Green-lipped mussel oil
@@ -40,5 +40,5 @@ provenance:
     examined at every visit, and no dogs leaving were reported. Owners' pain and quality-of-life
     scores aren't recorded here: the text gives no comparison between the groups, and the table
     that might isn't in what we read.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

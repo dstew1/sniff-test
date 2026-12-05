@@ -28,7 +28,7 @@ arms:
       pain severity (p = 0.017) were better than on placebo. A pressure walkway and an activity
       collar showed no difference.
 provenance:
-  read: [full-text]
+  read: [abstract, full-text]
   note: The pressure walkway is recorded as a force plate. The conflict statement says there are no competing interests, beside a line saying the maker paid.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

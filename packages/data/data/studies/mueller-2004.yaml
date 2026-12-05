@@ -26,6 +26,7 @@ arms:
     context: alone
     design: controlled
     result: no-effect
+    no_between_group_test: true
     domains: { vet-exam: no-effect }
     doses:
       - { ingredient: epa, lo: 50, unit: mg, basis: per-kg-bw-day, source: Mueller 2004 abstract }
@@ -42,6 +43,7 @@ arms:
     context: alone
     design: controlled
     result: no-effect
+    no_between_group_test: true
     domains: { vet-exam: no-effect }
     doses:
       - { ingredient: flaxseed, lo: 200, unit: mg, basis: per-kg-bw-day, as_given: flax oil, source: Mueller 2004 abstract }
@@ -50,7 +52,7 @@ arms:
       mineral oil. The abstract gives no test against placebo, so this counts as no difference until
       the full paper shows one.
 provenance:
-  read: [abstract]
+  read: [abstract, via-review]
   # Mueller 2005, Am J Vet Res, PMID 15934614: "30 dogs with atopic dermatitis" given the same three oils at the
   # same amounts "in a double-blind, placebo-controlled, randomized trial". It reports blood and skin fats only.
   note: >-
@@ -59,5 +61,5 @@ provenance:
     It doesn't say the dogs were pets; they had atopic dermatitis that arose on its own, so they are
     recorded as pet dogs. A 2005 paper by the same authors, probably on the same dogs (it says 30),
     found the oils changed fats in the blood but not in the skin.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

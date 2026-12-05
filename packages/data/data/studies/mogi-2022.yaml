@@ -8,7 +8,7 @@ citation:
   journal: Can Vet J
   pmid: "35368394"
 research_group: mogi-tokyo
-population: { type: pet, n: 8, condition: "Dogs with itchy skin (atopic dermatitis) diagnosed by vet skin specialists, given CBD alongside other drugs" }
+population: { type: pet, n: 8, n_smallest_group: 8, condition: "Dogs with itchy skin (atopic dermatitis) diagnosed by vet skin specialists, given CBD alongside other drugs" }
 # Abstract: "In this retrospective case series ... The medical records of dogs supplemented with CBD-containing hemp
 # oil were evaluated". No comparison group.
 design: { type: observational, randomized: "no", blinding: none, measures: [lesion-score, itch-score], compared_with: none }
@@ -31,5 +31,5 @@ provenance:
     The abstract gives no numbers for itch or skin sores, and no amount of CBD. The dogs were clinic
     patients with skin disease that arose on its own, so they are recorded as pet dogs. Funding
     isn't in the abstract. PubMed lists no DOI.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

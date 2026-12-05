@@ -36,10 +36,17 @@ export const BANDS = [
 
 /** The three columns of a strip for trials with no quality score. Equal widths. */
 export const STRENGTH_BANDS = [
-  { strength: 'weak', label: 'No comparison' },
+  { strength: 'weak', label: 'Weak' },
   { strength: 'fair', label: 'Fair' },
   { strength: 'strong', label: 'Well run' },
 ] as const;
+
+/** What the other dogs got when none went without it. A study with no other group at all has no entry. */
+const UNCONTROLLED_OTHER: Record<string, string | undefined> = {
+  'drug-only': 'a drug',
+  'other-supplement': 'another supplement',
+  'dose-comparison': 'a different amount of it',
+};
 
 /** Which axis a strip uses: every row scored puts it on the score axis; any unscored row, on the strength axis. */
 export const stripAxis = (rows: EvidenceRow[]): 'score' | 'strength' => (rows.some((r) => r.qs === null) ? 'strength' : 'score');
@@ -47,15 +54,33 @@ export const stripAxis = (rows: EvidenceRow[]): 'score' | 'strength' => (rows.so
 /** How an unscored trial came out on the facts path, in words, for its study card. */
 export function strengthWord(study: Pick<StudyT, 'design' | 'population' | 'arms'>): { word: string; why: string } {
   const controlled = study.arms.some((a) => a.design === 'controlled');
-  if (!controlled) return { word: 'No comparison group', why: 'There were no dogs that went without it, so this trial counts as weak evidence.' };
+  if (!controlled) {
+    // Verification run, 2026-12-04: "No comparison group" was untrue where the other dogs got a drug, another
+    // supplement or a different amount. They were a comparison group; what was missing was dogs that went without it.
+    const other = UNCONTROLLED_OTHER[study.design.compared_with ?? 'none'];
+    return other
+      ? { word: 'No dogs went without it', why: `The other dogs got ${other} instead, so this trial counts as weak evidence.` }
+      : { word: 'No comparison group', why: 'Every dog got it, so this trial counts as weak evidence.' };
+  }
   const f = trialFacts(study as StudyT);
   const s = strengthOf('controlled', null, f);
   const missing: string[] = [];
   if (f.randomized !== 'yes') missing.push(f.randomized === 'no' ? "dogs weren't picked for each group by chance" : "it doesn't say dogs were picked for each group by chance");
-  if (f.blinding !== 'double') missing.push(f.blinding === 'unknown' ? "it doesn't say owners and vets weren't told which dogs got it" : 'owners and vets knew which dogs got it');
+  if (f.blinding !== 'double')
+    missing.push(
+      f.blinding === 'unknown'
+        ? "it isn't clear who was kept from knowing which dogs got it"
+        : f.blinding === 'single'
+          ? 'only some of the people involved were kept from knowing which dogs got it'
+          : 'everyone involved knew which dogs got it',
+    );
   if ((f.nSmallest ?? 0) < STRONG_MIN_GROUP)
-    missing.push(f.nSmallest ? `its smallest group had ${f.nSmallest} dogs, under ${STRONG_MIN_GROUP}` : "it doesn't say how many dogs were in each group");
-  if (s === 'strong') return { word: 'Well run', why: `Dogs picked for each group by chance, owners and vets not told which dogs got it, and at least ${STRONG_MIN_GROUP} dogs in each group.` };
+    missing.push(f.nSmallest ? `its smallest group had ${f.nSmallest} dogs, under ${STRONG_MIN_GROUP}` : "it doesn't say how many dogs were analysed in each group");
+  if (s === 'strong')
+    return {
+      word: 'Well run',
+      why: `Dogs picked for each group by chance, neither the people caring for the dogs nor the people testing them told which dogs got it, and at least ${STRONG_MIN_GROUP} dogs in each group.`,
+    };
   const why = missing.join('; ');
   return { word: 'Fair', why: `${why.charAt(0).toUpperCase()}${why.slice(1)}.` };
 }
@@ -77,7 +102,7 @@ export const LEGEND: { kind: MarkKind; classes: string; text: string }[] = [
   { kind: 'no-effect', classes: 'dot--circle dot--hollow', text: 'Hollow: no effect' },
   { kind: 'mixed', classes: 'dot--circle dot--half', text: 'Half-filled: mixed results' },
   { kind: 'worse', classes: 'dot--circle dot--red', text: 'Red with a bar: made things worse' },
-  { kind: 'no-control', classes: 'dot--circle dot--faded', text: 'Faded: no comparison group' },
+  { kind: 'no-control', classes: 'dot--circle dot--faded', text: 'Faded: no dogs went without it' },
   { kind: 'observational', classes: 'dot--circle dot--dashed', text: 'Dashed: only watched, not tested' },
   { kind: 'not-counted', classes: 'dot--circle dot--striped', text: 'Striped: given in a mix, not counted' },
 ];
@@ -162,7 +187,7 @@ export function placeDots(
     const pop = r.population === 'pet' ? 'pet dogs' : r.population === 'kennel' ? 'kennel dogs' : 'lab dogs';
     // Score strips only ever leave out mixes. Strength strips also leave out a food or a trial of amounts, so they say why.
     const notCounted = axis === 'score' ? ', given in a mix, not counted for this grade' : `, not counted for this grade${r.whyNot ? ` (${r.whyNot.replace(/\.$/, '').toLowerCase()})` : ''}`;
-    const extra = !r.counts ? notCounted : r.design === 'uncontrolled' ? ', no comparison group' : r.design === 'observational' ? ', only watched, not tested' : '';
+    const extra = !r.counts ? notCounted : r.design === 'uncontrolled' ? ', no dogs went without it' : r.design === 'observational' ? ', only watched, not tested' : '';
     const run = axis === 'score' ? `Scored ${r.qs} for how well it was run` : `Rated ${STRENGTH_BANDS[STRENGTH_COL[r.strength] ?? 0].label.toLowerCase()} for how it was run`;
     dots.push({
       key,

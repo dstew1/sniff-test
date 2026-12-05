@@ -25,6 +25,7 @@ arms:
     context: alone
     design: controlled
     result: no-effect
+    no_between_group_test: true
     domains: { coat-score: no-effect }
     # Abstract: "n-3 oil capsules (110 mg EPA/68 mg DHA) daily". How many capsules each dog got is not given, so no
     # daily amount is recorded.

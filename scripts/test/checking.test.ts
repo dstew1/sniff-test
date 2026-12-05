@@ -19,6 +19,14 @@ const files = (folder: string) =>
     .filter((f) => f.endsWith('.yaml'))
     .map((f) => ({ name: f, text: readFileSync(join(root, folder, f), 'utf8') }));
 const study = (id: string) => ds.studies.find((s) => s.id === id)!;
+// Since 2026-12-04 some records are verified. The marking tests start every record from draft, so they still cover every file.
+const draftOf = (text: string) =>
+  text.replace(/^status: verified([ \t]*\r?)$/m, 'status: draft$1').replace(/^verified: \{[^}\n]*\}([ \t]*\r?)$/m, 'verified: null$1');
+const allDraft: Dataset = {
+  ...ds,
+  studies: ds.studies.map((s) => ({ ...s, status: 'draft' as const, verified: null })),
+  claims: ds.claims.map((c) => ({ ...c, status: 'draft' as const })),
+};
 const changedLines = (a: string, b: string) => {
   const x = a.split('\n');
   const y = b.split('\n');
@@ -78,7 +86,8 @@ test('a tick is tied to the value it was made against', () => {
 });
 
 test('marking a study as checked changes its status, who and when, and what was read, and nothing else', () => {
-  for (const f of files('studies')) {
+  for (const raw of files('studies')) {
+    const f = { ...raw, text: draftOf(raw.text) };
     const before = parse(f.text) as StudyT;
     const out = markStudyChecked(f.text, { by: 'Daniel', on: '2026-12-05', read: ['abstract'] });
     const after = parse(out) as StudyT;
@@ -94,7 +103,8 @@ test('marking a study as checked changes its status, who and when, and what was 
 });
 
 test('marking a study refuses anything it would have to guess at', () => {
-  const text = files('studies')[0].text;
+  // Plain line endings first: a Windows checkout may already have \r\n, and the test adds its own below.
+  const text = draftOf(files('studies')[0].text).replace(/\r\n/g, '\n');
   const ok = { by: 'Daniel', on: '2026-12-05', read: ['via-review'] as const };
   assert.throws(() => markStudyChecked(text, { ...ok, read: [] }), /what was read/);
   assert.throws(() => markStudyChecked(text, { ...ok, on: 'today' }), /not a date/);
@@ -111,7 +121,8 @@ test('marking a study refuses anything it would have to guess at', () => {
 });
 
 test('marking a grade as checked changes its status line and nothing else', () => {
-  for (const f of files('claims')) {
+  for (const raw of files('claims')) {
+    const f = { ...raw, text: draftOf(raw.text) };
     const out = markClaimChecked(f.text);
     assert.equal(changedLines(f.text, out), 1, f.name);
     assert.deepEqual({ ...(parse(out) as ClaimT), status: 'draft' }, parse(f.text), f.name);
@@ -120,19 +131,19 @@ test('marking a grade as checked changes its status line and nothing else', () =
 });
 
 test('a grade is ready only when a person has set it and every study shown for it is checked', () => {
-  const allChecked: Dataset = { ...ds, studies: ds.studies.map((s) => ({ ...s, status: 'verified' as const, verified: { by: 'Daniel', on: '2026-12-05' } })) };
-  const set = ds.claims.find((c) => c.grade.final !== null && c.evidence.some((e) => e.counts))!;
+  const allChecked: Dataset = { ...allDraft, studies: ds.studies.map((s) => ({ ...s, status: 'verified' as const, verified: { by: 'Daniel', on: '2026-12-05' } })) };
+  const set = allDraft.claims.find((c) => c.grade.final !== null && c.evidence.some((e) => e.counts))!;
   // A grade can rest wholly on studies that don't count: "not tested alone" is only true if every one gave it in a mix.
-  const mixOnly = ds.claims.find((c) => c.grade.final !== null && c.evidence.length > 0 && c.evidence.every((e) => !e.counts));
+  const mixOnly = allDraft.claims.find((c) => c.grade.final !== null && c.evidence.length > 0 && c.evidence.every((e) => !e.counts));
   if (mixOnly) {
-    assert.equal(gradeState(mixOnly, ds).ready, false, `${mixOnly.id} is ready with none of its studies checked`);
-    assert.equal(gradeState(mixOnly, ds).unchecked.length, new Set(mixOnly.evidence.map((e) => e.study)).size);
+    assert.equal(gradeState(mixOnly, allDraft).ready, false, `${mixOnly.id} is ready with none of its studies checked`);
+    assert.equal(gradeState(mixOnly, allDraft).unchecked.length, new Set(mixOnly.evidence.map((e) => e.study)).size);
   }
   assert.ok(set, 'expected a claim with a final grade');
   // Every grade in the data may be set by now, so the unset one is made here: the same claim before anyone made the call.
   const unset: ClaimT = { ...set, grade: { final: null, override_reason: null, history: [] } };
 
-  const waiting = gradeState(set, ds);
+  const waiting = gradeState(set, allDraft);
   assert.equal(waiting.ready, false);
   assert.equal(waiting.unchecked.length, waiting.studies.length);
   assert.match(waiting.waitingFor.join(' '), /to be checked/);
@@ -148,11 +159,11 @@ test('a grade is ready only when a person has set it and every study shown for i
   assert.equal(done.ready, false);
 
   // Whatever the checklist calls ready, the build's own checks accept as verified. And nothing it doesn't.
-  for (const c of ds.claims) {
+  for (const c of allDraft.claims) {
     const verified: Dataset = { ...allChecked, claims: allChecked.claims.map((x) => (x.id === c.id ? { ...x, status: 'verified' as const } : x)) };
     assert.equal(checkIntegrity(verified).length === 0, gradeState(c, allChecked).ready, c.id);
-    const tooSoon: Dataset = { ...ds, claims: ds.claims.map((x) => (x.id === c.id ? { ...x, status: 'verified' as const } : x)) };
-    if (!gradeState(c, ds).ready) assert.ok(checkIntegrity(tooSoon).length > 0, `${c.id} would pass the build while not ready`);
+    const tooSoon: Dataset = { ...allDraft, claims: allDraft.claims.map((x) => (x.id === c.id ? { ...x, status: 'verified' as const } : x)) };
+    if (!gradeState(c, allDraft).ready) assert.ok(checkIntegrity(tooSoon).length > 0, `${c.id} would pass the build while not ready`);
   }
 });
 
@@ -283,6 +294,8 @@ test('the whole marking path works on a copy of the data, and leaves every other
   const copy = mkdtempSync(join(tmpdir(), 'sniff-check-'));
   try {
     cpSync(root, copy, { recursive: true });
+    // Start the copy from all drafts, whatever the real data has marked so far.
+    for (const d of ['studies', 'claims']) for (const f of readdirSync(join(copy, d))) writeFileSync(join(copy, d, f), draftOf(readFileSync(join(copy, d, f), 'utf8')), 'utf8');
     const snapshot = () => Object.fromEntries(['studies', 'claims'].flatMap((d) => readdirSync(join(copy, d)).map((f) => [`${d}/${f}`, readFileSync(join(copy, d, f), 'utf8')])));
     const claim = ds.claims.find((c) => c.grade.final !== null && c.evidence.length > 0)!;
     const ids = [...new Set(claim.evidence.map((e) => e.study))];

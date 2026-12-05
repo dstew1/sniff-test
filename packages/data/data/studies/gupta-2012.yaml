@@ -20,6 +20,7 @@ arms:
     context: alone
     design: controlled
     result: no-effect
+    no_between_group_test: true
     domains: { force-plate: no-effect, vet-exam: no-effect }
     doses:
       - { ingredient: collagen-type-ii, lo: 10, unit: mg, basis: per-dog-day, source: Gupta 2012 abstract }
@@ -32,6 +33,7 @@ arms:
     context: combo
     design: controlled
     result: no-effect
+    no_between_group_test: true
     domains: { force-plate: no-effect, vet-exam: no-effect }
     doses:
       - { ingredient: glucosamine, lo: 2000, unit: mg, basis: per-dog-day, source: Gupta 2012 abstract }

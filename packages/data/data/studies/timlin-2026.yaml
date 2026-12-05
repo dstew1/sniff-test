@@ -9,7 +9,7 @@ citation:
   pmid: "41124031"
   doi: "10.1093/jas/skaf361"
 # Same kennel as Varney 2022 (Joints).
-research_group: four-rivers-kennel
+research_group: zinpro
 # Abstract: "Forty healthy, adult dogs ... inorganic minerals (ING, n = 20) or amino acid complexed minerals (TMC,
 # n = 20)".
 population: { type: kennel, n: 40, n_smallest_group: 20, condition: "Healthy young working Labradors in a kennel, on a running program. 20 got minerals in the usual form and 20 a bound form" }

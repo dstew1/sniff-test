@@ -19,7 +19,8 @@ const results = [...new Set(arms.map((a) => a.result))];
 // so nobody reads "found a benefit" as proof for a grade it wasn't used for.
 const unused = rows.length > 0 && rows.every((r) => !r.counts);
 const readText = readWords(study.provenance);
-const funder = study.funding.flag === 'unknown' ? FUNDER_KIND.unknown : `${FUNDER_KIND[study.funding.flag]}${study.funding.who ? `: ${study.funding.who}` : ''}`;
+// The note is shown for an unknown funder too: "Not reported: one author works for Zinpro" says more than "Not reported".
+const funder = `${FUNDER_KIND[study.funding.flag]}${study.funding.who ? `: ${study.funding.who}` : ''}`;
 const doseText = (d: StudyT['arms'][number]['doses'][number]) => {
   const name = ingredientsById.get(d.ingredient)?.name ?? d.ingredient;
   const amt = d.hi ? `${fmtPerKg(d.lo)} to ${fmtPerKg(d.hi)}` : fmtPerKg(d.lo);
@@ -127,7 +128,7 @@ const link = study.citation.pmid
       <dt>Paid for by</dt>
       <dd>{funder}</dd>
       <dt>We read</dt>
-      <dd>{readText}{study.status === 'draft' ? '. Not yet checked by a person.' : `. Checked by ${study.verified?.by} on ${study.verified?.on}.`}</dd>
+      <dd>{readText}{study.status === 'draft' ? '. Not yet verified.' : `. Verified on ${study.verified?.on}.`}</dd>
     </dl>
     {study.provenance.note && <p class="muted" style="font-size: 14px">{study.provenance.note}</p>}
     <p style="font-size: 14px">

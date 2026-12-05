@@ -41,5 +41,5 @@ provenance:
     The abstract calls the product only a marine oil extract, by a code name. The full text of a
     joint trial of the same product says it is extracted from green-lipped mussel. The abstract
     doesn't give the amount or who paid. Each group had fewer than 10 dogs.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

@@ -14,7 +14,9 @@ population: { type: lab, n: 16, n_smallest_group: 7, condition: "Lab beagle pupp
 # Abstract: "The 2 adult Beagles were bred twice, with a year between breedings. Lactobacillus rhamnosus GG was
 # administered to the bitch during the second pregnancy and to the puppies of the second litter from 3 weeks to 6
 # months of age." Two litters a year apart, so not randomized.
-design: { type: parallel, randomized: "no", blinding: unknown, measures: [lesion-score], compared_with: untreated }
+# Verification run, 2026-12-04: the puppies got LGG "from 3 weeks to 6 months of age", about 161 days (6 months is about
+# 182 days, less the first 21).
+design: { type: parallel, randomized: "no", blinding: unknown, duration_days: 161, measures: [lesion-score], compared_with: untreated }
 quality: null
 funding: { flag: unknown }
 arms:
@@ -37,5 +39,5 @@ provenance:
     A lab model of allergic skin disease, not pet dogs. The two litters were born a year apart, so
     litter and year can't be split from the effect of LGG. The amount of LGG and funding aren't in the
     abstract. Marsella 2012 tested the same dogs 3 years later.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

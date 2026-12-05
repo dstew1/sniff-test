@@ -39,5 +39,5 @@ provenance:
   note: >-
     Read the abstract and the full paper. Owners scored the dogs and signed consent, so they are pet
     dogs. The extract is a water extract of turmeric with almost no curcumin in it.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

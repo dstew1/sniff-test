@@ -43,7 +43,7 @@ arms:
       treatment. Every dog also ate a skin food rich in omega-3. Normal claws grew back in both groups
       over 6 months, with no clear difference between them (P = 0.15).
 provenance:
-  read: [full-text]
+  read: [abstract, full-text]
   # Results: "the power of this study to detect a difference in number of healthy claws of four between the
   # fish-oil and cyclosporine groups was 30%". Discussion: "each dog had a daily intake of 3.3 g EPA/DHA from the
   # diet".
@@ -52,5 +52,5 @@ provenance:
     and the vet knew which treatment each dog got. The authors say the trial was too small to show
     a difference reliably. The food gave each dog 3.3 g of EPA and DHA a day on top of the fish
     oil.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

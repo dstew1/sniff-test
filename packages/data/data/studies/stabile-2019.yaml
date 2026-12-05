@@ -38,5 +38,5 @@ provenance:
   note: >-
     Read the abstract and the full paper. The vet who scored the dogs didn't know which treatment
     they got; the owners did. 8 of the 30 collagen dogs and 6 of the 30 pain drug dogs didn't finish.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

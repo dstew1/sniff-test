@@ -21,7 +21,7 @@ evidence:
   - { study: daltilio-2007, arm: gluc-chond, counts: true }
   - { study: mccarthy-2007, arm: gluc-chond, counts: true }
   - { study: kampa-2023, arm: joint-chew, counts: false, why_not: "A chew with MSM and an avocado and soy extract too, so not the pair alone. It found no benefit." }
-  - { study: scott-2017, arm: gluc-chond-plus, counts: false, why_not: "The product had one more ingredient the paper doesn't name, so not the pair alone. It found no benefit." }
+  - { study: scott-2017, arm: gluc-chond-plus, counts: false, why_not: "The product also had avocado and soya extract, so not the pair alone. It found no benefit." }
   - { study: alves-2017, arm: joint-supplement, counts: false, why_not: "Had hyaluronic acid too, so not the pair alone." }
 would_change:
   up: A well-run trial in pet dogs, not paid for by a company that sells it, that finds a benefit over placebo.

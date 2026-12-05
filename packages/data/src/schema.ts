@@ -31,7 +31,7 @@ export const Measure = z.enum([
   'drug-dose',
   'coat-score',
   'skin-water-loss',
-  // Fats or other markers in blood or hair, with nothing a dog or owner would notice. Never decides a grade on its own merits.
+  // Measurements of the hair (length, growth, shedding) or blood, rather than a score of the coat (Amundson 2025).
   'lab-tests',
 ]);
 export const MEASURES = Measure.options;
@@ -75,6 +75,16 @@ export const Arm = z.object({
   /** Arm-level design: an observational factor inside a randomized trial is still observational. */
   design: z.enum(['controlled', 'uncontrolled', 'observational']),
   result: Result,
+  /**
+   * true = what was read gives no test between this group and the other dogs, so the result is coded no-effect
+   * "until the full paper shows one" (decision 7, 2026-12-04). The checklist says so, so the line can be verified.
+   */
+  no_between_group_test: z.boolean().optional(),
+  /**
+   * What the other dogs got, for this arm alone, when it differs from the study's (Vijarnsorn 2019: the study
+   * compared mussel oil with a drug, but its add-on arm compared drug + mussel oil with drug + dummy capsule).
+   */
+  compared_with: ComparedWith.optional(),
   domains: z.record(z.string(), DomainResult).optional(),
   doses: z.array(Dose).default([]),
   summary: z.string().min(1),

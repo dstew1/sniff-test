@@ -24,6 +24,7 @@ arms:
     context: combo
     design: controlled
     result: no-effect
+    no_between_group_test: true
     domains: { vet-exam: no-effect }
     summary: >-
       Nine of 11 dogs kept on the oils stayed the same, while 8 of 10 dogs switched to olive oil got

@@ -36,5 +36,5 @@ provenance:
     dogs the LGG dogs were compared with; the two-group analysis fits the two litters. The abstract
     says LGG "partially prevents AD in the first 6 months", while Marsella 2009 found skin signs
     didn't differ at 6 months. Amount and funding aren't in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

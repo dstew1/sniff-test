@@ -43,5 +43,5 @@ provenance:
     got the same treats without the hemp extract. The conflict statement says there are no conflicts,
     beside a funding line naming the extract's maker. Found in the full text 2026-12-04; the research
     notes read only the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

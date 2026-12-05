@@ -11,7 +11,7 @@ citation:
 research_group: swanson-illinois
 # Methods: "Twelve adult female beagle dogs" housed at the University of Illinois; "a replicated 4 × 4 Latin square
 # design with four 35 d periods (n = 12/group)". Each dog ate all four foods in turn.
-population: { type: lab, n: 12, n_smallest_group: 12, condition: "Healthy adult lab beagles. Each dog ate a plain food and three foods with brewer's yeast, 35 days each" }
+population: { type: lab, n: 12, n_smallest_group: 11, condition: "Healthy adult lab beagles. Each dog ate a plain food and three foods with brewer's yeast, 35 days each" }
 # Methods: "Dogs were randomly assigned to each dietary treatment, and the diets were coded so that the researchers
 # were blinded to the treatment identities". Skin water loss, skin moisture and skin oil were measured on day 35.
 design: { type: crossover, randomized: "yes", blinding: single, duration_days: 35, measures: [skin-water-loss], compared_with: control-food }
@@ -22,8 +22,10 @@ funding: { flag: industry, who: "Wilbur-Ellis Nutrition, which employed one auth
 arms:
   - id: brewers-yeast
     label: Brewer's yeast on a canola meal carrier, baked into the food, at three levels
-    ingredients: [brewers-yeast]
-    context: alone
+    # Daniel, 2026-12-04 (verification run): the yeast always came on a canola meal carrier the plain food lacked, so
+    # this is a mix of the two, not yeast alone.
+    ingredients: [brewers-yeast, canola-meal]
+    context: blend
     design: controlled
     result: no-effect
     # Results: "The skin sebum concentration, hydration status, and TEWL values were not affected in the back,

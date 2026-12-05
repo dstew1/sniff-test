@@ -32,19 +32,23 @@ arms:
     # the two groups (p = 0.0168) at the end of the study (D85-112)"; PVAS on D112 2.8 vs 4.2, p = 0.0375;
     # "no significant difference in CADESI-04 between the groups"; "no significant difference for QoL scores";
     # "GA was higher in the PUFA group compared to the placebo group on D112 (p = 0.0078)".
-    domains: { drug-dose: positive, itch-score-secondary: positive, lesion-score-secondary: no-effect, owner-questionnaire-secondary: positive }
+    # Verification run, 2026-12-04: the validated quality-of-life questionnaire didn't differ between groups at any
+    # time point; only the one-question global assessment was higher (p = 0.0078), which the authors call less
+    # reliable. Recorded as no difference.
+    domains: { drug-dose: positive, itch-score-secondary: positive, lesion-score-secondary: no-effect, owner-questionnaire-secondary: no-effect }
     # Methods: "3 mL/10 kg" once a day of "a fish oil containing 180 mg/mL eicosapentaenoic acid (EPA) and 117
     # mg/mL docosahexaenoic acid (DHA)". 0.3 mL per kg x 180 = 54 mg EPA; 0.3 x 117 = 35.1 mg DHA.
     doses:
       - { ingredient: epa, lo: 54, unit: mg, basis: per-kg-bw-day, as_given: "3 mL of fish oil for each 10 kg, once a day. Each mL held 180 mg EPA and 117 mg DHA", source: "Schäfer 2024 full text (0.3 mL per kg x 180 mg)" }
       - { ingredient: dha, lo: 35.1, unit: mg, basis: per-kg-bw-day, source: "Schäfer 2024 full text (0.3 mL per kg x 117 mg)" }
     summary: >-
-      Every dog stayed on its itch drug. By the last 4 weeks, dogs on fish oil needed less of the drug
-      than dogs on paraffin oil (p = 0.0168), the main question. Owners scored less itch at 16 weeks
-      (p = 0.0375) and rated the fish oil dogs better overall. Skin sores and quality of life didn't
-      differ. Every dose change followed a written plan the vets set.
+      Every dog started on an itch drug (oclacitinib), and one dog on fish oil came off it entirely. By
+      the last 4 weeks, dogs on fish oil needed less of the drug than dogs on paraffin oil
+      (p = 0.0168), the main question. Owners scored less itch at 16 weeks (p = 0.0375). Skin sores and
+      quality of life didn't differ. Owners changed the dose at home following a written plan from the
+      vets, and some changes outside the plan were allowed.
 provenance:
-  read: [full-text, abstract]
+  read: [abstract, full-text]
   # Methods: "Owners were instructed to record the daily PVAS and oclacitinib dose in a diary" and "Instructions on
   # how to adjust the dose of oclacitinib were given (Figure 1). Individual variations from the dose adjustment
   # scheme were allowed after consultation with the investigators." Results: "Adverse events were mild polyuria and
@@ -55,5 +59,5 @@ provenance:
     (p = 0.1303). Their dose also fell a little in the first month. Owners rated the coat better
     over time in the fish oil group only; the paper gives no test of coat between the groups. 8 of
     the 22 dogs ate a dry food high in these fats. Read from a copy of the paper.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

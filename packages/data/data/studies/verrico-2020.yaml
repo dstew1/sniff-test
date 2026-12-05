@@ -9,7 +9,8 @@ citation:
   pmid: "32345916"
   doi: "10.1097/j.pain.0000000000001896"
 research_group: baylor-verrico
-population: { type: pet, n: 20, n_smallest_group: 5, condition: Pet dogs with osteoarthritis, in four groups of 5 }
+# Verification run, 2026-12-04: quoted; unquoted, ", in four groups of 5" was silently dropped.
+population: { type: pet, n: 20, n_smallest_group: 5, condition: "Pet dogs with osteoarthritis, in four groups of 5" }
 design: { type: parallel, randomized: "yes", blinding: double, duration_days: 28, measures: [owner-questionnaire, vet-exam], compared_with: placebo }
 quality: null
 funding: { flag: mixed, who: Partly Medterra (the maker) }
@@ -20,6 +21,7 @@ arms:
     context: alone
     design: controlled
     result: no-effect
+    no_between_group_test: true
     doses:
       - { ingredient: cbd, lo: 20, hi: 50, unit: mg, basis: per-dog-day, as_given: "the paper also gives these as 0.5 and 1.2 mg per kg", source: Verrico 2020 full text }
     summary: >-
@@ -27,10 +29,10 @@ arms:
       whether the dogs were tested against placebo, so this counts as no difference until that is
       checked.
 provenance:
-  read: [full-text]
+  read: [abstract, full-text]
   note: >-
     Recorded as no effect by the test every joint trial gets: did the study dogs do better than the
     dogs that didn't get it? A person reading the paper's results should check this one first. The
     trial also tested a liposomal CBD; that group isn't recorded here.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

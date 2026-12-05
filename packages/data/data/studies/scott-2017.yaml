@@ -15,9 +15,11 @@ quality: null
 funding: { flag: unknown }
 arms:
   - id: gluc-chond-plus
-    label: Glucosamine and chondroitin, plus one more ingredient
-    ingredients: [glucosamine, chondroitin]
-    context: combo
+    label: Glucosamine and chondroitin, with avocado and soya extract
+    # Verification run, 2026-12-04: "Glu/CS+; + for additional ingredient". The 2022 joint review (Table 2, ref 52) names it:
+    # "Glucosamine hydrochloride, chondroitin sulphate and avocado and soya unsaponifiables". A mix of three.
+    ingredients: [glucosamine, chondroitin, avocado-soy]
+    context: blend
     design: controlled
     result: no-effect
     domains: { activity-monitor: no-effect, owner-questionnaire: no-effect }
@@ -25,9 +27,11 @@ arms:
       No difference from placebo on an activity collar or on owners' pain scores. Owners' scores
       improved over 90 days in both groups, so owners saw improvement on placebo too.
 provenance:
-  read: [abstract]
+  read: [abstract, via-review]
+  review: barbeau-gregoire-2022
   note: >-
-    The abstract names the product "Glu/CS+", the + being one more ingredient it doesn't name. The
-    amount, how many dogs finished and funding aren't in the abstract.
-status: draft
-verified: null
+    The abstract names the product "Glu/CS+", the + being one more ingredient. The 2022 joint review
+    names it as avocado and soya extract. The amount, how many dogs finished and funding aren't in
+    the abstract.
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

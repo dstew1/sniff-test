@@ -31,5 +31,5 @@ arms:
 provenance:
   read: [abstract]
   note: Blinding, group sizes, the amount in a tablet and funding aren't in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

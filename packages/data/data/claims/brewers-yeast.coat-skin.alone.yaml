@@ -5,19 +5,20 @@ context: alone
 title: Brewer's yeast
 context_label: Added to the food
 summary: >-
-  In 12 healthy lab beagles, food with brewer's yeast didn't change skin water loss, moisture or oil
-  compared with plain food. A trial of a different yeast product found no change in coat scores.
+  Never tested alone. In 12 healthy lab beagles, food with brewer's yeast on a canola meal carrier
+  didn't change skin water loss, moisture or oil compared with plain food, which had neither. A
+  trial of a different yeast product found no change in coat scores.
 dose_parts:
   - label: ""
     ingredients: [brewers-yeast]
 dose_note: The amount of yeast isn't in what we read. It came mixed with canola meal, baked into the food.
-# Research doc Part 7.3. De La Guardia Hidrogo 2025 counts as brewer's yeast alone, as the research doc planned, though
-# the plain food also lacked the canola meal carrier (flagged for Daniel).
+# Daniel, 2026-12-04 (verification run): De La Guardia Hidrogo 2025 is a mix of yeast and its canola meal carrier, since
+# the plain food had neither. It no longer counts toward yeast alone.
 evidence:
-  - { study: de-la-guardia-hidrogo-2025, arm: brewers-yeast, counts: true }
+  - { study: de-la-guardia-hidrogo-2025, arm: brewers-yeast, counts: false, why_not: "The yeast always came on a canola meal carrier that the plain food didn't have, so it wasn't tested alone." }
   - { study: wilson-2022, arm: yeast-product, counts: false, why_not: "A yeast fermentation product, not brewer's yeast. It found no change in coat scores." }
 grade:
-  final: F
+  final: not-graded
   override_reason: null
   history:
     - date: "2026-12-04"
@@ -25,4 +26,9 @@ grade:
       to: F
       by: Daniel
       reason: "Agrees with the rules. The one controlled trial found no difference in the skin's water loss, moisture or oil. Recommended by Claude (AI)."
+    - date: "2026-12-04"
+      from: F
+      to: not-graded
+      by: Daniel
+      reason: "Agrees with the rules. Checking the paper showed the yeast always came on a canola meal carrier the plain food didn't have, so brewer's yeast was never tested alone. Recommended by Claude (AI)."
 status: draft

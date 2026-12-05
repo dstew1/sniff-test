@@ -35,12 +35,12 @@ arms:
       difference either. Dogs on fish oil improved over time. On another secondary question, owners
       of fish oil dogs were happier with the treatment (P = 0.029).
 provenance:
-  read: [full-text]
+  read: [abstract, full-text]
   # Abstract in the full text: owners of fish oil dogs "did significantly better at guessing what group their
   # dogs had been in, compared to the placebo group."
   note: >-
     Recorded as no effect (Daniel's call, 2026-12-03). The owners' happiness with the treatment is
     a secondary question and can't outweigh the four main measures. Owners of fish oil dogs were
     also better at guessing which group their dog was in.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

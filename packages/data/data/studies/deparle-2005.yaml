@@ -23,6 +23,7 @@ arms:
     context: alone
     design: controlled
     result: no-effect
+    no_between_group_test: true
     domains: { vet-exam: no-effect }
     doses:
       - { ingredient: collagen-type-ii, lo: 1, hi: 10, unit: mg, basis: per-dog-day, source: Deparle 2005 abstract }

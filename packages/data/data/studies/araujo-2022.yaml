@@ -46,5 +46,5 @@ provenance:
   read: [abstract, full-text, via-review]
   from_review: [population, design, quality, doses, domains]
   note: Funding from the paper's conflict-of-interest statement on PubMed. Found by the blind read, 2026-12-03.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

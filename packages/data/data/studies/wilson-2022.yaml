@@ -21,11 +21,12 @@ arms:
     ingredients: [yeast-fermentation-product]
     context: alone
     design: controlled
-    result: no-effect
     # Abstract: "TEWL change was lower (P < 0.05) on the back of controls, but lower (P = 0.054) on the ear of SCFP-fed
-    # dogs" and "Other skin and coat measures and scores were not affected by diet." Water loss went different ways at
-    # different spots, so it is recorded as no difference overall; the summary gives both.
-    domains: { coat-score: no-effect, skin-water-loss: no-effect }
+    # dogs" and "Other skin and coat measures and scores were not affected by diet." Verification run, 2026-12-04: the
+    # back was significantly worse on the yeast product; the ear's P = 0.054 isn't a difference. So worse on one
+    # measure (was recorded as no difference overall). The summary gives both.
+    result: negative
+    domains: { coat-score: no-effect, skin-water-loss: negative }
     doses:
       - { ingredient: yeast-fermentation-product, lo: 0.13, unit: g, basis: pct-diet, as_given: "0.13% active yeast fermentation product in the food", source: Wilson 2022 abstract }
     summary: >-

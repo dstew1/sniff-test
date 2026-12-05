@@ -46,5 +46,5 @@ provenance:
   note: >-
     Chapagain 2018 has the same funder project number, lab, diets and one-year design, so the two
     papers may report the same dogs.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

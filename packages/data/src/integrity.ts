@@ -32,9 +32,12 @@ export function checkIntegrity(ds: Dataset): string[] {
     if (!s.citation.pmid && !s.citation.doi && !s.provenance.note)
       problems.push(`study ${s.id}: no PMID or DOI, so add a provenance.note saying how it was checked`);
     // A trial where every dog got something (a drug, another supplement, more of the same) has no dogs that went without it.
-    if (s.design.compared_with && UNCONTROLLED_COMPARISONS.includes(s.design.compared_with))
-      for (const arm of s.arms)
-        if (arm.design === 'controlled') problems.push(`study ${s.id} arm ${arm.id}: compared with ${s.design.compared_with}, so it can't be controlled`);
+    // An arm's own compared_with, when set, says what its other dogs got instead of the study's (Vijarnsorn 2019).
+    for (const arm of s.arms) {
+      const cw = arm.compared_with ?? s.design.compared_with;
+      if (cw && UNCONTROLLED_COMPARISONS.includes(cw) && arm.design === 'controlled') problems.push(`study ${s.id} arm ${arm.id}: compared with ${cw}, so it can't be controlled`);
+      if (arm.no_between_group_test && arm.result !== 'no-effect') problems.push(`study ${s.id} arm ${arm.id}: no test between groups, so its result can only be no-effect`);
+    }
     if (s.design.main_measure && !s.design.measures.includes(s.design.main_measure))
       problems.push(`study ${s.id}: main measure ${s.design.main_measure} is not in its measures`);
   }

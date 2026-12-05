@@ -45,5 +45,5 @@ provenance:
     found no difference. The vet and owners didn't know which oil was given. Itch was scored on a
     0 to 5 scale. Then the itch drug was halved for a month on cannabis oil, with no placebo month to
     compare.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

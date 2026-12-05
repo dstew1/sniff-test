@@ -49,5 +49,5 @@ provenance:
     each group, or who paid. Owners changed the steroid dose by written instructions based on daily
     itch scores. It doesn't say the dogs were pets; owners scored them at home, so they are recorded
     as pet dogs.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

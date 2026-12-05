@@ -15,7 +15,7 @@ population: { type: pet, n: 21, condition: "Dogs with atopic dermatitis, in thre
 # Abstract: "a blinded, placebo-controlled study lasting eight weeks". It doesn't say who was blinded, so this is
 # recorded as single. Dogs were "re-examined after four and eight weeks and scored for pruritus, erythema, oedema,
 # alopecia and self-excoriation".
-design: { type: parallel, randomized: "yes", blinding: single, duration_days: 56, measures: [itch-score, lesion-score], compared_with: placebo }
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 56, measures: [itch-score, lesion-score], compared_with: placebo }
 quality: null
 funding: { flag: unknown }
 arms:
@@ -25,6 +25,7 @@ arms:
     context: combo
     design: controlled
     result: no-effect
+    no_between_group_test: true
     domains: { itch-score: no-effect, lesion-score: no-effect }
     # Abstract: "borage seed oil and fish oil in combination ... to provide 176 mg/kg or 88 mg/kg borage seed oil";
     # "all given supplementary oils orally once daily". The fish oil amount is not given.

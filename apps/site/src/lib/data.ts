@@ -24,7 +24,7 @@ if (problems.length) throw new Error(`Sniff Test data has ${problems.length} pro
 export const ingredientsById = byId(ds.ingredients);
 export const studiesById = byId(ds.studies);
 export const BUILD_DATE = new Date().toISOString().slice(0, 10);
-/** Early preview until every claim is verified: final grade set AND its counted studies checked by a person. */
+/** Early preview until every claim is verified: final grade set AND every study shown for it verified. */
 export const anyDraft = ds.claims.some((c) => c.status !== 'verified');
 export const settledCount = ds.claims.filter((c) => c.grade.final !== null).length;
 
@@ -70,21 +70,22 @@ export function fundingTally(studies: Pick<StudyT, 'funding'>[]): string {
 }
 
 /**
- * The one status every grade carries, in words. "Checked by a person" means a person has set the
- * grade AND checked every study shown for it, counted or not. integrity.ts refuses a verified claim
- * that is missing either, so `status: verified` is the whole test. Everything else is "not yet".
+ * The one status every grade carries, in words. "Verified" means the grade is set AND every study shown for it,
+ * counted or not, has been verified against its sources. integrity.ts refuses a verified claim that is missing
+ * either, so `status: verified` is the whole test. Everything else is "not yet". Who verifies is said on How we
+ * grade (Daniel, 2026-12-04: the label is "Verified" alone; an AI, Claude, does the verifying).
  */
-export const STATUS_WORDS = { checked: 'Checked by a person', unchecked: 'Not yet checked by a person' } as const;
+export const STATUS_WORDS = { checked: 'Verified', unchecked: 'Not yet verified' } as const;
 export const isChecked = (claim: Pick<ClaimT, 'status'>) => claim.status === 'verified';
 export const statusWords = (claim: Pick<ClaimT, 'status'>) => (isChecked(claim) ? STATUS_WORDS.checked : STATUS_WORDS.unchecked);
 export const checkedCount = ds.claims.filter(isChecked).length;
 
-/** Why a grade still says "not yet checked", in one sentence, for the grade history. */
+/** Why a grade still says "not yet verified", in one sentence, for the grade history. */
 export function whyUnchecked(v: Pick<ClaimView, 'claim' | 'uncheckedStudies'>): string {
   const n = v.uncheckedStudies;
-  const studies = n === 1 ? "the study behind it hasn't been checked" : `${n} of the studies behind it haven't been checked`;
+  const studies = n === 1 ? "the study behind it hasn't been verified" : `${n} of the studies behind it haven't been verified`;
   if (v.claim.grade.final === null) return n > 0 ? `Nobody has set this grade yet, and ${studies}.` : 'Nobody has set this grade yet.';
-  return n > 0 ? `A person set this grade, but ${studies} yet.` : "A person set this grade, but the last check of its numbers hasn't been done yet.";
+  return n > 0 ? `This grade is set, but ${studies} yet.` : "This grade is set, but the last check of its numbers hasn't been done yet.";
 }
 
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -122,7 +123,7 @@ export interface ClaimView {
   canada: ReturnType<typeof canadaStatus>;
   funding: string;
   href: string;
-  /** Checked by a person, or not yet. The only status a grade shows. */
+  /** Verified, or not yet. The only status a grade shows. */
   checked: boolean;
   status: string;
   /** Studies shown for this claim, counted or not, that a person hasn't checked yet. */

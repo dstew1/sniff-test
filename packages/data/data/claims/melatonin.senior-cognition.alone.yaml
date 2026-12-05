@@ -17,4 +17,4 @@ grade:
       to: not-graded
       by: Daniel
       reason: "Agrees with the rules. No dog studies. Recommended by Claude (AI)."
-status: draft
+status: verified

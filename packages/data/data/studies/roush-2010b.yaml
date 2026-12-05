@@ -28,5 +28,5 @@ arms:
 provenance:
   read: [abstract]
   note: Group sizes and funding aren't in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

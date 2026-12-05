@@ -41,7 +41,7 @@ export const MEASURE_WORDS: Record<MeasureT, string> = {
   'drug-dose': 'how much itch drug the dogs needed',
   'coat-score': 'a coat score',
   'skin-water-loss': 'how much water the skin lets out (a sign of a weak skin barrier)',
-  'lab-tests': 'blood and hair tests',
+  'lab-tests': 'hair measurements',
 };
 
 /** "thinking tasks", "a force plate and a vet exam", "a, b and c". */
@@ -62,17 +62,19 @@ export const MEASURE_LABELS: Record<MeasureT, string> = {
   'drug-dose': 'Itch drug needed',
   'coat-score': 'Coat',
   'skin-water-loss': 'Skin water loss',
-  'lab-tests': 'Blood and hair tests',
+  'lab-tests': 'Hair measurements',
 };
 
 /** What the other dogs in a trial got, as a sentence after "how it was done". */
 export const COMPARED_WORDS: Record<NonNullable<StudyT['design']['compared_with']>, string> = {
-  placebo: 'The other dogs got a dummy treatment (a placebo).',
+  // Verification run, 2026-12-04: many placebos were oils (corn, olive, sunflower), not dummy pills.
+  placebo: 'The other dogs got a placebo instead: a dummy treatment, or a plain oil such as corn or olive oil.',
   'control-food': 'The other dogs ate a similar food with none of it, or much less of it.',
   untreated: 'The other dogs got nothing.',
   'usual-care': 'Every dog stayed on the same treatment. Only some also got it. There was no placebo.',
-  // A pain drug in the joint trials, an itch drug or an antihistamine in the skin trials.
-  'drug-only': 'The other dogs got a drug instead. There was no placebo.',
+  // A pain drug in the joint trials, an itch drug or an antihistamine in the skin trials. Some of these trials gave
+  // dummy capsules to hide which dogs got what (Alves 2017, Vijarnsorn 2019), so this doesn't say "no placebo".
+  'drug-only': 'The other dogs got a drug instead.',
   'other-supplement': 'The other dogs got another supplement. There was no placebo.',
   'dose-comparison': 'Every dog got some. The groups got different amounts.',
   none: 'The same dogs were followed over time.',

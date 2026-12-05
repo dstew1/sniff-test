@@ -23,4 +23,4 @@ grade:
       to: not-graded
       by: Daniel
       reason: "Agrees with the rules. Only tested inside a mix. Recommended by Claude (AI)."
-status: draft
+status: verified

@@ -8,7 +8,7 @@ citation:
   journal: Vet J
   pmid: "21601500"
   doi: "10.1016/j.tvjl.2011.04.002"
-research_group: cerrato-barcelona
+research_group: noli-italy
 # Abstract: "Six spontaneously Ascaris hypersensitive Beagle dogs were challenged ... before and after a single oral
 # administration of PEA at doses of 3, 10 and 30 mg/kg."
 population: { type: lab, n: 6, condition: "Lab beagles allergic to a roundworm protein. Each dog had skin tests before and after one dose of PEA" }

@@ -43,5 +43,5 @@ provenance:
     it is recorded as mixed. The placebo was sesame oil. A liver blood value (ALP) was above normal
     in 6 of 17 CBD dogs at day 28, 4 of them new; the abstract says 4 of 17. The paper says "4.48
     mg/kg" without saying whether that is CBD alone or CBD with CBDA.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

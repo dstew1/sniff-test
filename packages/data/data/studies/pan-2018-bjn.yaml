@@ -30,7 +30,9 @@ arms:
       - { ingredient: vitamin-e, lo: 8.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
       - { ingredient: vitamin-c, lo: 1.3, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
       - { ingredient: arginine, lo: 390, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
-    summary: Better on problem-solving and spatial tasks. No change in learning.
+    # Verification run, 2026-12-04: the abstract reports better results on the landmark 1 discrimination learning task
+    # and two reversal learning tasks, and no difference on landmark 0 or egocentric discrimination learning.
+    summary: Better on one learning task and two problem-solving tasks. No difference on two other learning tasks.
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, domains]

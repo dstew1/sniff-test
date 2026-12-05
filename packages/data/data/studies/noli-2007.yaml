@@ -8,7 +8,7 @@ citation:
   journal: Vet J
   pmid: "16495095"
   doi: "10.1016/j.tvjl.2005.12.006"
-research_group: noli-cuneo
+research_group: noli-italy
 # Abstract: "Twenty-four dogs with AD were randomly allocated to four groups". Group sizes are not given.
 population: { type: pet, n: 24, condition: "Dogs with atopic dermatitis, in four groups" }
 # Abstract: "treated orally each day for two months" (recorded as 60 days) with "1 mL/10 kg CLA (80% purity), 1

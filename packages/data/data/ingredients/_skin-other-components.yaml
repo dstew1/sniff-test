@@ -21,3 +21,14 @@
   name: Yeast fermentation product
   kind: component
   aliases: [Saccharomyces cerevisiae fermentation product, SCFP]
+# Verification run, 2026-12-04. Benjamin 2026's oil had about as much THC as CBD (section 3.5), so it is not "CBD".
+- id: cannabis-oil-thc
+  name: Full-spectrum cannabis oil with THC
+  kind: component
+  aliases: [cannabis oil]
+# De La Guardia Hidrogo 2025: the yeast always came on this "active carrier"; the plain food had neither (Daniel,
+# 2026-12-04: counted as a mix).
+- id: canola-meal
+  name: Canola meal (the yeast's carrier)
+  kind: component
+  aliases: [functionalized canola meal]

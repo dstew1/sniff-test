@@ -15,7 +15,9 @@ funding: { flag: industry, who: "Hill's (tested its own food)" }
 arms:
   - id: fortified-food
     label: Fortified senior food
-    ingredients: [vitamin-e, vitamin-c, omega-3, l-carnitine, lipoic-acid, fruit-veg]
+    # Verification run, 2026-12-04: Blanchard 2025 Table 5, row [56]: "Vitamins E and C, fruits and vegetables, LA,
+    # ALCAR, omega-3 fatty acids". So acetyl-L-carnitine, not L-carnitine (the pre-check reader was right).
+    ingredients: [vitamin-e, vitamin-c, omega-3, alcar, lipoic-acid, fruit-veg]
     context: diet
     design: controlled
     result: positive
@@ -27,11 +29,10 @@ arms:
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, result]
-  # 2026-12-04: Blanchard 2025 table S2 marks this food with an X under mitochondrial cofactors and gives no
-  # amount or name. L-carnitine and lipoic acid above are not confirmed by what we read.
+  # 2026-12-04: Table S2 marks the cofactors with an X and no amount; Table 5 names them (LA, ALCAR).
   note: >-
-    Not in PubMed and no DOI. Check against the paper itself before marking verified. The review
-    says the food had mitochondrial cofactors but doesn't name them, so the L-carnitine and lipoic
-    acid listed here need checking.
+    Not in PubMed and no DOI. Check against the paper itself before marking verified. The review's
+    Table 5 lists what the food had; its Table S2 gives no amounts for the lipoic acid and
+    acetyl-L-carnitine.
 status: draft
 verified: null

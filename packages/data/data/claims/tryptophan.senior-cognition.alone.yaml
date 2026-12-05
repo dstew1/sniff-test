@@ -23,4 +23,4 @@ grade:
       reason: >-
         Agrees with the rules. It has never been tested on its own, and an F would blame it
         for whole blends failing.
-status: draft
+status: verified

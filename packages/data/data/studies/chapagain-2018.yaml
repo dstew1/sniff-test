@@ -41,5 +41,5 @@ provenance:
     The paper kept the exact diet recipe confidential, so there are no doses. Chapagain 2020 has
     the same funder project number, lab, diets and one-year design, so the two papers may report
     the same dogs.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

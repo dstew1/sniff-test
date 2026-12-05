@@ -38,12 +38,13 @@ arms:
     summary: >-
       After 4 weeks, a staff member's itch scores had fallen more on the postbiotic than on the
       carrier powder alone (p = 0.02), and more dogs' coats improved (p = 0.02). Scratching on collar
-      sensors fell 20% from the start on the postbiotic, but wasn't tested against the other group.
+      sensors fell 20% from the start on the postbiotic; the paper reports no comparison with the other
+      group for scratching.
 provenance:
   read: [abstract, full-text]
   note: >-
     The placebo was the product's own carrier, tapioca maltodextrin. The abstract's "reduced
     scratching by 20%" compares the dogs with their own start, not with the placebo group. The
     analysed groups were smaller than 10 dogs. No side effects were recorded.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }

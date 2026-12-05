@@ -21,6 +21,7 @@ arms:
     context: diet
     design: controlled
     result: no-effect
+    no_between_group_test: true
     doses:
       - { ingredient: omega-3, lo: 3.5, unit: g, basis: pct-diet, as_given: "3.5% fish oil omega-3 fatty acids in the food", source: Roush 2010a abstract }
     summary: >-
@@ -33,5 +34,5 @@ provenance:
     Recorded as no effect by the test every joint trial gets: did the study dogs do better than the
     dogs that didn't get it? The abstract compares each group with itself, not with each other.
     Funding isn't stated in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-04" }
