@@ -12,7 +12,10 @@ research_group: chulalongkorn-soontornvipart
 population: { type: pet, n: 30, condition: "Dogs with knee arthritis, in three groups. Three placebo dogs left the trial as they got worse" }
 design: { type: parallel, randomized: "yes", blinding: double, measures: [owner-questionnaire], compared_with: placebo }
 quality: null
-funding: { flag: industry, who: The CBD supplier (an author founded it) }
+# The paper text we have gives no funding statement. The publisher's Crossref record (saved 2026-12-05,
+# sources\fulltext\39179145-soontornvipart-crossref.json) names Thailand Science Research and Innovation and
+# Chulalongkorn University. Daniel, 2026-12-05: use it. The CBD came from Leapdelab, which an author founded.
+funding: { flag: mixed-company, who: "Thai research funds (Thailand Science Research and Innovation and Chulalongkorn University, per the publisher's record), and the CBD came from a company an author founded" }
 arms:
   - id: krill-oil
     label: Krill oil biscuit
@@ -21,9 +24,11 @@ arms:
     design: controlled
     result: no-effect
     no_between_group_test: true
+    # Reworded 2026-12-05 (verification run): "Owners'" dropped. The abstract says "The Canine Brief Pain
+    # Inventory questionnaire was used" without saying who filled it in.
     summary: >-
-      Owners' pain scores improved over time on krill oil. The abstract gives no krill oil against
-      placebo result, so this counts as no difference until the full paper shows one.
+      Pain scores improved over time on krill oil. The abstract gives no krill oil against placebo
+      result, so this counts as no difference until the full paper shows one.
   - id: cbd-krill
     label: CBD and krill oil biscuit
     ingredients: [cbd, omega-3]
@@ -31,8 +36,10 @@ arms:
     design: controlled
     result: positive
     domains: { owner-questionnaire: positive }
+    # Reworded 2026-12-05 (verification run): "Owners'" dropped, as above. Abstract: "The CBD + krill oil group had
+    # better PIS and PSS scores than the placebo and krill oil groups."
     summary: >-
-      Owners' pain scores were better than on placebo, but no different from krill oil alone.
+      Pain scores were better than on placebo, but no different from krill oil alone.
 provenance:
   read: [abstract]
   # Corrected 2026-12-04 at Daniel's request (abstract): the title says "double-blind randomized

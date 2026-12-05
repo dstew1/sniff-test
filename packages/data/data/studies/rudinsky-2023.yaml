@@ -11,7 +11,7 @@ citation:
 research_group: rudinsky-ohio
 # Abstract: "Eighty-nine dogs with idiopathic diarrhea were included in phase 1". Group sizes aren't in the abstract.
 # Where the dogs came from isn't stated; they had diarrhoea that arose on its own, so they are recorded as pet dogs.
-population: { type: pet, n: 89, condition: "Dogs with a new bout of diarrhoea with no known cause. Some got E. coli Nissle 1917 and some a placebo; the abstract doesn't give how many in each group" }
+population: { type: pet, n: 89, condition: "Dogs with diarrhoea with no known cause. Some got E. coli Nissle 1917 and some a placebo; the abstract doesn't give how many in each group" }
 # Abstract: "prospectively enrolled in a randomized study to receive EcN ... or placebo for 3 days, followed by a
 # 15-day observation phase". Blinding isn't stated. No main measure is named.
 design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 3, measures: [diarrhoea-days, stool-score], compared_with: placebo }

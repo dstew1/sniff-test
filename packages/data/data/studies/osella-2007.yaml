@@ -24,7 +24,9 @@ arms:
       - { ingredient: ginkgo, lo: 10, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
       - { ingredient: vitamin-e, lo: 6.7, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
       - { ingredient: vitamin-b6, lo: 4.1, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S2" }
-    summary: Owners reported improvement in social behaviour, disorientation, sleep, house soiling and activity. There was no comparison group.
+    # Reworded 2026-12-05 (verification run): "Owners" dropped. Blanchard 2025 lists a questionnaire ("Adapted
+    # from other publications") but doesn't say who filled it in.
+    summary: Improvement was reported in social behaviour, disorientation, sleep, house soiling and activity. There was no comparison group.
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, result]

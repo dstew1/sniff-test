@@ -43,5 +43,5 @@ provenance:
     into groups, so one dog could count more than once. The abstract doesn't say the dogs were pets;
     they were patients at a university animal hospital, so they are recorded as pet dogs. It doesn't
     give how many dogs were in each group, how long smectite was given, side effects, or who paid.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

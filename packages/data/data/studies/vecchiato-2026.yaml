@@ -19,7 +19,7 @@ design: { type: crossover, randomized: "yes", blinding: double, duration_days: 6
 quality: null
 # Funding: "This research was funded by Diusa SA, mother Company of Diusapet S.r.l." (the diet's maker).
 # Conflicts: "M.G.C. and G.M. are employed by Diusa Srl Italy."
-funding: { flag: industry, who: "Diusa SA, the parent company of the diet's maker. Two authors work for the company" }
+funding: { flag: company, who: "Diusa SA, the parent company of the diet's maker. Two authors work for the company" }
 arms:
   - id: b-velezensis
     label: Bacillus velezensis DSM 15544 coated on the diet
@@ -47,5 +47,5 @@ provenance:
     The abstract says only that responses "varied"; the results say 7 of 13 dogs did worse on the
     probiotic diet. There was no break between the two diets. Two authors work at a lab that sells
     one of the gut bacteria tests used.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

@@ -50,5 +50,5 @@ provenance:
     didn't either. The paper doesn't say how many dogs were in each group (6 each if equal). A third
     group got beta-glucan with MOS (another yeast fibre), which isn't recorded here. The company that
     makes the beta-glucan paid for the study, yet the paper says the authors have no conflicts.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

@@ -31,7 +31,7 @@ npm run verify    # citation check against PubMed / Crossref (needs internet; de
 npm run build     # check, then build the site into apps/site/dist
 npm run dev       # local dev server on http://localhost:4321
 npm run checklist # build checklist/index.html, the page for checking studies (local only, never deployed)
-npm run mark-verified -- --dry   # which studies an AI verification run would mark verified (drop --dry to mark them)
+npx tsx scripts/mark-verified.ts --dry   # which studies an AI verification run would mark verified (drop --dry to mark them)
 ```
 
 ## Adding research
@@ -46,7 +46,7 @@ npm run mark-verified -- --dry   # which studies an AI verification run would ma
 This is the step that turns "Not yet verified" into "Verified". Since 2026-12-04 an AI (Claude) does it, and How we grade says so.
 
 1. An AI reader goes through every checklist line of a study with the saved papers and writes, for each line, a verdict and the exact words from the source that back it (`match`), or `absent` for a line that says something wasn't reported. The results and the saved papers live outside the repo, because they quote copyrighted papers (by default `../Brainstorm/docs/sniff-test-verification-2026-12-04`, or the folder `SNIFF_VERIFY_DIR` names).
-2. `npm run mark-verified -- --dry` says which studies would pass. `npm run mark-verified` marks them. A study passes only if every line it shows today has a `match` whose quote a script finds in the named file, or an `absent`; anything else keeps it at "Not yet verified". Each mark puts the file back if the data would no longer pass `npm run check`. Then every grade with a final grade and all its studies verified is marked verified too.
+2. `npx tsx scripts/mark-verified.ts --dry` says which studies would pass. (Not `npm run mark-verified -- --dry`: Windows PowerShell 5.1 drops the `--`, so `--dry` never reaches the script and it marks studies for real.) `npm run mark-verified` marks them. A study passes only if every line it shows today has a `match` whose quote a script finds in the named file, or an `absent`; anything else keeps it at "Not yet verified". Each mark puts the file back if the data would no longer pass `npm run check`. Then every grade with a final grade and all its studies verified is marked verified too.
 3. A record changed after it was verified needs its changed lines checked again before the study can be marked.
 
 ## Checking a study by hand

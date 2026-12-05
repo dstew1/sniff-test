@@ -10,7 +10,9 @@ research_group: cancog-toronto
 population: { type: lab, n: 14, ages: 9.2 to 12.8, condition: "Aged lab dogs, two groups of 7" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 55, measures: [tasks] }
 quality: { score: 16, scored_by: Blanchard et al. 2025 }
-funding: { flag: unknown }
+# Paper (journal PDF, saved 2026-12-05): "These studies were conducted under contract from Virbac Animal Health to CanCog
+# Technologies Inc." It never names who sells NOVIFIT. Only `independent` matters to the rules, so no grade moves.
+funding: { flag: company, who: "Virbac Animal Health paid CanCog Technologies to run the studies. One author works for Virbac" }
 arms:
   - id: same
     label: SAMe tablets
@@ -23,8 +25,8 @@ arms:
       - { ingredient: same, lo: 20, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
     summary: Better on problem-solving (executive function) only. No change in learning or memory.
 provenance:
-  read: [via-review]
+  read: [full-text, via-review]
   from_review: [population, design, quality, doses, domains]
   note: Not in PubMed and no DOI. Check against the paper itself before marking verified.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

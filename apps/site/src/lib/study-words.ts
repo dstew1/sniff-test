@@ -122,7 +122,9 @@ export const READ_WORDS: Record<Exclude<StudyT['provenance']['read'][number], 'v
 export const readText = (p: StudyT['provenance']) => p.read.map((r) => (r === 'via-review' ? REVIEW_WORDS[p.review] : READ_WORDS[r])).join(', ');
 
 /** "28 days", or "length not reported" when the paper we read doesn't say. */
-export const lengthText = (days: number | undefined) => (days === undefined ? 'length not reported' : durationText(days));
+/** A study's length as the page shows it. The paper's own words win when it gives no single number. */
+export const lengthText = (days: number | undefined, text?: string) =>
+  text ? text : days === undefined ? 'length not reported' : durationText(days);
 
 /** How an amount reads on a study card: "5 mg per kg a day", "10 mg per dog a day", "3.5% of the food". */
 export function doseBasisText(amount: string, unit: string, basis: StudyT['arms'][number]['doses'][number]['basis']): string {
@@ -133,7 +135,9 @@ export function doseBasisText(amount: string, unit: string, basis: StudyT['arms'
 /** Who paid for one study, as a sentence. The names are on the study's own card. */
 export const FUNDING_WORDS: Record<FundingFlag, string> = {
   industry: 'Paid for by a company that sells it',
+  company: 'Paid for by a company',
   mixed: 'Partly paid for by a company that sells it',
+  'mixed-company': 'Partly paid for by a company',
   independent: 'Paid for independently',
   unknown: "Doesn't say who paid",
 };
@@ -141,7 +145,9 @@ export const FUNDING_WORDS: Record<FundingFlag, string> = {
 /** The label that goes in front of the funder's name on a study card. */
 export const FUNDER_KIND: Record<FundingFlag, string> = {
   industry: 'A company that sells it',
+  company: 'A company',
   mixed: 'Independent money and a company that sells it',
+  'mixed-company': 'Independent money and a company',
   independent: 'Independent',
   unknown: 'Not reported',
 };

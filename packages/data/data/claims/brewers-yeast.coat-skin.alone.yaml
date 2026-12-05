@@ -31,4 +31,4 @@ grade:
       to: not-graded
       by: Daniel
       reason: "Agrees with the rules. Checking the paper showed the yeast always came on a canola meal carrier the plain food didn't have, so brewer's yeast was never tested alone. Recommended by Claude (AI)."
-status: draft
+status: verified

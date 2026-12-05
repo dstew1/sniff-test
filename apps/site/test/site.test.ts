@@ -26,7 +26,7 @@ import {
 import { matchesNames, searchKey } from '../src/lib/find';
 import { POISON_LINES, POISON_LINES_CHECKED_ON } from '../src/lib/poison-lines';
 import { CORRECTIONS_EMAIL, reportHref } from '../src/lib/site';
-import { COMPARED_WORDS, designWords, durationText, howItWasDone } from '../src/lib/study-words';
+import { COMPARED_WORDS, designWords, durationText, howItWasDone, lengthText } from '../src/lib/study-words';
 import { UNCONTROLLED_COMPARISONS } from '@sniff/data';
 import { studyChecks } from '../../../scripts/lib/checking';
 
@@ -222,6 +222,18 @@ test('"paid for by a company that sells it" is only said outright when it is tru
   assert.equal(fundingChip([row('b', 'industry', false)]), 'Paid for by a company that sells it');
   // Two arms of one study are one study.
   assert.equal(fundingChip([row('a', 'unknown'), row('a', 'unknown')]), "Doesn't say who paid");
+  // A company that paid but isn't shown to sell it (2026-12-05): never "that sells it".
+  assert.equal(fundingChip([row('a', 'company')]), 'Paid for by a company');
+  assert.equal(fundingChip([row('a', 'company'), row('b', 'industry')]), 'Paid for by a company');
+  assert.equal(fundingChip([row('a', 'company'), row('b', 'independent')]), 'Partly paid for by a company');
+  assert.equal(fundingChip([row('a', 'mixed-company')]), 'Partly paid for by a company');
+  assert.equal(fundingChip([row('a', 'mixed'), row('b', 'company')]), 'Partly paid for by a company');
+});
+
+test('a length the paper gives only in words is shown in its words', () => {
+  assert.equal(lengthText(undefined, 'Each dog\'s shelter stay, 1 to 168 days'), "Each dog's shelter stay, 1 to 168 days");
+  assert.equal(lengthText(undefined), 'length not reported');
+  assert.equal(lengthText(56), durationText(56));
 });
 
 test('the who-paid count adds up to the number of studies', () => {
@@ -230,6 +242,7 @@ test('the who-paid count adds up to the number of studies', () => {
   assert.equal(fundingTally([s('industry'), s('industry'), s('unknown')]), "2 of 3 by a company that sells it, 1 of 3 doesn't say");
   assert.equal(fundingTally([s('mixed'), s('independent')]), '1 of 2 partly by a company that sells it, 1 of 2 independently');
   assert.equal(fundingTally([s('unknown'), s('unknown')]), "2 of 2 don't say");
+  assert.equal(fundingTally([s('company'), s('mixed-company')]), '1 of 2 by a company, 1 of 2 partly by a company');
   for (const c of ds.claims) {
     const studies = [...new Map(evidenceRows(c, ds).map((r) => [r.study.id, r.study])).values()];
     const counts = [...fundingTally(studies).matchAll(/(\d+) of \d+/g)].map((m) => Number(m[1]));

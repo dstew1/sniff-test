@@ -19,7 +19,12 @@ would_change:
   up: The full paper naming the shorter diarrhoea as its main question and showing it was double-blind, or a second trial that finds a benefit.
   down: A well-run trial that finds no difference.
 grade:
-  final: null
+  final: C
   override_reason: null
-  history: []
+  history:
+    - date: "2026-12-05"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One placebo trial in 89 dogs: diarrhoea ended sooner, but two of its three measures showed no clear difference. Recommended by Claude (AI)."
 status: draft

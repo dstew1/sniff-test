@@ -15,7 +15,8 @@ research_group: cancog-toronto
 population: { type: lab, n: 24, ages: 9.1 to 11.5, condition: "Old lab beagles, two groups of 12" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 191, measures: [tasks] }
 quality: { score: 18, scored_by: Blanchard et al. 2025 }
-funding: { flag: industry, who: Nestlé Purina (author affiliation) }
+# Full text (saved 2026-12-05): "The study was entirely funded by Nestlé Purina Research."
+funding: { flag: company, who: "Paid for entirely by Nestlé Purina Research" }
 arms:
   - id: nutrient-blend
     label: Fish oil, antioxidants, B vitamins and arginine
@@ -34,7 +35,7 @@ arms:
     # and two reversal learning tasks, and no difference on landmark 0 or egocentric discrimination learning.
     summary: Better on one learning task and two problem-solving tasks. No difference on two other learning tasks.
 provenance:
-  read: [via-review]
+  read: [abstract, full-text, via-review]
   from_review: [population, design, quality, doses, domains]
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

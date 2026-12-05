@@ -11,7 +11,9 @@ research_group: cancog-toronto
 population: { type: lab, n: 9, ages: 7 to 12.7, condition: Aged lab beagles }
 design: { type: crossover, randomized: unknown, blinding: unknown, duration_days: 140, measures: [tasks] }
 quality: { score: 14.5, scored_by: Blanchard et al. 2025 }
-funding: { flag: unknown }
+# Reworded 2026-12-05 (verification run): the abstract and PMC front matter have no funding statement; the
+# front matter gives Miolo's workplace as "Innovet Italia srl, Via Einaudi 13, Saccolongo, Italy".
+funding: { flag: unknown, who: "Not stated in what we read. One author works for Innovet Italia" }
 arms:
   - id: senilife
     label: Phosphatidylserine, ginkgo, vitamin E and B6 (Senilife)
@@ -29,5 +31,5 @@ arms:
 provenance:
   read: [abstract, via-review]
   from_review: [population.ages, design.duration_days, quality, doses]
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

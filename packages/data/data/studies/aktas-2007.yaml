@@ -8,9 +8,10 @@ citation:
   journal: Bull Vet Inst Pulawy
 research_group: aktas-ataturk
 # Jensen and Bjørnvad 2019, Table 1: "Adult kennel dogs with lincomycin induced diarrhea (150 mg/kg/d IM until
-# development of diarrhea (Tx 1 and C) or for 10 d (Tx 2)". Search summary of the repository abstract (saved
-# sources\web\search-summaries-arslan2012-aktas2007-kelley2012.txt): "24 dogs, 3 equal groups".
-population: { type: kennel, n: 24, n_smallest_group: 8, ages: adults, condition: "Kennel dogs given an antibiotic (lincomycin) by injection until they got diarrhoea. 8 got S. boulardii once diarrhoea began and 8 got nothing extra" }
+# development of diarrhea (Tx 1 and C) or for 10 d (Tx 2)". The number of dogs isn't in the review. A search
+# summary said "24 dogs, 3 equal groups", but that isn't a primary source, and the review's 70% for the control
+# group doesn't fit 8 dogs. So n and the smallest group are unset (verification, 2026-12-05).
+population: { type: kennel, ages: adults, condition: "Kennel dogs given an antibiotic (lincomycin) by injection until they got diarrhoea. Some got S. boulardii once diarrhoea began and some got nothing extra" }
 # Jensen Table 1: "Controlled trial". Randomizing and blinding aren't stated in what we read. Whether the paper
 # names a main measure isn't in the review, so main_measure is unset (one measure only).
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 10, measures: [diarrhoea-days], compared_with: untreated }
@@ -38,9 +39,10 @@ provenance:
   from_review: [population, design, doses, domains]
   note: >-
     Not in PubMed and no DOI. Known only from a 2019 review's table and a search summary of the
-    paper's abstract; the paper itself wasn't read. The strain isn't named. The two sources give
+    paper's abstract; the paper itself wasn't read. The number of dogs isn't in the review. The
+    strain isn't named. The two sources give
     different spreads for the control group (6.5 days, plus or minus 2.0 or 1.2). A third group got
     S. boulardii with the antibiotic from the start: none of them got diarrhoea, against 70% of
     the dogs with no probiotic, but the review says that was not tested.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

@@ -1,7 +1,8 @@
 // Marks studies and grades as verified from an AI verification run (Daniel, 2026-12-04).
 //
 //   npm run mark-verified             do it
-//   npm run mark-verified -- --dry    say what would happen, change nothing
+//   npx tsx scripts/mark-verified.ts --dry    say what would happen, change nothing
+//   (not `npm run mark-verified -- --dry`: Windows PowerShell 5.1 drops the `--`, and the script then marks for real)
 //
 // Reads one JSON file per study from <verification folder>/results/<study-id>.json and the saved papers from
 // <verification folder>/sources/. The folder sits outside the repo, because the quotes come from copyrighted
@@ -16,7 +17,9 @@ import { AI_VERIFIER, checkStudy, type VerifyStudy } from './lib/ai-verify';
 import { gradeState, studyChecks } from './lib/checking';
 import { commitPlan, planGradeMark, planStudyMark } from './lib/mark-files';
 
-const dry = process.argv.includes('--dry');
+// When PowerShell 5.1 drops the `--`, npm keeps `--dry` as its own setting and passes it on as npm_config_dry.
+// Read that too, so the npm form can never mark for real by mistake (2026-12-05: it did, and was undone).
+const dry = process.argv.includes('--dry') || process.env.npm_config_dry === 'true';
 const root = findDataDir();
 const repo = join(root, '..', '..', '..');
 const dir = process.env.SNIFF_VERIFY_DIR?.trim() ? resolve(repo, process.env.SNIFF_VERIFY_DIR.trim()) : resolve(repo, '..', 'Brainstorm', 'docs', 'sniff-test-verification-2026-12-04');

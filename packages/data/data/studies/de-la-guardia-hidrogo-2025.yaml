@@ -18,7 +18,7 @@ design: { type: crossover, randomized: "yes", blinding: single, duration_days: 3
 quality: null
 # Funding: "The funding for this experiment was provided by Wilbur-Ellis Nutrition". Conflict statement: one author
 # "was employed by Wilbur-Ellis Nutrition".
-funding: { flag: industry, who: "Wilbur-Ellis Nutrition, which employed one author" }
+funding: { flag: company, who: "Wilbur-Ellis Nutrition, which employed one author" }
 arms:
   - id: brewers-yeast
     label: Brewer's yeast on a canola meal carrier, baked into the food, at three levels
@@ -41,5 +41,5 @@ provenance:
     the test is of the yeast and its carrier together. Counted as brewer's yeast on its own, as the
     research doc planned; Daniel may want to call it a mix. The three yeast foods each had 1% of the
     mix; how much of that was yeast isn't in the paper's text we read. No coat score was taken.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

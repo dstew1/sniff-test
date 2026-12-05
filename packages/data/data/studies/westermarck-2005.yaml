@@ -12,11 +12,13 @@ research_group: westermarck-helsinki
 # Abstract: "Fourteen dogs had shown chronic or intermittent diarrhea for more than 1 year"; "Probiotic
 # Lactobacillus rhamnosus GG did not prevent the relapse of diarrhea in any of 9 dogs so treated." Where the dogs came
 # from isn't stated; their diarrhoea arose on its own, so they are recorded as pet dogs.
-population: { type: pet, n: 9, n_enrolled: 14, condition: "Dogs with diarrhoea for over a year that cleared on the antibiotic tylosin but came back when it stopped. 9 were given LGG after tylosin stopped" }
+# Abstract: "did not prevent the relapse of diarrhea in any of 9 dogs so treated": one group of 9.
+population: { type: pet, n: 9, n_enrolled: 14, n_smallest_group: 9, condition: "Dogs with diarrhoea for over a year that cleared on the antibiotic tylosin but came back when it stopped. 9 were given LGG after tylosin stopped" }
 # The LGG step had no comparison group in the abstract. Jensen and Bjørnvad 2019, Table 2, lists it as a
 # "Crossover clinical trial" with "C: no treatment following cessation of tylosin", relapse 100% in both; read here
 # as the same dogs' earlier relapses (research doc Part 2: no comparison, D).
-design: { type: open-label, randomized: "no", blinding: unknown, measures: [diarrhoea-cases], compared_with: none }
+# Jensen 2019 Table 2: LGG given "for up to 1 mo".
+design: { type: open-label, randomized: "no", blinding: unknown, duration_text: Up to a month, measures: [diarrhoea-cases], compared_with: none }
 quality: null
 funding: { flag: unknown, who: "Not in what we read" }
 arms:

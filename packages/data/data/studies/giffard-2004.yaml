@@ -19,7 +19,7 @@ quality: null
 # All four authors list Masterfoods or the WALTHAM Centre (Mars). The colostrum came from Numico. The paper names no
 # funder; the symposium and its proceedings were "sponsored by the WALTHAM Centre for Pet Nutrition, a division of
 # Mars, Inc."
-funding: { flag: unknown, who: "All four authors worked for Mars pet food companies. The paper names no funder; Mars paid for the meeting where it was presented" }
+funding: { flag: unknown, who: "Three authors worked at Masterfoods and one at the WALTHAM Centre for Pet Nutrition, a division of Mars. The paper names no funder; Mars paid for the meeting where it was presented" }
 arms:
   - id: colostrum
     label: Bovine colostrum powder on the food

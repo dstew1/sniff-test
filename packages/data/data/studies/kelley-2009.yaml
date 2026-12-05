@@ -41,5 +41,5 @@ provenance:
     The abstract doesn't say where the dogs came from; a 2019 review says they were young guide dogs.
     The review calls the trial "blinded" without saying who didn't know, and notes the randomizing was
     claimed but not described. The full paper was not found.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

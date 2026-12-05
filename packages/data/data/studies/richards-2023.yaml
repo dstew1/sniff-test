@@ -20,7 +20,9 @@ quality: null
 # Funding: "This project was funded by the Canadian Agricultural Partnership program ... and funding from with Smart
 # Earth Camelina. The kibble was provided by Petcurean". Conflicts: the senior author holds a Champion Petfoods chair
 # and has had funding from pet food makers.
-funding: { flag: mixed, who: "A Canadian government farm program and a camelina oil company. A pet food maker gave the food" }
+# Reworded 2026-12-05 (verification run): the paper doesn't say the program is a government one, or what Smart
+# Earth Camelina sells, so the funders are named as the funding statement names them.
+funding: { flag: mixed-company, who: "The Canadian Agricultural Partnership program and Smart Earth Camelina. Petcurean gave the food" }
 arms:
   - id: flax-oil
     label: Flaxseed oil
@@ -41,9 +43,9 @@ arms:
       in all three groups. The authors put this down to the extra omega-3 fats, and say a placebo
       effect can't be ruled out.
 provenance:
-  read: [full-text]
+  read: [abstract, full-text]
   note: >-
     Before the trial, every dog had 4 weeks on sunflower oil. The trial ran from September to
     January.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

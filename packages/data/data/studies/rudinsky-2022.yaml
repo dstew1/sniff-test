@@ -14,7 +14,9 @@ population: { type: pet, n: 59, condition: "Pet dogs with sudden colitis (diarrh
 # Abstract: "Dogs were randomized into 3 placebo-controlled groups: group 1, easily digestible diet + placebo tablet;
 # group 2, easily digestible diet + metronidazole tablet; and group 3, psyllium-enhanced easily digestible diet +
 # placebo tablet." "enrolled in a 30-day diet trial". Blinding is not stated.
-design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 30, measures: [diarrhoea-days], compared_with: placebo }
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 30, measures: [diarrhoea-days], compared_with: control-food }
+# Verification 2026-12-05: the placebo tablet stood in for metronidazole; both diet groups got it. What the plain-diet
+# dogs went without was psyllium in the food, so the study-level comparison is control-food, as the arm already says.
 quality: null
 # Two of the 12 authors list the Royal Canin Research & Development Center. Who paid is not in the abstract.
 funding: { flag: unknown, who: "Two of the 12 authors work at Royal Canin's research centre. The abstract doesn't say who paid" }
@@ -44,5 +46,5 @@ provenance:
     no psyllium result for these. It doesn't give the amount of psyllium, how many dogs were in each
     group, whether anyone was kept from knowing which diet a dog got, or who paid. The title's
     "superior" is about diet against the antibiotic, not psyllium against the plain diet.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

@@ -41,5 +41,5 @@ provenance:
     Many dogs dropped out, 6 of them because the diet didn't work. The paper says the authors had no
     conflicts of interest, though a company that sells the product shared the grant. Harms aren't
     reported.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

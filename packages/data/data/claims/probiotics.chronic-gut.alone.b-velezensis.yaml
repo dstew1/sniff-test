@@ -18,7 +18,12 @@ would_change:
   up: A well-run trial that finds a benefit.
   down: Nothing lower. This is already the lowest grade.
 grade:
-  final: null
+  final: F
   override_reason: null
-  history: []
-status: draft
+  history:
+    - date: "2026-12-05"
+      from: null
+      to: F
+      by: Daniel
+      reason: "Agrees with the rules. One well-run trial in pet dogs found no difference, and 7 of 13 dogs did worse on it. Recommended by Claude (AI)."
+status: verified

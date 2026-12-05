@@ -41,5 +41,5 @@ provenance:
   note: >-
     Read from the abstract only. It doesn't give the number of dogs, who paid, or who was blinded
     besides the stool scorers. Its conclusion rests on one measure at P = 0.0496.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

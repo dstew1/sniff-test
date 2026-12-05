@@ -56,5 +56,5 @@ provenance:
   note: >-
     The abstract says "placebo", but the paper says the other puppies got nothing extra, and it doesn't
     say anyone was blinded. All puppies came from one breeder. Harms aren't reported.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

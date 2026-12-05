@@ -25,4 +25,4 @@ grade:
       reason: >-
         Agrees with the rules. The pet-dog trial scored 15 on quality, just under the 16
         needed to count as strong, and the lab trial had only 14 dogs.
-status: draft
+status: verified

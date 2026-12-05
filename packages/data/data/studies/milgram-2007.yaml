@@ -12,7 +12,9 @@ research_group: cancog-toronto
 population: { type: lab, n: 12, ages: 7.6 to 8.8, condition: "Aged lab beagles, two groups of 6" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 76, measures: [tasks] }
 quality: { score: 14, scored_by: Blanchard et al. 2025 }
-funding: { flag: unknown }
+# Reworded 2026-12-05 (verification run): the abstract (PMID 17622567) has no funding statement and gives only
+# the first author's workplace ("University of Toronto, Division of Life Sciences"). No full text is saved.
+funding: { flag: unknown, who: Not stated in the abstract }
 arms:
   - id: la-alcar
     label: Lipoic acid + acetyl-L-carnitine
@@ -26,8 +28,8 @@ arms:
       - { ingredient: alcar, lo: 27.5, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
     summary: Better on two spatial learning tests.
 provenance:
-  read: [via-review]
+  read: [abstract, via-review]
   from_review: [population, design, quality, doses, domains]
   note: The review marks memory as not tested, but the abstract reports a memory task with no significant change.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

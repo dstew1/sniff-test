@@ -8,10 +8,13 @@ citation:
   journal: Vet J
   pmid: "21601500"
   doi: "10.1016/j.tvjl.2011.04.002"
-research_group: noli-italy
+# Shares no author with Noli 2007 or 2015 (Barcelona authors). Own group, Daniel 2026-12-05.
+research_group: cerrato-barcelona
 # Abstract: "Six spontaneously Ascaris hypersensitive Beagle dogs were challenged ... before and after a single oral
 # administration of PEA at doses of 3, 10 and 30 mg/kg."
-population: { type: lab, n: 6, condition: "Lab beagles allergic to a roundworm protein. Each dog had skin tests before and after one dose of PEA" }
+# Reworded 2026-12-05 (verification run): "Lab" dropped from the condition. The abstract says "Six spontaneously
+# Ascaris hypersensitive Beagle dogs" and never calls them a lab or research group.
+population: { type: lab, n: 6, condition: "Beagles allergic to a roundworm protein. Each dog had skin tests before and after one dose of PEA" }
 design: { type: open-label, randomized: unknown, blinding: unknown, measures: [lesion-score], compared_with: none }
 quality: null
 funding: { flag: unknown }

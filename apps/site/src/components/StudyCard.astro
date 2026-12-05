@@ -11,6 +11,8 @@ interface Props {
   rows: (EvidenceRow & { claim: ClaimT })[];
 }
 const { study, rows } = Astro.props;
+/** The length sits after a comma in the heading ("773 kennel dogs, each dog's shelter stay"), so it starts lower case. */
+const midSentence = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const armIds = [...new Set(rows.map((r) => r.armId))];
 const arms = armIds.map((id) => study.arms.find((a) => a.id === id)!);
 const q = qualityBand(study.quality?.score);
@@ -54,7 +56,7 @@ const link = study.citation.pmid
 <details id={`study-${study.id}`} class="study card">
   <summary>
     <span class="num muted" style="font-size: 13px">{study.citation.short}</span>
-    <h3>{dogsText(study.population)}, {lengthText(study.design.duration_days)}</h3>
+    <h3>{dogsText(study.population)}, {midSentence(lengthText(study.design.duration_days, study.design.duration_text))}</h3>
     <span class="row" style="--gap: 6px 8px">
       {results.map((r) => <span class={`arm-result ${r === 'negative' ? 'arm-result--negative' : ''}`}>{RESULT_WORDS[r]}</span>)}
       {unused && <span class="arm-result arm-result--quiet">Not used for the grade</span>}

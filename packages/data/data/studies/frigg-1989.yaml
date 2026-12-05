@@ -12,7 +12,8 @@ research_group: frigg-1989
 # loss of hair, scaly skin, pruritus or dermatitis."
 population: { type: pet, n: 119, n_smallest_group: 119, condition: "Dogs with coat or skin problems (dull coat, brittle hair, hair loss, scaly skin, itch or inflamed skin), treated by vets in practice. Dogs that needed other treatment, such as steroids, were left out" }
 # A case series from practices: every dog got biotin, for 3 to 5 weeks. Vets reported the outcome.
-design: { type: open-label, randomized: "no", blinding: none, measures: [vet-exam], compared_with: none }
+# Abstract: "for 3 to 5 weeks".
+design: { type: open-label, randomized: "no", blinding: none, duration_text: 3 to 5 weeks, measures: [vet-exam], compared_with: none }
 quality: null
 funding: { flag: unknown }
 arms:
@@ -28,9 +29,13 @@ arms:
       - { ingredient: biotin, lo: 0.5, unit: mg, basis: per-kg-bw-day, as_given: "About 5 mg per 10 kg of body weight a day", source: Frigg 1989 abstract }
     # Abstract: "In 60% of the cases all symptoms were reported to be cured ... in a further 31% an improvement was
     # noted; in only 9% no effect was recorded." Poodles: "no response in 6 out of 11 cases".
+    # Reworded 2026-12-05 (verification run): "Vets reported" and "did worst" dropped. The abstract says results
+    # "were reported" without saying by whom, and gives Poodles as an example: "e.g. in Poodles the response was
+    # lower (no response in 6 out of 11 cases) than in Alsatians".
     summary: >-
-      Every dog got biotin for 3 to 5 weeks; no group went without it. Vets reported 60% of dogs
-      cured, 31% better and 9% no change. Poodles did worst: 6 of 11 showed no change.
+      Every dog got biotin for 3 to 5 weeks; no group went without it. Outcomes were reported as 60%
+      of dogs cured, 31% better and 9% no change. Poodles did less well than Alsatians: 6 of 11
+      showed no change.
 provenance:
   read: [abstract]
   note: >-

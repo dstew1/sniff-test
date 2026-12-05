@@ -131,6 +131,11 @@ export const Study = z.object({
     blinding: z.enum(['double', 'single', 'none', 'unknown']),
     /** For a trial where each dog got both, the length of one turn. Unset = not reported in what was read. */
     duration_days: z.number().int().positive().optional(),
+    /**
+     * The paper's own words when it gives no single length ("each dog's shelter stay, 1 to 168 days"; "3 to 5 weeks").
+     * Shown instead of duration_days, which stays unset (Daniel, 2026-12-05). Not used in grading.
+     */
+    duration_text: z.string().min(1).optional(),
     measures: z.array(Measure).min(1),
     /** The measure the trial named as its main one, if it named one. */
     main_measure: Measure.optional(),
@@ -138,7 +143,11 @@ export const Study = z.object({
   }),
   /** Score on the modified CAMARADES checklist from Blanchard et al. 2025. null when not scored. */
   quality: z.object({ score: z.number().min(0).max(30), scored_by: z.string().min(1) }).nullable(),
-  funding: z.object({ flag: z.enum(['industry', 'independent', 'mixed', 'unknown']), who: z.string().optional() }),
+  /**
+   * industry / mixed: a company that sells it paid (all or part). company / mixed-company: a company paid, but what we
+   * read doesn't say it sells what was tested (Daniel, 2026-12-05). Only `independent` matters to the grading rules.
+   */
+  funding: z.object({ flag: z.enum(['industry', 'company', 'independent', 'mixed', 'mixed-company', 'unknown']), who: z.string().optional() }),
   arms: z.array(Arm).min(1),
   provenance: z.object({
     read: z.array(z.enum(['abstract', 'full-text', 'via-review'])).min(1),

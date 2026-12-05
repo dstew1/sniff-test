@@ -33,5 +33,5 @@ provenance:
   read: [abstract, via-review]
   from_review: [population.ages, quality]
   note: Randomized per PubMed's publication type (Randomized Controlled Trial); the abstract doesn't say.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

@@ -12,7 +12,7 @@ research_group: rodriguez-madrid
 # Methods: recruited "at a Labrador Retriever breeding center in Madrid", "5 ± 1 weeks old". Results: "49 healthy
 # Labrador Retriever puppies were enrolled ... including one animal enrolled to replace a puppy that died"; "All final
 # Day 42 analyses were therefore conducted on 48 puppies (12 per group)".
-population: { type: kennel, n: 48, n_enrolled: 49, n_smallest_group: 12, ages: about 5 weeks at the start,condition: "Healthy Labrador puppies at one breeder, from weaning. 12 got CECT 30021, 12 CECT 30022, 12 both and 12 a placebo" }
+population: { type: kennel, n: 48, n_enrolled: 49, n_smallest_group: 12, ages: about 5 weeks at the start,condition: "Healthy Labrador puppies at one breeder, from weaning. 12 got CECT 30021, 12 CECT 30022, 12 both and 13 a placebo (one died and was replaced)" }
 # Methods: "allocated to four treatment groups ... using a balanced allocation schedule ensuring equal sex
 # distribution" (the word random doesn't appear, so unknown); "Assignment codes were sequentially numbered and
 # concealed from investigators, breeders, and laboratory staff, who remained blinded". "Treatment lasted for six
@@ -22,7 +22,7 @@ quality: null
 # Funding: grant AGL2016-75476-R; "this study received funding from Heel GmbH. The funder was involved in the study
 # design, manuscript preparation, and the decision to publish ... S.D. served as a paid consultant for Heel GmbH.
 # M.W. is an employee of Heel GmbH." The strains "were obtained from Heel GmbH".
-funding: { flag: mixed, who: "A Spanish government grant and Heel GmbH, the company that supplied the strains. One author works for Heel and another was paid by it" }
+funding: { flag: mixed-company, who: "A Spanish government grant and Heel GmbH, the company that supplied the strains. One author works for Heel and another was paid by it" }
 arms:
   # Results, day 42: "All placebo-treated puppies showed a shift toward harder and drier stools, with a fecal score
   # of 2 in 6 animals and a fecal score of 1 in 6 animals"; probiotic puppies "maintained normal stool" (Kruskal-
@@ -79,5 +79,5 @@ provenance:
     had fewer gut infections and needed fewer antibiotics, but these were only counted, never tested.
     One placebo puppy died of gastroenteritis and was replaced. The paper says the company had no role
     in the analysis, yet lists a paid consultant among those who did it.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

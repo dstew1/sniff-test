@@ -42,5 +42,5 @@ provenance:
     on was not a clear difference (P = .09). The abstract doesn't give the amount of cellulose, what
     the control dogs got, how many dogs were in each group, who didn't know which dogs got what, or
     who paid. One author works at a pet nutrition consultancy.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

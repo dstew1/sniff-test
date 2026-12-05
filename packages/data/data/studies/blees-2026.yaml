@@ -15,7 +15,7 @@ quality: null
 # Corrected 2026-12-04 at Daniel's request (abstract, conflict of interest statement): "the PhD study by
 # NRB which is funded by Darling Ingredients. CV and EPK are employees of Sonac, by Darling Ingredients."
 # The abstract doesn't say Darling makes or sells this collagen, so "(the maker)" is gone.
-funding: { flag: industry, who: "Darling Ingredients, which pays for the lead author's PhD and employs two authors" }
+funding: { flag: company, who: "Darling Ingredients, which pays for the lead author's PhD and employs two authors" }
 arms:
   - id: collagen-food
     label: Food with collagen peptides
@@ -33,5 +33,5 @@ provenance:
     Counted as collagen peptides tested alone (Daniel's call, 2026-12-03): the control food was the
     same food without the collagen. The amount isn't in the abstract. The abstract doesn't say the
     dogs were pets; they had arthritis that arose on its own, so they are recorded as pet dogs.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

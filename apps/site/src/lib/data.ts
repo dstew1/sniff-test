@@ -50,7 +50,11 @@ export function fundingChip(rows: EvidenceRow[]): string {
   const flags = [...new Map(use.map((r) => [r.study.id, r.funding])).values()];
   if (!flags.length) return 'No studies';
   if (flags.every((f) => f === 'industry')) return FUNDING_WORDS.industry;
-  if (flags.some((f) => f === 'industry' || f === 'mixed')) return FUNDING_WORDS.mixed;
+  // "A company" without "that sells it" when any of those companies isn't shown to sell it (2026-12-05).
+  const company = (f: FundingFlag) => f === 'industry' || f === 'company';
+  if (flags.every(company)) return FUNDING_WORDS.company;
+  if (flags.some((f) => company(f) || f === 'mixed' || f === 'mixed-company'))
+    return flags.every((f) => f !== 'company' && f !== 'mixed-company') ? FUNDING_WORDS.mixed : FUNDING_WORDS['mixed-company'];
   if (flags.every((f) => f === 'independent')) return FUNDING_WORDS.independent;
   return flags.some((f) => f === 'independent') ? "Not every study says who paid" : flags.length === 1 ? FUNDING_WORDS.unknown : "The studies don't say who paid";
 }
@@ -63,7 +67,9 @@ export function fundingTally(studies: Pick<StudyT, 'funding'>[]): string {
   const of = (k: number) => `${k} of ${total}`;
   const parts: string[] = [];
   if (n('industry')) parts.push(`${of(n('industry'))} by a company that sells it`);
+  if (n('company')) parts.push(`${of(n('company'))} by a company`);
   if (n('mixed')) parts.push(`${of(n('mixed'))} partly by a company that sells it`);
+  if (n('mixed-company')) parts.push(`${of(n('mixed-company'))} partly by a company`);
   if (n('independent')) parts.push(`${of(n('independent'))} independently`);
   if (n('unknown')) parts.push(`${of(n('unknown'))} ${n('unknown') === 1 ? "doesn't" : "don't"} say`);
   return parts.join(', ');

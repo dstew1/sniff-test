@@ -18,7 +18,12 @@ would_change:
   up: A trial that compares LGG with a placebo and finds a benefit.
   down: A trial that compares LGG with a placebo and finds no difference.
 grade:
-  final: null
+  final: D
   override_reason: null
-  history: []
+  history:
+    - date: "2026-12-05"
+      from: null
+      to: D
+      by: Daniel
+      reason: "Agrees with the rules. Only one study, with no comparison group: it didn't stop diarrhoea coming back in any of 9 dogs. Recommended by Claude (AI)."
 status: draft

@@ -14,11 +14,12 @@ research_group: guide-dogs-uk
 # capsules (416 A and 382 B)". Abstract: 419 synbiotic and 412 placebo puppies allocated.
 # Recorded as kennel, not pet: the puppies belong to an assistance-dog charity and live in volunteer homes (Gut brief;
 # a smaller call the main session is taking to Daniel). It doesn't move the grade.
-population: { type: kennel, n: 798, n_enrolled: 831, n_smallest_group: 382, ages: 5 to 10 weeks, condition: "Puppies bred by an assistance-dog charity, raised in volunteer homes and the charity's centre. Litters got SF68 with a prebiotic or a placebo from 5 to 10 weeks of age" }
+population: { type: kennel, n: 798, n_enrolled: 831, n_smallest_group: 382, ages: 5 to 10 weeks, condition: "Puppies bred by an assistance-dog programme, raised in volunteer homes and the programme's centre. Litters got SF68 with a prebiotic or a placebo from 5 to 10 weeks of age" }
 # Methods: "All puppies from a litter were allocated ... on a random basis"; "the researcher, all staff and puppy
 # raisers were blinded until the data analysis was complete". Main objective (1): diarrhoea from the nest to about
 # 10 weeks; the power analysis was based on diarrhoea yes or no.
-design: { type: parallel, randomized: "yes", blinding: double, measures: [diarrhoea-cases], main_measure: diarrhoea-cases, compared_with: placebo }
+# Full text: one capsule a day "commencing at 5 weeks and 1 day of age ... until 10 weeks of age": 34 days.
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 34, measures: [diarrhoea-cases], main_measure: diarrhoea-cases, compared_with: placebo }
 quality: null
 funding: { flag: unknown, who: "No funding statement in the paper. The capsules came from a supplier it doesn't name. The authors declare no conflicts" }
 arms:
@@ -38,7 +39,7 @@ arms:
       - { ingredient: sf68, lo: 2000000000, unit: CFU, basis: per-dog-day, as_given: "One capsule a day from 5 to 10 weeks of age: 2 billion CFU with a prebiotic of FOS and gum arabic", source: Moxon 2026 full text }
     summary: >-
       Puppies on the capsule were no less likely to get diarrhoea than puppies on placebo, in the nest
-      or at the charity's centre. Gut disease in the first year (35.3% against 38.3%) and skin allergy
+      or at the programme's centre. Gut disease in the first year (35.3% against 38.3%) and skin allergy
       didn't differ either.
 provenance:
   read: [abstract, full-text]
@@ -46,7 +47,7 @@ provenance:
     Litters, not single puppies, were randomized. 116 more puppies got no capsule, but they weren't
     picked at random, so they aren't used here. The abstract says few puppies dropped out; 30 of the
     33 who did were in the placebo group. Diarrhoea at the centre was recorded per litter, not per
-    puppy. Recorded as kennel dogs because the charity owns them, though they live in volunteer
+    puppy. Recorded as kennel dogs because the programme owns them, though they live in volunteer
     homes; this doesn't change the grade.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

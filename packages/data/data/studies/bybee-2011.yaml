@@ -16,7 +16,8 @@ population: { type: kennel, n: 182, n_smallest_group: 80, condition: "Stray or g
 # so randomized: no (blind read 1). "The investigators were blinded to which capsule contained SF68; the individual
 # scoring the feces was blinded". Hypothesis: dogs on SF68 "less likely to have diarrhea of ≥2 days duration".
 # Each period ran 4 weeks, but each dog took it only for its stay, so no single length is given.
-design: { type: parallel, randomized: "no", blinding: double, measures: [diarrhoea-cases], main_measure: diarrhoea-cases, compared_with: placebo }
+# Full text: each dog took part for its shelter stay of 2 to 7 days, inside 4-week treatment periods.
+design: { type: parallel, randomized: "no", blinding: double, duration_text: "Each dog's shelter stay, 2 to 7 days", measures: [diarrhoea-cases], main_measure: diarrhoea-cases, compared_with: placebo }
 quality: null
 funding: { flag: industry, who: "Nestlé Purina PetCare, which sells the product, paid for it" }
 arms:
@@ -32,7 +33,7 @@ arms:
     doses:
       # Methods: "The daily dose of SF68 was approximately 1 g"; capsules "determined to contain 2.1 × 10^9
       # colony-forming units/g".
-      - { ingredient: sf68, lo: 2100000000, unit: CFU, basis: per-dog-day, as_given: "About 1 g a day of a powder with 2.1 billion CFU per gram, on the food", source: Bybee 2011 full text }
+      - { ingredient: sf68, lo: 2100000000, unit: CFU, basis: per-dog-day, as_given: "About 1 g a day, from capsules with 2.1 billion CFU per gram, given with food", source: Bybee 2011 full text }
     summary: >-
       Only 1 dog in each group had diarrhoea for 2 days or more, so there was no difference. Any
       diarrhoea at all was about as common on SF68 (9.8%) as on placebo (12.5%). Most dogs stayed only
@@ -42,5 +43,5 @@ provenance:
   note: >-
     Dogs were given SF68 or placebo by room, not one by one at random. Diarrhoea was rare, so this
     trial couldn't show a small benefit. The same study found fewer cats with long diarrhoea on SF68.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

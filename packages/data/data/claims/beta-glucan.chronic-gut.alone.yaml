@@ -23,7 +23,12 @@ would_change:
   up: A placebo trial in pet dogs that finds better stools or disease scores on beta-glucan.
   down: One more placebo trial that finds no difference.
 grade:
-  final: null
+  final: C
   override_reason: null
-  history: []
+  history:
+    - date: "2026-12-05"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. A small placebo trial found no difference. A trial that compared it only with other treatments found scores fell fastest on it. Recommended by Claude (AI)."
 status: draft

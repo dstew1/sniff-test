@@ -40,5 +40,5 @@ provenance:
     factor were older and more placebo dogs were vomiting blood. It doesn't name the product, say how
     much antisecretory factor the additive held, or say who paid. It says "double-blinded" without
     saying who was kept from knowing which dogs got what.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

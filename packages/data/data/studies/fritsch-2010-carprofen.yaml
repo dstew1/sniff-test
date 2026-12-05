@@ -12,7 +12,8 @@ research_group: hills-fish-oil
 population: { type: pet, n: 131, condition: "Pet dogs with long-term arthritis, on a pain drug (carprofen), at 33 vet clinics" }
 design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 84, measures: [vet-exam, owner-questionnaire], compared_with: control-food }
 quality: null
-funding: { flag: industry, who: "Hill's Pet Nutrition (author affiliation)" }
+# Abstract only: no funding statement; the first author works at Hill's. Flag unknown (2026-12-05), like kelley-2009.
+funding: { flag: unknown, who: "Not stated in the abstract. The first author works at Hill's Pet Nutrition" }
 arms:
   - id: fish-oil-food
     label: Food with fish oil omega-3
@@ -26,5 +27,5 @@ arms:
 provenance:
   read: [abstract]
   note: Blinding, group sizes and the amount of fish oil aren't in the abstract. The result is about the pain drug dose, so no per-measure result is recorded.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

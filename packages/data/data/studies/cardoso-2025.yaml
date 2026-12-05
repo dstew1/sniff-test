@@ -28,10 +28,11 @@ arms:
     domains: { lesion-score: positive }
     doses:
       - { ingredient: lgg, lo: 1000000000, unit: CFU, basis: per-dog-day, as_given: "1 billion CFU a day", source: Cardoso 2025 abstract }
+    # Reworded 2026-12-05 (verification run): "vets'", "Owners'" and "After 90 days" dropped. The abstract
+    # doesn't say who scored either scale, and gives "days 0, 45, and 90" without saying when the difference was seen.
     summary: >-
-      After 90 days, vets' skin sore scores fell more on LGG than on placebo (p < 0.01). Owners' itch
-      scores improved only in the LGG group, but the abstract gives no test of itch between the
-      groups.
+      Over 90 days, skin sore scores fell more on LGG than on placebo (p < 0.01). Itch scores
+      improved only in the LGG group, but the abstract gives no test of itch between the groups.
 provenance:
   read: [abstract]
   note: >-

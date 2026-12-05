@@ -20,7 +20,9 @@ design: { type: parallel, randomized: "yes", blinding: single, duration_days: 56
 quality: null
 # Funding: "no financial support was received for the research and/or publication of this article." Conflicts:
 # "WW, LX, XW, and XM were employed by Chongqing Sweet Pet Products Co., Ltd."
-funding: { flag: industry, who: "No outside money. Four of the seven authors work for a pet snack company" }
+# Reworded 2026-12-05 (verification run): "a pet snack company" became the company's own name. The paper doesn't
+# say what Chongqing Sweet Pet Products makes or sells, or that it made the test snacks.
+funding: { flag: company, who: "No outside money. Four of the seven authors work for a pet products company (Chongqing Sweet Pet Products)" }
 arms:
   - id: krill-oil
     label: Krill oil in a snack
@@ -43,12 +45,12 @@ arms:
       A blinded coat score after 8 weeks didn't differ from dogs given the same snack without krill
       oil (p = 0.310). Under a microscope, the scales on new hairs were thinner in the krill oil dogs.
 provenance:
-  read: [full-text]
+  read: [abstract, full-text]
   note: >-
     The amount was very small: about 1.3 to 1.4 mg of EPA per kg of body weight a day for these
     dogs (they averaged 14.2 kg), far less than in the itchy skin trials. The paper's two figures
     for the amount don't quite agree.
     The abstract says more krill oil dogs had an ideal coat score, but the paper gives no test for
     that.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

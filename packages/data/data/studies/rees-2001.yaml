@@ -14,7 +14,9 @@ population: { type: pet, n: 18, condition: "Healthy dogs, in two groups: flax se
 # Abstract: "Skin and hair coat were evaluated in a double-blinded fashion using a numeric scoring system"; "a
 # 1-month supplementation". The exact length in days and randomization are not in the abstract. Every dog got a
 # seed, so no dogs went without one.
-design: { type: parallel, randomized: unknown, blinding: double, measures: [coat-score], compared_with: other-supplement }
+# 2026-12-05 (verification run): length set from "a 1-month supplementation with either flax seed or sunflower
+# seed", recorded as 30 days (as Abba 2005's 2-month trial is recorded as 60).
+design: { type: parallel, randomized: unknown, blinding: double, duration_days: 30, measures: [coat-score], compared_with: other-supplement }
 quality: null
 funding: { flag: unknown }
 arms:

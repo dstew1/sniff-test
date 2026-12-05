@@ -50,5 +50,5 @@ provenance:
     both oils and didn't improve significantly either. The abstract doesn't say who was blinded or
     who paid. It doesn't say the dogs were pets; owners scored itch at home, so they are recorded as
     pet dogs.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

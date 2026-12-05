@@ -13,8 +13,10 @@ research_group: zinpro
 # finished both periods isn't stated, so the smallest group is left unset.
 population: { type: pet, n: 27, condition: "Pet dogs with long-term itchy skin (atopic dermatitis), all on ciclosporin or a steroid. Each dog had 12 weeks on each product" }
 # Abstract: "A 24 week, randomized, double-blinded, controlled study with crossover at week 12". Compared with the same
-# fatty acid and biotin product without zinc, which counts as a placebo (research doc 7.1, item 6).
-design: { type: crossover, randomized: "yes", blinding: double, duration_days: 84, measures: [drug-dose, lesion-score, itch-score], compared_with: placebo }
+# fatty acid and biotin product without zinc. Daniel, 2026-12-05: record it as usual-care (every dog got the fatty acid
+# and biotin product; only some also got zinc), not "placebo", which the page words as a dummy treatment or plain oil.
+# Still a comparison with dogs that didn't get zinc, so the grade is unchanged (checked).
+design: { type: crossover, randomized: "yes", blinding: double, duration_days: 84, measures: [drug-dose, lesion-score, itch-score], compared_with: usual-care }
 quality: null
 funding: { flag: unknown, who: "Not stated. One author works for Zinpro, which makes zinc methionine" }
 arms:
@@ -39,5 +41,5 @@ provenance:
     Counted as zinc tested alone: the only difference between the two products was the zinc (the
     Blees 2026 rule from Joints). The amount of zinc isn't in the abstract. 78% of the dogs were
     treated for skin infections during the study. How many dogs finished isn't in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

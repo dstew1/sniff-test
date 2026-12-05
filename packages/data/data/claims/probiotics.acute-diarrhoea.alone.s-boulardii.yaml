@@ -7,7 +7,8 @@ title: Saccharomyces boulardii
 context_label: On its own
 summary: >-
   In kennel dogs given diarrhoea by an antibiotic, it lasted 2.9 days on S. boulardii against 6.5 days
-  without. Only 8 dogs a group, known only from a review. The study didn't name the strain.
+  without. One small trial, known only from a review that doesn't give the number of dogs. The study
+  didn't name the strain.
 dose_parts:
   - label: ""
     ingredients: [s-boulardii]
@@ -19,7 +20,14 @@ would_change:
   up: A well-run trial in pet dogs with a bout of diarrhoea that finds a benefit.
   down: A well-run trial that finds no difference.
 grade:
-  final: null
+  final: C
   override_reason: null
-  history: []
-status: draft
+  history:
+    - date: "2026-12-05"
+      from: null
+      to: C
+      by: Daniel
+      # Corrected 2026-12-05, same day: the sign-off text said "8 dogs a group", which came from a search summary,
+      # not a primary source. The grade doesn't change. Daniel told in the session.
+      reason: "Agrees with the rules. One small trial, known only from a review, found diarrhoea from an antibiotic ended sooner. Recommended by Claude (AI)."
+status: verified

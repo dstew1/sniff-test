@@ -23,7 +23,12 @@ would_change:
   up: A randomized, double-blind trial from another group that finds fewer puppies get diarrhoea.
   down: A well-run trial that finds no difference.
 grade:
-  final: null
+  final: C
   override_reason: null
-  history: []
-status: draft
+  history:
+    - date: "2026-12-05"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. Two trials at one breeder found fewer gut upsets in puppies. One research group, kennel dogs only. Recommended by Claude (AI)."
+status: verified

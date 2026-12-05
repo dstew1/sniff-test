@@ -189,8 +189,9 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
     key: 'design.duration_days',
     group: about,
     label: 'How long',
-    value:
-      study.design.duration_days === undefined
+    value: study.design.duration_text
+      ? `${study.design.duration_text} (the paper gives no single length)`
+      : study.design.duration_days === undefined
         ? 'Not reported in what we read (the page says "length not reported")'
         : `${study.design.duration_days} days (the page says "${lengthText(study.design.duration_days)}")`,
     where: where('design.duration_days'),

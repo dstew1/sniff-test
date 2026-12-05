@@ -39,5 +39,5 @@ provenance:
     p-value for the skin sore result. Vitamin E levels in the blood were higher on vitamin E. The
     abstract doesn't say the dogs were pets; they had skin disease that arose on its own, so they are
     recorded as pet dogs. Funding isn't in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

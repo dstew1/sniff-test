@@ -16,7 +16,8 @@ population: { type: kennel, n: 773, n_smallest_group: 374, condition: "Healthy d
 # animal shelter and the monitor were blinded to capsule contents." "The primary outcome measure, the incidence of
 # diarrhea, was analyzed by comparing ... mean percentage of days scored as diarrhea". Each dog took it for its whole
 # stay: "1 to 168 days (median, 16.5 days)" and "1–148 days (median, 16 days)", so no single length is given.
-design: { type: parallel, randomized: "yes", blinding: double, measures: [diarrhoea-cases], main_measure: diarrhoea-cases, compared_with: placebo }
+# Full text: the capsule was given "throughout the dog's stay": 1 to 168 days, median 16.5 and 16 by group.
+design: { type: parallel, randomized: "yes", blinding: double, duration_text: "Each dog's shelter stay, 1 to 168 days", measures: [diarrhoea-cases], main_measure: diarrhoea-cases, compared_with: placebo }
 quality: null
 # Conflict of Interest Declaration: "Lindsay Rose is an employee of Probiotics International Ltd." Acknowledgments:
 # "Thanks also to Protexin Veterinary for manufacturing and donating both the active product and placebo product."
@@ -48,5 +49,5 @@ provenance:
     The abstract swaps two P values; the results section is used here. A lab found about 8 times the
     labelled number of bacteria in the capsules. People with no tie to the company did the recruiting,
     data and statistics.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

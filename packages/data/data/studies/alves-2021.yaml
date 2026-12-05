@@ -43,5 +43,5 @@ provenance:
     The paper says 22 dogs, but its 50%, 40% and 10% split doesn't fit 22 dogs (it fits 20), and it
     says four breeds but lists three. How many dogs finished isn't stated. The dose was 4
     tablespoons of powder for every dog, whatever its size, with no weight in grams.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

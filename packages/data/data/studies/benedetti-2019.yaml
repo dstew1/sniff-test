@@ -9,7 +9,10 @@ citation:
   doi: "10.1016/j.jveb.2019.07.003"
 research_group: camerino
 population: { type: kennel, n: 23, ages: 10 to 16, condition: Aged kennel dogs }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 731, measures: [tasks] }
+# Camerino repository record of the paper (saved 2026-12-05): "Twenty-four aged dogs,sheltered in the same kennel,
+# were randomly assigned"; tested "after 4, 8, and 12 months". So about one year, as the review's text says, not the
+# 731 days in its table. Randomized is now "yes". Neither changes the grade (this trial is weighed on its review score).
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 365, measures: [tasks] }
 quality: { score: 14, scored_by: Blanchard et al. 2025 }
 funding: { flag: unknown }
 arms:
@@ -22,7 +25,9 @@ arms:
     domains: { learning: positive, memory: no-effect, executive: positive }
     doses:
       - { ingredient: homotaurine, lo: 50, unit: mg, basis: per-kg-bw-day, assumed_bw_kg: 10, source: "Blanchard et al. 2025, table S1" }
-    summary: Better learning and problem-solving over two years. Memory held steady.
+    # Reworded 2026-12-05 (verification run): "over two years" dropped. The review's Table S1 gives 731 days
+    # ("Benedetti 2019 | Yes | 14 | 731"), but its text says "Homotaurine: A 1-year trial (QS: 14)".
+    summary: Better learning and problem-solving. Memory held steady.
 provenance:
   read: [via-review]
   from_review: [population, design, quality, doses, domains]

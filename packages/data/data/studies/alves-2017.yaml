@@ -9,7 +9,9 @@ citation:
   pmid: "29525231"
   doi: "10.1053/j.tcam.2017.10.003"
 research_group: alves-lisbon
-population: { type: kennel, n: 15, n_smallest_group: 5, condition: "Police working dogs with hip arthritis. 10 got the supplement and 5 a pain drug" }
+# Reworded 2026-12-05 (verification run): "Police" dropped. The abstract says "working dogs with hip
+# osteoarthritis"; the authors work at the Guarda Nacional Republicana, but it doesn't say the dogs belonged to it.
+population: { type: kennel, n: 15, n_smallest_group: 5, condition: "Working dogs with hip arthritis. 10 got the supplement and 5 a pain drug" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 40, measures: [owner-questionnaire], compared_with: drug-only }
 quality: null
 funding: { flag: unknown }

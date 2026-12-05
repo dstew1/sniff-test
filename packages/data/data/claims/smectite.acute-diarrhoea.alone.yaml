@@ -19,7 +19,12 @@ would_change:
   up: A placebo trial in pet dogs, where the people judging the stools don't know which dogs got the clay, that finds a benefit.
   down: Two well-run placebo trials that find no difference.
 grade:
-  final: null
+  final: C
   override_reason: null
-  history: []
-status: draft
+  history:
+    - date: "2026-12-05"
+      from: null
+      to: C
+      by: Daniel
+      reason: "Agrees with the rules. One open trial found diarrhoea from cancer drugs cleared faster. Everyone knew which dogs got it, and it says nothing about ordinary diarrhoea. Recommended by Claude (AI)."
+status: verified
