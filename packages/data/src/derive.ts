@@ -85,9 +85,17 @@ export const MEASURE_NAMES: Record<MeasureT, string> = {
   'coat-score': 'Coat',
   'skin-water-loss': 'Skin water loss',
   'lab-tests': 'Hair measurements',
+  'diarrhoea-days': 'How long diarrhoea lasted',
+  'stool-score': 'Stool',
+  'disease-score': 'Gut disease score',
+  'diarrhoea-cases': 'Dogs with diarrhoea',
 };
-/** The order measures are listed in: objective ones first, then the skin measures a reader asks about first. */
+/** The order measures are listed in: objective ones first, then the skin and gut measures a reader asks about first. */
 const LINE_ORDER: MeasureT[] = [
+  'diarrhoea-days',
+  'diarrhoea-cases',
+  'stool-score',
+  'disease-score',
   'force-plate',
   'activity-monitor',
   'vet-exam',
@@ -101,7 +109,9 @@ const LINE_ORDER: MeasureT[] = [
   'lab-tests',
 ];
 /** "Better" in plain words, for a measure where lower is the good direction. */
-const BETTER_WORD: Partial<Record<MeasureT, string>> = { 'drug-dose': 'less' };
+const BETTER_WORD: Partial<Record<MeasureT, string>> = { 'drug-dose': 'less', 'diarrhoea-days': 'shorter', 'diarrhoea-cases': 'fewer' };
+/** The opposite of each better word. */
+const WORSE_WORD: Record<string, string> = { better: 'worse', less: 'more', shorter: 'longer', fewer: 'more' };
 
 export interface MeasureTally {
   measure: MeasureT;
@@ -141,7 +151,7 @@ export function measureLine(rows: EvidenceRow[]): string {
   const said = (t: MeasureTally) => {
     const n = t.trials;
     const better = BETTER_WORD[t.measure] ?? 'better';
-    const worse = better === 'less' ? 'more' : 'worse';
+    const worse = WORSE_WORD[better] ?? 'worse';
     if (t.worse) return `${worse} in ${t.worse} of ${n} ${n === 1 ? 'trial' : 'trials'}`;
     if (n === 1) return t.better ? `${better} (1 trial)` : 'no difference (1 trial)';
     if (t.better === n) return n === 2 ? `${better} in both trials` : `${better} in all ${n} trials`;
@@ -164,13 +174,14 @@ export function studiesForClaims(claims: ClaimT[], ds: Pick<Dataset, 'studies'>)
   for (const c of claims) for (const e of c.evidence) if (!seen.has(e.study)) seen.set(e.study, studies.get(e.study)!);
   // Unscored trials (Joints) all tie on score, so among them the bigger trial comes first. Scored ties keep their order.
   return [...seen.values()].sort(
-    (a, b) => (b.quality?.score ?? -1) - (a.quality?.score ?? -1) || (!a.quality && !b.quality ? b.population.n - a.population.n : 0),
+    (a, b) => (b.quality?.score ?? -1) - (a.quality?.score ?? -1) || (!a.quality && !b.quality ? (b.population.n ?? 0) - (a.population.n ?? 0) : 0),
   );
 }
 
 export function dogsSummary(studies: StudyT[]): string {
   const sums: Record<string, number> = {};
-  for (const s of studies) sums[s.population.type] = (sums[s.population.type] ?? 0) + s.population.n;
+  // A study that doesn't report its size adds no dogs to the total.
+  for (const s of studies) if (s.population.n !== undefined) sums[s.population.type] = (sums[s.population.type] ?? 0) + s.population.n;
   const order: [string, string][] = [['lab', 'lab'], ['kennel', 'kennel'], ['pet', 'pet']];
   return order.filter(([k]) => sums[k]).map(([k, w]) => `${sums[k]} ${w}`).join(', ') || 'None';
 }

@@ -1,0 +1,46 @@
+id: holz-2025
+species: dog
+citation:
+  short: Holz et al. 2025
+  first_author: Holz
+  # PubMed: "J Am Vet Med Assoc. 2024 Nov 13;263(2):169-177 ... Print 2025 Feb 1." npm run verify reads the
+  # year as 2025 (the print issue), so the record uses 2025.
+  year: 2025
+  title: "Effects of dietary cellulose on clinical and gut microbiota recovery in dogs with uncomplicated acute diarrhea: a randomized prospective clinical trial."
+  journal: J Am Vet Med Assoc
+  pmid: "39536440"
+  doi: "10.2460/javma.24.07.0476"
+research_group: unterer-zurich
+# Abstract: "a total of 19 dogs presenting with uncomplicated AD were included"; "The client-owned dogs were randomly
+# assigned to a cellulose group (CG) or control group." Group sizes are not given, so one group had 9 or fewer.
+population: { type: pet, n: 19, condition: "Pet dogs with a sudden, uncomplicated bout of diarrhoea, split into a cellulose group and a control group" }
+# Abstract: "prospective, randomized, and double-blinded clinical trial". What the control group got is not in the
+# abstract, so compared_with is left unset. Trial length is not in the abstract.
+design: { type: parallel, randomized: "yes", blinding: double, measures: [diarrhoea-days, stool-score, disease-score] }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: cellulose
+    label: Cellulose added to the food
+    ingredients: [cellulose]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Abstract: "A marginally significant, faster improvement in stool consistency on day 1 was observed in the CG
+    # (P = .09)"; "median recovery time of 3.0 days in the CG and 3.2 days in the control group (range, 1 to 6 days in
+    # both groups)"; "There was no significant difference regarding the Canine Acute Diarrhea Severity index".
+    domains: { diarrhoea-days: no-effect, stool-score: no-effect, disease-score: no-effect }
+    summary: >-
+      All dogs got better, in a median of 3.0 days on cellulose and 3.2 days without it. Stools
+      firmed up a little faster on day 1 with cellulose, but not by a clear margin (P = .09). A vet
+      score of how bad the diarrhoea was didn't differ.
+provenance:
+  read: [abstract]
+  # Conclusion: "Cellulose improved the fecal consistency in a subset of dogs" rests on the P = .09 result.
+  note: >-
+    The abstract's conclusion says cellulose firmed up stools in some dogs, but the result it rests
+    on was not a clear difference (P = .09). The abstract doesn't give the amount of cellulose, what
+    the control dogs got, how many dogs were in each group, who didn't know which dogs got what, or
+    who paid. One author works at a pet nutrition consultancy.
+status: draft
+verified: null

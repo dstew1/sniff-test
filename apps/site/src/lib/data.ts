@@ -120,6 +120,11 @@ export interface ClaimView {
   ranges: DoseRange[];
   petEvidence: boolean;
   labOnly: boolean;
+  /**
+   * The words for a grade with no pet-dog trial behind it: "lab dogs" when every counted trial used lab dogs, or
+   * "kennel" when some used kennel or shelter dogs (Gut, 2026-12-05: shelter dogs aren't lab dogs). null with pet evidence.
+   */
+  noPet: 'lab' | 'kennel' | null;
   canada: ReturnType<typeof canadaStatus>;
   funding: string;
   href: string;
@@ -144,6 +149,8 @@ export function claimView(claim: ClaimT): ClaimView {
     ranges: claimDoseRanges(claim, ds),
     petEvidence: counted.some((r) => r.population === 'pet'),
     labOnly: counted.length > 0 && counted.every((r) => r.population !== 'pet'),
+    noPet:
+      counted.length === 0 || counted.some((r) => r.population === 'pet') ? null : counted.every((r) => r.population === 'lab') ? 'lab' : 'kennel',
     // A claim for one probiotic strain is allowed or not by that strain's own List C entry, not the page's.
     canada: canadaStatus(variantOf(claim) ?? page),
     funding: fundingChip(rows),
@@ -197,9 +204,9 @@ export function goalsForPage(pageId: string): GoalT[] {
 }
 /**
  * Goal order wherever goals share a page: newest first (decision 4, 2026-12-03, put Joints above Senior brain;
- * Skin and coat, built 2026-12-04, goes above both).
+ * Skin and coat, built 2026-12-04, goes above both; Gut and probiotics, built 2026-12-05, goes above all three).
  */
-export const GOAL_ORDER = ['skin-coat', 'joints', 'senior-brain'];
+export const GOAL_ORDER = ['gut', 'skin-coat', 'joints', 'senior-brain'];
 
 /** Every claim on a goal, across its outcomes, in list order. For counts that cover the whole goal. */
 export function claimsForGoal(goal: GoalT): ClaimView[] {

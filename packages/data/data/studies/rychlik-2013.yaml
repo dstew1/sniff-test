@@ -1,0 +1,45 @@
+id: rychlik-2013
+species: dog
+citation:
+  short: Rychlik et al. 2013
+  first_author: Rychlik
+  year: 2013
+  title: The effectiveness of natural and synthetic immunomodulators in the treatment of inflammatory bowel disease in dogs.
+  journal: Acta Vet Hung
+  pmid: "23921342"
+  doi: "10.1556/AVet.2013.015"
+research_group: rychlik-olsztyn
+# Abstract: "Twenty-eight dogs diagnosed with IBD took part in the study." Group sizes and where the dogs came from
+# are not given.
+population: { type: pet, n: 28, condition: "Dogs with long-term gut disease (IBD), given one of three treatments in their food" }
+# Abstract: "The animals received a food containing extruded immunomodulators: β-1,3/1,6-D-glucan,
+# β-hydroxy-β-methyl-butyrate (HMB) and levamisole for 42 days." The results compare the three as separate
+# treatments. No untreated or placebo group is mentioned. Randomization and blinding are not stated.
+design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 42, measures: [disease-score], compared_with: other-supplement }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: beta-glucan
+    label: Yeast beta-glucan in the food
+    ingredients: [beta-glucan]
+    context: alone
+    design: uncontrolled
+    # Kept positive: an arm with no untreated comparison group is coded from change over time and counts only as weak.
+    result: positive
+    # Abstract: "β-1,3/1,6-D-glucan delivered the highest level of treatment efficacy by producing the quickest
+    # therapeutic effect, lowering Canine Inflammatory Bowel Disease Activity Index (CIBDAI) values to below 3".
+    domains: { disease-score: positive }
+    summary: >-
+      Beta-glucan was compared with two other treatments (HMB, a supplement, and levamisole, a drug),
+      not with dogs that went without. The authors say gut disease scores fell fastest on
+      beta-glucan. The abstract gives no numbers or tests for this.
+provenance:
+  read: [abstract]
+  note: >-
+    It isn't clear from the abstract whether each dog got one treatment or all three. It claims
+    remissions of more than 6 months from a 42-day study without describing the follow-up. The
+    abstract doesn't say the dogs were pets; they had gut disease that arose on its own, so they are
+    recorded as pet dogs. It doesn't give the amount of beta-glucan, group sizes or who paid. We
+    couldn't get the full text.
+status: draft
+verified: null

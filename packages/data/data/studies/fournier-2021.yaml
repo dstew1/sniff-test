@@ -1,0 +1,47 @@
+id: fournier-2021
+species: dog
+citation:
+  short: Fournier et al. 2021
+  first_author: Fournier
+  year: 2021
+  title: "Chemotherapy-induced diarrhoea in dogs and its management with smectite: Results of a monocentric open-label randomized clinical trial."
+  journal: Vet Comp Oncol
+  pmid: "32562450"
+  doi: "10.1111/vco.12631"
+research_group: fournier-edinburgh
+# Abstract: "Sixty dogs were recruited"; "Metronidazole was administered in 5/54 events ... in the smectite group and
+# in 40/56 events ... in the control group". The groups are bouts of diarrhoea, not dogs; dogs per group not given.
+population: { type: pet, n: 60, condition: "Dogs on cancer drugs (chemotherapy) at a university animal hospital. Each new bout of diarrhoea was put in the smectite group or the untreated group: 54 bouts and 56 bouts" }
+# Abstract: "For each episode of diarrhoea, dogs were randomized into two management groups: Smectite group ...;
+# control group, without initial medication. In both groups, rescue metronidazole was prescribed if CID progressed or
+# was not improved within 48 hours." Title: "open-label". Trial length per bout not given.
+design: { type: parallel, randomized: "yes", blinding: none, measures: [diarrhoea-days], compared_with: untreated }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: smectite
+    label: Smectite clay from the start of the diarrhoea
+    ingredients: [smectite]
+    context: alone
+    design: controlled
+    result: positive
+    # Abstract: "The time to resolution of diarrhoea was shorter (P < .001) in the smectite group (median: 19.5 hours,
+    # interquartile range [IQR]: 13.5-32 hours) compared with the control group (median: 53 hours, IQR: 31.5-113.5
+    # hours)."
+    domains: { diarrhoea-days: positive }
+    doses:
+      # Abstract: "receiving smectite at 0.5 g/kg PO per day divided in two to three doses initiated at the start of CID".
+      - { ingredient: smectite, lo: 0.5, unit: g, basis: per-kg-bw-day, as_given: "0.5 g per kg a day, split into two or three doses, from the start of the diarrhoea", source: Fournier 2021 abstract }
+    summary: >-
+      Bouts of diarrhoea treated with smectite cleared in a median of 19.5 hours, against 53 hours for
+      bouts left untreated at first (P < .001). An antibiotic was needed for 5 of 54 bouts on smectite
+      and 40 of 56 without it. Everyone knew which bouts got the clay.
+provenance:
+  read: [abstract]
+  note: >-
+    The diarrhoea came from cancer drugs, not from the everyday causes. Bouts, not dogs, were put
+    into groups, so one dog could count more than once. The abstract doesn't say the dogs were pets;
+    they were patients at a university animal hospital, so they are recorded as pet dogs. It doesn't
+    give how many dogs were in each group, how long smectite was given, side effects, or who paid.
+status: draft
+verified: null

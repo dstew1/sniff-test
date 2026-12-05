@@ -1,0 +1,17 @@
+# A probiotic strain. Its grade shows on the Probiotics and postbiotics page (also_on). Gut, Agent A, 2026-12-05.
+id: ecn-1917
+name: Escherichia coli Nissle 1917
+kind: single
+page: false
+aliases:
+  - Escherichia coli Nissle 1917
+  - E. coli Nissle 1917
+  - EcN
+# Not in the List C table of the Gut safety note (2026-12-04). A text search of the saved parsed copy of List C
+# (2026-08-31 edition, sources\canada\list-c-2026-08-31-parsed.tsv) found no "Escherichia" row. Not confirmed on
+# the page itself, so not-checked (the msm.yaml precedent).
+ca_list_c:
+  status: not-checked
+  note: >-
+    A search of our saved copy of Health Canada's list found no entry for Escherichia coli. A person
+    still needs to confirm that on the list itself before we say either way.

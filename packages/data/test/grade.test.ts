@@ -61,6 +61,27 @@ const EXPECTED: Record<string, string> = {
   'flaxseed.coat-skin.alone': 'D',
   'biotin.coat-skin.alone': 'C',
   'brewers-yeast.coat-skin.alone': 'not-graded',
+  // Gut and probiotics (2026-12-05). Expected grades from the research doc, Part 2.
+  'probiotics.acute-diarrhoea.alone.ecn-1917': 'C',
+  'probiotics.acute-diarrhoea.alone.ahc7': 'C',
+  'probiotics.acute-diarrhoea.alone.sf68': 'C',
+  'probiotics.acute-diarrhoea.alone.s-boulardii': 'C',
+  'cellulose.acute-diarrhoea.alone': 'F',
+  'psyllium.acute-diarrhoea.alone': 'F',
+  'smectite.acute-diarrhoea.alone': 'C',
+  'antisecretory-factor.acute-diarrhoea.alone': 'F',
+  'probiotics.chronic-gut.alone.s-boulardii': 'C',
+  'probiotics.chronic-gut.alone.b-velezensis': 'F',
+  'probiotics.chronic-gut.alone.lgg': 'D',
+  'probiotics.chronic-gut.blend.sf68': 'F',
+  'beta-glucan.chronic-gut.alone': 'C',
+  'psyllium.chronic-gut.alone': 'C',
+  'probiotics.diarrhoea-prevention.blend.sf68': 'C',
+  'probiotics.diarrhoea-prevention.alone.sf68': 'F',
+  'probiotics.diarrhoea-prevention.alone.cect-30021': 'C',
+  'probiotics.diarrhoea-prevention.alone.cect-30022': 'C',
+  'probiotics.diarrhoea-prevention.alone.ahc7': 'C',
+  'colostrum.diarrhoea-prevention.alone': 'C',
 };
 
 test('every launch claim gets the expected suggested grade', () => {

@@ -1,0 +1,47 @@
+id: alves-2021
+species: dog
+citation:
+  short: Alves et al. 2021
+  first_author: Alves
+  year: 2021
+  title: The use of soluble fibre for the management of chronic idiopathic large-bowel diarrhoea in police working dogs.
+  journal: BMC Vet Res
+  pmid: "33653329"
+  doi: "10.1186/s12917-021-02809-w"
+# Same police force and first author as Alves 2017 (joints).
+research_group: alves-lisbon
+# Full text: "The sample included 22 animals"; "As they are housed in a facility with many dogs, environmental stress
+# factors are also present"; "mean age of 4 ± 1.4 years". How many finished is not stated.
+population: { type: kennel, n: 22, ages: mean 4 years, condition: "Police working dogs, housed in a kennel, with long-term diarrhoea from the large bowel and no other cause found" }
+# Full text: "the lack of a control group, and the fact that it was not double-blinded". One group, before and after.
+design: { type: open-label, randomized: "no", blinding: none, duration_days: 30, measures: [stool-score], compared_with: none }
+quality: null
+# Full text: the "Funding" section names no funder; "The authors have no competing interests to declare." The first
+# author works for the police force that owns the dogs.
+funding: { flag: unknown, who: "The paper names no funder. The first author works for the police force that owns the dogs" }
+arms:
+  - id: psyllium
+    label: Psyllium husk added to the food
+    ingredients: [psyllium]
+    context: alone
+    design: uncontrolled
+    # Kept positive: an arm with no comparison group is coded from change over time and counts only as weak.
+    result: positive
+    # Full text: "Response to treatment was classified as 'very good' in 50% of animals, 'good' in 40% of animals, and
+    # 'poor' in 10% of cases"; "defecation frequency decreased from 3.5 to 2.9 times a day ... with 90% of animals
+    # showing consistent stool regularly (scores 2-5 in the Bristol stool chart)".
+    domains: { stool-score: positive }
+    # Full text: "at the dose of 4 tablespoons/day for 1 month". No grams and no adjustment for weight, so no dose is
+    # recorded.
+    summary: >-
+      Every dog got psyllium; there was no comparison group. During the month on 4 tablespoons a day,
+      dogs passed stool less often (3.5 down to 2.9 times a day), and the response was rated
+      very good or good in 90% of dogs. Most stayed better in the month after it stopped.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    The paper says 22 dogs, but its 50%, 40% and 10% split doesn't fit 22 dogs (it fits 20), and it
+    says four breeds but lists three. How many dogs finished isn't stated. The dose was 4
+    tablespoons of powder for every dog, whatever its size, with no weight in grams.
+status: draft
+verified: null

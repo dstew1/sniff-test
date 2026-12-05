@@ -1,0 +1,54 @@
+id: amaral-2024
+species: dog
+citation:
+  short: Amaral et al. 2024
+  first_author: Amaral
+  year: 2024
+  title: "Microbiota in Mild Inflammatory Bowel Disease (IBD) Can Be Modulated by Beta-Glucans and Mannanoligosaccharides: A Randomized, Double-Blinded Study in Dogs."
+  journal: Vet Sci
+  pmid: "39195803"
+  doi: "10.3390/vetsci11080349"
+research_group: brunetto-saopaulo
+# Full text: "Eighteen dogs with IBD ... were selected from routine cases at HOVET" (the University of Sao Paulo
+# teaching hospital); "Dogs were required to be in a mild phase of the disease based on the ... CCECAI ... (grades
+# between 0 and 3)". "divided into three experimental groups". Dogs per group are not stated.
+population: { type: pet, n: 18, condition: "Pet dogs with mild long-term gut disease (IBD), in a quiet phase, all on the same hypoallergenic diet. Split into three groups: beta-glucan, beta-glucan with MOS, or placebo" }
+# Full text: "This prospective, randomized, double-blinded clinical trial"; "Treatments were encapsulated (enteric
+# capsules) and administered orally once daily for 60 days"; placebo was "0.1% of a grounded form of the
+# hypoallergenic diet". The paper names two different primary aims (see note), so no main measure is set.
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 60, measures: [stool-score, disease-score], compared_with: placebo }
+quality: null
+# Full text: "This research was funded by Biorigin ® (2018/00023-4) and FAPESP". Author Putarov lists Biorigin; the
+# product was "Macrogard ®, Biorigin". Conflict statement: "The authors declare no conflicts of interest. Fabio Alves
+# Teixeira works as a consultant for companies in the supplementation sector."
+funding: { flag: mixed, who: "Biorigin, the company that makes the beta-glucan, and a Brazilian public research fund. One author works for Biorigin" }
+arms:
+  - id: beta-glucan
+    label: Yeast beta-glucan capsules
+    ingredients: [beta-glucan]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Full text: "None of the treatments changed for the BW, BCS, MMS, FS, and CCECAI over time"; "No changes were
+    # observed in physical variables, fecal score, and chronic enteropathy indices, which constituted the primary goal
+    # of this study."
+    domains: { stool-score: no-effect, disease-score: no-effect }
+    # Full text: group A "received 0.1% of a 1.3/1.6 beta-glucan-based prebiotic (concentration = 60%)". 0.1% of what
+    # (food or body weight) is not stated, so no dose is recorded.
+    summary: >-
+      After 2 months, stool scores and a vet's gut disease score hadn't changed in any group, beta-glucan
+      or placebo. Some gut bacteria counts shifted on beta-glucan. The dogs got 0.1% of a product
+      that was 60% beta-glucan, once a day; the paper doesn't say 0.1% of what.
+provenance:
+  read: [abstract, full-text]
+  # Full text: "The primary question of our study was whether beta-glucans or MOSs have any impact on the gut
+  # microbiota"; simple summary: "The patients receiving prebiotics did not experience any disease relapse over a
+  # period of 6 months"; discussion: "among the 18 dogs, all of them remained clinically controlled".
+  note: >-
+    The paper names two different main aims: the clinical scores in one place and the gut bacteria
+    in another. Its summary says dogs on prebiotics didn't relapse for 6 months, but the placebo dogs
+    didn't either. The paper doesn't say how many dogs were in each group (6 each if equal). A third
+    group got beta-glucan with MOS (another yeast fibre), which isn't recorded here. The company that
+    makes the beta-glucan paid for the study, yet the paper says the authors have no conflicts.
+status: draft
+verified: null

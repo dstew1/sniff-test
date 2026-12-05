@@ -1,0 +1,45 @@
+id: kelley-2009
+species: dog
+citation:
+  short: Kelley et al. 2009
+  first_author: Kelley
+  year: 2009
+  title: Clinical benefits of probiotic canine-derived Bifidobacterium animalis strain AHC7 in dogs with acute idiopathic diarrhea.
+  journal: Vet Ther
+  pmid: "20037966"
+research_group: kelley-pg
+# Abstract: "randomly assigned to receive a placebo (n=18) or the probiotic (n=13)". Jensen and Bjørnvad 2019,
+# Table 1: "Young adult guide dogs diagnosed with acute idiopathic diarrhea". Guide dogs in training are recorded as
+# kennel dogs, as Moxon 2026's assistance-dog puppies are (Gut brief).
+population: { type: kennel, n: 31, n_smallest_group: 13, ages: young adults, condition: "Young guide dogs with a new bout of diarrhoea with no known cause. 13 got B. animalis AHC7 and 18 a placebo" }
+# Jensen Table 1: "(Randomized) blinded placebo-controlled clinical trial"; "for 2 wk". Who was blinded isn't
+# stated, so blinding is unknown.
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 14, measures: [diarrhoea-days], main_measure: diarrhoea-days, compared_with: placebo }
+quality: null
+funding: { flag: unknown, who: "Not in what we read. The first author worked at Procter & Gamble Pet Care, which made the product" }
+arms:
+  - id: ahc7
+    label: Bifidobacterium animalis AHC7 treats
+    ingredients: [ahc7]
+    context: alone
+    design: controlled
+    result: positive
+    # Abstract: "significantly reduced the time to resolution (3.9 +/- 2.3 versus 6.6 +/- 2.7 days; P < .01)".
+    domains: { diarrhoea-days: positive }
+    doses:
+      # Abstract: "fed at 2 x 10(10) CFU/day". Jensen Table 1: "cocoa butter treats with 1 × 10^10 cfu BID".
+      - { ingredient: ahc7, lo: 20000000000, unit: CFU, basis: per-dog-day, as_given: "20 billion CFU a day, as treats given twice a day", source: "Kelley 2009 abstract; treats and twice a day from Jensen and Bjørnvad 2019, Table 1" }
+    summary: >-
+      Diarrhoea cleared in 3.9 days on the probiotic against 6.6 days on placebo treats (P < 0.01). All
+      dogs ate a set diet. Fewer probiotic dogs were given the antibiotic metronidazole (38.5% against
+      50.0%), but the abstract gives no test for that.
+provenance:
+  read: [abstract, via-review]
+  review: jensen-2019
+  from_review: [population.type, design.blinding, design.duration_days]
+  note: >-
+    The abstract doesn't say where the dogs came from; a 2019 review says they were young guide dogs.
+    The review calls the trial "blinded" without saying who didn't know, and notes the randomizing was
+    claimed but not described. The full paper was not found.
+status: draft
+verified: null

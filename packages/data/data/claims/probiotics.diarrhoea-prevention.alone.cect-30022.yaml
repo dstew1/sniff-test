@@ -1,0 +1,29 @@
+id: probiotics.diarrhoea-prevention.alone.cect-30022
+page: probiotics
+also_on: [cect-30022]
+outcome: diarrhoea-prevention
+context: alone
+title: Lactiplantibacillus plantarum CECT 30022
+context_label: On its own
+summary: >-
+  Two trials in puppies at weaning, both from one lab. In one, puppies on it had fewer bouts of
+  diarrhoea than puppies that got nothing extra. In the other, fewer got diarrhoea than on placebo,
+  but that wasn't tested.
+dose_parts:
+  - label: ""
+    ingredients: [cect-30022]
+dose_note: Live bacteria, counted in CFU (colony-forming units).
+# Research doc Part 2C and Part 6: Fernández 2026's gut infections were counted, not tested, so the claim rests on
+# Fernández 2019.
+evidence:
+  - { study: fernandez-2019, arm: mp02, counts: true }
+  - { study: fernandez-2026, arm: hp2, counts: true }
+  - { study: fernandez-2026, arm: hp1-hp2, counts: false, why_not: Given with a second strain (CECT 30021). }
+would_change:
+  up: A randomized, double-blind trial from another group that finds fewer puppies get diarrhoea.
+  down: A well-run trial that finds no difference.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

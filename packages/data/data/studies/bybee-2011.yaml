@@ -1,0 +1,46 @@
+id: bybee-2011
+species: dog
+citation:
+  short: Bybee et al. 2011
+  first_author: Bybee
+  year: 2011
+  title: Effect of the probiotic Enterococcus faecium SF68 on presence of diarrhea in cats and dogs housed in an animal shelter.
+  journal: J Vet Intern Med
+  pmid: "21689152"
+  doi: "10.1111/j.1939-1676.2011.0738.x"
+research_group: lappin-colorado
+# Results: "102 dogs were housed in the shelter for 2–7 days and were included in the data analysis" (SF68);
+# "80 dogs" (placebo). Median stay 2 and 3 days. The cat results are not recorded here.
+population: { type: kennel, n: 182, n_smallest_group: 80, condition: "Stray or given-up dogs in an animal shelter, staying 2 to 7 days. 102 got SF68 and 80 a placebo" }
+# Methods: whole rooms got one product, switched after a 1-week break; "random" appears only as a statistical term,
+# so randomized: no (blind read 1). "The investigators were blinded to which capsule contained SF68; the individual
+# scoring the feces was blinded". Hypothesis: dogs on SF68 "less likely to have diarrhea of ≥2 days duration".
+# Each period ran 4 weeks, but each dog took it only for its stay, so no single length is given.
+design: { type: parallel, randomized: "no", blinding: double, measures: [diarrhoea-cases], main_measure: diarrhoea-cases, compared_with: placebo }
+quality: null
+funding: { flag: industry, who: "Nestlé Purina PetCare, which sells the product, paid for it" }
+arms:
+  - id: sf68
+    label: SF68 on the food, by room
+    ingredients: [sf68]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Results: "9.8% (10 of 102) in the SF68 group had at least 1 episode of diarrhea and 12.5% (10 of 80) ...
+    # only 1 dog in each group had diarrhea for ≥2 days and statistical differences were not detected (P > .05)."
+    domains: { diarrhoea-cases: no-effect }
+    doses:
+      # Methods: "The daily dose of SF68 was approximately 1 g"; capsules "determined to contain 2.1 × 10^9
+      # colony-forming units/g".
+      - { ingredient: sf68, lo: 2100000000, unit: CFU, basis: per-dog-day, as_given: "About 1 g a day of a powder with 2.1 billion CFU per gram, on the food", source: Bybee 2011 full text }
+    summary: >-
+      Only 1 dog in each group had diarrhoea for 2 days or more, so there was no difference. Any
+      diarrhoea at all was about as common on SF68 (9.8%) as on placebo (12.5%). Most dogs stayed only
+      2 or 3 days, too short to tell much. Neither product caused any obvious harm.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    Dogs were given SF68 or placebo by room, not one by one at random. Diarrhoea was rare, so this
+    trial couldn't show a small benefit. The same study found fewer cats with long diarrhoea on SF68.
+status: draft
+verified: null

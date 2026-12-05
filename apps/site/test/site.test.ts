@@ -325,3 +325,15 @@ test('"Report a mistake" stays hidden until there is an address for it', () => {
   assert.equal(reportHref('MCT oil', 'fixes@example.org'), 'mailto:fixes@example.org?subject=Mistake%20on%20Sniff%20Test%3A%20MCT%20oil');
   assert.equal(reportHref('MCT oil') === null, CORRECTIONS_EMAIL.trim() === '');
 });
+
+test('a grade with no pet-dog trial says lab dogs only when every trial used lab dogs', () => {
+  // Gut, 2026-12-05: shelter dogs and pet-shop puppies are kennel dogs, not lab dogs.
+  assert.equal(claimView(ds.claims.find((c) => c.id === 'colostrum.diarrhoea-prevention.alone')!).noPet, 'kennel');
+  assert.equal(claimView(ds.claims.find((c) => c.id === 'probiotics.diarrhoea-prevention.blend.sf68')!).noPet, 'kennel');
+  for (const c of ds.claims) {
+    const v = claimView(c);
+    const counted = v.rows.filter((r) => r.counts);
+    if (v.noPet === 'lab') assert.ok(counted.every((r) => r.population === 'lab'), c.id);
+    if (v.petEvidence) assert.equal(v.noPet, null, c.id);
+  }
+});

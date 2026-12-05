@@ -3,7 +3,7 @@
 // Works without JavaScript (it is a <details>). The strip's marks open the card they point at.
 import { fmtPerKg, MEASURES, SECONDARY_SUFFIX, unitLabel, type ClaimT, type EvidenceRow, type StudyT } from '@sniff/data';
 import { contextPhrase, FUNDER_KIND, FUNDING_WORDS, ingredientsById, POP_WORD, qualityBand } from '../lib/data';
-import { doseBasisText, howItWasDone, lengthText, MEASURE_LABELS, measuresText, readText as readWords, RESULT_WORDS } from '../lib/study-words';
+import { doseBasisText, dogsText, howItWasDone, lengthText, MEASURE_LABELS, measuresText, readText as readWords, RESULT_WORDS } from '../lib/study-words';
 import { strengthWord } from '../lib/strip';
 
 interface Props {
@@ -54,7 +54,7 @@ const link = study.citation.pmid
 <details id={`study-${study.id}`} class="study card">
   <summary>
     <span class="num muted" style="font-size: 13px">{study.citation.short}</span>
-    <h3>{study.population.n} {POP_WORD[study.population.type]} dogs, {lengthText(study.design.duration_days)}</h3>
+    <h3>{dogsText(study.population)}, {lengthText(study.design.duration_days)}</h3>
     <span class="row" style="--gap: 6px 8px">
       {results.map((r) => <span class={`arm-result ${r === 'negative' ? 'arm-result--negative' : ''}`}>{RESULT_WORDS[r]}</span>)}
       {unused && <span class="arm-result arm-result--quiet">Not used for the grade</span>}

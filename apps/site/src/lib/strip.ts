@@ -89,7 +89,8 @@ const STRENGTH_COL: Record<string, number> = { weak: 0, observational: 0, fair: 
 /** Where an unscored trial sits: its column, and further right inside it the more dogs it had. */
 export const pctStrength = (r: EvidenceRow) => {
   const col = STRENGTH_COL[r.strength] ?? 0;
-  const within = 0.2 + 0.6 * Math.min(1, Math.sqrt(r.study.population.n) / Math.sqrt(200));
+  // A trial that doesn't report its size sits at the low end of its column.
+  const within = 0.2 + 0.6 * Math.min(1, Math.sqrt(r.study.population.n ?? 0) / Math.sqrt(200));
   return ((col + within) / STRENGTH_BANDS.length) * 100;
 };
 
@@ -147,7 +148,7 @@ export function placeDots(
     const key = `${r.study.id}/${r.armId}`;
     if (seen.has(key) || (axis === 'score' && r.qs === null)) continue;
     seen.add(key);
-    const size = opts.fit ? Math.round(Math.min(44, Math.max(MIN_TAP, 10 + Math.sqrt(r.study.population.n) * 3.2))) : 14;
+    const size = opts.fit ? Math.round(Math.min(44, Math.max(MIN_TAP, 10 + Math.sqrt(r.study.population.n ?? 0) * 3.2))) : 14;
     const x = (at(r) / 100) * trackPx;
     let bottom = base;
     for (let moved = true; moved; ) {
@@ -195,7 +196,7 @@ export function placeDots(
       bottom,
       size,
       classes: ['dot', shape, fill, faded].filter(Boolean).join(' '),
-      label: `${r.study.citation.short}: ${r.study.population.n} ${pop}, ${RESULT_WORDS[r.result]}${extra}. ${run}`,
+      label: `${r.study.citation.short}: ${r.study.population.n === undefined ? `${pop}, number not reported` : `${r.study.population.n} ${pop}`}, ${RESULT_WORDS[r.result]}${extra}. ${run}`,
       href: `#study-${r.study.id}`,
     });
   }

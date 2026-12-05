@@ -1,0 +1,40 @@
+id: human-diarrhoea-medicines
+name: "Human diarrhoea medicines: Imodium and Pepto-Bismol"
+aliases: [loperamide, Imodium, bismuth subsalicylate, Pepto-Bismol, Kaopectate]
+what_happens: >-
+  Loperamide (Imodium) can poison the brain in dogs with a gene change called MDR1. These dogs can
+  become dull, wobbly and drooly. The gene change is common in collies, Australian shepherds and
+  other herding breeds, and is also found in mixed breeds. Pepto-Bismol contains a salicylate, a
+  relative of aspirin, and a poison service lists it as a source of aspirin poisoning in pets.
+found_in:
+  - Imodium and other loperamide products for people
+  - Pepto-Bismol and other bismuth subsalicylate products for people
+  # The US rule allows only bismuth subsalicylate or kaolin in these products (21 CFR 335.10, read
+  # 2026-12-04). The date Kaopectate changed is from a search summary only, so it isn't given.
+  - Some US anti-diarrhoea products, including Kaopectate
+# Action first: the danger list shows this note at the top of the entry. No amount on purpose: no
+# dose threshold was read on a poison service's own page, and the collie in Long 2017 was given
+# loperamide on purpose, as a diarrhoea treatment. Vet-school line kept (Daniel, 2026-12-04).
+threshold_note: >-
+  Call your vet or a poison line now if your dog got into Imodium or Pepto-Bismol, or was given
+  either one and is acting dull, wobbly or unwell. A vet school advises never giving these human
+  medicines to a dog unless a vet says to.
+facts:
+  # Hugnet 1996 abstract: "An apparent breed susceptibility of Collie dogs was observed."
+  - { text: "In 40 dogs poisoned by loperamide, reported to a French poison centre, collies were affected more than other breeds. The main signs were wobbliness and collapse.", source: Hugnet et al. 1996 }
+  - { text: "An 8-month-old collie given loperamide for diarrhoea became dull, anxious, drooly and wobbly. He carried two copies of the MDR1 gene change, and recovered with hospital treatment.", source: Long et al. 2017 }
+  - { text: "In 40 pet collies in Washington and Idaho, 14 carried two copies of the MDR1 gene change and 17 carried one.", source: Mealey et al. 2002 }
+  - text: "Up to 75% of some dog breeds carry the MDR1 gene change. The only way to know if a dog has it is a test."
+    source: Washington State University veterinary diagnostic lab, read 2026-12-04
+    url: https://waddl.vetmed.wsu.edu/mdr1-in-dogs/
+  - text: "Pepto-Bismol is listed as a source of aspirin poisoning in pets."
+    source: Pet Poison Helpline, read 2026-12-04
+    url: https://www.petpoisonhelpline.com/poison/aspirin/
+  - { text: We found no published report of a dog poisoned by Pepto-Bismol., source: Our PubMed search on 2026-12-04 }
+sources:
+  - { pmid: "8825747", first_author: Hugnet, year: 1996, journal: Vet Hum Toxicol, title: Loperamide poisoning in the dog. }
+  - { pmid: "27992655", first_author: Long, year: 2017, journal: J Vet Emerg Crit Care (San Antonio), title: "Use of 20% intravenous lipid emulsion for the treatment of loperamide toxicosis in a Collie homozygous for the ABCB1-1∆ mutation." }
+  - { pmid: "11939306", first_author: Mealey, year: 2002, journal: Am J Vet Res, title: Frequency of the mutant MDR1 allele associated with ivermectin sensitivity in a sample population of collies from the northwestern United States. }
+ca_list_c_note: >-
+  Loperamide and bismuth subsalicylate are not on Health Canada's List C. In Canada they are sold as
+  human medicines.

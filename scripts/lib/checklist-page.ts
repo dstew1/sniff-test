@@ -5,7 +5,7 @@ import { basename, dirname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { ClaimT, Dataset, StudyT } from '../../packages/data/src/index';
 import { contextPhrase } from '../../apps/site/src/lib/data';
-import { POP_WORD, READ_WORDS } from '../../apps/site/src/lib/study-words';
+import { dogsText, POP_WORD, READ_WORDS } from '../../apps/site/src/lib/study-words';
 import { gradeCommand, gradeState, reviewFor, REVIEWS, stamp, studyChecks, type CheckItem } from './checking';
 
 const upFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -267,7 +267,7 @@ export function pageData(ds: Dataset, generated: string, precheck: Precheck | nu
       title: s.citation.title,
       journal: s.citation.journal,
       year: s.citation.year,
-      dogs: `${s.population.n} ${POP_WORD[s.population.type]} dogs`,
+      dogs: dogsText(s.population),
       links,
       readWords: s.provenance.read.map((r) => READ_WORDS[r]).join(', '),
       note: s.provenance.note ?? '',

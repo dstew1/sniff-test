@@ -1,0 +1,45 @@
+id: fenimore-2017
+species: dog
+citation:
+  short: Fenimore et al. 2017
+  first_author: Fenimore
+  year: 2017
+  title: Evaluation of Metronidazole With and Without Enterococcus Faecium SF68 in Shelter Dogs With Diarrhea.
+  journal: Top Companion Anim Med
+  pmid: "29291770"
+  doi: "10.1053/j.tcam.2017.11.001"
+research_group: lappin-colorado
+# The abstract gives no number of dogs, so n is unset (not reported). The percentages suggest about 16 a group,
+# but that is inference and isn't shown.
+population: { type: kennel, condition: "Shelter dogs with diarrhoea. Every dog got metronidazole, an antibiotic, and a set diet. Some also got SF68 and some a placebo; the abstract doesn't say how many" }
+# Abstract: "randomized to either receive a commercially available probiotic ... or a placebo which was the
+# commercial product without the probiotic for 7 days"; "A fecal score was assigned to each stool passed during the
+# study by masked individuals". Who else was blinded isn't stated. No main measure is named.
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 7, measures: [diarrhoea-days, diarrhoea-cases], compared_with: placebo }
+quality: null
+funding: { flag: unknown, who: "Not in the abstract" }
+arms:
+  - id: sf68
+    label: SF68 added to an antibiotic
+    ingredients: [sf68]
+    context: alone
+    design: controlled
+    # Abstract: "By day 7, a normal stool (<5) was detected in 37.5% of the dogs administered metronidazole and
+    # 68.8% of the dogs administered dual therapy, but the result was not significant (P = .1556). The percentages
+    # of days with normal stools were significantly higher (P = .0496) for dogs administered dual therapy 65.6%)
+    # when compared to those administered metronidazole alone (46.9%)." Research doc Part 2: mixed (rule P1).
+    result: mixed
+    domains: { diarrhoea-days: no-effect, diarrhoea-cases: positive }
+    # The abstract names the product (FortiFlora) but not the amount.
+    doses: []
+    summary: >-
+      By day 7, stools were normal in 68.8% of dogs on SF68 and 37.5% on placebo, a gap that could be
+      chance (P = 0.16). Over the week, dogs on SF68 had normal stools on more days (65.6% against
+      46.9%, P = 0.0496). The abstract doesn't give the amount of SF68.
+provenance:
+  read: [abstract]
+  note: >-
+    Read from the abstract only. It doesn't give the number of dogs, who paid, or who was blinded
+    besides the stool scorers. Its conclusion rests on one measure at P = 0.0496.
+status: draft
+verified: null

@@ -1,0 +1,24 @@
+id: probiotics.acute-diarrhoea.alone.sf68
+page: probiotics
+also_on: [sf68]
+outcome: acute-diarrhoea
+context: alone
+title: Enterococcus faecium SF68
+context_label: On its own, added to an antibiotic
+summary: >-
+  In shelter dogs with diarrhoea, all on an antibiotic, adding SF68 gave more days of normal stool
+  than a placebo. Whether stools were normal by day 7 didn't clearly differ.
+dose_parts:
+  - label: ""
+    ingredients: [sf68]
+dose_note: The abstract doesn't give the amount.
+evidence:
+  - { study: fenimore-2017, arm: sf68, counts: true }
+would_change:
+  up: A well-run trial in pet dogs that finds a benefit.
+  down: A well-run trial that finds no difference.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

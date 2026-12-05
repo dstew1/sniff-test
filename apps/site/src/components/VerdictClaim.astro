@@ -46,7 +46,8 @@ const worse = worseCount(v.rows);
   }
   <div class="row" style="--gap: 8px">
     <span class="chip chip--ink">{v.funding}</span>
-    {v.labOnly && <span class="chip chip--ink">Only tested in lab dogs</span>}
+    {v.noPet === 'lab' && <span class="chip chip--ink">Only tested in lab dogs</span>}
+    {v.noPet === 'kennel' && <span class="chip chip--ink">Not tested in pet dogs</span>}
   </div>
   {/* One status per grade, in words. Who set the grade and why is in the grade history, lower down. */}
   <p class="status">

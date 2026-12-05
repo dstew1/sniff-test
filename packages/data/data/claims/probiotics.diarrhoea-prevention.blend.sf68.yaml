@@ -1,0 +1,26 @@
+id: probiotics.diarrhoea-prevention.blend.sf68
+page: probiotics
+also_on: [sf68]
+outcome: diarrhoea-prevention
+context: blend
+title: SF68 with a prebiotic (FOS and gum arabic)
+context_label: With FOS and gum arabic
+summary: >-
+  In 773 shelter dogs, those on the capsule had diarrhoea on 2.0% of days against 3.2% on placebo.
+  In 798 puppies bred by an assistance-dog charity, it made no difference.
+dose_parts:
+  - label: SF68
+    ingredients: [sf68]
+dose_note: One capsule a day, with FOS and gum arabic in the same capsule.
+# Gut decision 4 (Daniel, 2026-12-04). Moxon's puppies are recorded as kennel (Gut brief; smaller call for Daniel).
+evidence:
+  - { study: rose-2017, arm: sf68-fos-gum-arabic, counts: true }
+  - { study: moxon-2026, arm: sf68-fos-gum-arabic, counts: true }
+would_change:
+  up: A well-run trial in pet dogs from another group that finds a benefit.
+  down: Another well-run trial that finds no difference.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

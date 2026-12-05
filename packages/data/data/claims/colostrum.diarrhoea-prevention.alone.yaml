@@ -1,0 +1,25 @@
+id: colostrum.diarrhoea-prevention.alone
+page: colostrum
+outcome: diarrhoea-prevention
+context: alone
+title: Bovine colostrum
+context_label: Added to the food
+summary: >-
+  One trial of 70 pet-shop puppies just after weaning. Puppies given colostrum powder had firmer
+  stools on days 6 to 9 than puppies given skim milk powder. Puppies were split in the order they
+  arrived, not by chance. The authors think the skim milk may have helped too.
+dose_parts:
+  - label: ""
+    ingredients: [colostrum]
+dose_note: Colostrum powder, given for 10 days.
+# Research doc Part 2C: C. Giffard 2004 is not randomized (allocated "as they arrived") and was run by Mars staff.
+evidence:
+  - { study: giffard-2004, arm: colostrum, counts: true }
+would_change:
+  up: A trial that splits dogs by chance, keeps people from knowing which dogs got what, and finds fewer bouts of diarrhoea on colostrum.
+  down: Two well-run placebo trials that find no difference.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

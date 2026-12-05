@@ -15,7 +15,7 @@ import {
   type StudyT,
   type Suggestion,
 } from '../../packages/data/src/index';
-import { BLINDING_WORDS, COMPARED_WORDS, designWords, FUNDER_KIND, lengthText, measuresText, POP_WORD, qualityBand, RESULT_WORDS } from '../../apps/site/src/lib/study-words';
+import { BLINDING_WORDS, COMPARED_WORDS, designWords, dogsText, FUNDER_KIND, lengthText, measuresText, POP_WORD, qualityBand, RESULT_WORDS } from '../../apps/site/src/lib/study-words';
 import { strengthWord } from '../../apps/site/src/lib/strip';
 
 type ReviewId = StudyT['provenance']['review'];
@@ -87,6 +87,17 @@ export const REVIEWS: Record<ReviewId, ReviewInfo> = {
     pubmed: 'https://pubmed.ncbi.nlm.nih.gov/36139024/',
     fullText: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9496254/',
     doi: 'https://doi.org/10.3390/biom12091186',
+  },
+  // Gut and probiotics (2026-12-04). Title and ids from the saved PubMed record (PMID 31313372).
+  'jensen-2019': {
+    id: 'jensen-2019',
+    name: 'a 2019 review of probiotic trials for the gut',
+    short: 'Jensen and Bjørnvad, 2019',
+    title: 'Clinical effect of probiotics in prevention or treatment of gastrointestinal disease in dogs: A systematic review',
+    journal: 'Journal of Veterinary Internal Medicine',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/31313372/',
+    fullText: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6766488/',
+    doi: 'https://doi.org/10.1111/jvim.15554',
   },
 };
 
@@ -168,7 +179,7 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
     key: 'population.dogs',
     group: about,
     label: 'Dogs',
-    value: `${study.population.n} ${POP_WORD[study.population.type]} dogs`,
+    value: dogsText(study.population),
     where: where('population.n'),
     hint: 'Pet dogs and lab dogs are graded differently.',
     grade: true,

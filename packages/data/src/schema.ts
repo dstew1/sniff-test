@@ -33,6 +33,13 @@ export const Measure = z.enum([
   'skin-water-loss',
   // Measurements of the hair (length, growth, shedding) or blood, rather than a score of the coat (Amundson 2025).
   'lab-tests',
+  // Gut (Daniel, 2026-12-04). diarrhoea-days: how long diarrhoea lasted (time to normal or acceptable stool).
+  // stool-score: how firm or loose the stool was, on a faecal score. disease-score: a vet's score of gut disease
+  // activity (CCECAI, CIBDAI, CADS). diarrhoea-cases: how many dogs got diarrhoea, or the share of days with it.
+  'diarrhoea-days',
+  'stool-score',
+  'disease-score',
+  'diarrhoea-cases',
 ]);
 export const MEASURES = Measure.options;
 /** Objective measures outrank ratings when a trial names no main measure (grading rules v1). */
@@ -47,7 +54,7 @@ export const SECONDARY_SUFFIX = '-secondary';
 export const ComparedWith = z.enum(['placebo', 'control-food', 'untreated', 'usual-care', 'drug-only', 'other-supplement', 'dose-comparison', 'none']);
 export const UNCONTROLLED_COMPARISONS: readonly z.infer<typeof ComparedWith>[] = ['drug-only', 'other-supplement', 'dose-comparison', 'none'];
 /** The reviews a study can be read through. Blanchard 2025 is the Senior brain review and the default. */
-export const Review = z.enum(['blanchard-2025', 'barbeau-gregoire-2022', 'patikorn-2023', 'pacheco-2025', 'della-rocca-2022']);
+export const Review = z.enum(['blanchard-2025', 'barbeau-gregoire-2022', 'patikorn-2023', 'pacheco-2025', 'della-rocca-2022', 'jensen-2019']);
 /** Dose units. IU for vitamin E, CFU (live or killed bacteria counted) for probiotics. */
 export const DoseUnit = z.enum(['g', 'mg', 'ug', 'IU', 'CFU']);
 
@@ -107,7 +114,8 @@ export const Study = z.object({
   research_group: Id,
   population: z.object({
     type: z.enum(['lab', 'pet', 'kennel']),
-    n: z.number().int().positive(),
+    /** Dogs analysed. Unset = not reported in what was read (Fenimore 2017 gives only percentages). Never estimated. */
+    n: z.number().int().positive().optional(),
     n_enrolled: z.number().int().positive().optional(),
     /**
      * The smallest group analysed, among the groups this record covers and the group they were compared with.
@@ -273,6 +281,11 @@ export const Goal = z.object({
   find_hint: z.string().optional(),
   /** true = each row says what to look for on a label, from the ingredients' aliases. */
   label_names: z.boolean().default(false),
+  /**
+   * One fixed line near the top, before the list, for something a reader must see before any grade (Gut: when to
+   * call the vet). Never a symptom checker: one sentence, the same for everyone.
+   */
+  alert: z.string().optional(),
   /** One short paragraph above the list: words a reader needs to read the rows (a force plate, a lesion score). */
   list_note: z.string().optional(),
   /** Short lines under the list: things sold for this goal that have no grade, and why. */

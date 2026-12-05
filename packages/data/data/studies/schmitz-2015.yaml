@@ -1,0 +1,45 @@
+id: schmitz-2015
+species: dog
+citation:
+  short: Schmitz et al. 2015
+  first_author: Schmitz
+  year: 2015
+  title: A prospective, randomized, blinded, placebo-controlled pilot study on the effect of Enterococcus faecium on clinical activity and intestinal gene expression in canine food-responsive chronic enteropathy.
+  journal: J Vet Intern Med
+  pmid: "25776251"
+  doi: "10.1111/jvim.12563"
+research_group: allenspach-rvc
+# Results: "45 cases were recruited, and 28 completed visit 1"; "a total of 12 dogs finished the clinical trial";
+# "Seven dogs had been randomly assigned to receive the synbiotic product and 5 to receive placebo".
+population: { type: pet, n: 12, n_enrolled: 45, n_smallest_group: 5, condition: "Pet dogs with long-term gut disease that responds to diet, all on a special diet. 7 got SF68 with a prebiotic and 5 a placebo to the end" }
+# Methods: "randomized (using random permutated blocks of n = 12"; abstract: "Both veterinary staff and owners were
+# blinded". Power Calculation: "Clinical severity (as assessed by CCECAI) was selected as the primary outcome
+# measure." Visit 3 at "42 ± 3 days".
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 42, measures: [disease-score], main_measure: disease-score, compared_with: placebo }
+quality: null
+# "The study was supported by the BBSRC with a studentship with Probiotics International Ltd."
+funding: { flag: mixed, who: "A UK research council, through a student grant shared with Probiotics International, which sells the product" }
+arms:
+  - id: sf68-fos-gum-arabic
+    label: SF68 with FOS and gum arabic, added to a special diet
+    ingredients: [sf68, fos, gum-arabic]
+    context: blend
+    design: controlled
+    result: no-effect
+    # Results: "there was no effect of probiotic treatment on CCECAI at visit 2 or 3 compared to visit 1 (P = 0.72)".
+    domains: { disease-score: no-effect }
+    doses:
+      # Methods: "1 × 10^9 cfu EF NCIMB 10415 E1707, FOS and gum Arabic"; Discussion: "1 × 10^9 CFU once daily".
+      - { ingredient: sf68, lo: 1000000000, unit: CFU, basis: per-dog-day, as_given: "One capsule a day with 1 billion CFU, plus FOS and gum arabic", source: Schmitz 2015 full text }
+    summary: >-
+      All dogs ate a special diet and improved fast. The vet's disease score, the main question, didn't
+      differ between the probiotic and placebo groups (P = 0.72). Gut tissue and gene tests didn't
+      differ either. Only 12 of 45 dogs finished, so the authors say the trial was too small to tell.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    Many dogs dropped out, 6 of them because the diet didn't work. The paper says the authors had no
+    conflicts of interest, though a company that sells the product shared the grant. Harms aren't
+    reported.
+status: draft
+verified: null

@@ -1,0 +1,202 @@
+id: gut
+name: Gut and probiotics
+outcomes: [acute-diarrhoea, chronic-gut, diarrhoea-prevention]
+intro: Probiotics and other supplements sold for diarrhoea and gut health, graded on dog studies only.
+blurb: Probiotics and other supplements sold for diarrhoea and gut health.
+steps:
+  - Find what's on your bottle. Type a name from the label.
+  - See what dog studies found, and how much the study dogs got.
+  - Take it to your vet. Nothing here is a dose for your dog, or replaces a vet visit for diarrhoea.
+# Moxon 2026: 419 + 412 puppies allocated to the synbiotic or placebo; no difference at any stage.
+short_note: >-
+  Many well-known gut products mix several things, so they are listed below the grades, not graded.
+  The largest trial, in 831 puppies, found no benefit.
+find_hint: probiotic, psyllium, colostrum
+label_names: true
+# Decision 10 (Daniel, 2026-12-04), word for word. Each part traces to the Cornell and WSU pages read
+# 2026-12-04 (safety-and-rules.md, part 4). One fixed sentence, the same for every reader.
+alert: >-
+  Call your vet if the diarrhoea has blood in it or is black, if your dog is also vomiting, won't eat
+  or seems very tired, if your dog is a puppy, old or already ill, or if it lasts more than 2 days.
+list_note: >-
+  "How long diarrhoea lasted" is the number of days until the stool was back to normal or close to
+  it. "Stool" is a score of how firm or runny the stool was. A gut disease score is a vet's rating of
+  how bad the gut signs are, such as diarrhoea, vomiting and appetite. "Dogs with diarrhoea" counts how many dogs got diarrhoea, or
+  on how many days, against dogs that didn't get the supplement.
+side_notes:
+  # Decision 2: Lacin 2026 (S. boulardii), Melo 2026 (glutamine), Arslan 2012 (a probiotic mix),
+  # Delucchi 2017 (L. murinus, distemper). Listed only, no study records.
+  - text: >-
+      Parvovirus and distemper are emergencies. Call your vet now. A few small trials added a
+      probiotic, a yeast (Saccharomyces boulardii) or glutamine to hospital care. We don't grade
+      them, because these dogs need a vet.
+  # Decision 6: Yang 2022a and b, Zhang 2025, Belchik 2023, Gouveia 2013, Zhang Y 2026 (GLP06),
+  # Zhang X 2026 (Long21), Sharma 1997, Volkmann 2013. No study records.
+  - text: >-
+      Tested once each, mostly in lab dogs, and not graded: gallic acid, tannic acid, a seaweed
+      extract, a lab-made copy of a milk sugar, MOS (a sugar from yeast) in puppies given a gut germ
+      on purpose, two Pediococcus probiotic strains, ginger extracts in dogs given a cancer drug, and
+      AST-120, a medicine.
+  # Decision 7: Jablonski 2025. 4 of 15 dogs on vitamin D had too much vitamin D (one more was a
+  # placebo dog). No dose on purpose.
+  - text: >-
+      Vitamin D3 was tested once against a placebo, in dogs whose gut leaked protein. It didn't help,
+      and 4 of the 15 dogs on it got too much vitamin D. Vitamin D can poison dogs.
+    href: /danger-list/#vitamin-d
+    link_text: Vitamin D on the danger list
+  # Decision 3: about 70 healthy-dog stool studies (census), background only.
+  - text: >-
+      About 70 more studies checked the stool of healthy dogs, mostly lab beagles. Firmer stool in a
+      healthy dog isn't a treatment result, so we don't grade those.
+  - text: >-
+      Sold for the gut, but we found no dog trial that compared dogs that got it with dogs that
+      didn't: pumpkin, slippery elm, bone broth, peppermint, curcumin, chestnut tannin, nucleotides,
+      butyrate, kaolin-pectin alone, activated charcoal for diarrhoea, digestive enzymes in dogs
+      without pancreas disease, and omega-3 alone for long-term gut disease.
+based_on: >-
+  Based on about 175 dog studies, most found in PubMed up to 2026-12-04, a 2024 European guideline on
+  diarrhoea (ENOVAT), a 2026 ACVIM statement on long-term gut disease and a 2019 review of probiotic
+  trials, plus the papers themselves where we could read them.
+searched_on: "2026-12-04"
+findings:
+  # Decision 8: no grade, no study records. Toresson 2018 and 2019 probably share dogs (Chang 2022's
+  # wording); whether to count them as one trial is still open, so no count is given. Doses: Toresson
+  # 2018 "0.25-1.0mg cyanocobalamin daily according to body weight"; Chang 2022 250 to 1000 ug a day.
+  - title: B12 tablets did about as well as injections
+    text: >-
+      In dogs with long-term gut disease whose blood test showed low B12, B12 tablets or chews raised
+      blood B12 about as well as injections did. These trials compared two ways of giving B12. They
+      didn't test whether B12 helps diarrhoea, so there's no grade. In two trials the study dogs got
+      0.25 to 1 mg of B12 (cyanocobalamin) by mouth a day, by body weight. This is what researchers
+      gave, not a dose for your dog. One trial was paid for by a company that sells supplements,
+      which also made the chews.
+    source: Toresson et al. 2018 and 2019. Chang et al. 2022. Dor et al. 2024.
+  - title: Probiotic labels are often wrong
+    text: >-
+      In a study of 25 probiotics sold for animals, 15 said how many live bacteria they held. Only 4
+      of those 15 had at least that many. In one trial, the probiotic's live count fell from 70
+      billion a capsule to none after 18 months in storage.
+    source: Weese and Martin 2011. Shmalberg et al. 2019.
+  - title: The biggest trial found no benefit
+    text: >-
+      831 puppies at an assistance-dog charity got the SF68 probiotic with a prebiotic, or a placebo,
+      from 5 to 10 weeks old. There was no difference in diarrhoea, later gut disease or skin allergy.
+      In a careful trial in 13 pet dogs with long-term gut disease, a Bacillus probiotic added to a
+      special food made no difference, and 7 of the 13 did worse on it.
+    source: Moxon et al. 2026. Vecchiato et al. 2026.
+    studies: [moxon-2026, vecchiato-2026]
+  - title: What a Canadian label may say
+    text: >-
+      Pet health products sold in Canada are not for treating, preventing or curing disease. For the
+      gut, Health Canada's own example allows "Maintains balance of healthy microflora" but not
+      "Helps combat digestive problems". A label that says it treats diarrhoea goes beyond that.
+    source: Health Canada, Veterinary Health Products notification program, read 2026-12-04.
+mixes_intro: Many gut products mix several probiotics, or a probiotic with clay, fibre or other things.
+mixes:
+  # A bout of diarrhoea (Part 2, "Listed, not graded").
+  - what: A paste with five probiotic bacteria
+    dogs: 36 dogs with a bout of diarrhoea
+    found: Diarrhoea ended sooner, with the last loose stool after 1.3 days against 2.2 on placebo. Vomiting no different.
+    source: { pmid: "20137007", first_author: Herstad, year: 2010, journal: J Small Anim Pract, title: Effects of a probiotic intervention in acute canine gastroenteritis--a controlled clinical trial. }
+  - what: Three Lactobacillus strains in sour milk
+    dogs: 60 dogs with a bout of diarrhoea, from a vet practice
+    found: The abstract says stool got back to normal on the sour milk, but gives no numbers. A review reports firmer stool than on placebo at day 7.
+    source: { pmid: "27938673", first_author: Gómez-Gallego, year: 2016, journal: Vet Microbiol, title: "A canine-specific probiotic product in treating acute or intermittent diarrhea in dogs: A double-blind placebo-controlled efficacy study." }
+  # Part 6: RR 0.88 doesn't fit 3.5% vs 14.8%; the stated main measure (free of diarrhoea on day 3) isn't reported.
+  - what: A paste with the SF68 probiotic, a prebiotic, two clays, psyllium, pectin and beta-glucan
+    dogs: 148 pet dogs with a bout of diarrhoea
+    found: Diarrhoea lasted 32 hours, against 47 on placebo. The trial's planned main measure, dogs free of diarrhoea on day 3, isn't reported.
+    source: { pmid: "30882953", first_author: Nixon, year: 2019, journal: J Vet Intern Med, title: "Efficacy of an orally administered anti-diarrheal probiotic paste (Pro-Kolin Advanced) in dogs with acute diarrhea: A randomized, placebo-controlled, double-blinded clinical study." }
+  - what: Ten probiotic strains with a prebiotic (FOS and gum arabic)
+    dogs: 60 pet dogs with a bout of diarrhoea
+    found: Stool firm again after 3.5 days, against 4.8 on placebo and 4.6 on an antibiotic. Not a clear difference. The capsules' live count fell from 70 billion to none in 18 months of storage.
+    source: { pmid: "31275948", first_author: Shmalberg, year: 2019, journal: Front Vet Sci, title: A Randomized Double Blinded Placebo-Controlled Clinical Trial of a Probiotic or Metronidazole for Acute Canine Diarrhea. }
+  # Blind read: the abstract's faster recovery compares each group with itself; between groups the clinical index never differed.
+  - what: Eight probiotic species
+    dogs: 25 pet dogs with bloody diarrhoea
+    found: Recovery no different from placebo on any day. Some gut bacteria changed sooner on the probiotic.
+    source: { pmid: "30261077", first_author: Ziese, year: 2018, journal: PLoS One, title: "Effect of probiotic treatment on the clinical course, intestinal microbiome, and toxigenic Clostridium perfringens in dogs with acute hemorrhagic diarrhea." }
+  # Part 6: treated puppies started with waterier stools (P = 0.048); Table 2 shows the opposite of the text.
+  - what: Four probiotic strains first found in calves
+    dogs: 120 puppies with gastroenteritis at a vet clinic, all also on antibiotics and fluids
+    found: The authors report faster recovery. But the two groups' stools differed at the start, and the paper's stool table says the opposite of its text.
+    source: { pmid: "37397694", first_author: Molina, year: 2023, journal: Can Vet J, title: "A multi-strain probiotic promoted recovery of puppies from gastroenteritis in a randomized, double-blind, placebo-controlled study." }
+  - what: A yeast probiotic, two bacterial probiotics, FOS and antioxidants
+    dogs: 28 pet dogs with a bout of diarrhoea
+    found: Stool firmed up faster than on the same food alone. How often dogs passed stool was no different. No placebo, and no one was blinded.
+    source: { pmid: "42655857", first_author: Perondi, year: 2026, journal: Vet Sci, title: A Dietary Supplement Supporting the Resolution of Acute Diarrhea in Dogs. }
+  - what: The SF68 probiotic with prebiotics and brewer's yeast
+    dogs: 27 pet dogs with a bout of diarrhoea
+    found: No different from metronidazole, an antibiotic, except on one day. There was no placebo.
+    source: { pmid: "38787169", first_author: Stübing, year: 2024, journal: Vet Sci, title: The Effect of Metronidazole versus a Synbiotic on Clinical Course and Core Intestinal Microbiota in Dogs with Acute Diarrhea. }
+  - what: A tablet with zinc oxide, tannic acid, MOS, carob flour, nucleotides, an E. faecium probiotic and vitamin B12
+    dogs: 30 pet dogs with a bout of diarrhoea
+    found: Recovery was about the same as on two antibiotics. There was no placebo, and the tablet group started with worse stools.
+    source: { pmid: "34063855", first_author: Pignataro, year: 2021, journal: Animals (Basel), title: Comparison of the Therapeutic Effect of Treatment with Antibiotics or Nutraceuticals on Clinical Activity and the Fecal Microbiome of Dogs with Acute Diarrhea. }
+  # Long-term gut problems (Part 2, "Listed, not graded").
+  - what: An eight-strain probiotic
+    dogs: 20 pet dogs with IBD
+    found: Gut scores fell about as much as on a steroid and an antibiotic. By owners' reports, dogs on the drugs recovered sooner, 4.8 against 10.6 days. No placebo.
+    source: { pmid: "24722235", first_author: Rossi, year: 2014, journal: PLoS One, title: "Comparison of microbiological, histological, and immunomodulatory parameters in response to treatment with either combination therapy with prednisone and metronidazole or probiotic VSL#3 strains in dogs with idiopathic inflammatory bowel disease." }
+  - what: An eight-strain probiotic, added to a special food and a steroid
+    dogs: 34 dogs with IBD; 26 finished
+    found: Remission and gut inflammation no different from the food and steroid alone.
+    source: { pmid: "28678609", first_author: White, year: 2017, journal: Gut Microbes, title: "Randomized, controlled trial evaluating the effect of multi-strain probiotic on the mucosal microbiota in canine idiopathic inflammatory bowel disease." }
+  - what: Three Lactobacillus strains, added to a special food
+    dogs: 21 pet dogs whose diarrhoea settled on a food change
+    found: All dogs improved, on the probiotic or the placebo.
+    source: { pmid: "16867072", first_author: Sauter, year: 2006, journal: J Anim Physiol Anim Nutr (Berl), title: Effects of probiotic bacteria in dogs with food responsive diarrhoea treated with an elimination diet. }
+  - what: Four probiotic species, a prebiotic and egg antibodies, added to a special food
+    dogs: 24 pet dogs with long-term gut disease; 20 finished
+    found: Gut disease scores fell in both groups. Some blood and stool signs of inflammation were lower on the supplement.
+    source: { pmid: "36669027", first_author: Sahoo, year: 2022, journal: Vet Sci, title: "Synbiotic-IgY Therapy Modulates the Mucosal Microbiome and Inflammatory Indices in Dogs with Chronic Inflammatory Enteropathy: A Randomized, Double-Blind, Placebo-Controlled Study." }
+  - what: Chondroitin with prebiotics (resistant starch, beta-glucans and MOS), added to a special food
+    dogs: 27 pet dogs with IBD; 19 counted
+    found: Gut disease scores and biopsies no different from placebo.
+    source: { pmid: "26965834", first_author: Segarra, year: 2016, journal: BMC Vet Res, title: "Oral chondroitin sulfate and prebiotics for the treatment of canine Inflammatory Bowel Disease: a randomized, controlled clinical trial." }
+  # Part 6: no dog relapsed in either group, so its main question was never tested.
+  - what: Resistant starch, beta-glucans, MOS and chondroitin, added to a special food
+    dogs: Pet dogs whose diarrhoea settled on the special food; 10 in each group at week 10
+    found: No dog relapsed in either group, so the main question couldn't be answered. Gut scores no different from placebo.
+    source: { pmid: "34673776", first_author: Glanemann, year: 2021, journal: PLoS One, title: "Clinical efficacy of prebiotics and glycosaminoglycans versus placebo In dogs with food responsive enteropathy receiving a hydrolyzed diet: A pilot study." }
+  - what: A probiotic with fibre, against metronidazole (an antibiotic)
+    dogs: Pet dogs with long-term gut disease, 56 in the whole study
+    found: No different from metronidazole. No placebo, and no one was blinded.
+    source: { pmid: "42939146", first_author: Kunay, year: 2026, journal: Animals (Basel), title: Comparison of Selected Therapies Within the Step-Up Therapeutic Approach in Canine Chronic Inflammatory Enteropathy. }
+  - what: A seaweed (Ascophyllum nodosum) and a Bacillus probiotic in a special food
+    dogs: 14 dogs with long-term gut disease, no comparison group
+    found: Gut disease scores didn't improve.
+    source: { pmid: "34944195", first_author: Isidori, year: 2021, journal: Animals (Basel), title: "The Use of Ascophyllum nodosum and Bacillus subtilis C-3102 in the Management of Canine Chronic Inflammatory Enteropathy: A Pilot Study." }
+  # Preventing diarrhoea at stressful times (Part 2, "Listed, not graded").
+  - what: The SF68 probiotic with two more probiotics, FOS, MOS and B vitamins
+    dogs: 20 healthy sled dogs in training; 17 counted
+    found: Fewer days with diarrhoea in one week out of six, during a likely outbreak.
+    source: { pmid: "24313995", first_author: Gagné, year: 2013, journal: BMC Vet Res, title: "Effects of a synbiotic on fecal quality, short-chain fatty acid concentrations, and the microbiome of healthy sled dogs." }
+  - what: Seven probiotic bacteria, plus a yeast probiotic with beta-glucan
+    dogs: 22 healthy lab dogs on two antibiotics, each took a turn on both
+    found: Vomiting and diarrhoea were no less likely than on placebo.
+    source: { pmid: "31268578", first_author: Whittemore, year: 2019, journal: J Vet Intern Med, title: "Randomized, controlled, crossover trial of prevention of antibiotic-induced gastrointestinal signs using a synbiotic mixture in healthy research dogs." }
+  - what: Three Lactobacillus strains
+    dogs: 22 pet dogs taking an anti-inflammatory pain drug
+    found: Diarrhoea in 1 of 10 dogs on the probiotic and 4 of 12 on placebo. Not a clear difference.
+    source: { pmid: "36230259", first_author: Herstad, year: 2022, journal: Animals (Basel), title: Effects of Canine-Obtained Lactic-Acid Bacteria on the Fecal Microbiota and Inflammatory Markers in Dogs Receiving Non-Steroidal Anti-Inflammatory Treatment. }
+  - what: An eight-strain probiotic
+    dogs: 10 pet dogs on cancer drugs for lymphoma, 5 in each group
+    found: None of the 5 on the probiotic got diarrhoea, against 4 of 5 on placebo. Too few dogs to show a clear difference.
+    source: { pmid: "33981436", first_author: Jugan, year: 2021, journal: Vet Rec Open, title: "Preliminary evaluation of probiotic effects on gastrointestinal signs in dogs with multicentric lymphoma undergoing multi-agent chemotherapy: A randomised, placebo-controlled study." }
+  # Other gut signs (Part 2, "Mixes for vomiting and other signs").
+  - what: Zinc-carnosine and vitamin E
+    dogs: 60 pet dogs starting ciclosporin, an itch drug
+    found: No fewer bouts of vomiting, diarrhoea or poor appetite. Overall, dogs on placebo had fewer of these side effects.
+    source: { pmid: "20586994", first_author: Wilson, year: 2011, journal: Vet Dermatol, title: Zinc-carnosine and vitamin E supplementation does not ameliorate gastrointestinal side effects associated with ciclosporin therapy of canine atopic dermatitis. }
+  - what: Plant gums from guar, psyllium and fenugreek, aloe, licorice and green tea extracts, and antacid salts
+    dogs: 20 dogs with signs of an irritated stomach, on a gut food
+    found: The abstract reports less vomiting than on placebo from day 7, and better appetite and less belly pain.
+    source: { pmid: "43104540", first_author: Perondi, year: 2026, journal: Acta Vet Scand, title: "Evaluation of a nutraceutical supplement in the clinical management of gastrointestinal signs in dogs: a randomized, double-blind, controlled study." }
+warning:
+  title: Dog got into Imodium or Pepto-Bismol? Call your vet or a poison line now.
+  text: >-
+    Imodium (loperamide) can poison the brain in dogs with the MDR1 gene change, common in collies and
+    other herding breeds. Pepto-Bismol contains a relative of aspirin. A vet school advises never
+    giving these human medicines to a dog unless a vet says to.
+  hazard: human-diarrhoea-medicines

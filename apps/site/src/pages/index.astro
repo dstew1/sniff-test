@@ -5,7 +5,7 @@ import { GRADE_WORDS, studiesForClaims } from '@sniff/data';
 import { byGradeThenProof, claimsForGoal, contextTag, ds, hrefFromGoal, oneOfEachGrade } from '../lib/data';
 
 // One card per goal, oldest first, each with a few real grades from its own list.
-const ORDER = ['senior-brain', 'joints', 'skin-coat'];
+const ORDER = ['senior-brain', 'joints', 'skin-coat', 'gut'];
 const cards = [...ds.goals]
   .sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
   .map((goal) => {

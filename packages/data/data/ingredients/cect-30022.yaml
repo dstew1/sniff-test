@@ -1,0 +1,22 @@
+# A probiotic strain. Its grade shows on the Probiotics and postbiotics page (also_on). Gut, Agent A, 2026-12-05.
+# Fernández 2026 says it tested the same two canine-milk strains as the 2019 trial, where this one was called MP02.
+id: cect-30022
+name: Lactiplantibacillus plantarum CECT 30022
+kind: single
+page: false
+aliases:
+  - Lactiplantibacillus plantarum CECT 30022
+  - Lactobacillus plantarum CECT 30022
+  - Lactobacillus plantarum MP02
+# List C row read 2026-12-04 (sources\canada\list-c-gut-rows-2026-12-04.tsv): "Lactiplantibacillus plantarum",
+# Cats | Dogs | ... (10 kinds, honey bees among them), Oral, label statement N/A, effective 2026-02-09.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements: []
+  effective: "2026-02-09"
+  note: >-
+    Listed by species as Lactiplantibacillus plantarum, for 10 kinds of animal, cats and dogs among
+    them. The strain must be named when the product is notified.
+  checked_on: "2026-12-04"

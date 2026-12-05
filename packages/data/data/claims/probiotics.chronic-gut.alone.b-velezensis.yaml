@@ -1,0 +1,24 @@
+id: probiotics.chronic-gut.alone.b-velezensis
+page: probiotics
+also_on: [b-velezensis]
+outcome: chronic-gut
+context: alone
+title: Bacillus velezensis DSM 15544
+context_label: On its own, in a special diet
+summary: >-
+  In 12 pet dogs with long-term gut disease, a special diet helped with or without the probiotic.
+  Adding it made no difference, and 7 of 13 dogs did worse on it.
+dose_parts:
+  - label: ""
+    ingredients: [b-velezensis]
+dose_note: Coated on the food, so the amount depended on how much each dog ate.
+evidence:
+  - { study: vecchiato-2026, arm: b-velezensis, counts: true }
+would_change:
+  up: A well-run trial that finds a benefit.
+  down: Nothing lower. This is already the lowest grade.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

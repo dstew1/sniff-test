@@ -33,7 +33,7 @@ const attrs = top ? { 'data-claim-row': '', 'data-pet': String(v.petEvidence), '
     </h3>
     <p>
       <span class="grade-words">{GRADE_WORDS[g]}</span>
-      <span class="muted"> · {contextTag(v.claim)}{v.labOnly ? ' · only in lab dogs' : ''}</span>
+      <span class="muted"> · {contextTag(v.claim)}{v.noPet === 'lab' ? ' · only in lab dogs' : v.noPet === 'kennel' ? ' · not tested in pet dogs' : ''}</span>
     </p>
     <p class="muted" style="max-width: 62ch">{v.claim.summary}</p>
     {line && <p class="measure-line">{line}</p>}

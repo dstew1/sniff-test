@@ -1,0 +1,24 @@
+id: probiotics.acute-diarrhoea.alone.ahc7
+page: probiotics
+also_on: [ahc7]
+outcome: acute-diarrhoea
+context: alone
+title: Bifidobacterium animalis AHC7
+context_label: On its own
+summary: >-
+  In 31 young guide dogs with a bout of diarrhoea, it cleared in 3.9 days on AHC7 against 6.6 days on
+  placebo. The trial was run by the company that made it, and we read only the abstract.
+dose_parts:
+  - label: ""
+    ingredients: [ahc7]
+dose_note: Live bacteria, counted in CFU (colony-forming units).
+evidence:
+  - { study: kelley-2009, arm: ahc7, counts: true }
+would_change:
+  up: The full paper showing the trial was double-blind, in pet dogs, or a second well-run trial from another group that finds a benefit.
+  down: A well-run trial that finds no difference.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

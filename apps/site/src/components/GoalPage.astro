@@ -78,6 +78,18 @@ const groupNames = (vs: ClaimView[]) => [...new Set(vs.flatMap((v) => claimNames
       <p class="verdict-words">{headline}</p>
       <p>Of the {list.length} we looked at, {tally}.{goal.short_note ? ` ${goal.short_note}` : ''}</p>
     </div>
+    {
+      goal.alert && (
+        <aside aria-label="When to call your vet" class="callout-danger" style="max-width: 760px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l9.5 17h-19z" />
+            <path d="M12 10v4" />
+            <path d="M12 17.5v.5" />
+          </svg>
+          <p style="flex: 1 1 260px; max-width: 70ch; font-weight: 700">{goal.alert}</p>
+        </aside>
+      )
+    }
     <Byline page={goal.name} />
   </section>
 
@@ -152,7 +164,7 @@ const groupNames = (vs: ClaimView[]) => [...new Set(vs.flatMap((v) => claimNames
                       <span class="grade-words">{item.views.length} kinds, each graded on its own</span>
                     </p>
                     <p class="muted" style="max-width: 62ch">
-                      Each was tested once, in its own trial. Of the {item.views.length}, {tallyOf(item.views)}.
+                      Each was tested in its own trials. Of the {item.views.length}, {tallyOf(item.views)}.
                     </p>
                   </div>
                   <details class="more group-more">

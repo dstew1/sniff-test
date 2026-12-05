@@ -1,0 +1,44 @@
+id: harlos-2025
+species: dog
+citation:
+  short: Harlos et al. 2025
+  first_author: Harlos
+  year: 2025
+  title: "Effect of exogenous antisecretory factor in dogs with acute diarrhoea: A randomised, placebo-controlled, double-blinded study."
+  journal: Vet Rec
+  pmid: "40546110"
+  doi: "10.1002/vetr.5501"
+research_group: harlos-sweden
+# Abstract: "Seventy-two client-owned dogs with acute diarrhoea were included. Thirty-eight dogs were orally
+# supplemented with AF while 34 dogs received a placebo."
+population: { type: pet, n: 72, n_smallest_group: 34, condition: "Pet dogs with a sudden bout of diarrhoea, all on an easily digested diet. 38 got antisecretory factor and 34 a placebo" }
+# Abstract: "randomised, placebo-controlled, double-blinded clinical trial"; "once daily for 5 days". Who was kept
+# from knowing is not stated.
+design: { type: parallel, randomized: "yes", blinding: double, duration_days: 5, measures: [stool-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: antisecretory-factor
+    label: Antisecretory factor added to the food
+    ingredients: [antisecretory-factor]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Abstract: "None of the tested outcome variables differed significantly between groups during the study period."
+    # Conclusions: AF "did not decrease BSC score, number of defecations per day or number of days of hospitalisation".
+    domains: { stool-score: no-effect }
+    # Abstract: "Dogs received the AF or placebo as a food additive at a median dosage of 1.6 g/kg once daily for 5
+    # days." It doesn't say per kg of what, or how much AF the additive held, so no dose is recorded.
+    summary: >-
+      Stool scores, how often dogs passed stool, and days in hospital didn't differ from placebo. The
+      study dogs got a median of 1.6 g per kg of a food additive with antisecretory factor, once a
+      day for 5 days. Dogs on antisecretory factor were older than dogs on placebo.
+provenance:
+  read: [abstract]
+  note: >-
+    The abstract says the two groups were alike at the start, except that dogs on antisecretory
+    factor were older and more placebo dogs were vomiting blood. It doesn't name the product, say how
+    much antisecretory factor the additive held, or say who paid. It says "double-blinded" without
+    saying who was kept from knowing which dogs got what.
+status: draft
+verified: null

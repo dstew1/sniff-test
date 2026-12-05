@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { findDataDir, loadData } from '../src/load';
 import { checkIntegrity } from '../src/integrity';
-import { claimDoseRanges, measureLine, measureTallies } from '../src/derive';
+import { claimDoseRanges, dogsSummary, measureLine, measureTallies } from '../src/derive';
+import { dogsText } from '../../../apps/site/src/lib/study-words';
 import { dogWeightText, doseText, forDog, fmtAmount, parseWeight, perDogText, perKgText } from '../src/dose';
 import { evidenceRows, GRADE_ORDER, GRADE_WORDS } from '../src/grade';
 import type { Dataset } from '../src/load';
@@ -119,6 +120,18 @@ test('the per-measure line counts only trials with a comparison group, and only 
   assert.match(cbd, /Vets: better in both trials\./);
   // Senior brain domains aren't measures, so its rows get no line.
   assert.equal(measureLine(evidenceRows(claim('mct-oil.senior-cognition.alone'), ds)), '');
+  // Gut measures read the way an owner would say them: "fewer" dogs with diarrhoea, never "better" (Gut, 2026-12-05).
+  // SF68 with a prebiotic: Rose 2017 found fewer dogs with diarrhoea, Moxon 2026 found no difference.
+  assert.equal(measureLine(evidenceRows(claim('probiotics.diarrhoea-prevention.blend.sf68'), ds)), 'Dogs with diarrhoea: fewer in 1 of 2 trials.');
+});
+
+test('a study that does not report how many dogs it had says so, and adds no dogs to a total', () => {
+  // Fenimore 2017's abstract gives only percentages, so its count is unset, never estimated (Gut, 2026-12-05).
+  const fenimore = ds.studies.find((s) => s.id === 'fenimore-2017')!;
+  assert.equal(fenimore.population.n, undefined);
+  assert.equal(dogsText(fenimore.population), 'Kennel dogs, number not reported');
+  assert.equal(dogsText({ ...fenimore.population, n: 12 }), '12 kennel dogs');
+  assert.equal(dogsSummary([fenimore]), 'None');
 });
 
 test('when the counted arms that found a benefit give no amount, the amount comes from the other counted arms', () => {

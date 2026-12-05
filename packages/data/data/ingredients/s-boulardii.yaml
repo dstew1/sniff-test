@@ -1,0 +1,25 @@
+# A probiotic yeast. Its grade shows on the Probiotics and postbiotics page (also_on). Gut, Agent A, 2026-12-05.
+# Daniel, 2026-12-04 (Gut decision 5): one "Saccharomyces boulardii" claim per outcome. The trials graded here
+# (Aktas 2007, D'Angelo 2018) don't name the strain.
+id: s-boulardii
+name: Saccharomyces boulardii
+kind: single
+page: false
+aliases:
+  - Saccharomyces boulardii
+  - Saccharomyces cerevisiae var. boulardii
+  - S. boulardii
+# List C row read 2026-12-04 (sources\canada\list-c-gut-rows-2026-12-04.tsv): "Saccharomyces boulardii (also known
+# as Brewer's Yeast, Saccharomyces cerevisiae) | when derived from the whole cell", label statement "Do not use in
+# immunosuppressed animals", Cats | Dogs | Horses | ... (13 kinds), Oral | Topical, effective 2024-02-21.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral, topical]
+  label_statements:
+    - Do not use in immunosuppressed animals
+  effective: "2024-02-21"
+  note: >-
+    Listed by name for 13 kinds of animal, cats and dogs among them, as the whole yeast cell. The list
+    doesn't say which animals count as immunosuppressed.
+  checked_on: "2026-12-04"

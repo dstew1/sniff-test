@@ -1,0 +1,25 @@
+id: cellulose
+name: Cellulose (plant fibre)
+kind: single
+page: true
+what: A plant fibre that doesn't dissolve in water.
+# Holz 2025 abstract, objective: "To assess the impact of dietary fiber supplementation with cellulose on clinical
+# course, fecal consistency, and intestinal microbiota composition in dogs with uncomplicated acute diarrhea".
+why: Researchers tried it to see if it would firm up stools and speed recovery in dogs with a sudden bout of diarrhoea.
+aliases:
+  - cellulose
+  - cellulose fibre
+  - powdered cellulose
+safety:
+  # Holz 2025 abstract only. It says nothing about side effects either way.
+  - The summary of the one dog trial we read doesn't mention side effects.
+# List C (page dated 2026-08-31, saved copy read 2026-12-04, row "Cellulose"): no qualifier, no label statement;
+# species cats, dogs, horses not intended for food, honey bees; oral.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements: []
+  effective: "2023-07-31"
+  note: Listed for 4 kinds of animal, cats and dogs among them.
+  checked_on: "2026-12-04"

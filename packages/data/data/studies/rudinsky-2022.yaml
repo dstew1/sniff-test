@@ -1,0 +1,48 @@
+id: rudinsky-2022
+species: dog
+citation:
+  short: Rudinsky et al. 2022
+  first_author: Rudinsky
+  year: 2022
+  title: Randomized controlled trial demonstrates nutritional management is superior to metronidazole for treatment of acute colitis in dogs.
+  journal: J Am Vet Med Assoc
+  pmid: "36191142"
+  doi: "10.2460/javma.22.08.0349"
+research_group: rudinsky-ohio
+# Abstract: "59 client-owned dogs with noninfectious acute colitis". Group sizes are not given.
+population: { type: pet, n: 59, condition: "Pet dogs with sudden colitis (diarrhoea from the large bowel) not caused by infection, in three groups" }
+# Abstract: "Dogs were randomized into 3 placebo-controlled groups: group 1, easily digestible diet + placebo tablet;
+# group 2, easily digestible diet + metronidazole tablet; and group 3, psyllium-enhanced easily digestible diet +
+# placebo tablet." "enrolled in a 30-day diet trial". Blinding is not stated.
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 30, measures: [diarrhoea-days], compared_with: placebo }
+quality: null
+# Two of the 12 authors list the Royal Canin Research & Development Center. Who paid is not in the abstract.
+funding: { flag: unknown, who: "Two of the 12 authors work at Royal Canin's research centre. The abstract doesn't say who paid" }
+arms:
+  - id: psyllium-diet
+    label: Psyllium added to an easily digested diet
+    ingredients: [psyllium]
+    context: alone
+    design: controlled
+    # Group 3 against group 1: the same diet and a placebo tablet, without the psyllium.
+    compared_with: control-food
+    result: no-effect
+    no_between_group_test: true
+    # Abstract: "Median remission time was significantly different among the 3 groups (P < .01) with median times of 5
+    # days (range, 4 to 10) for group 1, 8.5 days (range, 7 to 12) for group 2, and 5 days (range, 3 to 6) for group 3."
+    # No test of group 3 against group 1 is given.
+    domains: { diarrhoea-days: no-effect }
+    summary: >-
+      Dogs on the diet with psyllium got better in a median of 5 days, the same as dogs on the plain
+      diet. Both groups got better faster than dogs on the plain diet plus an antibiotic
+      (metronidazole, 8.5 days). What we read gives no test against the plain diet, so this counts as
+      no difference until the full paper shows one.
+provenance:
+  read: [abstract]
+  note: >-
+    The paper also scored stools, relapses after recovery and gut bacteria, but the abstract gives
+    no psyllium result for these. It doesn't give the amount of psyllium, how many dogs were in each
+    group, whether anyone was kept from knowing which diet a dog got, or who paid. The title's
+    "superior" is about diet against the antibiotic, not psyllium against the plain diet.
+status: draft
+verified: null

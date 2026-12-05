@@ -1,0 +1,10 @@
+id: acute-diarrhoea
+name: A bout of diarrhoea
+# ENOVAT bar (decision 11): Jessen 2024 guideline, Table 1 "At least 1 day reduction"; pooled gain
+# "reduction of diarrhoea by 0.68 days" from four probiotic trials in 149 privately owned dogs.
+description: >-
+  How long diarrhoea lasted and how firm the stool was, in pet or shelter dogs with a new bout of
+  diarrhoea, including diarrhoea from cancer drugs or an antibiotic. A 2024 expert guideline counts a
+  gain as one that matters only if diarrhoea ends at least 1 day sooner, and four probiotic trials
+  taken together gave 0.68 days.
+results_by_measure: true

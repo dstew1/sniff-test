@@ -1,0 +1,52 @@
+id: rose-2017
+species: dog
+citation:
+  short: Rose et al. 2017
+  first_author: Rose
+  year: 2017
+  title: "Efficacy of a Probiotic-Prebiotic Supplement on Incidence of Diarrhea in a Dog Shelter: A Randomized, Double-Blind, Placebo-Controlled Trial."
+  journal: J Vet Intern Med
+  pmid: "28186660"
+  doi: "10.1111/jvim.14666"
+research_group: protexin
+# Results: "A total of 773 dogs completed the trial to analysis"; "399 dogs ... in the synbiotic product group and
+# 374 dogs ... in the placebo group". Dogs with signs of disease or a history of long-term diarrhoea were left out.
+population: { type: kennel, n: 773, n_smallest_group: 374, condition: "Healthy dogs entering a UK animal shelter. 399 got SF68 with a prebiotic and 374 a placebo, for their whole stay" }
+# Methods: "randomized ... by taking a randomly selected colored plastic disc from an opaque bag"; "All staff at the
+# animal shelter and the monitor were blinded to capsule contents." "The primary outcome measure, the incidence of
+# diarrhea, was analyzed by comparing ... mean percentage of days scored as diarrhea". Each dog took it for its whole
+# stay: "1 to 168 days (median, 16.5 days)" and "1–148 days (median, 16 days)", so no single length is given.
+design: { type: parallel, randomized: "yes", blinding: double, measures: [diarrhoea-cases], main_measure: diarrhoea-cases, compared_with: placebo }
+quality: null
+# Conflict of Interest Declaration: "Lindsay Rose is an employee of Probiotics International Ltd." Acknowledgments:
+# "Thanks also to Protexin Veterinary for manufacturing and donating both the active product and placebo product."
+funding: { flag: industry, who: "Probiotics International (Protexin), which sells the product, made and gave both capsules. The first author works for it" }
+arms:
+  - id: sf68-fos-gum-arabic
+    label: SF68 with FOS and gum arabic, one capsule a day
+    ingredients: [sf68, fos, gum-arabic]
+    context: blend
+    design: controlled
+    result: positive
+    # Results: "The mean percentage of days scored as diarrhea ... was 2.0% in the synbiotic group and 3.2% in the
+    # placebo group (P = .0008)"; by day 14, 18.8% vs 27.2% had any diarrhoea (P = .0022) and 4.6% vs 8.0% had
+    # 2 days or more. The abstract swaps the first two P values (research doc Part 6: results-section values taken).
+    domains: { diarrhoea-cases: positive }
+    doses:
+      # Methods: "Enterococcus faecium NCIMB 10415 4b1707, 2 × 10^9 colony-forming units(cfu)/capsule, and 46.4
+      # mg/capsule Preplex prebiotic, a combination of fructo-oligosaccharide (FOS) and acacia (gum arabic)". "One
+      # capsule was opened and sprinkled on each dog's food once daily".
+      - { ingredient: sf68, lo: 2000000000, unit: CFU, basis: per-dog-day, as_given: "One capsule a day on the evening meal: 2 billion CFU with 46.4 mg of a prebiotic of FOS and gum arabic", source: Rose 2017 full text }
+    summary: >-
+      Dogs on the capsule had diarrhoea on 2.0% of their days, against 3.2% on placebo (P = 0.0008), the
+      main question. By day 14, fewer had had any diarrhoea (18.8% against 27.2%) or 2 days or more of
+      it (4.6% against 8.0%). No side effects were reported in either group.
+provenance:
+  read: [abstract, full-text]
+  # Results: the lab found "1.58 × 10^10 cfu/capsule", about 8 times the label (blind read 1 arithmetic).
+  note: >-
+    The abstract swaps two P values; the results section is used here. A lab found about 8 times the
+    labelled number of bacteria in the capsules. People with no tie to the company did the recruiting,
+    data and statistics.
+status: draft
+verified: null

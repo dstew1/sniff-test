@@ -42,6 +42,10 @@ export const MEASURE_WORDS: Record<MeasureT, string> = {
   'coat-score': 'a coat score',
   'skin-water-loss': 'how much water the skin lets out (a sign of a weak skin barrier)',
   'lab-tests': 'hair measurements',
+  'diarrhoea-days': 'how long the diarrhoea lasted',
+  'stool-score': 'a stool score (how firm or runny)',
+  'disease-score': "a vet's score of how bad the gut signs were",
+  'diarrhoea-cases': 'how many dogs got diarrhoea',
 };
 
 /** "thinking tasks", "a force plate and a vet exam", "a, b and c". */
@@ -63,6 +67,10 @@ export const MEASURE_LABELS: Record<MeasureT, string> = {
   'coat-score': 'Coat',
   'skin-water-loss': 'Skin water loss',
   'lab-tests': 'Hair measurements',
+  'diarrhoea-days': 'How long diarrhoea lasted',
+  'stool-score': 'Stool',
+  'disease-score': 'Gut disease score',
+  'diarrhoea-cases': 'Dogs with diarrhoea',
 };
 
 /** What the other dogs in a trial got, as a sentence after "how it was done". */
@@ -102,6 +110,7 @@ export const REVIEW_WORDS: Record<StudyT['provenance']['review'], string> = {
   'patikorn-2023': 'the 2023 CBD review',
   'pacheco-2025': 'the 2025 probiotic review',
   'della-rocca-2022': 'a 2022 review of PEA',
+  'jensen-2019': 'a 2019 review of probiotic trials for the gut',
 };
 
 export const READ_WORDS: Record<Exclude<StudyT['provenance']['read'][number], 'via-review'>, string> = {
@@ -138,6 +147,12 @@ export const FUNDER_KIND: Record<FundingFlag, string> = {
 };
 
 export const POP_WORD: Record<StudyT['population']['type'], string> = { lab: 'lab', pet: 'pet', kennel: 'kennel' };
+
+/** "24 kennel dogs", or "Kennel dogs, number not reported" when what we read doesn't give the count. */
+export function dogsText(p: StudyT['population']): string {
+  const word = POP_WORD[p.type];
+  return p.n === undefined ? `${word.charAt(0).toUpperCase()}${word.slice(1)} dogs, number not reported` : `${p.n} ${word} dogs`;
+}
 
 export function qualityBand(score: number | null | undefined): { word: string; index: number } {
   if (score === null || score === undefined) return { word: 'Not scored', index: -1 };

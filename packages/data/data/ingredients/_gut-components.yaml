@@ -1,0 +1,11 @@
+# Ingredients that only appear inside gut blends. No pages of their own. Gut, Agent A, 2026-12-05.
+# Rose 2017, Schmitz 2015 and Moxon 2026 gave SF68 in one capsule with a prebiotic of FOS and gum arabic
+# (Rose 2017 full text: "a combination of fructo-oligosaccharide (FOS) and acacia (gum arabic)").
+- id: fos
+  name: FOS (fructo-oligosaccharides)
+  kind: component
+  aliases: [fructo-oligosaccharides, fructooligosaccharides, oligofructose, FOS]
+- id: gum-arabic
+  name: Gum arabic (acacia gum)
+  kind: component
+  aliases: [gum arabic, acacia, acacia gum]

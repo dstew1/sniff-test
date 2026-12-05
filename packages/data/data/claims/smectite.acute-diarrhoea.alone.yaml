@@ -1,0 +1,25 @@
+id: smectite.acute-diarrhoea.alone
+page: smectite
+outcome: acute-diarrhoea
+context: alone
+title: Smectite (clay)
+context_label: On its own
+summary: >-
+  One open trial in 60 pet dogs with diarrhoea from cancer drugs. Bouts treated with smectite
+  cleared in a median of 19.5 hours, against 53 hours for bouts left untreated at first. Everyone
+  knew which bouts got the clay.
+dose_parts:
+  - label: ""
+    ingredients: [smectite]
+dose_note: Split into two or three doses a day, from the start of the diarrhoea.
+# Research doc Part 2A: C. Open-label, so the trial can't be strong whatever the full text shows.
+evidence:
+  - { study: fournier-2021, arm: smectite, counts: true }
+would_change:
+  up: A placebo trial in pet dogs, where the people judging the stools don't know which dogs got the clay, that finds a benefit.
+  down: Two well-run placebo trials that find no difference.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

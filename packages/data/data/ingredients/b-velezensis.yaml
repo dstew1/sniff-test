@@ -1,0 +1,22 @@
+# A probiotic strain. Its grade shows on the Probiotics and postbiotics page (also_on). Gut, Agent A, 2026-12-05.
+id: b-velezensis
+name: Bacillus velezensis DSM 15544
+kind: single
+page: false
+aliases:
+  - Bacillus velezensis DSM 15544
+  # Vecchiato 2026 full text, Introduction: "Bacillus velezensis DSM 15544 (formerly B. subtilis C-3102)".
+  - Bacillus subtilis C-3102
+# The Gut probiotics note gives an EFSA title "Calsporin (Bacillus subtilis DSM 15544)" (PMID 32625462, title only).
+# Find box only, never shown beside a grade.
+search_names: [Calsporin]
+# List C row read 2026-12-04 (sources\canada\list-c-gut-rows-2026-12-04.tsv): "Bacillus velezensis DSM 15544",
+# "When the strain identity is included at Notification", label statement N/A, Cats | Dogs, Oral, 2026-02-09.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements: []
+  effective: "2026-02-09"
+  note: Listed by name, this strain only, for cats and dogs.
+  checked_on: "2026-12-04"

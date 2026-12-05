@@ -1,0 +1,50 @@
+id: dangelo-2018
+species: dog
+citation:
+  short: D'Angelo et al. 2018
+  first_author: D'Angelo
+  year: 2018
+  title: "Effect of Saccharomyces boulardii in dog with chronic enteropathies: double-blinded, placebo-controlled study."
+  journal: Vet Rec
+  pmid: "29212912"
+  doi: "10.1136/vr.104241"
+research_group: pietra-bologna
+# Abstract: "Four healthy dogs and 20 dogs with CE were included." A co-author's thesis chapter (Bresciani 2017,
+# saved as fulltext\29212912-coauthor-thesis-bresciani-2017.pdf) says "client owned dogs with newly diagnosed CE",
+# 10 per group, and 13 finished ("six in the S. boulardii group and seven in the placebo group"). The thesis was
+# decoded from a scrambled font, so its numbers are "probably right, not certain" (blind read 1). Group sizes are
+# left unset: the grade rests on the abstract (research doc Part 6).
+population: { type: pet, n: 20, condition: "Pet dogs with long-term gut disease (chronic enteropathy), all on their usual treatment. Some also got S. boulardii and some a placebo" }
+# Abstract: "a prospective non-randomised, double-blinded, placebo-controlled study"; scores "at the time of
+# diagnosis and after 60 days of treatment". No main measure is named. The thesis says dogs were assigned
+# alternately ("patients were alternatively assigned to each group").
+design: { type: parallel, randomized: "no", blinding: double, duration_days: 60, measures: [disease-score, stool-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown, who: "Not in the abstract. It says there were no competing interests" }
+arms:
+  - id: s-boulardii
+    label: Saccharomyces boulardii added to usual treatment
+    ingredients: [s-boulardii]
+    context: alone
+    design: controlled
+    result: positive
+    # Abstract: "Clinical activity index, stool frequency, stool consistency and body condition score improved
+    # significantly in dogs with CE receiving S boulardii versus the placebo." No p-values in the abstract.
+    domains: { disease-score: positive, stool-score: positive }
+    # The thesis gives a per-kg dose, but it was read from a scrambled font (superscripts lost), so it isn't used.
+    doses: []
+    summary: >-
+      Every dog stayed on its usual treatment (diet, antibiotics, steroids). After 60 days, the abstract
+      says the vet's disease score, how often dogs passed stool, how firm it was and body condition were
+      all better on S. boulardii than on placebo. It gives no numbers. Dogs were not randomized.
+provenance:
+  read: [abstract]
+  note: >-
+    Read from the abstract, plus a chapter on this trial in a co-author's thesis. The thesis says
+    dogs were assigned to the groups in turn, and that stool firmness did NOT differ between the
+    groups, unlike the abstract. The thesis was hard to read (a scrambled font), so the abstract is
+    used here until the published paper is read. If the paper agrees with the thesis, this trial
+    becomes mixed. The strain and the amount of yeast aren't in the abstract. Dogs were pets, per
+    the thesis.
+status: draft
+verified: null

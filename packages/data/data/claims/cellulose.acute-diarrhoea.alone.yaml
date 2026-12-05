@@ -1,0 +1,24 @@
+id: cellulose.acute-diarrhoea.alone
+page: cellulose
+outcome: acute-diarrhoea
+context: alone
+title: Cellulose (plant fibre)
+context_label: Added to the food
+summary: >-
+  One small trial of 19 pet dogs with a sudden bout of diarrhoea. Dogs given cellulose got better
+  in about 3 days, the same as dogs that didn't get it.
+dose_parts:
+  - label: ""
+    ingredients: [cellulose]
+dose_note: The amount of cellulose isn't in what we read.
+# Research doc Part 2A: F (one controlled trial, no difference). Group sizes unknown; 19 dogs in all.
+evidence:
+  - { study: holz-2025, arm: cellulose, counts: true }
+would_change:
+  up: A full paper or a new trial showing diarrhoea ended sooner on cellulose than without it.
+  down: Nothing lower. This is already the lowest grade.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

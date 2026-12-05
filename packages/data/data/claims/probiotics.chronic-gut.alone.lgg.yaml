@@ -1,0 +1,24 @@
+id: probiotics.chronic-gut.alone.lgg
+page: probiotics
+also_on: [lgg]
+outcome: chronic-gut
+context: alone
+title: Lactobacillus rhamnosus GG (LGG)
+context_label: On its own
+summary: >-
+  In 9 dogs whose long-term diarrhoea came back when an antibiotic stopped, LGG didn't stop it coming
+  back in any of them. No dogs went without LGG for comparison.
+dose_parts:
+  - label: ""
+    ingredients: [lgg]
+dose_note: Live bacteria, counted in CFU (colony-forming units). The amount comes from a review.
+evidence:
+  - { study: westermarck-2005, arm: lgg, counts: true }
+would_change:
+  up: A trial that compares LGG with a placebo and finds a benefit.
+  down: A trial that compares LGG with a placebo and finds no difference.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

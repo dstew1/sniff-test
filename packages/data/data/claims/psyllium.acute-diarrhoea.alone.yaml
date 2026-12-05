@@ -1,0 +1,25 @@
+id: psyllium.acute-diarrhoea.alone
+page: psyllium
+outcome: acute-diarrhoea
+context: alone
+title: Psyllium (fibre)
+context_label: Added to an easily digested diet
+summary: >-
+  One placebo trial of 59 pet dogs with sudden colitis (diarrhoea from the large bowel). Dogs on an
+  easily digested diet got better in a median of 5 days, with or without psyllium. What we read
+  gives no test of psyllium against the plain diet.
+dose_parts:
+  - label: ""
+    ingredients: [psyllium]
+dose_note: The amount of psyllium isn't in what we read. It was part of the diet.
+# Research doc Part 2A: F, but the full text could move it to C if psyllium beat the plain diet on a second measure.
+evidence:
+  - { study: rudinsky-2022, arm: psyllium-diet, counts: true }
+would_change:
+  up: The full paper showing psyllium did better than the plain diet on any measure, such as stool scores or relapses.
+  down: Nothing lower. This is already the lowest grade.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

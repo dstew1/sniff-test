@@ -6,11 +6,24 @@ page: false
 aliases:
   - Enterococcus faecium SF68
   - E. faecium SF68
+  # The same strain under its other names (Gut, 2026-12-04): papers write NCIMB 10415, 4b1707, E1707 or DSM 10663.
+  - Enterococcus faecium NCIMB 10415
+  - Enterococcus lactis NCIMB 10415
+  - E. faecium 4b1707
+  - DSM 10663
 # The product used in Yamazaki 2019, named in its abstract. Find box only, never shown beside a grade.
 search_names: [FortiFlora]
+# SF68 is the strain NCIMB 10415: Jensen and Bjornvad 2019, Table 1, "Enterococcus faecium SF68 [NCIMB10415]";
+# Stubing 2024 and Perondi 2026 label it the same way. Daniel approved this fix on 2026-12-04 (Gut decision 12).
+# List C row, read 2026-12-04: "Enterococcus lactis NCIMB 10415 ... (formerly known as Enterococcus faecium NCIMB 10415 ...)",
+# Cats | Dogs | ..., Oral, label statement N/A, condition "When the strain identity is included at Notification".
 ca_list_c:
-  status: not-checked
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements: []
+  effective: "2026-02-09"
   note: >-
-    List C has an entry for Enterococcus lactis NCIMB 10415, formerly Enterococcus faecium. We haven't
-    checked whether that is the SF68 strain.
+    Listed as Enterococcus lactis NCIMB 10415, its newer name. SF68 is this strain. The strain must be
+    named when the product is notified.
   checked_on: "2026-12-04"

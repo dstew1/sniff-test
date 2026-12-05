@@ -1,0 +1,30 @@
+id: smectite
+name: Smectite (clay)
+kind: single
+page: true
+# Fournier 2021 abstract: "Smectite is a natural medical clay, widely used in the treatment of acute diarrhoea in
+# humans."
+what: A natural clay used as a medicine. In people it is widely used for sudden diarrhoea.
+why: Researchers tried it in dogs that got diarrhoea from cancer drugs.
+# Montmorillonite as a name for this clay comes from the build brief (2026-12-05), not from a saved paper.
+aliases:
+  - smectite
+  - smectite clay
+  - montmorillonite
+  - montmorillonite clay
+safety:
+  # Fournier 2021 abstract only. It says nothing about side effects either way.
+  - The summary of the one dog trial we read doesn't mention side effects.
+# List C (page dated 2026-08-31, saved copy read 2026-12-04). Row "Montmorillonite": cats, dogs, horses not intended
+# for food; oral, topical; no statement; 2017-11-13. Row "Smectite": "Horses not intended for food" only, oral,
+# 2017-11-13.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral, topical]
+  label_statements: []
+  effective: "2017-11-13"
+  note: >-
+    Shown here is the entry for montmorillonite, for cats, dogs and horses not raised for food. The
+    entry named "smectite" is for horses not raised for food only.
+  checked_on: "2026-12-04"

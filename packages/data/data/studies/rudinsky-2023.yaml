@@ -1,0 +1,50 @@
+id: rudinsky-2023
+species: dog
+citation:
+  short: Rudinsky et al. 2023
+  first_author: Rudinsky
+  year: 2023
+  title: The use of Escherichia coli strain Nissle 1917 shows promise for improving gastrointestinal and urinary health in dogs.
+  journal: Am J Vet Res
+  pmid: "37353214"
+  doi: "10.2460/ajvr.23.03.0055"
+research_group: rudinsky-ohio
+# Abstract: "Eighty-nine dogs with idiopathic diarrhea were included in phase 1". Group sizes aren't in the abstract.
+# Where the dogs came from isn't stated; they had diarrhoea that arose on its own, so they are recorded as pet dogs.
+population: { type: pet, n: 89, condition: "Dogs with a new bout of diarrhoea with no known cause. Some got E. coli Nissle 1917 and some a placebo; the abstract doesn't give how many in each group" }
+# Abstract: "prospectively enrolled in a randomized study to receive EcN ... or placebo for 3 days, followed by a
+# 15-day observation phase". Blinding isn't stated. No main measure is named.
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 3, measures: [diarrhoea-days, stool-score], compared_with: placebo }
+quality: null
+funding: { flag: unknown, who: "Not in the abstract. Two authors work at Pharma-Zentrale GmbH, a company in Germany" }
+arms:
+  - id: ecn
+    label: E. coli Nissle 1917 for 3 days
+    ingredients: [ecn-1917]
+    context: alone
+    design: controlled
+    # Research doc Part 6 (blind read taken): only 1 of 3 measures below 0.05 and no main measure named, so mixed.
+    # Abstract: "Median duration of abnormal stool consistency, time to response, and duration of diarrhea were
+    # shorter for dogs that received EcN (5.0, 3.0, and 2.0 days, respectively) versus the placebo (7.0, 5.0, and
+    # 4.0 days, respectively) (P = .21, P = .05, and P = .039, respectively)."
+    # Coded: duration of diarrhoea = diarrhoea-days (positive); duration of abnormal stool consistency = stool-score
+    # (no difference). Time to response (P = .05, not below 0.05) is in the summary.
+    result: mixed
+    domains: { diarrhoea-days: positive, stool-score: no-effect }
+    # Abstract: "108 EcN bacteria/mL; < 10 kg received 5 mL/dose, 10 to 25 kg received 10 mL/dose, or > 25 kg
+    # received 15 mL/dose". Doses a day aren't in the abstract, so no daily amount is given.
+    doses: []
+    summary: >-
+      Diarrhoea lasted 2 days on E. coli Nissle against 4 days on placebo (P = 0.039). Time to respond
+      was 3 days against 5 (P = 0.05), and loose stool lasted 5 days against 7, which could be chance
+      (P = 0.21). The study dogs got a liquid with 100 million bacteria per mL: 5, 10 or 15 mL a dose
+      by body weight, for 3 days. The abstract doesn't say how many doses a day.
+provenance:
+  read: [abstract]
+  note: >-
+    Read from the abstract only; the journal's site blocked the full paper. The abstract doesn't say
+    who was blinded, how many dogs were in each group, or where the dogs came from. Only one of its
+    three measures was clearly better, though the abstract says the probiotic "improved the
+    treatment". Its claim that the bacteria settled in the gut rests on 3 healthy dogs.
+status: draft
+verified: null

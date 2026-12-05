@@ -1,0 +1,28 @@
+id: psyllium.chronic-gut.alone
+page: psyllium
+outcome: chronic-gut
+context: alone
+title: Psyllium (fibre)
+context_label: Added to the food
+summary: >-
+  Only studies with no comparison group. In 22 police dogs with long-term diarrhoea from the large
+  bowel, stools improved during a month on psyllium. In the records of 37 pet dogs, most did very
+  well on psyllium and an easily digested diet started at the same time.
+dose_parts:
+  - label: ""
+    ingredients: [psyllium]
+dose_note: >-
+  The study dogs got 4 tablespoons of psyllium husk powder a day in one study, and a median of 2
+  tablespoons a day of a psyllium product in the other. Neither gives the weight in grams.
+# Research doc Part 2B: C (only uncontrolled studies found a benefit).
+evidence:
+  - { study: alves-2021, arm: psyllium, counts: true }
+  - { study: leib-2000, arm: psyllium-diet, counts: true }
+would_change:
+  up: A trial that compares psyllium with dogs that didn't get it and finds a benefit.
+  down: Two well-run placebo trials that find no difference.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

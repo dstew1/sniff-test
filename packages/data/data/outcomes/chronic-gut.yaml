@@ -1,0 +1,7 @@
+id: chronic-gut
+name: Long-term gut problems
+description: >-
+  A vet's gut disease score, stool and diarrhoea, in dogs with long-term gut disease (chronic
+  enteropathy or IBD), including diarrhoea that keeps coming back or settles on a special food or an
+  antibiotic.
+results_by_measure: true

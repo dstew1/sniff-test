@@ -1,5 +1,6 @@
 # One page for every strain. Each strain is its own ingredient (fk-23, lgg, sf68, l-137,
-# pediococcus-postbiotic, probio-65, k71) with its own claim, shown here through also_on.
+# pediococcus-postbiotic, probio-65, k71; for the gut also ecn-1917, ahc7, s-boulardii, b-velezensis,
+# cect-30021, cect-30022) with its own claim, shown here through also_on.
 id: probiotics
 name: Probiotics and postbiotics
 kind: single
@@ -8,23 +9,30 @@ what: >-
   Live bacteria (probiotics), or bacteria killed by heat and what they make (postbiotics), given by
   mouth. Each strain is a different organism, so each gets its own grade.
 # Tate 2024 abstract: "Evidence suggests the gut microbiota (GM) may contribute to the development of canine allergies."
-why: Gut bacteria may play a part in skin allergies, so researchers have tried changing them.
+# Gut page (2026-12-05): most strains here were tested for diarrhoea or long-term gut problems.
+why: >-
+  They're sold to support the gut's own bacteria. Researchers have tested them for diarrhoea, long-term
+  gut problems and skin allergies.
 aliases:
   - probiotic
   - postbiotic
   - heat-killed bacteria
+  - synbiotic
 safety:
   # Weese and Martin 2011 abstract: "Only 4/15 (27%) products that had specific claims of viable organisms met or exceeded their label claim."
   - Of 15 animal probiotics that said how many live bacteria they held, only 4 had that many or more.
+  # List C, read 2026-12-04: S. boulardii and L. sakei proBio65 carry "Do not use in immunosuppressed animals".
   - >-
-    Health Canada requires the warning "Do not use in immunosuppressed animals" on one strain tested
-    for itchy skin, Lactobacillus sakei proBio65.
+    Health Canada requires the warning "Do not use in immunosuppressed animals" on two of the strains
+    here: Saccharomyces boulardii and Lactobacillus sakei proBio65.
+  # PubMed searches 2026-12-04 (Gut safety note): no report of a dog infected by a probiotic it was given.
+  - We found no report of a dog getting an infection from a probiotic it was given.
 ca_list_c:
   status: listed
   species: [cats, dogs]
   routes: [oral]
   note: >-
     Many probiotic species are on the list for cats and dogs, by mouth. The strain must be named when
-    the product is notified. Of the strains tested for itchy skin, Enterococcus faecalis (FK-23) has
-    no entry, and L. sakei proBio65's entry carries a warning.
+    the product is notified. Enterococcus faecalis (FK-23) has no entry. The entries for L. sakei
+    proBio65 and Saccharomyces boulardii carry a warning.
   checked_on: "2026-12-04"

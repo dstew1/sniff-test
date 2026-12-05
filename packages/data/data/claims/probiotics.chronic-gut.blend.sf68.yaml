@@ -1,0 +1,25 @@
+id: probiotics.chronic-gut.blend.sf68
+page: probiotics
+also_on: [sf68]
+outcome: chronic-gut
+context: blend
+title: SF68 with a prebiotic (FOS and gum arabic)
+context_label: With FOS and gum arabic
+summary: >-
+  In pet dogs with long-term gut disease on a special diet, the vet's disease score was no better on
+  the capsule than on placebo. Only 12 dogs finished, too few to be sure.
+dose_parts:
+  - label: SF68
+    ingredients: [sf68]
+dose_note: One capsule a day, with FOS and gum arabic in the same capsule.
+# Gut decision 4 (Daniel, 2026-12-04): SF68 with FOS and gum arabic is a graded blend.
+evidence:
+  - { study: schmitz-2015, arm: sf68-fos-gum-arabic, counts: true }
+would_change:
+  up: A larger well-run trial that finds a benefit.
+  down: Nothing lower. This is already the lowest grade.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

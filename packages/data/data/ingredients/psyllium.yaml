@@ -1,0 +1,35 @@
+id: psyllium
+name: Psyllium (fibre)
+kind: single
+page: true
+# List C: "Plantago ovata (also known as Psyllium) | when derived from the husk or seed". Alves 2021 full text:
+# soluble fibres "have great water-holding capacities, forming gels in water".
+what: The husk of the seeds of a plant called Plantago ovata. It soaks up water and forms a gel.
+# Alves 2021 full text: "This study aimed to evaluate if the supplementation with psyllium husk would help manage
+# chronic idiopathic large-bowl diarrhoea in police working dogs."
+why: Researchers tried it to firm up stools in dogs with diarrhoea from the large bowel.
+aliases:
+  - psyllium husk
+  - psyllium seed husk
+  - Plantago ovata
+  - ispaghula
+# The product named in Leib 2000 (abstract).
+search_names: [Metamucil]
+safety:
+  - Not for dogs with a blocked bowel or diabetes unless a vet says so. Health Canada asks for this warning on psyllium.
+  # Gut research note (safety-and-rules.md), PubMed search on 2026-12-04 for psyllium, ispaghula or fibre supplements
+  # with obstruction, impaction, choking or adverse effects in dogs: no case report.
+  - We found no published report of a dog harmed by psyllium.
+  # Alves 2021 full text: the powder "may decrease appetence and overall palatability" in large dogs.
+  - The authors of one study say a lot of the powder can make food less tasty for large dogs.
+# List C (page dated 2026-08-31, saved copy read 2026-12-04, row "Plantago ovata (also known as Psyllium) | when
+# derived from the husk or seed as a dried preparation"): 11 kinds of animal; oral.
+ca_list_c:
+  status: listed
+  species: [cats, dogs]
+  routes: [oral]
+  label_statements:
+    - Do not use in animals with bowel obstruction or diabetes, unless directed by a veterinarian
+  effective: "2021-04-21"
+  note: Listed for 11 kinds of animal, cats and dogs among them, as the husk or seed.
+  checked_on: "2026-12-04"

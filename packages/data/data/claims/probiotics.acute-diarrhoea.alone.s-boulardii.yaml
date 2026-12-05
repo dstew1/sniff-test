@@ -1,0 +1,25 @@
+id: probiotics.acute-diarrhoea.alone.s-boulardii
+page: probiotics
+also_on: [s-boulardii]
+outcome: acute-diarrhoea
+context: alone
+title: Saccharomyces boulardii
+context_label: On its own
+summary: >-
+  In kennel dogs given diarrhoea by an antibiotic, it lasted 2.9 days on S. boulardii against 6.5 days
+  without. Only 8 dogs a group, known only from a review. The study didn't name the strain.
+dose_parts:
+  - label: ""
+    ingredients: [s-boulardii]
+dose_note: A probiotic yeast, weighed in mg. The amount comes from a review.
+# Gut decision 5 (Daniel, 2026-12-04): one S. boulardii claim per outcome; the page says the studies didn't name the strain.
+evidence:
+  - { study: aktas-2007, arm: s-boulardii, counts: true }
+would_change:
+  up: A well-run trial in pet dogs with a bout of diarrhoea that finds a benefit.
+  down: A well-run trial that finds no difference.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

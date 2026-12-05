@@ -1,0 +1,43 @@
+id: leib-2000
+species: dog
+citation:
+  short: Leib 2000
+  first_author: Leib
+  year: 2000
+  title: "Treatment of chronic idiopathic large-bowel diarrhea in dogs with a highly digestible diet and soluble fiber: a retrospective review of 37 cases."
+  journal: J Vet Intern Med
+  pmid: "10668813"
+  doi: "10.1892/0891-6640(2000)014<0027:tocilb>2.3.co;2"
+research_group: leib-virginia
+# Abstract: "The medical records of 37 dogs diagnosed with chronic idiopathic large-bowel diarrhea were reviewed. The
+# median age of affected dogs was 6 years."
+population: { type: pet, n: 37, ages: median 6 years, condition: "Dogs with long-term diarrhoea from the large bowel and no other cause found, from medical records" }
+# A look back at records. No comparison group.
+design: { type: observational, randomized: "no", blinding: none, measures: [vet-exam], compared_with: none }
+quality: null
+funding: { flag: unknown }
+arms:
+  - id: psyllium-diet
+    label: Psyllium with an easily digested diet
+    ingredients: [psyllium]
+    context: alone
+    design: uncontrolled
+    # Kept positive: an arm with no comparison group is coded from change over time and counts only as weak.
+    result: positive
+    # Abstract: "Treatment with soluble fiber (Metamucil) added to a highly digestible diet (Hills i/d) resulted in a
+    # very good to excellent response in most dogs. The median initial dosage of Metamucil was 2 tablespoons (2 T)
+    # per day." Tablespoons of a product, with no grams, so no dose is recorded.
+    domains: { vet-exam: positive }
+    summary: >-
+      A look back at the records of 37 dogs. Most had a very good to excellent response to psyllium
+      added to an easily digested diet, started at the same time. There was no group that went
+      without. The median starting amount was 2 tablespoons a day of a psyllium product.
+provenance:
+  read: [abstract]
+  note: >-
+    The diet changed at the same time as the psyllium started, so the two can't be told apart. In
+    some dogs the psyllium was later cut or stopped, or a store-bought food was used, without the
+    diarrhoea coming back. The abstract doesn't say the dogs were pets; they had gut disease that
+    arose on its own, so they are recorded as pet dogs. It doesn't say who paid.
+status: draft
+verified: null

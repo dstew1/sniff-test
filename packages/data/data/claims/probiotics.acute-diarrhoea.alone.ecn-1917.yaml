@@ -1,0 +1,25 @@
+id: probiotics.acute-diarrhoea.alone.ecn-1917
+page: probiotics
+also_on: [ecn-1917]
+outcome: acute-diarrhoea
+context: alone
+title: Escherichia coli Nissle 1917
+context_label: On its own
+summary: >-
+  In 89 dogs with a bout of diarrhoea, it ended in 2 days on E. coli Nissle against 4 days on placebo.
+  But loose stool didn't clearly end sooner, and only one of three measures was clearly better.
+dose_parts:
+  - label: ""
+    ingredients: [ecn-1917]
+dose_note: Live bacteria. The abstract gives the amount per dose by weight, but not how many doses a day.
+# Research doc Part 2A and Part 6: blind read taken (mixed, fair).
+evidence:
+  - { study: rudinsky-2023, arm: ecn, counts: true }
+would_change:
+  up: The full paper naming the shorter diarrhoea as its main question and showing it was double-blind, or a second trial that finds a benefit.
+  down: A well-run trial that finds no difference.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

@@ -1,0 +1,26 @@
+id: probiotics.diarrhoea-prevention.alone.sf68
+page: probiotics
+also_on: [sf68]
+outcome: diarrhoea-prevention
+context: alone
+title: Enterococcus faecium SF68
+context_label: On its own
+summary: >-
+  In 182 shelter dogs, diarrhoea was about as common on SF68 as on placebo. Most dogs stayed only 2
+  or 3 days and few had diarrhoea, so the trial couldn't show a small benefit.
+dose_parts:
+  - label: ""
+    ingredients: [sf68]
+dose_note: Live bacteria, counted in CFU (colony-forming units).
+evidence:
+  - { study: bybee-2011, arm: sf68, counts: true }
+  - { study: rose-2017, arm: sf68-fos-gum-arabic, counts: false, why_not: "Given with a prebiotic (FOS and gum arabic). Counted in the grade for SF68 with a prebiotic." }
+  - { study: moxon-2026, arm: sf68-fos-gum-arabic, counts: false, why_not: "Given with a prebiotic (FOS and gum arabic). Counted in the grade for SF68 with a prebiotic." }
+would_change:
+  up: A well-run trial of SF68 on its own that finds a benefit.
+  down: Nothing lower. This is already the lowest grade.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

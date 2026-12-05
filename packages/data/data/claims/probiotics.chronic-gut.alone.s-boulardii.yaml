@@ -1,0 +1,26 @@
+id: probiotics.chronic-gut.alone.s-boulardii
+page: probiotics
+also_on: [s-boulardii]
+outcome: chronic-gut
+context: alone
+title: Saccharomyces boulardii
+context_label: On its own, added to usual treatment
+summary: >-
+  In 20 pet dogs with long-term gut disease, the abstract says vets' scores and stools were better on
+  S. boulardii than on placebo. Dogs weren't randomized, and the study didn't name the strain.
+dose_parts:
+  - label: ""
+    ingredients: [s-boulardii]
+dose_note: The abstract doesn't give the amount.
+# Gut decision 5 (Daniel, 2026-12-04). Research doc Part 6: the abstract sets the grade; a co-author's thesis
+# says stool firmness didn't differ, which would make the trial mixed (still C).
+evidence:
+  - { study: dangelo-2018, arm: s-boulardii, counts: true }
+would_change:
+  up: A randomized, double-blind trial in pet dogs that finds a benefit.
+  down: A well-run trial that finds no difference.
+grade:
+  final: null
+  override_reason: null
+  history: []
+status: draft

@@ -1,0 +1,51 @@
+id: vecchiato-2026
+species: dog
+citation:
+  short: Vecchiato et al. 2026
+  first_author: Vecchiato
+  year: 2026
+  title: "Clinical and Faecal Outcomes in Adult Dogs with Chronic Enteropathy Fed an Hydrolysed Protein Diet with and Without Bacillus velezensis DSM 15544: A Randomised, Double-Blind, Cross-Over Trial."
+  journal: Animals (Basel)
+  pmid: "42651986"
+  doi: "10.3390/ani16162581"
+research_group: biagi-bologna
+# Methods: "Privately owned adult (>1 year of age) dogs presenting with chronic (≥three weeks duration) GI signs".
+# Results: "Thirteen dogs met the inclusion criteria; 12/13 completed the trial".
+population: { type: pet, n: 12, n_enrolled: 13, n_smallest_group: 12, ages: over 1 year, condition: "Pet dogs with long-term gut disease (chronic enteropathy). Each dog ate the same special diet for 60 days with the probiotic and 60 days without it" }
+# Methods: "a prospective, randomised, double-blind, cross-over design"; diets "labelled as A or Z ... ensuring
+# blinding of all investigators and personnel involved in clinical evaluations and data collection". No washout.
+# No main measure is named.
+design: { type: crossover, randomized: "yes", blinding: double, duration_days: 60, measures: [disease-score, stool-score], compared_with: control-food }
+quality: null
+# Funding: "This research was funded by Diusa SA, mother Company of Diusapet S.r.l." (the diet's maker).
+# Conflicts: "M.G.C. and G.M. are employed by Diusa Srl Italy."
+funding: { flag: industry, who: "Diusa SA, the parent company of the diet's maker. Two authors work for the company" }
+arms:
+  - id: b-velezensis
+    label: Bacillus velezensis DSM 15544 coated on the diet
+    ingredients: [b-velezensis]
+    context: alone
+    design: controlled
+    result: no-effect
+    # Results: CIBDAI and faecal score improved on both diets; "FS improved throughout the study, with no
+    # significant differences between the two dietary treatments". Microbiota and Dysbiosis Index: no difference.
+    domains: { disease-score: no-effect, stool-score: no-effect }
+    doses:
+      # Methods: "a target concentration of 1 × 10^9 CFU/kg feed"; measured "0.825 × 10^9". Results: "average
+      # consumption of 1.8 × 10^8 ± 1.07 × 10^8 CFU (range: 4.0 × 10^7–3.8 × 10^8 CFU)".
+      - { ingredient: b-velezensis, lo: 180000000, unit: CFU, basis: per-dog-day, as_given: "Coated on the food at about 1 billion CFU per kg of food. Dogs ate about 180 million CFU a day on average (40 to 380 million)", source: Vecchiato 2026 full text }
+    # Results: "In seven of these eight dogs, clinical signs worsened during DIET+PRO compared with DIET, including
+    # ocular manifestations (epiphora, conjunctival hyperaemia, periocular staining) in three dogs".
+    summary: >-
+      Dogs improved on the special diet whether or not it carried the probiotic. The vet's disease score
+      and stool scores didn't differ between the two diets, and neither did gut bacteria. 7 of 13 dogs
+      did worse on the probiotic diet than on the plain one: watery or red eyes in 3, now and then
+      diarrhoea, gas or poor appetite in 3, and eye signs, diarrhoea and itching in 1.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    The abstract says only that responses "varied"; the results say 7 of 13 dogs did worse on the
+    probiotic diet. There was no break between the two diets. Two authors work at a lab that sells
+    one of the gut bacteria tests used.
+status: draft
+verified: null

@@ -1,0 +1,45 @@
+id: westermarck-2005
+species: dog
+citation:
+  short: Westermarck et al. 2005
+  first_author: Westermarck
+  year: 2005
+  title: Tylosin-responsive chronic diarrhea in dogs.
+  journal: J Vet Intern Med
+  pmid: "15822561"
+  doi: "10.1892/0891-6640(2005)19<177:tcdid>2.0.co;2"
+research_group: westermarck-helsinki
+# Abstract: "Fourteen dogs had shown chronic or intermittent diarrhea for more than 1 year"; "Probiotic
+# Lactobacillus rhamnosus GG did not prevent the relapse of diarrhea in any of 9 dogs so treated." Where the dogs came
+# from isn't stated; their diarrhoea arose on its own, so they are recorded as pet dogs.
+population: { type: pet, n: 9, n_enrolled: 14, condition: "Dogs with diarrhoea for over a year that cleared on the antibiotic tylosin but came back when it stopped. 9 were given LGG after tylosin stopped" }
+# The LGG step had no comparison group in the abstract. Jensen and Bjørnvad 2019, Table 2, lists it as a
+# "Crossover clinical trial" with "C: no treatment following cessation of tylosin", relapse 100% in both; read here
+# as the same dogs' earlier relapses (research doc Part 2: no comparison, D).
+design: { type: open-label, randomized: "no", blinding: unknown, measures: [diarrhoea-cases], compared_with: none }
+quality: null
+funding: { flag: unknown, who: "Not in what we read" }
+arms:
+  - id: lgg
+    label: LGG after the antibiotic stopped
+    ingredients: [lgg]
+    context: alone
+    design: uncontrolled
+    result: no-effect
+    domains: { diarrhoea-cases: no-effect }
+    doses:
+      # Jensen Table 2: "Lactobacillus rhamnosus (5 × 10^9 CFU/capsule)"; "1 capsule BID for up to 1 mo".
+      - { ingredient: lgg, lo: 10000000000, unit: CFU, basis: per-dog-day, as_given: "One capsule with 5 billion CFU, twice a day, for up to a month", source: "Jensen and Bjørnvad 2019, Table 2" }
+    summary: >-
+      Diarrhoea came back in all 9 dogs given LGG after the antibiotic stopped. There was no group of
+      dogs that went without LGG at the same time.
+provenance:
+  read: [abstract, via-review]
+  review: jensen-2019
+  from_review: [doses]
+  note: >-
+    LGG was one step in a study of 14 dogs. A 2019 review lists it as compared with no treatment,
+    with diarrhoea back in every dog either way. The abstract describes no such group, so this counts
+    as a study with no comparison. The amount comes from the review.
+status: draft
+verified: null

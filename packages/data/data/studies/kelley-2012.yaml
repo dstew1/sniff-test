@@ -1,0 +1,50 @@
+id: kelley-2012
+species: dog
+citation:
+  short: Kelley et al. 2012
+  first_author: Kelley
+  year: 2012
+  title: Effects of varying doses of a probiotic supplement fed to healthy dogs undergoing kenneling stress
+  journal: Int J Appl Res Vet Med
+research_group: kelley-pg
+# Jensen and Bjørnvad 2019, Table 1: "Healthy young dogs undergoing kenneling stress". The dog count is from Rose
+# 2017's discussion (full text): "This trial randomized 134 young Labrador Retrievers or Labrador-Golden Retrievers to
+# 4 groups: 3 different doses of probiotic and a control group." How many were analysed isn't in what we read.
+population: { type: kennel, n: 134, ages: young, condition: "Healthy young Labrador and Labrador-golden retriever dogs moved to a new kennel. Three groups got B. animalis AHC7 at different amounts and one a placebo" }
+# Jensen Table 1: "(Randomized) multicenter, placebo-controlled clinical trial"; "Probiotic or placebo given SID for
+# 5 wk together with controlled diet before and 3 wk after relocation". Blinding isn't stated. No main measure named.
+design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 56, measures: [stool-score, diarrhoea-cases], compared_with: placebo }
+quality: null
+funding: { flag: unknown, who: "Not in what we read" }
+arms:
+  - id: ahc7
+    label: Bifidobacterium animalis AHC7, three amounts together
+    ingredients: [ahc7]
+    context: alone
+    design: controlled
+    # Jensen Table 1: "No difference between probiotic treatment (Tx I-III) and control in fecal score week 1–2;
+    # Significant difference week 3 (P < .05) and average score, week 1-3 (P < .03); No difference in mean number
+    # of unacceptable feces during 3 wk of relocation (P < .10) or percentage of dogs producing unacceptable feces
+    # during 3 wk of relocation (P < .15)". The review's text (Results 3.4) says abnormal faeces were also fewer
+    # overall; the table is used (research doc Part 2).
+    result: mixed
+    domains: { stool-score: positive, diarrhoea-cases: no-effect }
+    doses:
+      # Jensen Table 1: "Tx I: 1.5 × 10^7 cfu/d; Tx II: 1.5 × 10^8 cfu/d; Tx III: 1.5 × 10^9 cfu/d".
+      - { ingredient: ahc7, lo: 15000000, hi: 1500000000, unit: CFU, basis: per-dog-day, as_given: "Three groups: 15 million, 150 million or 1.5 billion CFU a day, for 5 weeks before and 3 weeks after the move", source: "Jensen and Bjørnvad 2019, Table 1" }
+    summary: >-
+      In the 3 weeks after the move, dogs on AHC7 had slightly firmer stools than dogs on placebo (in
+      week 3 and on average). The number of loose or watery stools, and of dogs that passed one, didn't
+      clearly differ. The amount given made no difference.
+provenance:
+  read: [via-review]
+  review: jensen-2019
+  from_review: [population.type, design, doses, domains]
+  note: >-
+    Not in PubMed and no DOI. Known only from a 2019 review's table and another paper's description
+    (Rose 2017, for the 134 dogs); the paper itself wasn't found. The review's table says loose stools
+    didn't clearly differ, but its text says they were fewer; the table is used here. The review notes
+    the firmer stools may not matter: about 3.9 against 3.75 on a 5-point scale. Who paid isn't in
+    what we read.
+status: draft
+verified: null

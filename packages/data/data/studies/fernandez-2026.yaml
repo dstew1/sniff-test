@@ -1,0 +1,83 @@
+id: fernandez-2026
+species: dog
+citation:
+  short: Fernández et al. 2026
+  first_author: Fernández
+  year: 2026
+  title: Probiotic Strains from Canine Milk Support Gastrointestinal Health in Weaning Labrador Retriever Puppies.
+  journal: Animals (Basel)
+  pmid: "41681444"
+  doi: "10.3390/ani16030463"
+research_group: rodriguez-madrid
+# Methods: recruited "at a Labrador Retriever breeding center in Madrid", "5 ± 1 weeks old". Results: "49 healthy
+# Labrador Retriever puppies were enrolled ... including one animal enrolled to replace a puppy that died"; "All final
+# Day 42 analyses were therefore conducted on 48 puppies (12 per group)".
+population: { type: kennel, n: 48, n_enrolled: 49, n_smallest_group: 12, ages: about 5 weeks at the start,condition: "Healthy Labrador puppies at one breeder, from weaning. 12 got CECT 30021, 12 CECT 30022, 12 both and 12 a placebo" }
+# Methods: "allocated to four treatment groups ... using a balanced allocation schedule ensuring equal sex
+# distribution" (the word random doesn't appear, so unknown); "Assignment codes were sequentially numbered and
+# concealed from investigators, breeders, and laboratory staff, who remained blinded". "Treatment lasted for six
+# weeks". Sample size was based on faecal SCFA, not a measure in the schema, so no main measure.
+design: { type: parallel, randomized: unknown, blinding: double, duration_days: 42, measures: [stool-score, diarrhoea-cases], compared_with: placebo }
+quality: null
+# Funding: grant AGL2016-75476-R; "this study received funding from Heel GmbH. The funder was involved in the study
+# design, manuscript preparation, and the decision to publish ... S.D. served as a paid consultant for Heel GmbH.
+# M.W. is an employee of Heel GmbH." The strains "were obtained from Heel GmbH".
+funding: { flag: mixed, who: "A Spanish government grant and Heel GmbH, the company that supplied the strains. One author works for Heel and another was paid by it" }
+arms:
+  # Results, day 42: "All placebo-treated puppies showed a shift toward harder and drier stools, with a fecal score
+  # of 2 in 6 animals and a fecal score of 1 in 6 animals"; probiotic puppies "maintained normal stool" (Kruskal-
+  # Wallis with Dunn's, p < 0.001 per blind read 1). Gastroenteritis: "Among the 13 puppies receiving placebo, 5
+  # (38%) developed gastroenteritis requiring antibiotic treatment"; "Only one case of diarrhea occurred in the HP2
+  # group"; "Safety outcomes and adverse events were evaluated descriptively" (no test). Standing rule (Skin and
+  # coat decision 7): a difference with no test counts as no difference, so diarrhoea-cases is no-effect.
+  # Research doc Part 6: blind read taken.
+  - id: hp1
+    label: L. rhamnosus CECT 30021, one capsule a day
+    ingredients: [cect-30021]
+    context: alone
+    design: controlled
+    result: mixed
+    domains: { stool-score: positive, diarrhoea-cases: no-effect }
+    doses:
+      # Methods: "Probiotic capsules contained 1 × 10^9 CFU"; "Puppies received one capsule daily".
+      - { ingredient: cect-30021, lo: 1000000000, unit: CFU, basis: per-dog-day, as_given: "One capsule a day with 1 billion CFU, for 6 weeks from weaning", source: Fernández 2026 full text }
+    summary: >-
+      After 6 weeks, stools stayed normal on the probiotic, while every placebo puppy's stools turned
+      hard and dry. None of these 12 puppies got diarrhoea, against 5 of 13 on placebo, but the paper
+      gives no test of that, so it counts as no difference until one is shown.
+  - id: hp2
+    label: L. plantarum CECT 30022, one capsule a day
+    ingredients: [cect-30022]
+    context: alone
+    design: controlled
+    result: mixed
+    domains: { stool-score: positive, diarrhoea-cases: no-effect }
+    doses:
+      - { ingredient: cect-30022, lo: 1000000000, unit: CFU, basis: per-dog-day, as_given: "One capsule a day with 1 billion CFU, for 6 weeks from weaning", source: Fernández 2026 full text }
+    summary: >-
+      After 6 weeks, stools stayed normal on the probiotic, while every placebo puppy's stools turned
+      hard and dry. 1 of these 12 puppies got diarrhoea (after eating ivy seeds), against 5 of 13 on
+      placebo, but the paper gives no test of that, so it counts as no difference until one is shown.
+  - id: hp1-hp2
+    label: Both strains together, one capsule a day
+    ingredients: [cect-30021, cect-30022]
+    context: combo
+    design: controlled
+    result: mixed
+    domains: { stool-score: positive, diarrhoea-cases: no-effect }
+    # One capsule a day with 1 × 10^9 CFU of the two strains together; the split between them isn't given.
+    doses: []
+    summary: >-
+      After 6 weeks, stools stayed normal on the probiotic, while every placebo puppy's stools turned
+      hard and dry. None of these 12 puppies got diarrhoea, against 5 of 13 on placebo, but the paper
+      gives no test of that. The capsule held 1 billion CFU of the two strains together.
+provenance:
+  read: [abstract, full-text]
+  note: >-
+    The paper doesn't say the puppies were put in groups at random. The stool result means the
+    placebo puppies' stools got hard, not that they had diarrhoea. The abstract says probiotic puppies
+    had fewer gut infections and needed fewer antibiotics, but these were only counted, never tested.
+    One placebo puppy died of gastroenteritis and was replaced. The paper says the company had no role
+    in the analysis, yet lists a paid consultant among those who did it.
+status: draft
+verified: null
