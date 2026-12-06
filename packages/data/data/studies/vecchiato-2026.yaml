@@ -8,7 +8,8 @@ citation:
   journal: Animals (Basel)
   pmid: "42651986"
   doi: "10.3390/ani16162581"
-research_group: biagi-bologna
+# Research groups are chains of shared authors (Daniel, 2026-12-05): Suchodolski JS is also an author of Rudinsky 2022. Was biagi-bologna. No grade moves.
+research_group: rudinsky-ohio
 # Methods: "Privately owned adult (>1 year of age) dogs presenting with chronic (≥three weeks duration) GI signs".
 # Results: "Thirteen dogs met the inclusion criteria; 12/13 completed the trial".
 population: { type: pet, n: 12, n_enrolled: 13, n_smallest_group: 12, ages: over 1 year, condition: "Pet dogs with long-term gut disease (chronic enteropathy). Each dog ate the same special diet for 60 days with the probiotic and 60 days without it" }

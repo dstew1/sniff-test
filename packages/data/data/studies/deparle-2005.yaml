@@ -13,7 +13,15 @@ research_group: murray-state-gupta
 # UC-II (Group I) or UC-II with 1 mg/day (Group II) or 10 mg/day (Group III)". The abstract gives no
 # group sizes, so the smallest group is left unset (was 5, worked out as 15 / 3).
 population: { type: pet, n: 15, condition: "Overweight dogs with arthritis, in three groups" }
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 90, measures: [vet-exam], compared_with: untreated }
+# Daniel, 2026-12-05: the abstract says only "no UC-II", so the page says that rather than "got nothing".
+design:
+  type: parallel
+  randomized: unknown
+  blinding: unknown
+  duration_days: 90
+  measures: [vet-exam]
+  compared_with: untreated
+  compared_with_text: "The other dogs got no UC-II (undenatured type II collagen). What we read doesn't say whether they got a dummy treatment."
 quality: null
 funding: { flag: unknown }
 arms:

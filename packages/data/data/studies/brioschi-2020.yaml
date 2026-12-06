@@ -15,7 +15,15 @@ population: { type: pet, n: 21, n_smallest_group: 9, condition: "Pet dogs with a
 #   administration of CBD was not included." Both groups had the same pain drugs, so 12 dogs went without CBD.
 # - Blinding: owners were blinded only to "the existence of another treatment group". They gave the CBD
 #   themselves and there was no placebo oil, so they knew which dogs got it. Owners did the scoring.
-design: { type: parallel, randomized: "yes", blinding: none, duration_days: 84, measures: [owner-questionnaire], compared_with: usual-care }
+# Daniel, 2026-12-05: "nobody was kept from knowing" isn't what the paper says, so the page gives its own words.
+design:
+  type: parallel
+  randomized: "yes"
+  blinding: none
+  blinding_text: "Owners who gave the CBD knew, because there was no dummy oil. Owners in the other group weren't told there was a CBD group. The paper doesn't say if the vets knew."
+  duration_days: 84
+  measures: [owner-questionnaire]
+  compared_with: usual-care
 quality: null
 funding: { flag: independent, who: No outside funding }
 arms:
@@ -39,5 +47,5 @@ provenance:
     Read the abstract and the full paper. Owners weren't told there was another group, but they gave
     the CBD oil themselves and there was no placebo oil, so they knew their dog got CBD. The owners
     scored the pain.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

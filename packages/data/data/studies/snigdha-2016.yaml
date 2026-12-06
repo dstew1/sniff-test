@@ -9,10 +9,16 @@ citation:
   pmid: "26481404"
   doi: "10.1016/j.neurobiolaging.2015.09.015"
 research_group: cancog-toronto
-population: { type: lab, n: 37, ages: 6.8 to 8, condition: "Aged beagles, the same 9 control dogs compared with four treated groups" }
+# Daniel, 2026-12-05: 46 dogs. Blanchard 2025's table prints 37, but the same row gives "(9 CT/9 test)" three times
+# and "(9 CT/10 test)", and its footnote says "The 9 dogs in the CT groups are the same, vs 4 supplemented groups of 9
+# or 10 dogs": 9 + 9 + 9 + 9 + 10 = 46. The 37 is the treated dogs alone.
+population: { type: lab, n: 46, ages: 6.8 to 8, condition: "Aged beagles, the same 9 control dogs compared with four treated groups of 9 or 10" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 1095, measures: [tasks] }
 quality: { score: 15, scored_by: Blanchard et al. 2025 }
-funding: { flag: independent, who: "NIH grant (NIA)" }
+# The publisher's Crossref record (saved 2026-12-05, sources\fulltext\26481404-snigdha-crossref.json) lists one
+# funder: the National Institute on Aging, award AG012694-16. Daniel, 2026-12-05: Crossref funders count, as for
+# Soontornvipart 2024. The paper's own funding statement hasn't been read.
+funding: { flag: independent, who: "A National Institute on Aging grant (per the publisher's record)" }
 arms:
   - id: la-alcar
     label: Lipoic acid + acetyl-L-carnitine
@@ -63,7 +69,8 @@ provenance:
   # Corrected 2026-12-04 at Daniel's request (abstract, author list): "de Rivera C(2), Milgram NW(2)"
   # with "(2)CanCog Technologies Inc., Toronto, Ontario, Canada."
   note: >-
-    The review gives 37 dogs, but its own footnote implies 46 (9 controls and groups of 9, 9, 9 and
-    10). We use 37 until the paper is checked. We haven't read the paper's own funding statement. Two of the four authors work at CanCog Technologies.
-status: draft
-verified: null
+    The review's table prints 37 dogs, but its own footnote gives 9 control dogs and four groups of
+    9 or 10, which adds up to 46. The grant is from the publisher's record; we haven't read the
+    paper's own funding statement. Two of the four authors work at CanCog Technologies.
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

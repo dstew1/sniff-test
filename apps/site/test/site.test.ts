@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { evidenceRows, GRADE_ORDER, gradeRank, loadData, suggestGrade, type EvidenceRow } from '@sniff/data';
-import { BANDS, LEGEND, LOW_SHARE, MIN_TAP, QS_MAX, QS_MIN, pctFit, placeDots } from '../src/lib/strip';
+import { BANDS, LEGEND, LOW_SHARE, MIN_TAP, QS_MAX, QS_MIN, pctFit, placeDots, strengthWord } from '../src/lib/strip';
 import {
   byGradeThenProof,
   canadaStatus,
@@ -79,6 +79,33 @@ test('"compared with dogs that didn\'t get it" is only said when some dogs went 
   // A placebo trial keeps its words.
   const placebo = ds.studies.find((s) => s.design.type === 'parallel' && s.design.compared_with === 'placebo')!;
   assert.match(howItWasDone(placebo.design), new RegExp(`^${NONE_WITHOUT}\\.`));
+});
+
+test("a paper's own words replace the fixed words when none fits, and grading still reads the fixed answer (Daniel, 2026-12-05)", () => {
+  const base = ds.studies.find((s) => s.id === 'brioschi-2020')!;
+  const withWords = (design: Partial<typeof base.design>) => ({ ...base, quality: null, design: { ...base.design, ...design } });
+  // Randomization: the clause sits in "How well it was run", in place of "it doesn't say".
+  const giffardLike = withWords({ randomized: 'unknown', randomized_text: 'the paper calls it randomized, but says puppies were put in a group as they arrived' });
+  const run = strengthWord(giffardLike);
+  assert.equal(run.word, 'Fair');
+  assert.match(run.why, /^The paper calls it randomized, but says puppies were put in a group as they arrived;/);
+  assert.equal(studyChecks(giffardLike, ds).find((i) => i.key === 'design.randomized')!.value, 'The paper calls it randomized, but says puppies were put in a group as they arrived. Counts as not shown.');
+  // Even a well-run trial in every other way stays fair: anything short of "yes" counts as not met.
+  assert.equal(strengthWord({ ...giffardLike, design: { ...giffardLike.design, blinding: 'double' }, population: { ...giffardLike.population, n_smallest_group: 50 } }).word, 'Fair');
+  // Blinding: the page shows the paper's words, and the quality line no longer says everyone knew.
+  const told = 'Owners who gave the CBD knew. Owners in the other group were not told there was a CBD group.';
+  const brioschiLike = withWords({ blinding: 'none', blinding_text: told });
+  assert.ok(howItWasDone(brioschiLike.design).endsWith(told));
+  assert.doesNotMatch(strengthWord(brioschiLike).why, /everyone involved knew/);
+  assert.match(strengthWord(brioschiLike).why, /^Not everyone involved was kept from knowing which dogs got it;/);
+  // What the other dogs got: the page, the checklist and the weak-evidence line all use the paper's words.
+  const other = 'The other dogs got it with a drug, chlorpheniramine.';
+  const scottLike = { ...withWords({ compared_with: 'dose-comparison', compared_with_text: other }), arms: base.arms.map((a) => ({ ...a, design: 'uncontrolled' as const, compared_with: undefined })) };
+  assert.match(howItWasDone(scottLike.design), /^Dogs were split into groups\. The other dogs got it with a drug, chlorpheniramine\./);
+  assert.equal(strengthWord(scottLike).why, 'The other dogs got it with a drug, chlorpheniramine, so this trial counts as weak evidence.');
+  const checks = studyChecks(scottLike, ds);
+  assert.equal(checks.find((i) => i.key === 'design.compared_with')!.value, other);
+  assert.equal(checks.find((i) => i.key === `arm:${base.arms[0].id}:design`)!.value, 'No dogs went without it (the other dogs got it with a drug, chlorpheniramine)');
 });
 
 test('the site only goes live after every citation is re-checked, as the footer and How we grade promise', () => {

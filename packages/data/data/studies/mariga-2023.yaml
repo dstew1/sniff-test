@@ -31,7 +31,8 @@ arms:
     doses:
       # Methods: "a full spectrum with a higher concentration of cannabidiol (CBD) at 1,500 mg, in a ratio of 21:1 for
       # CBD:THC (AMA+ME®). The treatment involved administering 2.5 mg/kg, twice a day for 60 days."
-      - { ingredient: cbd, lo: 5, unit: mg, basis: per-kg-bw-day, as_given: "2.5 mg per kg twice a day of a full-spectrum cannabis oil, CBD to THC 21 to 1", source: Mariga 2023 full text }
+      # Daniel, 2026-12-05: keep the amount, and say beside it that the paper doesn't say what the 2.5 mg/kg measures.
+      - { ingredient: cbd, lo: 5, unit: mg, basis: per-kg-bw-day, as_given: "2.5 mg per kg twice a day of a full-spectrum cannabis oil, CBD to THC 21 to 1. The paper doesn't say whether this is CBD or the whole oil", source: Mariga 2023 full text }
     summary: >-
       No difference from olive oil after 60 days in vets' skin sore scores (p = 0.654) or owners'
       itch scores (p = 0.396). Dogs on olive oil improved from the start; dogs on the cannabis oil
@@ -42,5 +43,5 @@ provenance:
     The olive oil was the cannabis oil's carrier, and the authors say it may not be inert. The paper
     doesn't say how the dogs were split into groups. "2.5 mg/kg" is not spelled out as CBD alone or
     all cannabinoids; it is recorded as CBD. Mast cell counts in skin samples didn't differ either.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

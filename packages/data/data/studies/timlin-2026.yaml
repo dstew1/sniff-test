@@ -8,7 +8,7 @@ citation:
   journal: J Anim Sci
   pmid: "41124031"
   doi: "10.1093/jas/skaf361"
-# Same kennel as Varney 2022 (Joints).
+# Same kennel as Varney 2022 (Joints), with two authors in common; one group since 2026-12-05 (chains of shared authors).
 research_group: zinpro
 # Abstract: "Forty healthy, adult dogs ... inorganic minerals (ING, n = 20) or amino acid complexed minerals (TMC,
 # n = 20)".
@@ -16,7 +16,9 @@ population: { type: kennel, n: 40, n_smallest_group: 20, condition: "Healthy you
 # Methods: "randomly assigned to 1 of 2 dietary treatments, differing only in trace mineral source"; "All technicians
 # involved with animal handling, data collection, and data analysis were blinded". Skin and coat scored at d0, d43
 # and "end of the study (d74)".
-design: { type: parallel, randomized: "yes", blinding: single, duration_days: 74, measures: [coat-score, force-plate, owner-questionnaire], compared_with: other-supplement }
+# Gait on a pressure plate walkway (Gait4Dogs); CBPI and LOAD filled in by kennel staff (new measure kinds, Daniel,
+# 2026-12-05).
+design: { type: parallel, randomized: "yes", blinding: single, duration_days: 74, measures: [coat-score, pressure-walkway, staff-questionnaire], compared_with: other-supplement }
 quality: null
 # The XML funding block names Zinpro. Conflict statement: three authors "are employees of Zinpro".
 funding: { flag: industry, who: "Zinpro, which makes the bound mineral forms tested. Three authors work there" }
@@ -37,5 +39,5 @@ provenance:
     A test of mineral forms, not of zinc against none, so it can't say whether zinc helps. The main
     questions were walking and inflammation during exercise; the walkway and the questionnaires
     (filled in by kennel staff) are recorded but not used here.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

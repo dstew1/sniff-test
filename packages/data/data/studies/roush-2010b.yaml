@@ -8,7 +8,8 @@ citation:
   journal: J Am Vet Med Assoc
   pmid: "20043800"
   doi: "10.2460/javma.236.1.59"
-research_group: hills-fish-oil
+# Research groups are chains of shared authors (Daniel, 2026-12-05): shares Dodd, Fritsch, Jewell and Allen with Dodd 2003, which shares Zicker with Milgram 2002 and 2005. Was hills-fish-oil. No grade moves.
+research_group: cancog-toronto
 population: { type: pet, n: 127, condition: Pet dogs with osteoarthritis at 18 vet clinics }
 design: { type: parallel, randomized: "yes", blinding: double, duration_days: 168, measures: [owner-questionnaire, vet-exam], compared_with: control-food }
 quality: null

@@ -8,7 +8,8 @@ citation:
   journal: Front Vet Sci
   pmid: "36968475"
   doi: "10.3389/fvets.2023.1085890"
-research_group: shoveller-guelph
+# Research groups are chains of shared authors (Daniel, 2026-12-05): Minikhiem D is also an author of Kelley 2009. Was shoveller-guelph. No grade moves.
+research_group: kelley-pg
 # Methods: "Thirty client-owned, adult (7.2 ± 3.1 years) dogs"; "camelina oil (CAM) (n = 10 ...), flaxseed oil
 # (FLX) (n = 10 ...), or canola oil (OLA) (n = 10 ...)". Table notes: weeks 10 and 16, "FLX = 9".
 population: { type: pet, n: 30, n_smallest_group: 9, condition: "Healthy pet dogs, in three groups: camelina, flaxseed or canola oil. 9 or 10 per group finished" }

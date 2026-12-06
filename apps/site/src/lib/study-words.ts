@@ -46,6 +46,8 @@ export const MEASURE_WORDS: Record<MeasureT, string> = {
   'stool-score': 'a stool score (how firm or runny)',
   'disease-score': "a vet's score of how bad the gut signs were",
   'diarrhoea-cases': 'how many dogs got diarrhoea',
+  'pressure-walkway': 'a pressure walkway (how a dog spreads its weight as it walks)',
+  'staff-questionnaire': 'questionnaires filled in by kennel staff',
 };
 
 /** "thinking tasks", "a force plate and a vet exam", "a, b and c". */
@@ -71,6 +73,8 @@ export const MEASURE_LABELS: Record<MeasureT, string> = {
   'stool-score': 'Stool',
   'disease-score': 'Gut disease score',
   'diarrhoea-cases': 'Dogs with diarrhoea',
+  'pressure-walkway': 'Pressure walkway',
+  'staff-questionnaire': 'Kennel staff',
 };
 
 /** What the other dogs in a trial got, as a sentence after "how it was done". */
@@ -98,9 +102,15 @@ export function designWords(d: StudyT['design']): string {
   return d.type === 'parallel' && noneWentWithout ? 'Dogs were split into groups' : DESIGN_WORDS[d.type];
 }
 
+/** What the other dogs got, in the paper's own words when no fixed answer fits (Daniel, 2026-12-05). */
+export const comparedText = (d: StudyT['design']): string => d.compared_with_text ?? (d.compared_with ? COMPARED_WORDS[d.compared_with] : '');
+
+/** Who knew which dogs got it, in the paper's own words when no fixed answer fits. Empty: the page says nothing. */
+export const blindingText = (d: StudyT['design']): string => d.blinding_text ?? BLINDING_WORDS[d.blinding];
+
 /** "How it was done", in full: the design, what the other dogs got, and who knew. */
 export function howItWasDone(d: StudyT['design']): string {
-  return [`${designWords(d)}.`, d.compared_with ? COMPARED_WORDS[d.compared_with] : '', BLINDING_WORDS[d.blinding]].filter(Boolean).join(' ');
+  return [`${designWords(d)}.`, comparedText(d), blindingText(d)].filter(Boolean).join(' ');
 }
 
 /** The reviews a study can be read through, as the page names them. */

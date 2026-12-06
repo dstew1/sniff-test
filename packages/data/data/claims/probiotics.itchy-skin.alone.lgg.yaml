@@ -6,8 +6,8 @@ context: alone
 title: Lactobacillus rhamnosus GG (LGG)
 context_label: On its own
 summary: >-
-  In 40 dogs kept on an itch drug, vets scored skin sores lower on LGG than on placebo after 90 days.
-  In lab beagles given LGG as puppies, skin signs were no milder at 6 months, but milder 3 years later.
+  In 40 dogs kept on an itch drug, vets scored skin sores lower on LGG than on placebo after 90 days,
+  but owners' itch scores were no different. In lab beagles given LGG as puppies, skin signs were no milder at 6 months, but milder 3 years later.
 dose_parts:
   - label: ""
     ingredients: [lgg]
@@ -32,4 +32,4 @@ grade:
       to: C
       by: Daniel
       reason: "Agrees with the rules. One trial in pet dogs on an itch drug found better skin scores. A study in lab puppies found no difference. Recommended by Claude (AI)."
-status: draft
+status: verified

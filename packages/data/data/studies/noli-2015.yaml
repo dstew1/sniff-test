@@ -8,7 +8,8 @@ citation:
   journal: Vet Dermatol
   pmid: "26283633"
   doi: "10.1111/vde.12250"
-research_group: noli-italy
+# Research groups are chains of shared authors (Daniel, 2026-12-05): Miolo A is also an author of Araujo 2008. Was noli-italy. No grade moves.
+research_group: cancog-toronto
 # Abstract: "Clinicians from 39 veterinary clinics enrolled 160 dogs with nonseasonal atopic dermatitis and moderate
 # pruritus." How many were analysed isn't stated.
 population: { type: pet, n: 160, condition: "Pet dogs with year-round itchy skin (atopic dermatitis) and moderate itch, from 39 clinics. All got PEA" }

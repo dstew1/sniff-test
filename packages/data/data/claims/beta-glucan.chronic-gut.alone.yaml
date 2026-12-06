@@ -15,7 +15,8 @@ dose_note: >-
   One trial gave 0.1% of a product that was 60% beta-glucan, without saying 0.1% of what. The other
   trial's amount isn't in what we read.
 # Research doc Part 2B: C, because the rules count Rychlik 2013 (no untreated dogs) as a study without a comparison
-# group. If Daniel doesn't count a trial with no untreated dogs, F.
+# group. If Daniel doesn't count a trial with no untreated dogs, F. Daniel, 2026-12-05: Rychlik 2013 counts as beta-
+# glucan tested alone (its abstract compares the three additives as separate treatments), so C stands.
 evidence:
   - { study: amaral-2024, arm: beta-glucan, counts: true }
   - { study: rychlik-2013, arm: beta-glucan, counts: true }

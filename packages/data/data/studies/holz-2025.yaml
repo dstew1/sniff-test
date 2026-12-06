@@ -10,7 +10,8 @@ citation:
   journal: J Am Vet Med Assoc
   pmid: "39536440"
   doi: "10.2460/javma.24.07.0476"
-research_group: unterer-zurich
+# Research groups are chains of shared authors (Daniel, 2026-12-05): Suchodolski JS is also an author of Rudinsky 2022. Was unterer-zurich. No grade moves.
+research_group: rudinsky-ohio
 # Abstract: "a total of 19 dogs presenting with uncomplicated AD were included"; "The client-owned dogs were randomly
 # assigned to a cellulose group (CG) or control group." Group sizes are not given, so one group had 9 or fewer.
 population: { type: pet, n: 19, condition: "Pet dogs with a sudden, uncomplicated bout of diarrhoea, split into a cellulose group and a control group" }

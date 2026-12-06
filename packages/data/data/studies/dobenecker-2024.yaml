@@ -10,7 +10,16 @@ citation:
   doi: "10.1371/journal.pone.0308378"
 research_group: munich-dobenecker
 population: { type: pet, n: 31, n_enrolled: 41, n_smallest_group: 9, condition: "Pet dogs with arthritis. 11 on collagen peptides and 9 on placebo finished" }
-design: { type: parallel, randomized: unknown, blinding: double, duration_days: 84, measures: [force-plate, owner-questionnaire, activity-monitor], compared_with: placebo }
+# Patients: "randomly assigned"; Dietary supplements: allocated "according to the order in which they entered the
+# study". Daniel, 2026-12-05: the page gives both, in the paper's words; counts as not met.
+design:
+  type: parallel
+  randomized: unknown
+  randomized_text: the paper says dogs were randomly assigned, but also that they were put in a group in the order they joined
+  blinding: double
+  duration_days: 84
+  measures: [force-plate, owner-questionnaire, activity-monitor]
+  compared_with: placebo
 quality: null
 funding: { flag: industry, who: GELITA (the maker) }
 arms:
@@ -34,9 +43,9 @@ arms:
     result: no-effect
     summary: The comparison product, omega-3 with vitamin E, didn't improve gait.
 provenance:
-  read: [full-text]
+  read: [abstract, full-text]
   note: >-
-    The paper says both that dogs were "randomly assigned" and that they were assigned "in order of
-    entry", so randomizing is recorded as unknown.
-status: draft
-verified: null
+    The paper says both that dogs were "randomly assigned" and that they were allocated "according to
+    the order in which they entered the study", so it isn't clear chance decided the groups.
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

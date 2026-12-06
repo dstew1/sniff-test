@@ -8,7 +8,8 @@ citation:
   journal: J Am Vet Med Assoc
   pmid: "20187817"
   doi: "10.2460/javma.236.5.535"
-research_group: hills-fish-oil
+# Research groups are chains of shared authors (Daniel, 2026-12-05): shares Dodd, Fritsch, Jewell and Allen with Dodd 2003, which shares Zicker with Milgram 2002 and 2005. Was hills-fish-oil. No grade moves.
+research_group: cancog-toronto
 population: { type: pet, n: 131, condition: "Pet dogs with long-term arthritis, on a pain drug (carprofen), at 33 vet clinics" }
 design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 84, measures: [vet-exam, owner-questionnaire], compared_with: control-food }
 quality: null

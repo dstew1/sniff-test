@@ -8,7 +8,8 @@ citation:
   journal: Front Nutr
   pmid: "30619873"
   doi: "10.3389/fnut.2018.00127"
-research_group: purina
+# Research groups are chains of shared authors (Daniel, 2026-12-05): Milgram NW and Landsberg G are also CanCog authors. Was purina. No grade moves.
+research_group: cancog-toronto
 population: { type: pet, n: 87, ages: 9 to 16, condition: "Pet dogs with signs of cognitive dysfunction, three groups of 29" }
 # measures: "The pet owner was required to complete a Senior Canine Behavior Questionnaire" (full text, PMC6299068, Methods).
 design: { type: parallel, randomized: yes, blinding: double, duration_days: 90, measures: [owner-questionnaire] }

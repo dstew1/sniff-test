@@ -148,6 +148,13 @@ test('rule P1: an arm result follows its per-measure results', () => {
   assert.deepEqual(allowedResults({ 'force-plate': 'negative', 'vet-exam': 'positive' }), ['negative', 'mixed']);
 });
 
+test('rule P1 with kennel measures (Daniel, 2026-12-05): a pressure walkway counts as objective, kennel staff as a rating', () => {
+  // Varney 2022 and Timlin 2026: gait on a pressure walkway, questionnaires filled in by kennel staff.
+  assert.deepEqual(allowedResults({ 'pressure-walkway': 'positive', 'staff-questionnaire': 'no-effect' }), ['positive']);
+  assert.deepEqual(allowedResults({ 'pressure-walkway': 'no-effect', 'staff-questionnaire': 'positive' }), ['mixed']);
+  assert.deepEqual(allowedResults({ 'pressure-walkway': 'positive', 'staff-questionnaire': 'positive' }), ['positive']);
+});
+
 test('rule P1 with skin measures (Daniel, 2026-12-04): no skin measure outranks another', () => {
   assert.deepEqual(allowedResults({ 'itch-score': 'positive', 'lesion-score': 'positive' }), ['positive']);
   assert.deepEqual(allowedResults({ 'itch-score': 'no-effect', 'lesion-score': 'no-effect' }), ['no-effect']);

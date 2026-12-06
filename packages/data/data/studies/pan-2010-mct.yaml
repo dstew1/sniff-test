@@ -8,7 +8,8 @@ citation:
   journal: Br J Nutr
   pmid: "20141643"
   doi: "10.1017/S0007114510000097"
-research_group: purina
+# Research groups are chains of shared authors (Daniel, 2026-12-05): Milgram NW, Araujo JA and de Rivera C are also CanCog authors. Was purina. No grade moves.
+research_group: cancog-toronto
 # Corrected 2026-12-04 at Daniel's request: the abstract says "Aged Beagle dogs" in "cognitively equivalent
 # control or treatment groups"; Blanchard 2025 table 4 says "lab. beagle" and "12 CT/12 test". Neither says
 # the dogs were healthy.

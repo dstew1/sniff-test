@@ -58,21 +58,30 @@ export function strengthWord(study: Pick<StudyT, 'design' | 'population' | 'arms
     // Verification run, 2026-12-04: "No comparison group" was untrue where the other dogs got a drug, another
     // supplement or a different amount. They were a comparison group; what was missing was dogs that went without it.
     const other = UNCONTROLLED_OTHER[study.design.compared_with ?? 'none'];
-    return other
-      ? { word: 'No dogs went without it', why: `The other dogs got ${other} instead, so this trial counts as weak evidence.` }
-      : { word: 'No comparison group', why: 'Every dog got it, so this trial counts as weak evidence.' };
+    // The paper's own words win when no fixed answer fits (Scott 1990: the other dogs got it with a drug).
+    const own = study.design.compared_with_text?.trim().replace(/\.$/, '');
+    return own && other
+      ? { word: 'No dogs went without it', why: `${own}, so this trial counts as weak evidence.` }
+      : other
+        ? { word: 'No dogs went without it', why: `The other dogs got ${other} instead, so this trial counts as weak evidence.` }
+        : { word: 'No comparison group', why: 'Every dog got it, so this trial counts as weak evidence.' };
   }
   const f = trialFacts(study as StudyT);
   const s = strengthOf('controlled', null, f);
   const missing: string[] = [];
-  if (f.randomized !== 'yes') missing.push(f.randomized === 'no' ? "dogs weren't picked for each group by chance" : "it doesn't say dogs were picked for each group by chance");
+  const ownRandomized = study.design.randomized_text?.trim().replace(/\.$/, '');
+  if (f.randomized !== 'yes')
+    missing.push(ownRandomized ?? (f.randomized === 'no' ? "dogs weren't picked for each group by chance" : "it doesn't say dogs were picked for each group by chance"));
   if (f.blinding !== 'double')
     missing.push(
       f.blinding === 'unknown'
         ? "it isn't clear who was kept from knowing which dogs got it"
         : f.blinding === 'single'
           ? 'only some of the people involved were kept from knowing which dogs got it'
-          : 'everyone involved knew which dogs got it',
+          : // Brioschi 2020: owners giving the CBD knew, but the other owners weren't told a CBD group existed.
+            study.design.blinding_text
+            ? 'not everyone involved was kept from knowing which dogs got it'
+            : 'everyone involved knew which dogs got it',
     );
   if ((f.nSmallest ?? 0) < STRONG_MIN_GROUP)
     missing.push(f.nSmallest ? `its smallest group had ${f.nSmallest} dogs, under ${STRONG_MIN_GROUP}` : "it doesn't say how many dogs were analysed in each group");

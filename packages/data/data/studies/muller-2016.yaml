@@ -21,7 +21,8 @@ quality: null
 funding: { flag: unknown }
 arms:
   - id: omega-3-product
-    label: A mainly omega-3 product, added to an itch drug
+    # Daniel, 2026-12-05: still counted as omega-3 given alone; the label says what the abstract says.
+    label: A mainly omega-3 product with a small omega-6 part, added to an itch drug
     ingredients: [omega-3]
     context: alone
     design: controlled

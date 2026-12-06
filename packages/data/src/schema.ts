@@ -40,10 +40,15 @@ export const Measure = z.enum([
   'stool-score',
   'disease-score',
   'diarrhoea-cases',
+  // Kennel trials (Daniel, 2026-12-05). pressure-walkway: a mat that records how a dog spreads its weight as it
+  // walks (Gait4Dogs, Varney 2022 and Timlin 2026); objective, like a force plate. staff-questionnaire: pain or
+  // mobility questionnaires filled in by kennel staff, not owners; a rating, like owner-questionnaire.
+  'pressure-walkway',
+  'staff-questionnaire',
 ]);
 export const MEASURES = Measure.options;
 /** Objective measures outrank ratings when a trial names no main measure (grading rules v1). */
-export const OBJECTIVE_MEASURES: readonly z.infer<typeof Measure>[] = ['force-plate', 'activity-monitor'];
+export const OBJECTIVE_MEASURES: readonly z.infer<typeof Measure>[] = ['force-plate', 'activity-monitor', 'pressure-walkway'];
 /** A domains key ending in this is a secondary question: shown on the study, never used for the result. */
 export const SECONDARY_SUFFIX = '-secondary';
 /**
@@ -110,7 +115,12 @@ export const Study = z.object({
     pmid: z.string().regex(/^\d+$/).optional(),
     doi: z.string().regex(/^10\.\S+\/\S+$/).optional(),
   }),
-  /** Studies from the same group don't count as independent replication. */
+  /**
+   * Studies from the same group don't count as independent replication. A group is a chain of shared authors
+   * (Daniel, 2026-12-05): a study joins a group if it shares an author with any study in it. Two name entries are one
+   * person when the surname and initials match, or the surname and first initial match with the same workplace, and
+   * nothing points to two people. The id is only a label and isn't shown on the site.
+   */
   research_group: Id,
   population: z.object({
     type: z.enum(['lab', 'pet', 'kennel']),
@@ -129,6 +139,16 @@ export const Study = z.object({
     type: z.enum(['parallel', 'crossover', 'open-label', 'observational']),
     randomized: z.enum(['yes', 'no', 'unknown']),
     blinding: z.enum(['double', 'single', 'none', 'unknown']),
+    /**
+     * The paper's own words when no fixed answer fits (Daniel, 2026-12-05), like duration_text. Pages show these
+     * instead of the fixed words; grading still reads the fixed answer, where anything short of "yes" or "double"
+     * counts as not met. Giffard 2004 calls itself randomized but assigned puppies "as they arrived"; Brioschi 2020
+     * told only some owners; DeParle 2005 doesn't say whether the other dogs got a dummy treatment.
+     * randomized_text is one clause in lower case after the first word, as it sits in "How well it was run".
+     */
+    randomized_text: z.string().min(1).optional(),
+    blinding_text: z.string().min(1).optional(),
+    compared_with_text: z.string().min(1).optional(),
     /** For a trial where each dog got both, the length of one turn. Unset = not reported in what was read. */
     duration_days: z.number().int().positive().optional(),
     /**

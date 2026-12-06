@@ -13,8 +13,16 @@ research_group: scott-cornell
 # chlorpheniramine in combination with a fatty acid supplement ... Twenty dogs received the fatty acid supplement
 # at twice the manufacturer's recommended dosage." All 43 "were known to be unresponsive" to either at the label dose.
 population: { type: pet, n: 43, n_smallest_group: 20, condition: "Itchy dogs that hadn't responded to the product or to an antihistamine. 20 got twice the label amount of the product; 23 got the product with an antihistamine" }
-# Every dog got the product, so no dogs went without it.
-design: { type: parallel, randomized: "yes", blinding: unknown, measures: [itch-score], compared_with: dose-comparison }
+# Every dog got the product, so no dogs went without it. The abstract gives the amount only for the double-dose group,
+# so "different amounts" isn't stated; what it states is the added drug. Daniel, 2026-12-05: the page gives that in
+# compared_with_text. The fixed answer only marks that no dogs went without it.
+design:
+  type: parallel
+  randomized: "yes"
+  blinding: unknown
+  measures: [itch-score]
+  compared_with: dose-comparison
+  compared_with_text: "The other dogs got it with a drug, chlorpheniramine."
 quality: null
 funding: { flag: unknown }
 arms:

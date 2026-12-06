@@ -24,9 +24,12 @@ arms:
     design: controlled
     result: no-effect
     domains: { owner-questionnaire: no-effect }
+    # The paper gives three amounts: the abstract says 2 mg/kg every 12 h, section 3.5 says 2 mg/kg is the total daily
+    # amount, and Table 1's final daily amounts are 22.68 to 32.88 mg, or 0.55 to 2.52 mg/kg a day (each dog went up
+    # one drop a step). Daniel, 2026-12-05: use the table.
     summary: >-
-      The amount was raised step by step to 2 mg of mixed cannabinoids per kg every 12 hours. Owners'
-      pain scores were no different from placebo (p = 0.255).
+      The amount was raised step by step over four weeks, ending at about 0.6 to 2.5 mg of mixed
+      cannabinoids per kg a day. Owners' pain scores were no different from placebo (p = 0.255).
 provenance:
   read: [abstract, full-text]
   note: >-
@@ -34,5 +37,5 @@ provenance:
     no outside funding. No amount is shown because it is of mixed cannabinoids, not CBD alone: per
     drop, THC 0.4725 mg, THCA 0.09635 mg, CBDA 1.2345 mg and CBD 0.51888 mg (Methods). The abstract doesn't say the dogs were pets; they had arthritis that arose on its
     own, so they are recorded as pet dogs.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

@@ -60,7 +60,7 @@ based_on: >-
 searched_on: "2026-12-04"
 findings:
   # Decision 8: no grade, no study records. Toresson 2018 and 2019 probably share dogs (Chang 2022's
-  # wording); whether to count them as one trial is still open, so no count is given. Doses: Toresson
+  # wording); Daniel, 2026-12-05: treat them as one set of dogs. The text gives no trial count. Doses: Toresson
   # 2018 "0.25-1.0mg cyanocobalamin daily according to body weight"; Chang 2022 250 to 1000 ug a day.
   - title: B12 tablets did about as well as injections
     text: >-

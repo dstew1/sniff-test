@@ -56,7 +56,7 @@ const warnHref = goal.warning?.hazard ? `/danger-list/#${goal.warning.hazard}` :
 const listNote =
   goal.list_note ??
   (axis === 'strength'
-    ? 'A force plate is a pad that measures how much weight a dog puts on each leg. Under each supplement: what each kind of measure found, in the trials that compared dogs that got it with dogs that didn\'t.'
+    ? 'A force plate is a pad that measures how much weight a dog puts on each leg. A pressure walkway is a mat that does the same as the dog walks. Under each supplement: what each kind of measure found, in the trials that compared dogs that got it with dogs that didn\'t.'
     : undefined);
 const groupNames = (vs: ClaimView[]) => [...new Set(vs.flatMap((v) => claimNames(v.claim)))].map(searchKey).join('|');
 ---

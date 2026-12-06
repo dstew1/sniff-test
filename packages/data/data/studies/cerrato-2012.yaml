@@ -8,8 +8,11 @@ citation:
   journal: Vet J
   pmid: "21601500"
   doi: "10.1016/j.tvjl.2011.04.002"
-# Shares no author with Noli 2007 or 2015 (Barcelona authors). Own group, Daniel 2026-12-05.
-research_group: cerrato-barcelona
+# Shares two authors with Noli 2015: "Della Valle MF, Miolo A" (Innovet Italia on Noli 2015). No author in common with
+# Noli 2007, which is in the group through Noli C on Noli 2015. Daniel, 2026-12-05 (evening): same group as Noli 2015,
+# and research groups are chains of shared authors (Miolo A is also on Araujo 2008, CanCog). Was noli-italy, and its
+# own group earlier that day. No grade moves.
+research_group: cancog-toronto
 # Abstract: "Six spontaneously Ascaris hypersensitive Beagle dogs were challenged ... before and after a single oral
 # administration of PEA at doses of 3, 10 and 30 mg/kg."
 # Reworded 2026-12-05 (verification run): "Lab" dropped from the condition. The abstract says "Six spontaneously

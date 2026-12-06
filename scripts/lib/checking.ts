@@ -15,7 +15,7 @@ import {
   type StudyT,
   type Suggestion,
 } from '../../packages/data/src/index';
-import { BLINDING_WORDS, COMPARED_WORDS, designWords, dogsText, FUNDER_KIND, lengthText, measuresText, POP_WORD, qualityBand, RESULT_WORDS } from '../../apps/site/src/lib/study-words';
+import { BLINDING_WORDS, blindingText, comparedText, COMPARED_WORDS, designWords, dogsText, FUNDER_KIND, lengthText, measuresText, POP_WORD, qualityBand, RESULT_WORDS } from '../../apps/site/src/lib/study-words';
 import { strengthWord } from '../../apps/site/src/lib/strip';
 
 type ReviewId = StudyT['provenance']['review'];
@@ -203,7 +203,7 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
     group: about,
     label: 'Who knew which dogs got it',
     value:
-      BLINDING_WORDS[study.design.blinding] ||
+      blindingText(study.design) ||
       (study.design.blinding === 'none'
         ? 'Nobody was kept from knowing. The page says nothing about it.'
         : "Not clear in what we read who was kept from knowing which dogs got it. The page says nothing about it."),
@@ -213,10 +213,12 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
   });
   items.push({ key: 'design.measures', group: about, label: 'How the result was measured', value: `With ${measuresText(study.design.measures)}`, where: where('design.measures'), grade: false });
   if (study.design.compared_with)
-    items.push({ key: 'design.compared_with', group: about, label: 'What the other dogs got', value: COMPARED_WORDS[study.design.compared_with], where: where('design'), hint: 'A pain drug, another supplement or more of the same means no dogs went without it.', grade: true });
+    items.push({ key: 'design.compared_with', group: about, label: 'What the other dogs got', value: comparedText(study.design), where: where('design'), hint: 'A pain drug, another supplement or more of the same means no dogs went without it.', grade: true });
   // Joint trials have no quality score: strength comes from these facts (grading rules v1), so each can move a grade.
   if (!study.quality) {
-    items.push({ key: 'design.randomized', group: about, label: 'Did chance decide which dogs got it?', value: { yes: 'Yes', no: 'No', unknown: "Not reported in what we read" }[study.design.randomized], where: where('design.randomized'), grade: true });
+    items.push({ key: 'design.randomized', group: about, label: 'Did chance decide which dogs got it?', value: study.design.randomized_text
+        ? `${study.design.randomized_text.charAt(0).toUpperCase()}${study.design.randomized_text.slice(1).replace(/\.?$/, '.')} Counts as not shown.`
+        : { yes: 'Yes', no: 'No', unknown: "Not reported in what we read" }[study.design.randomized], where: where('design.randomized'), grade: true });
     items.push({
       key: 'population.n_smallest_group',
       group: about,
@@ -255,9 +257,11 @@ export function studyChecks(study: StudyT, ds: Pick<Dataset, 'studies' | 'claims
       // `from_review: [arms]` means what the dogs got came from the review (Moreau 2003's abstract only says "a nutraceutical").
       where: fromReview('arms.ingredients') ? 'paper-or-review' : where('design'), hint: 'Only things given alone count toward a "tested alone" grade.', grade: true });
     const armCompared = arm.compared_with ?? study.design.compared_with;
+    // The study's own words for the other dogs apply when the arm doesn't name its own comparison (Scott 1990).
+    const otherDogs = !arm.compared_with && study.design.compared_with_text ? study.design.compared_with_text : armCompared ? COMPARED_WORDS[armCompared] : '';
     const armDesign =
       arm.design === 'uncontrolled' && armCompared && ['drug-only', 'other-supplement', 'dose-comparison'].includes(armCompared)
-        ? `No dogs went without it (${COMPARED_WORDS[armCompared].replace(/^The other dogs got /, 'the other dogs got ').replace(/\.$/, '')})`
+        ? `No dogs went without it (${otherDogs.replace(/^The other dogs got /, 'the other dogs got ').replace(/\.$/, '')})`
         : arm.design === 'controlled' && arm.compared_with
           ? `${ARM_DESIGN.controlled}. ${COMPARED_WORDS[arm.compared_with]}`
           : ARM_DESIGN[arm.design];

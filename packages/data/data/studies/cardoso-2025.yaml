@@ -10,8 +10,9 @@ citation:
   doi: "10.1007/s42770-025-01767-x"
 research_group: cardoso-caxias
 # Abstract: "Forty dogs were randomly divided into two groups"; "All dogs maintained their standard oclacitinib
-# therapy." Group sizes aren't stated.
-population: { type: pet, n: 40, condition: "Dogs with mild to moderate itchy skin (atopic dermatitis), all kept on oclacitinib, an itch drug. Two groups, sizes not given" }
+# therapy." Full text: "randomly allocated into two groups of 20 individuals each"; "pruritus was scored by owners".
+# How many finished isn't stated, so the smallest group analysed stays unset.
+population: { type: pet, n: 40, condition: "Dogs with mild to moderate itchy skin (atopic dermatitis), all kept on oclacitinib, an itch drug. Two groups of 20 at the start" }
 design: { type: parallel, randomized: "yes", blinding: unknown, duration_days: 90, measures: [lesion-score, itch-score], compared_with: placebo }
 quality: null
 funding: { flag: unknown, who: "Not stated. The authors declare no conflicts" }
@@ -21,24 +22,26 @@ arms:
     ingredients: [lgg]
     context: alone
     design: controlled
-    result: positive
-    # Abstract: "Significant reductions in CADESI-04 scores were observed in the probiotic group compared to the placebo
-    # (p < 0.01), while pVAS scores improved only in the probiotic group." The itch result is within each group only,
-    # with no test between groups, so it is left out of domains.
-    domains: { lesion-score: positive }
+    # Daniel, 2026-12-05: the full text compares itch between the groups, so itch goes in as no difference and the
+    # result follows rule P1 (one measure better, one no different, no main measure named): mixed. Grade stays C.
+    result: mixed
+    # Full text: CADESI-04 "a significant reduction in the probiotic group was identified at the second evaluation
+    # (D45) (difference of 3.75 ± 1.84, p = 0.049) and at the third evaluation (D90) (difference of 5.55 ± 2.72,
+    # p = 0.049)". The abstract's "p < 0.01" is the change within the LGG group ("p < 0.01 for both"). pVAS: "When
+    # comparing pVAS scores between the two groups, no significant differences were observed at any of the
+    # evaluation points."
+    domains: { lesion-score: positive, itch-score: no-effect }
     doses:
       - { ingredient: lgg, lo: 1000000000, unit: CFU, basis: per-dog-day, as_given: "1 billion CFU a day", source: Cardoso 2025 abstract }
-    # Reworded 2026-12-05 (verification run): "vets'", "Owners'" and "After 90 days" dropped. The abstract
-    # doesn't say who scored either scale, and gives "days 0, 45, and 90" without saying when the difference was seen.
     summary: >-
-      Over 90 days, skin sore scores fell more on LGG than on placebo (p < 0.01). Itch scores
-      improved only in the LGG group, but the abstract gives no test of itch between the groups.
+      Over 90 days, skin sore scores fell more on LGG than on placebo (p = 0.049 at day 45 and day
+      90). Itch improved within the LGG group only, but was no different between the groups at any
+      visit.
 provenance:
-  read: [abstract]
+  read: [abstract, full-text]
   note: >-
-    A short report, read as an abstract (the saved full text holds only the abstract). It doesn't
-    say whether anyone was blinded, how many dogs were in each group or finished, what the placebo
-    was, or who paid. The dogs weren't called pets; they had skin disease that arose on its own,
-    so they are recorded as pet dogs. No side effects were reported.
-status: draft
-verified: null
+    Read the abstract and the full paper (2026-12-05). The capsules looked and tasted the same, but
+    the paper doesn't say who was kept from knowing which dogs got what, how many dogs finished, or
+    who paid. Owners scored the itch. No side effects were reported.
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

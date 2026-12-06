@@ -26,7 +26,7 @@ arms:
     # Significant difference week 3 (P < .05) and average score, week 1-3 (P < .03); No difference in mean number
     # of unacceptable feces during 3 wk of relocation (P < .10) or percentage of dogs producing unacceptable feces
     # during 3 wk of relocation (P < .15)". The review's text (Results 3.4) says abnormal faeces were also fewer
-    # overall; the table is used (research doc Part 2).
+    # overall; the table is used (research doc Part 2; Daniel confirmed 2026-12-05). Either reading gives C.
     result: mixed
     domains: { stool-score: positive, diarrhoea-cases: no-effect }
     doses:

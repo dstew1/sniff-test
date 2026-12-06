@@ -13,8 +13,17 @@ research_group: waltham-mars
 # colostrum "(n = 37)", skim milk "(n = 33)"; "starting on the second day after their arrival at one of two pet shops".
 population: { type: kennel, n: 70, n_smallest_group: 33, ages: 40 to 50 days, condition: "Puppies just weaned and just arrived at two pet shops in Japan, mostly toy breeds. 37 got colostrum and 33 skim milk powder" }
 # Full text: "A randomized placebo-controlled trial", but "Individual puppies were assigned to treatment A or B as
-# they arrived." Read as alternation, so not randomized. Blinding is not mentioned. "for 10 d".
-design: { type: parallel, randomized: "no", blinding: unknown, duration_days: 10, measures: [stool-score], compared_with: placebo }
+# they arrived." Daniel, 2026-12-05: the page gives the paper's own words, and the fixed answer is unknown (was "no",
+# a reading of the second sentence against the first). Either way it counts as not met. Blinding is not mentioned.
+# "for 10 d".
+design:
+  type: parallel
+  randomized: unknown
+  randomized_text: the paper calls it randomized, but says puppies were put in a group as they arrived
+  blinding: unknown
+  duration_days: 10
+  measures: [stool-score]
+  compared_with: placebo
 quality: null
 # All four authors list Masterfoods or the WALTHAM Centre (Mars). The colostrum came from Numico. The paper names no
 # funder; the symposium and its proceedings were "sponsored by the WALTHAM Centre for Pet Nutrition, a division of
@@ -36,8 +45,8 @@ arms:
       - { ingredient: colostrum, lo: 0.5, unit: g, basis: per-dog-day, as_given: "0.5 g of colostrum powder a day for each puppy, for 10 days", source: Giffard 2004 full text }
     summary: >-
       Stools got firmer in both groups. Puppies given colostrum powder had firmer stools than puppies
-      given skim milk powder on days 6 to 9 (P < 0.05). Puppies were put in a group in the order they
-      arrived, not by chance.
+      given skim milk powder on days 6 to 9 (P < 0.05). The paper calls the trial randomized, but says
+      puppies were put in a group as they arrived.
 provenance:
   read: [full-text]
   # Full text: "These observations suggest that the addition of skim milk powder to the diet of the placebo group in
@@ -47,5 +56,5 @@ provenance:
     have firmed up stools too: 89 other pet-shop puppies that got neither showed no change over 21
     days. Pet-shop puppies are recorded as kennel dogs. It doesn't say whether staff knew which
     puppies got what, or how many finished.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

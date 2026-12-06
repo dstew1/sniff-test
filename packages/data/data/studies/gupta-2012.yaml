@@ -9,7 +9,9 @@ citation:
   pmid: "21623931"
   doi: "10.1111/j.1439-0396.2011.01166.x"
 research_group: murray-state-gupta
-population: { type: pet, n: 28, n_smallest_group: 7, condition: "Pet dogs with moderate arthritis, in four groups of 7 to 10" }
+# Daniel, 2026-12-05: the abstract gives four groups of 7 to 10 and no total (28 to 40), so the total is unset
+# ("number not reported"). Was 28, the lowest it could be.
+population: { type: pet, n_smallest_group: 7, condition: "Pet dogs with moderate arthritis, in four groups of 7 to 10" }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 150, measures: [force-plate, vet-exam], compared_with: placebo }
 quality: null
 funding: { flag: unknown }
@@ -49,8 +51,8 @@ provenance:
     Read from the abstract only. Both arms are recorded as no effect by the test every joint trial
     gets: did the study dogs do better than the dogs that didn't get it? (Daniel's call for the
     glucosamine arm, 2026-12-03; switch to mixed only if the full paper shows a pain score difference
-    against placebo.) The abstract gives four groups of 7 to 10 dogs and no total, so the count
-    shown (28) is the lowest it could be. Pain scores are recorded as a vet exam, but the abstract
+    against placebo.) The abstract gives four groups of 7 to 10 dogs and no total, so the total is
+    shown as not reported. Pain scores are recorded as a vet exam, but the abstract
     doesn't say who scored them. Randomizing and blinding aren't in the abstract.
-status: draft
-verified: null
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

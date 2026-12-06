@@ -11,15 +11,29 @@ citation:
 research_group: rychlik-olsztyn
 # Abstract: "Twenty-eight dogs diagnosed with IBD took part in the study." Group sizes and where the dogs came from
 # are not given.
-population: { type: pet, n: 28, condition: "Dogs with long-term gut disease (IBD), given one of three treatments in their food" }
+population: { type: pet, n: 28, condition: "Dogs with long-term gut disease (IBD), fed a food with immune-acting additives. The abstract compares three additives as separate treatments, but doesn't say how the dogs were split" }
 # Abstract: "The animals received a food containing extruded immunomodulators: β-1,3/1,6-D-glucan,
 # β-hydroxy-β-methyl-butyrate (HMB) and levamisole for 42 days." The results compare the three as separate
-# treatments. No untreated or placebo group is mentioned. Randomization and blinding are not stated.
-design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 42, measures: [disease-score], compared_with: other-supplement }
+# treatments ("HMB and levamisole were also effective ... slower and less pronounced in comparison with
+# β-1,3/1,6-D-glucan"). No untreated or placebo group is mentioned. Randomization and blinding are not stated.
+# Daniel, 2026-12-05: counted as beta-glucan tested alone, because comparing the three only makes sense if each dog
+# got one. Not counting it would move the beta-glucan grade from C to F. Levamisole is a drug, so the fixed
+# "another supplement" is replaced on the page by compared_with_text.
+design:
+  type: parallel
+  randomized: unknown
+  blinding: unknown
+  duration_days: 42
+  measures: [disease-score]
+  compared_with: other-supplement
+  compared_with_text: "The other dogs got a different additive in the food: the supplement HMB or the drug levamisole."
 quality: null
 funding: { flag: unknown }
 arms:
   - id: beta-glucan
+    # The abstract names β-1,3/1,6-D-glucan but not its source. Amaral 2024 (Table 2) lists this trial as "Yeast
+    # beta-glucan/7 mg kg−1/6 weeks" (round 6 reader, 2026-12-05). The amount is from that table, not the paper, and
+    # isn't recorded here yet.
     label: Yeast beta-glucan in the food
     ingredients: [beta-glucan]
     context: alone
@@ -36,7 +50,8 @@ arms:
 provenance:
   read: [abstract]
   note: >-
-    It isn't clear from the abstract whether each dog got one treatment or all three. It claims
+    The abstract doesn't say how the dogs were split; it is counted as a test of beta-glucan alone
+    because the abstract compares the three as separate treatments. It claims
     remissions of more than 6 months from a 42-day study without describing the follow-up. The
     abstract doesn't say the dogs were pets; they had gut disease that arose on its own, so they are
     recorded as pet dogs. It doesn't give the amount of beta-glucan, group sizes or who paid. We

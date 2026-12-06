@@ -9,7 +9,8 @@ citation:
   pmid: "20043801"
   doi: "10.2460/javma.236.1.67"
 # Seven of its authors (Fritsch, Allen, Jewell and others) also wrote both Hill's papers (Fritsch 2010). PubMed author lists, read 2026-12-03.
-research_group: hills-fish-oil
+# Research groups are chains of shared authors (Daniel, 2026-12-05): shares Dodd, Fritsch, Jewell and Allen with Dodd 2003, which shares Zicker with Milgram 2002 and 2005. Was hills-fish-oil. No grade moves.
+research_group: cancog-toronto
 population: { type: pet, n: 38, n_smallest_group: 16, condition: "Pet dogs with osteoarthritis, seen at 2 university clinics. 22 got the fish oil food and 16 an ordinary food" }
 design: { type: parallel, randomized: "yes", blinding: double, duration_days: 90, measures: [force-plate, vet-exam, owner-questionnaire], compared_with: control-food }
 quality: null

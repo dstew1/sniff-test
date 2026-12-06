@@ -6,7 +6,8 @@ citation:
   year: 2003
   title: Can a fortified food affect the behavioral manifestations of age-related cognitive decline in dogs?
   journal: Vet Med
-research_group: hills
+# Research groups are chains of shared authors (Daniel, 2026-12-05): Zicker S is also an author of Milgram 2002 and 2005. Was hills. No grade moves.
+research_group: cancog-toronto
 population: { type: pet, n: 125, ages: 7 to 20, condition: Older pet dogs with age-related behaviour changes }
 design: { type: parallel, randomized: unknown, blinding: unknown, duration_days: 60, measures: [owner-questionnaire] }
 quality: { score: 18, scored_by: Blanchard et al. 2025 }

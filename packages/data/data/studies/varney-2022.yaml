@@ -8,12 +8,16 @@ citation:
   journal: Transl Anim Sci
   pmid: "36172458"
   doi: "10.1093/tas/txac123"
-research_group: four-rivers-kennel
+# Shares two authors with Timlin 2026: "Fowler JW" and "Coon CN" at Four Rivers Kennel. Research groups are chains of
+# shared authors (Daniel, 2026-12-05), so it joins Timlin's group. Was four-rivers-kennel. No grade moves.
+research_group: zinpro
 # Corrected 2026-12-04 at Daniel's request (full text, Methods): "Each dog was sorted to one of two
 # equalized treatment groups based on age, sex, bodyweight, and parentage." The paper gives no count per
 # group, so the smallest group is left unset (was 20, worked out as 40 / 2).
 population: { type: kennel, n: 40, condition: "Healthy kennel Labradors on a running program, not dogs with arthritis. Two groups" }
-design: { type: parallel, randomized: "no", blinding: unknown, duration_days: 91, measures: [force-plate, owner-questionnaire], compared_with: placebo }
+# Gait on a pressure mat walkway; CBPI and LOAD scored by two trained technicians (new measure kinds, Daniel,
+# 2026-12-05).
+design: { type: parallel, randomized: "no", blinding: unknown, duration_days: 91, measures: [pressure-walkway, staff-questionnaire], compared_with: placebo }
 quality: null
 funding: { flag: industry, who: Lonza (the maker) }
 arms:
@@ -23,7 +27,7 @@ arms:
     context: alone
     design: controlled
     result: positive
-    domains: { force-plate: positive, owner-questionnaire: positive }
+    domains: { pressure-walkway: positive, staff-questionnaire: positive }
     # Corrected 2026-12-04 at Daniel's request (full text, Methods): "40 mg UC-II product (10mg total
     # collagen providing ≥3% undenatured type II collagen)". The amount (40 mg) is the product, not the collagen.
     doses:
@@ -32,10 +36,10 @@ arms:
       Better than placebo on a few pain and mobility questions and on an in-house gait score, at a
       few of the time points around long runs. These were healthy dogs, not dogs with arthritis.
 provenance:
-  read: [full-text]
+  read: [abstract, full-text]
   note: >-
     Dogs were sorted into groups by age, sex, weight and parentage, not picked by chance. The paper
-    doesn't mention blinding. The questionnaires were filled in by kennel staff, recorded here as
-    the owners' questionnaire. The gait score came from gait analysis, recorded as a force plate.
-status: draft
-verified: null
+    doesn't mention blinding. Kennel staff filled in the questionnaires, and gait was measured on a
+    pressure walkway.
+status: verified
+verified: { by: "Claude (AI)", on: "2026-12-05" }

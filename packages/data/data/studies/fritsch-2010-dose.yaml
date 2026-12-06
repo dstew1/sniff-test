@@ -8,7 +8,8 @@ citation:
   journal: J Vet Intern Med
   pmid: "20707845"
   doi: "10.1111/j.1939-1676.2010.0572.x"
-research_group: hills-fish-oil
+# Research groups are chains of shared authors (Daniel, 2026-12-05): shares Dodd, Fritsch, Jewell and Allen with Dodd 2003, which shares Zicker with Milgram 2002 and 2005. Was hills-fish-oil. No grade moves.
+research_group: cancog-toronto
 population: { type: pet, n: 177, condition: Pet dogs with long-term arthritis of the hip or knee }
 design: { type: parallel, randomized: "yes", blinding: double, duration_days: 90, measures: [vet-exam], compared_with: dose-comparison }
 quality: null
